@@ -2,9 +2,17 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Football Life Simulator</title>
 <meta name="claude:search" content="เกมจำลองชีวิตนักฟุตบอลภาษาไทย Football Life Simulator สุ่มประเทศที่เกิดและฐานะครอบครัว แล้วใช้ชีวิตตั้งแต่แรกเกิด อะคาเดมี ทีมเยาวชน สโมสรจริง ทีมชาติ จนแขวนสตั๊ดและสิ้นอายุขัย ผู้เล่นเลือกจุดเน้นแต่ละปี ตัดสินใจในเหตุการณ์สำคัญ และรับข้อเสนอย้ายทีม ฉากพิกเซลอาร์ตเปลี่ยนตามช่วงชีวิต คล้ายเกม life simulator แบบ BitLife">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0d5a37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Football Life">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -26,6 +34,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px -14px #0005}
 .hid{display:none!important}
 canvas.px{image-rendering:pixelated;width:100%;display:block;aspect-ratio:240/100;border-radius:12px}
+#intro,#birth,#end{padding-top:calc(20px + env(safe-area-inset-top))!important}.top{padding-top:env(safe-area-inset-top)}.menu{top:calc(120px + env(safe-area-inset-top))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
