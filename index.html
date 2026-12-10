@@ -428,7 +428,8 @@ const HOUSE=[{n:['คอนโดมิเนียม','Condo'],p:2.5e6,hp:4},{
 const CAR=[{n:['รถมือสอง','Used car'],p:4e5,hp:2},{n:['รถเก๋งป้ายแดง','New sedan'],p:1.3e6,hp:3},{n:['รถสปอร์ต','Sports car'],p:12e6,hp:5},{n:['ซูเปอร์คาร์','Supercar'],p:38e6,hp:7}];
 
 let S=null,cur=null,lastT=performance.now(),lastDraw=0,tab='log',menuArm=false;
-const YEAR_MS=20000,SPEEDS=[1,2,4,8,16];
+const YEAR_MS=40000,SEASON_MS=180000,SPEEDS=[1,2,4,8,16];
+const yearMs=()=>S&&S.phase==='pro'&&S.club?SEASON_MS:YEAR_MS;
 const surv=(a,L)=>{const B=.09,A=B*Math.LN2/(Math.exp(B*L)-1);return Math.exp(-(A/B)*(Math.exp(B*a)-1))};
 const cty=()=>C[S.ci];
 const club=()=>S.club?CLM[S.club]:null;
@@ -1007,7 +1008,11 @@ const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d=
 const slug=n=>n.replace(/[đĐ]/g,'d').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const inits=n=>{const ws=n.replace(/[&.']/g,' ').split(/[\s-]+/).filter(Boolean);let c=ws.filter(x=>!/^(fc|cf|sc|ac|as|cd|vfb|vfl|rb|asc|club|de|of|and)$/i.test(x));if(!c.length)c=ws;return(c.length===1?c[0].slice(0,3):c.slice(0,3).map(x=>x[0]).join('')).toUpperCase()};
 const lum=h=>{const m=h.replace('#','');const v=m.length===3?m.split('').map(c=>parseInt(c+c,16)):[0,2,4].map(i=>parseInt(m.slice(i,i+2),16));return(v[0]*299+v[1]*587+v[2]*114)/1000};
-function crest(c,sz=36){if(!c)return'';const i=inits(c.n),txt=lum(c.c1)>150?'#0b0f0c':'#ffffff';return `<span class="crest" style="width:${sz}px;height:${Math.round(sz*1.12)}px"><svg viewBox="0 0 40 45"><path d="M20 1.5L37.5 7v13.5c0 11.5-7.6 19.4-17.5 23-9.9-3.6-17.5-11.5-17.5-23V7z" fill="${c.c1}" stroke="rgba(0,0,0,.28)" stroke-width="1"/><path d="M20 1.5L37.5 7v13.5c0 11.5-7.6 19.4-17.5 23z" fill="${c.c2}" opacity=".55"/><path d="M6 13h28" stroke="${c.c2}" stroke-width="2.2" opacity=".9"/><text x="20" y="${i.length>2?29:30}" text-anchor="middle" font-family="Tektur,Outfit,sans-serif" font-weight="700" font-size="${i.length>2?10.5:13}" fill="${txt}" stroke="rgba(0,0,0,.25)" stroke-width=".4">${esc(i)}</text></svg><img src="logos/${slug(c.n)}.png" alt="" loading="lazy" onerror="this.remove()"></span>`}
+const LEXT=['png','PNG','jpg','jpeg','JPG','webp'],LOGO=window.LOGO={};
+function logoImg(n){const sl=slug(n),k=LOGO[sl];if(k===false)return'';const e=k==null?0:k;return `<img src="logos/${sl}.${LEXT[e]}" alt="" data-sl="${sl}" data-e="${e}" onload="LOGO[this.dataset.sl]=+this.dataset.e" onerror="logoErr(this)">`}
+function logoErr(im){const sl=im.dataset.sl,e=+im.dataset.e+1;if(LOGO[sl]!=null&&LOGO[sl]!==false&&LOGO[sl]!==e-1){im.dataset.e=LOGO[sl];im.src=`logos/${sl}.${LEXT[LOGO[sl]]}`;return}if(e>=LEXT.length){LOGO[sl]=false;im.remove();return}im.dataset.e=e;im.src=`logos/${sl}.${LEXT[e]}`}
+window.logoErr=logoErr;
+function crest(c,sz=36){if(!c)return'';const i=inits(c.n),txt=lum(c.c1)>150?'#0b0f0c':'#ffffff';return `<span class="crest" style="width:${sz}px;height:${Math.round(sz*1.12)}px"><svg viewBox="0 0 40 45"><path d="M20 1.5L37.5 7v13.5c0 11.5-7.6 19.4-17.5 23-9.9-3.6-17.5-11.5-17.5-23V7z" fill="${c.c1}" stroke="rgba(0,0,0,.28)" stroke-width="1"/><path d="M20 1.5L37.5 7v13.5c0 11.5-7.6 19.4-17.5 23z" fill="${c.c2}" opacity=".55"/><path d="M6 13h28" stroke="${c.c2}" stroke-width="2.2" opacity=".9"/><text x="20" y="${i.length>2?29:30}" text-anchor="middle" font-family="Tektur,Outfit,sans-serif" font-weight="700" font-size="${i.length>2?10.5:13}" fill="${txt}" stroke="rgba(0,0,0,.25)" stroke-width=".4">${esc(i)}</text></svg>${logoImg(c.n)}</span>`}
 
 /* ---------- หมวดเหตุการณ์ ---------- */
 const CATC={career:['อาชีพ','CAREER','acc'],trophy:['ถ้วยรางวัล','TROPHY','gold'],national:['ทีมชาติ','NATIONAL','cy'],family:['ครอบครัว','FAMILY','pink'],injury:['บาดเจ็บ','INJURY','red'],money:['การเงิน','MONEY','gold'],life:['ชีวิต','LIFE','mute']};
@@ -1484,7 +1489,7 @@ document.addEventListener('click',e=>{
 function loop(now){
  const dt=Math.min(now-lastT,250);lastT=now;
  if(S&&!S.dead&&!$('#game').classList.contains('hid')){
-  if(S.run&&!cur){S.prog+=dt*S.speed/YEAR_MS;fireDue();if(!cur)fireMatches();if(!cur&&S.prog>=1)endYear();if(S&&!S.dead)updHead()}
+  if(S.run&&!cur){S.prog+=dt*S.speed/yearMs();fireDue();if(!cur)fireMatches();if(!cur&&S.prog>=1)endYear();if(S&&!S.dead)updHead()}
   if(now-lastDraw>600){lastDraw=now;paintScene($('#scene'),sceneMode(),S)}
  }else if(!$('#intro').classList.contains('hid')&&now-lastDraw>600){lastDraw=now;paintScene($('#iscene'),'pro',null)}
  requestAnimationFrame(loop);
