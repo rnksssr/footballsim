@@ -131,11 +131,12 @@ td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono",monospace
 .ring circle.p{transition:stroke-dashoffset .25s linear;filter:drop-shadow(0 0 5px #c8ff2e)}
 .hname{font:700 21px/1.15 "Tektur","Outfit","Anuphan",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .ctl{display:flex;gap:8px;margin-top:10px}
-.hq{display:flex;gap:6px;align-self:flex-start;flex:none}
-.hq button{width:40px;height:40px;min-height:0;padding:0;border-radius:13px;display:grid;place-items:center;position:relative;color:var(--ink);transition:transform .15s}
-.hq button:active{transform:scale(.92)}
-.hq .ico{width:19px;height:19px}
-.hq em{position:absolute;right:-4px;bottom:-4px;font:700 8.5px/1 "Geist Mono",monospace;font-style:normal;background:var(--acc);color:var(--onacc);border-radius:6px;padding:2px 3px}
+.gq-space{width:86px;flex:none;align-self:flex-start;height:40px}
+.gq{position:fixed;z-index:35;top:calc(10px + env(safe-area-inset-top));right:max(16px,calc((100vw - 560px)/2 + 16px));display:flex;gap:6px}
+.gq button{width:40px;height:40px;min-height:0;padding:0;border-radius:13px;display:grid;place-items:center;position:relative;color:var(--ink);transition:transform .15s}
+.gq button:active{transform:scale(.92)}
+.gq .ico{width:19px;height:19px}
+.gq em{position:absolute;right:-4px;bottom:-4px;font:700 8.5px/1 "Geist Mono",monospace;font-style:normal;background:var(--acc);color:var(--onacc);border-radius:6px;padding:2px 3px}
 .speeds{display:flex;padding:4px;border-radius:14px;flex:1;justify-content:space-between;gap:2px}
 .speeds button{min-height:36px;padding:6px 8px;border:0;background:transparent;font:13px "Geist Mono",monospace;color:var(--mute);border-radius:10px;flex:1}
 .speeds button.on{background:var(--acc);color:var(--onacc);font-weight:600}
@@ -254,6 +255,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono",monospace
 <button id="pill" class="pill hid"></button>
 <div class="toasts" id="toasts"></div>
 <div class="conf" id="conf"></div>
+<div class="gq" id="gq"></div>
 
 <script>
 {
@@ -866,6 +868,7 @@ let shopCat='home',logFilter='all',showEmail=false,endS=null;
 let theme=(()=>{try{return localStorage.getItem('fls_theme')||'auto'}catch(e){return'auto'}})();
 const mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):{matches:false};
 const isLight=()=>theme==='light'||(theme==='auto'&&mq.matches);
+function renderGQ(){const b=document.getElementById('gq');if(!b)return;b.innerHTML=`<button class="glass" id="hLang" aria-label="${tr('เปลี่ยนภาษา','Change language')}">${ico('globe')}<em>${EN()?'EN':'TH'}</em></button><button class="glass" id="hTheme" aria-label="${tr('สลับโหมดมืดและสว่าง','Toggle dark and light mode')}">${ico(isLight()?'sun':'moon')}</button>`}
 function applyTheme(){document.documentElement.dataset.theme=theme;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=isLight()?'#f2f5f0':'#05080c'}
 function setTheme(t){theme=t;try{localStorage.setItem('fls_theme',t)}catch(e){}applyTheme();rerender()}
 try{mq.addEventListener('change',()=>{applyTheme();rerender()})}catch(e){}
@@ -1025,7 +1028,7 @@ const tagChip=(t,col)=>`<span class="chip mono" style="font-size:11px;color:${co
 function renderIntro(){
  const LT=isLight();
  $('#introIn').innerHTML=`<div class="topbar"><div class="logo"><i><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#0a0f02" stroke-width="2.4"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="#0a0f02"/></svg></i><b class="tek" style="font-size:15px;letter-spacing:.06em">FLS</b></div>
-  <div class="row" style="gap:6px"><button class="chip" id="bTheme" aria-label="${tr('สลับโหมดมืดและสว่าง','Toggle dark and light mode')}">${ico(LT?'sun':'moon')}</button><button class="chip mono" id="bLang" style="font-size:12px">${EN()?'<span style="color:var(--mute)">TH /</span> <b style="color:var(--accT)">EN</b>':'<b style="color:var(--accT)">TH</b> <span style="color:var(--mute)">/ EN</span>'}</button></div></div>
+  <div class="gq-space"></div></div>
  <div class="hero" style="margin-top:26px"><div class="lbl" style="color:var(--accT)">● ${tr('ซีซัน 2026 · เกมจำลองชีวิต','Season 2026 · Life simulator')}</div><h1>FOOTBALL<br>LIFE<span>.</span></h1><p>${tr('จากลูกบอลพลาสติกในซอยแคบ สู่สเตเดียมใต้แสงไฟ ใช้ชีวิตนักเตะหนึ่งคน ตั้งแต่เกิดจนวันสุดท้าย','From a plastic-bag ball in a narrow alley to a floodlit stadium. Live one footballer’s life, from birth to the very last day.')}</p></div>
  <div class="glass scard sec" style="margin-top:20px"><canvas id="iscene" class="px" width="240" height="100"></canvas><div class="ov-chips"><span class="chip mono"><span class="dot"></span>LIVE SIM</span><span class="chip mono">24 COUNTRIES</span></div></div>
  <div class="tiles t3 sec"><div class="glass tile"><b>170+</b><div class="lbl">${tr('สโมสรจริง','real clubs')}</div></div><div class="glass tile"><b>5</b><div class="lbl">${tr('ระดับฐานะ','wealth tiers')}</div></div><div class="glass tile"><b>200+</b><div class="lbl">${tr('เหตุการณ์','life events')}</div></div></div>
@@ -1067,9 +1070,9 @@ document.addEventListener('submit',e=>{if(e.target.id==='fEmail'){e.preventDefau
 function renderBirth(){
  const c=cty(),th=C[0];
  const cmp=(lab,a,b)=>`<tr><td>${lab}</td><td class="n">${a}</td><td class="n"><b>${b}</b></td></tr>`;
- $('#birthIn').innerHTML=`<div class="row"><span class="lbl sp">${tr('ขั้นที่ 1 · แรกเกิด','Step 01 · Birth')}</span><span class="chip mono" style="font-size:11px">#${S.id}</span></div>
+ $('#birthIn').innerHTML=`<div class="row" style="padding-right:96px;min-height:40px"><span class="lbl sp">${tr('ขั้นที่ 1 · แรกเกิด','Step 01 · Birth')}</span></div>
  <div class="idc sec"><div><span class="glo"></span>
-  <div class="row" style="align-items:flex-start;gap:14px"><div class="sp"><div class="lbl">${tr('ใบแจ้งเกิด · Birth ID','Birth ID')}</div><input id="iName" value="${esc(fullName())}" maxlength="40" aria-label="${tr('ชื่อนักเตะ','Player name')}"><div style="color:var(--mute);font-size:13.5px;margin-top:4px">${tx(MON[S.bm])} 2026 · ${esc(tx(S.place))} · ${cn(c.n)}</div></div>
+  <div class="row" style="align-items:flex-start;gap:14px"><div class="sp"><div class="lbl">${tr('ใบแจ้งเกิด','Birth ID')} · #${S.id}</div><input id="iName" value="${esc(fullName())}" maxlength="40" aria-label="${tr('ชื่อนักเตะ','Player name')}"><div style="color:var(--mute);font-size:13.5px;margin-top:4px">${tx(MON[S.bm])} 2026 · ${esc(tx(S.place))} · ${cn(c.n)}</div></div>
    <div style="display:grid;gap:6px;justify-items:center"><canvas id="pf" width="24" height="30" style="width:64px;height:80px;image-rendering:pixelated;border-radius:12px;border:1px solid var(--ln);background:color-mix(in srgb,var(--acc) 10%,transparent)"></canvas><button class="chip" id="bRn" style="font-size:11px">${ico('refresh','ico')}${tr('สุ่มชื่อ','Name')}</button></div></div>
   <p style="font-size:14.5px;margin-top:14px;line-height:1.6">${esc(birthText())}</p>
   <div class="fg"><div><div class="lbl">${tr('ประเทศ','Country')}</div><b>${flag(c)}${cn(c.n)}</b></div><div><div class="lbl">${tr('ศาสนา','Faith')}</div><b>${esc(rel())}</b></div>
@@ -1091,7 +1094,7 @@ function renderBirth(){
 function renderHud(){
  const c=club();
  $('#hud').innerHTML=`<div class="row" style="gap:14px"><div class="ring"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="34" fill="none" stroke="var(--trk)" stroke-width="5"/><circle id="hRing" class="p" cx="39" cy="39" r="34" fill="none" stroke="#c8ff2e" stroke-width="5" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><div class="v"><div><b id="hAge">${S.age}</b><div class="lbl" style="font-size:8.5px">${tr('อายุ','AGE')}</div></div></div></div>
-  <div class="sp"><div class="lbl" id="hMeta"></div><div class="hname">${esc(fullName())}</div><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${c?`<span class="chip" style="padding:4px 10px 4px 6px">${crest(c,18)}${esc(c.n)}</span>`:`<span class="chip">${esc(tx(PN[S.phase]))}</span>`}<span class="chip mono" style="color:var(--accT);font-size:11.5px">OVR ${Math.round(S.ovr)}</span></div></div><div class="hq"><button class="glass" id="hLang" aria-label="${tr('เปลี่ยนภาษา','Change language')}">${ico('globe')}<em>${EN()?'EN':'TH'}</em></button><button class="glass" id="hTheme" aria-label="${tr('สลับโหมดมืดและสว่าง','Toggle dark and light mode')}">${ico(isLight()?'sun':'moon')}</button></div></div>
+  <div class="sp"><div class="lbl" id="hMeta"></div><div class="hname">${esc(fullName())}</div><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${c?`<span class="chip" style="padding:4px 10px 4px 6px">${crest(c,18)}${esc(c.n)}</span>`:`<span class="chip">${esc(tx(PN[S.phase]))}</span>`}<span class="chip mono" style="color:var(--accT);font-size:11.5px">OVR ${Math.round(S.ovr)}</span></div></div><div class="gq-space"></div></div>
  <div class="ctl"><div class="glass speeds"><button class="pp" id="bPause" aria-label="pause">${ico(S.run?'pause':'play')}</button>${SPEEDS.map(v=>`<button data-sp="${v}" class="${S.speed===v?'on':''}">${v}×</button>`).join('')}</div><button class="glass nxt" id="bNext">${tr('ถัดไป','NEXT')} ›</button></div>`;
  updHead();
 }
@@ -1193,7 +1196,7 @@ function tabMore(){
 
 function renderMain(){const m=$('#gMain');m.innerHTML=({home:tabHome,log:tabLog,player:tabPlayer,shop:tabShop,more:tabMore}[tab]||tabHome)();if(tab==='player'&&$('#pcv'))portrait($('#pcv'),S);if(tab==='home'&&$('#scene'))drawScene($('#scene').getContext('2d'),sceneMode(),performance.now()/1000)}
 function renderAll(){if(!S||S.dead)return;renderHud();renderNav();renderMain()}
-function rerender(){const vis=id=>!$('#'+id).classList.contains('hid');if(vis('intro'))renderIntro();if(vis('birth')&&S)renderBirth();if(vis('game')&&S){renderAll();if(cur&&!cur.shop)openDec(cur,1)}if(vis('end')&&S)showEnd()}
+function rerender(){renderGQ();const vis=id=>!$('#'+id).classList.contains('hid');if(vis('intro'))renderIntro();if(vis('birth')&&S)renderBirth();if(vis('game')&&S){renderAll();if(cur&&!cur.shop)openDec(cur,1)}if(vis('end')&&S)showEnd()}
 function show(id){['intro','birth','game','end'].forEach(x=>$('#'+x).classList.toggle('hid',x!==id));window.scrollTo(0,0)}
 
 /* ---------- ตัดสินใจ ---------- */
@@ -1211,7 +1214,7 @@ function showEnd(){
  const s=S,ct=C[s.ci],tot=s.seasons.reduce((a,x)=>({apps:a.apps+x.apps,g:a.g+x.g,a:a.a+x.a}),{apps:0,g:0,a:0});
  const clubs=[...new Set(s.seasons.map(x=>x.c))];const best=[...s.rivals].sort((a,b)=>b.best-a.best)[0];
  const sum=tr(`${fullName()} (${cn(ct.n)}, 2026–${s.yr}) อายุ ${s.age} ปี · ${tot.apps} นัด ${tot.g} ประตู · ${s.tro.length} ถ้วย · ทีมชาติ ${s.caps} นัด · ฝีเท้าสูงสุด ${Math.round(s.peak)} · Football Life Simulator`,`${fullName()} (${cn(ct.n)}, 2026–${s.yr}), aged ${s.age} · ${tot.apps} apps, ${tot.g} goals · ${s.tro.length} trophies · ${s.caps} caps · peak ability ${Math.round(s.peak)} · Football Life Simulator`);
- $('#endIn').innerHTML=`<div class="row"><span class="lbl sp">${tr('สรุปชีวิต','Life summary')}</span><span class="chip mono" style="font-size:11px">2026 – ${s.yr}</span></div>
+ $('#endIn').innerHTML=`<div class="row" style="padding-right:96px;min-height:40px"><span class="lbl sp">${tr('สรุปชีวิต','Life summary')}</span><span class="chip mono" style="font-size:11px">2026 – ${s.yr}</span></div>
  <div class="glass obit sec"><canvas id="escene" class="px" width="240" height="100"></canvas><div style="padding:18px"><div class="tek" style="font-size:30px;text-transform:uppercase;line-height:1.05">${esc(fullName())}</div><p style="color:var(--mute);margin-top:6px">${flag(ct)}${esc(cn(ct.n))} · ${tr(`จากไปด้วย${esc(tx(s.cause))} ในวัย ${s.age} ปี`,`died of ${esc(tx(s.cause))} aged ${s.age}`)}</p></div></div>
  <div class="tiles t3 sec">${[[tot.apps,['ลงสนาม','Apps']],[tot.g,['ประตู','Goals']],[s.tro.length,['ถ้วยรางวัล','Trophies']],[s.caps,['ทีมชาติ','Caps']],[Math.round(s.peak),['ฝีเท้าสูงสุด','Peak OVR']],[Math.round(Math.max(s.peakF,s.fame)),['ชื่อเสียงสูงสุด','Peak fame']]].map(([v,l])=>`<div class="glass tile"><b>${v}</b><div class="lbl">${tx(l)}</div></div>`).join('')}</div>
  <div class="glass sec" style="padding:16px"><div class="kv"><div>${tr('มรดก (มูลค่าสุทธิ)','Estate (net worth)')}</div><div>${baht(netWorth(s))}</div><div>${tr('ลูก','Children')}</div><div>${s.kids.length}</div><div>${tr('ชีวิตหลังเลิกเล่น','After football')}</div><div>${esc(tx(s.postN)||(s.job?tx(s.job.n):'—'))}</div></div>
@@ -1278,7 +1281,7 @@ function loop(now){
  requestAnimationFrame(loop);
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S){save();cloudSave(true)}});
-applyTheme();document.documentElement.lang=lang;renderIntro();
+applyTheme();document.documentElement.lang=lang;renderIntro();renderGQ();
 addEventListener('fb-ready',renderAcct);
 addEventListener('fb-auth',refreshSlots);
 setTimeout(()=>{if(!window.FB){window.FB={disabled:true,reason:'load'};renderAcct()}},9000);
