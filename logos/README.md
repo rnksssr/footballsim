@@ -3,7 +3,9 @@
 ใส่ไฟล์โลโก้ (PNG พื้นหลังโปร่งใส ขนาดแนะนำ 256×256) ไว้ในโฟลเดอร์นี้ โดยตั้งชื่อไฟล์ให้ตรงตามตารางด้านล่าง
 เกมจะใช้รูปโลโก้แทนตราที่สร้างอัตโนมัติทันที ถ้าไม่มีไฟล์ เกมจะใช้ตราสีประจำสโมสรตามเดิม
 
-Put transparent PNG logos (256×256 recommended) in this folder using the exact file names below.
+นามสกุลไฟล์ใช้ได้ทั้ง `.png` `.PNG` `.jpg` `.jpeg` `.JPG` `.webp` แต่ชื่อไฟล์ต้องเป็นตัวพิมพ์เล็กตามตาราง (GitHub แยกตัวพิมพ์เล็ก-ใหญ่) หลังอัปโหลดให้รอ GitHub Pages อัปเดต 1–2 นาที แล้วปิดเปิดเกมใหม่ ไม่ต้องเริ่มเกมใหม่
+
+Put transparent PNG logos (256×256 recommended) in this folder using the exact file names below. Extensions .png, .PNG, .jpg, .jpeg, .JPG and .webp all work; the name itself must be lowercase.
 
 | สโมสร / Club | ชื่อไฟล์ / File name |
 |---|---|
