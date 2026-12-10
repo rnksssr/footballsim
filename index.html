@@ -182,6 +182,15 @@ td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono",monospace
 .dc i{font-style:normal;font-size:9px}.dc em{font-style:normal;font-family:Anuphan,sans-serif;font-weight:500}
 .dc.up{background:color-mix(in srgb,#7ed321 16%,transparent);color:var(--dcU,#b6f25a)}.dc.dn{background:color-mix(in srgb,#ff4d6d 14%,transparent);color:var(--dcD,#ff7a90)}
 .ti.new .c{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 22px color-mix(in srgb,var(--acc) 35%,transparent)}
+.mc .sb{display:grid;gap:6px;margin:9px 0 2px}
+.mc .tr{display:flex;align-items:center;gap:9px;min-width:0;font-size:14.5px;color:var(--mute)}.mc .tr .crest{flex:none}
+.mc .tr b{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mc .tr.me{color:var(--ink)}.mc .tr.me b{font-weight:700}
+.mc .tr span{font:700 20px/1 Tektur,Outfit,sans-serif;min-width:22px;text-align:right;opacity:.6}.mc .tr.win span{opacity:1;color:var(--ink)}
+.mc .rs{color:#fff;font:700 10px/1 "Geist Mono",monospace;padding:4px 8px;border-radius:7px;letter-spacing:.06em}
+.mc .mks{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.mk{display:inline-flex;align-items:center;font:600 11.5px/1 "Geist Mono",monospace;padding:5px 10px;border-radius:999px;border:1px solid var(--ln);color:var(--ink);white-space:nowrap}
+.mk.up{background:color-mix(in srgb,#7ed321 16%,transparent);color:var(--dcU,#b6f25a);border-color:transparent}.mk.gd{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold);border-color:transparent}.mk.dim{color:var(--mute)}
+.mc.off .sb{opacity:.7}
 .ti .f{font:12px/1.5 "Geist Mono",monospace;color:var(--mute);margin-top:6px}
 .ti.big .c{border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 12%,transparent),var(--s1))}
 .pc{border-radius:28px;padding:20px;position:relative;overflow:hidden;background:var(--pcard);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:0 20px 50px -24px #c8ff2e66}
@@ -448,7 +457,7 @@ let curCat='life';
 let pD=[],lastE=null,freshI=0;
 function flushD(){pD=[];lastE=null;freshI=S?S.lseq||0:0}
 function addD(arr,k,v){const x=arr.find(z=>z[0]===k);if(x)x[1]+=v;else arr.push([k,v])}
-function L(t,k='',f=''){const e={a:S.age,t:both(t),k,f:both(f),c:curCat,i:S.lseq=(S.lseq||0)+1};if(pD.length){e.d=pD;pD=[]}lastE=e;S.log.unshift(e);if(S.log.length>400)S.log.pop()}
+function L(t,k='',f=''){const e={a:S.age,t:both(t),k,f:both(f),c:curCat,i:S.lseq=(S.lseq||0)+1};if(pD.length){e.d=pD;pD=[]}lastE=e;S.log.unshift(e);if(S.log.length>700)S.log.pop()}
 const SN={h:['สุขภาพ','Health'],hp:['ความสุข','Happiness'],sm:['ความรู้','Smarts'],so:['ความสัมพันธ์','Relations'],fa:['ชื่อเสียง','Fame'],pa:['ใจรักฟุตบอล','Passion'],ovr:['ฝีเท้า','Ability']};
 const SK={h:'health',hp:'happy',sm:'smart',so:'social',fa:'fame',pa:'passion',ovr:'ovr'};
 function ch(o,quiet){const out=[];for(const k in o){const v=o[k];if(!v)continue;if(k==='mo'){S.money=Math.max(0,S.money+v);out.push((v>0?'+':'−')+baht(Math.abs(v)))}else if(k==='fam'){S.fam=Math.max(0,S.fam+v)}else{const key=SK[k];S[key]=cl(S[key]+v,k==='ovr'?1:0,k==='ovr'?99:100);out.push(`${v>0?'+':'−'}${Math.abs(Math.round(v))} ${tx(SN[k])}`)}}if(S.age<18)S.health=Math.max(S.health,6);if(!quiet){for(const k in o){const v=o[k];if(!v||k==='fam')continue;if(lastE){lastE.d=lastE.d||[];addD(lastE.d,k,v)}else addD(pD,k,v)}}}
@@ -692,10 +701,10 @@ SE('followers',()=>A(14,30)&&S.fame>=10,[['ยอดผู้ติดตาม�
 
 /* นักเตะอาชีพ */
 SE('debut',()=>ph('pro'),()=>{const c=club();return[`ลงสนามนัดแรกในฐานะนักเตะอาชีพให้ ${c.n} ขาสั่นตอนวอร์มอัป`,`Made your professional debut for ${c.n}, legs shaking in the warm-up`]},{hp:10,fa:2},'big good',{once:1,w:6});
-SE('firstgoal',()=>ph('pro')&&S.pos!=='GK'&&S.fired.debut,()=>{const c=club();return[`ยิงประตูแรกในอาชีพให้ ${c.n} วิ่งไปกอดแฟนบอลข้างสนาม`,`Scored your first professional goal for ${c.n} and ran to hug the fans`]},{hp:10,fa:3},'big good',{once:1,w:4});
+SE('firstgoal',()=>false&&ph('pro')&&S.pos!=='GK'&&S.fired.debut,()=>{const c=club();return[`ยิงประตูแรกในอาชีพให้ ${c.n} วิ่งไปกอดแฟนบอลข้างสนาม`,`Scored your first professional goal for ${c.n} and ran to hug the fans`]},{hp:10,fa:3},'big good',{once:1,w:4});
 SE('redcard',()=>ph('pro'),[['โดนใบแดงจากการเข้าบอลสองเท้า โดนแบน 3 นัด','Sent off for a two-footed tackle and banned for three games'],['โดนใบเหลืองใบที่สองเพราะเถียงผู้ตัดสิน','Shown a second yellow for arguing with the referee']],{hp:-5,fa:-1},'bad',{cd:3});
 SE('owngoal',()=>ph('pro')&&S.pos!=='FW',[['ทำเข้าประตูตัวเองในนาทีสุดท้าย ทีมแพ้ไป 1–0','Scored an own goal in the last minute; the team lost 1–0']],{hp:-7},'bad',{once:1});
-SE('derby',()=>ph('pro'),()=>{const c=club();return[`เป็นฮีโร่เกมดาร์บี้ ช่วย ${c.n} ชนะคู่ปรับ แฟนบอลร้องเพลงชื่อคุณ`,`Derby hero: helped ${c.n} beat their rivals while fans sang your name`]},{hp:8,fa:3},'good',{cd:3});
+SE('derby',()=>false&&ph('pro'),()=>{const c=club();return[`เป็นฮีโร่เกมดาร์บี้ ช่วย ${c.n} ชนะคู่ปรับ แฟนบอลร้องเพลงชื่อคุณ`,`Derby hero: helped ${c.n} beat their rivals while fans sang your name`]},{hp:8,fa:3},'good',{cd:3});
 SE('penmiss',()=>ph('pro')&&S.pos!=='GK',[['ยิงจุดโทษพลาดในช่วงดวลจุดโทษ ทีมตกรอบบอลถ้วย','Missed in a penalty shoot-out and the team went out of the cup']],{hp:-8,fa:-1},'bad',{cd:4});
 SE('gksave',()=>ph('pro')&&S.pos==='GK',[['เซฟจุดโทษได้ในนาทีสุดท้าย ช่วยทีมเก็บสามแต้ม','Saved a last-minute penalty to win the game']],{hp:8,fa:3},'good',{cd:3});
 SE('chant',()=>ph('pro')&&S.fame>=25,()=>[`แฟนบอลแต่งเพลงเชียร์ให้คุณโดยเฉพาะ ร้องกันทั้งอัฒจันทร์`,`Fans made up a chant just for you and the whole stand sang it`],{hp:8,fa:2},'good',{once:1});
@@ -765,7 +774,7 @@ function planYear(){
  const n=S.age===0?0:S.phase==='baby'?(R()<.5?1:2):S.age>=55?(R()<.5?1:2):R()<.25?1:R()<.75?2:3;
  S.evl=S.evl||{};
  for(let i=0;i<n;i++){const cand=Object.keys(EV).filter(k=>EV[k].r&&(!EV[k].c||EV[k].c())&&!(EV[k].once&&S.fired[k])&&!p.some(x=>x.id===k)&&!(S.evl[k]!=null&&S.age-S.evl[k]<(EV[k].cd??4)));if(!cand.length)break;const id=wpick(cand,k=>typeof EV[k].w==='function'?EV[k].w():EV[k].w||1);p.push({at:.15+R()*.75,id})}
- p.sort((a,b)=>a.at-b.at);S.plan=p;
+ p.sort((a,b)=>a.at-b.at);S.plan=p;S.fx=null;if(S.phase==='pro')mkFix();
 }
 function runEv(id){const e=EV[id];if(!e||!e.f)return;flushD();if(e.r&&e.c&&!e.c())return;if(e.once)S.fired[id]=1;if(e.r){S.evl=S.evl||{};S.evl[id]=S.age}curCat=catOf(id);const r=e.f();curCat='life';if(r&&r.dec){S.pend=id;openDec(r)}else save();renderAll()}
 function fireDue(){while(!cur&&S.plan.length&&S.plan[0].at<=S.prog){runEv(S.plan.shift().id)}}
@@ -802,17 +811,105 @@ function develop(m){
  S.ovr=cl(S.ovr+d,1,99);if(S.age>=30){S.off.pac-=.6;S.off.phy-=.4}
  S.peak=Math.max(S.peak,S.ovr);
 }
+/* ---------- ลีกจริง: จำนวนทีม/นัด และรายชื่อทีม (อ้างอิงฤดูกาล 2025/26) ---------- */
+const LGR={
+'พรีเมียร์ลีก':[20,38,'Arsenal;Aston Villa;Bournemouth;Brentford;Brighton & Hove Albion;Burnley;Chelsea;Crystal Palace;Everton;Fulham;Leeds United;Liverpool;Manchester City;Manchester United;Newcastle United;Nottingham Forest;Sunderland;Tottenham Hotspur;West Ham United;Wolverhampton Wanderers;Leicester City;Southampton;Ipswich Town'],
+'ลาลีกา':[20,38,'Alavés;Athletic Club;Atlético Madrid;Barcelona;Celta Vigo;Elche;Espanyol;Getafe;Girona;Levante;Mallorca;Osasuna;Rayo Vallecano;Real Betis;Real Madrid;Real Oviedo;Real Sociedad;Sevilla;Valencia;Villarreal;Las Palmas;Leganés;Real Valladolid'],
+'เซเรียอา':[20,38,'Atalanta;Bologna;Cagliari;Como;Cremonese;Fiorentina;Genoa;Hellas Verona;Inter;Juventus;Lazio;Lecce;AC Milan;Napoli;Parma;Pisa;Roma;Sassuolo;Torino;Udinese;Empoli;Venezia'],
+'บุนเดสลีกา':[18,34,'FC Augsburg;Union Berlin;Werder Bremen;Borussia Dortmund;Eintracht Frankfurt;SC Freiburg;Hamburger SV;1. FC Heidenheim;TSG Hoffenheim;1. FC Köln;RB Leipzig;Bayer Leverkusen;Mainz 05;Borussia Mönchengladbach;Bayern München;FC St. Pauli;VfB Stuttgart;VfL Wolfsburg;Holstein Kiel;VfL Bochum'],
+'ลีกเอิง':[18,34,'Angers;Auxerre;Brest;Le Havre;Lens;Lille;Lorient;Lyon;Marseille;Metz;Monaco;Nantes;Nice;Paris FC;Paris Saint-Germain;Rennes;Strasbourg;Toulouse;Reims;Montpellier'],
+'ลีกาโปรตุกัล':[18,34,'Benfica;Porto;Sporting CP;Braga;Vitória de Guimarães;Rio Ave;Famalicão;Gil Vicente;Moreirense;Estoril;Casa Pia;Arouca;Santa Clara;Estrela da Amadora;Nacional;AVS;Alverca;Tondela;Farense'],
+'เอเรดิวิซี':[18,34,'Ajax;PSV;Feyenoord;AZ;Twente;Utrecht;Heerenveen;Go Ahead Eagles;NEC;Sparta Rotterdam;Fortuna Sittard;PEC Zwolle;Groningen;Heracles Almelo;NAC Breda;Excelsior;Telstar;FC Volendam;Willem II'],
+'สกอตติชพรีเมียร์ชิป':[12,38,'Celtic;Rangers;Aberdeen;Hearts;Hibernian;Dundee United;Dundee;Motherwell;Kilmarnock;St Mirren;Livingston;Falkirk;St Johnstone'],
+'ซือเปร์ลีก':[18,34,'Galatasaray;Fenerbahçe;Beşiktaş;Trabzonspor;Başakşehir;Samsunspor;Göztepe;Eyüpspor;Kasımpaşa;Antalyaspor;Alanyaspor;Konyaspor;Kayserispor;Gaziantep FK;Çaykur Rizespor;Gençlerbirliği;Kocaelispor;Fatih Karagümrük'],
+'ซาอุดีโปรลีก':[18,34,'Al-Hilal;Al-Nassr;Al-Ittihad;Al-Ahli;Al-Qadsiah;Al-Shabab;Al-Ettifaq;Al-Taawoun;Al-Fateh;Al-Khaleej;Al-Riyadh;Al-Fayha;Al-Kholood;Al-Okhdood;Damac;Al-Hazem;Al-Najma;NEOM'],
+'โปรลีกเบลเยียม':[16,30,'Club Brugge;Anderlecht;Union Saint-Gilloise;Genk;Gent;Antwerp;Standard Liège;Mechelen;Westerlo;Charleroi;OH Leuven;Cercle Brugge;Sint-Truiden;Dender;Zulte Waregem;La Louvière'],
+'บราซิล เซเรียอา':[20,38,'Flamengo;Palmeiras;Santos;Corinthians;São Paulo;Fluminense;Grêmio;Internacional;Atlético Mineiro;Cruzeiro;Botafogo;Vasco da Gama;Bahia;Fortaleza;Vitória;Red Bull Bragantino;Ceará;Juventude;Sport Recife;Mirassol'],
+'ลีกาโปรเฟซิอองนัล':[30,32,'Boca Juniors;River Plate;Independiente;Racing Club;Rosario Central;Newell\'s Old Boys;Vélez Sarsfield;San Lorenzo;Estudiantes;Gimnasia La Plata;Lanús;Talleres;Belgrano;Huracán;Argentinos Juniors;Defensa y Justicia;Banfield;Tigre;Platense;Unión;Godoy Cruz;Independiente Rivadavia;Instituto;Barracas Central;Central Córdoba;Atlético Tucumán;Sarmiento;Aldosivi;San Martín de San Juan;Deportivo Riestra'],
+'เอ็มแอลเอส':[30,34,'Inter Miami;LA Galaxy;Seattle Sounders;Columbus Crew;New York City FC;LAFC;Atlanta United;Austin FC;Charlotte FC;Chicago Fire;FC Cincinnati;Colorado Rapids;FC Dallas;D.C. United;Houston Dynamo;Sporting Kansas City;Minnesota United;CF Montréal;Nashville SC;New England Revolution;New York Red Bulls;Orlando City;Philadelphia Union;Portland Timbers;Real Salt Lake;San Diego FC;San Jose Earthquakes;St. Louis City SC;Toronto FC;Vancouver Whitecaps'],
+'อียิปต์พรีเมียร์ลีก':[18,34,'Al Ahly;Zamalek;Pyramids FC;Ismaily;Al Masry;Modern Sport;ENPPI;Smouha;Ceramica Cleopatra;Talaea El Gaish;El Gouna;Ghazl El Mahalla;National Bank of Egypt;ZED FC;Haras El Hodoud;Petrojet;Pharco;Wadi Degla'],
+'ไทยลีก':[16,30,'Buriram United;Bangkok United;BG Pathum United;Port FC;Muangthong United;Chiangrai United;Ratchaburi;Chonburi;PT Prachuap;Sukhothai;Uthai Thani;Nakhon Ratchasima;Lamphun Warriors;Kanchanaburi Power;Ayutthaya United;Rayong;Nongbua Pitchaya;Khon Kaen United'],
+'อีเอฟแอล แชมเปียนชิป':[24,46,'Leeds United;Norwich City;Stoke City;Sheffield United;Middlesbrough;Coventry City;West Bromwich Albion;Watford;Bristol City;Blackburn Rovers;Millwall;Hull City;Preston North End;Swansea City;Queens Park Rangers;Portsmouth;Derby County;Oxford United;Sheffield Wednesday;Wrexham;Charlton Athletic;Birmingham City;Leicester City;Ipswich Town;Southampton'],
+'เซกุนดา ดิบิซิออน':[22,42,'Real Zaragoza;Sporting Gijón;Racing Santander;Deportivo La Coruña;Málaga;Almería;Cádiz;Granada;Huesca;Eibar;Albacete;Burgos;Castellón;Córdoba;Mirandés;Las Palmas;Leganés;Real Valladolid;Andorra;Cultural Leonesa;Ceuta;Real Sociedad B'],
+'ลีกเดอ':[18,34,'Saint-Étienne;Reims;Montpellier;Troyes;Guingamp;Amiens;Bastia;Laval;Grenoble;Pau;Rodez;Red Star;Annecy;Clermont;Dunkerque;Nancy;Boulogne;Le Mans'],
+'2. บุนเดสลีกา':[18,34,'Schalke 04;Hertha BSC;Hannover 96;1. FC Kaiserslautern;Fortuna Düsseldorf;1. FC Nürnberg;Karlsruher SC;SC Paderborn;Darmstadt 98;Greuther Fürth;Holstein Kiel;VfL Bochum;Eintracht Braunschweig;1. FC Magdeburg;Preußen Münster;Arminia Bielefeld;Dynamo Dresden;SV Elversberg'],
+'เซเรียบี':[20,38,'Sampdoria;Palermo;Monza;Venezia;Empoli;Spezia;Bari;Modena;Cesena;Catanzaro;Frosinone;Reggiana;Südtirol;Carrarese;Juve Stabia;Padova;Pescara;Avellino;Virtus Entella;Mantova'],
+'ลีกาโปรตุกัล 2':[18,34,'Boavista;Farense;Marítimo;Académico de Viseu;Chaves;Leixões;Feirense;Penafiel;Portimonense;Torreense;Oliveirense;Paços de Ferreira;Vizela;Benfica B;Porto B;Sporting CP B;Felgueiras;Lusitânia Lourosa'],
+'เอเรสเตอดีวิซี':[20,38,'Vitesse;Willem II;Cambuur;De Graafschap;Roda JC;ADO Den Haag;FC Emmen;FC Den Bosch;VVV-Venlo;MVV Maastricht;Helmond Sport;FC Dordrecht;FC Eindhoven;TOP Oss;RKC Waalwijk;Almere City;Jong Ajax;Jong PSV;Jong AZ;Jong FC Utrecht'],
+'เอ็นพีเอฟแอล':[20,38,'Enyimba;Rangers International;Kano Pillars;Remo Stars;Rivers United;Shooting Stars;Plateau United;Kwara United;Abia Warriors;Lobi Stars;Niger Tornadoes;Katsina United;Nasarawa United;Bayelsa United;El-Kanemi Warriors;Ikorodu City;Bendel Insurance;Wikki Tourists;Warri Wolves;Barau FC'],
+'ลีกเซเนกัล':[14,26,'Génération Foot;ASC Jaraaf;Teungueth FC;AS Pikine;Casa Sports;US Gorée;Guédiawaye FC;Dakar Sacré-Cœur;AS Douanes;Linguère;HLM Dakar;Stade de Mbour;Jamono Fatick;Wallydaan'],
+'กานาพรีเมียร์ลีก':[18,34,'Asante Kotoko;Hearts of Oak;Medeama;Aduana FC;Bechem United;Berekum Chelsea;Dreams FC;Heart of Lions;Karela United;Nations FC;Samartex;Vision FC;Young Apostles;Basake Holy Stars;Bibiani Gold Stars;Hohoe United;Eleven Wonders;Swedru All Blacks'],
+'ลีกมาลี':[16,30,'Djoliba AC;Stade Malien;Real Bamako;AS Bakaridjan;Onze Créateurs;USFAS Bamako;CO Bamako;AS Police;Black Stars;AS Korofina;LC Bamako;Afrique Football Élite;Binga FC;Yeelen Olympique;Nianan FC;Duguwolofila'],
+'โบตอลาโปร':[16,30,'Wydad Casablanca;Raja Casablanca;AS FAR;RS Berkane;FUS Rabat;Maghreb Fès;Hassania Agadir;Ittihad Tanger;Difaâ El Jadida;OC Safi;CODM Meknès;Union Touarga;Renaissance Zemamra;KAC Kénitra;Kawkab Marrakech;Olympique Dcheira'],
+'เจลีก':[20,38,'Kashima Antlers;Urawa Red Diamonds;Kawasaki Frontale;Yokohama F. Marinos;Vissel Kobe;Sanfrecce Hiroshima;Gamba Osaka;Cerezo Osaka;FC Tokyo;Kashiwa Reysol;Machida Zelvia;Nagoya Grampus;Avispa Fukuoka;Albirex Niigata;Shonan Bellmare;Tokyo Verdy;Kyoto Sanga;Shimizu S-Pulse;Fagiano Okayama;Yokohama FC'],
+'เคลีก 1':[12,38,'Ulsan HD;Jeonbuk Hyundai Motors;FC Seoul;Pohang Steelers;Gangwon FC;Gimcheon Sangmu;Daejeon Hana Citizen;Gwangju FC;Jeju SK;Suwon FC;Daegu FC;FC Anyang'],
+'ลีกาเอ็มเอ็กซ์':[18,34,'Club America;Monterrey;Tigres UANL;Guadalajara;Cruz Azul;Toluca;Pumas UNAM;Santos Laguna;Pachuca;León;Atlas;Necaxa;Puebla;Querétaro;Mazatlán;FC Juárez;Tijuana;Atlético San Luis'],
+'ลีกาเบเตเพลย์':[20,38,'Atlético Nacional;Millonarios;América de Cali;Junior;Independiente Santa Fe;Deportivo Cali;Independiente Medellín;Once Caldas;Deportes Tolima;Atlético Bucaramanga;Deportivo Pasto;Envigado;Alianza FC;Águilas Doradas;Fortaleza CEIF;Boyacá Chicó;Llaneros;Cúcuta Deportivo;Deportivo Pereira;Internacional de Bogotá'],
+'ซูเปอร์ลีกอินโดนีเซีย':[18,34,'Persib Bandung;Persija Jakarta;Bali United;Arema;Persebaya Surabaya;PSM Makassar;Borneo FC;Dewa United;Madura United;Persik Kediri;Persis Solo;PSIM Yogyakarta;PSBS Biak;Bhayangkara FC;Malut United;Persita Tangerang;Semen Padang;Persijap Jepara'],
+'วีลีก':[14,26,'Hà Nội FC;Công An Hà Nội;Hoàng Anh Gia Lai;Thép Xanh Nam Định;Thể Công Viettel;Becamex Hồ Chí Minh;Hải Phòng;SHB Đà Nẵng;Sông Lam Nghệ An;Đông Á Thanh Hóa;Hồng Lĩnh Hà Tĩnh;Công An TP.HCM;PVF-CAND;Ninh Bình'],
+'อินเดียนซูเปอร์ลีก':[13,24,'Mohun Bagan Super Giant;East Bengal;Bengaluru FC;Mumbai City;Kerala Blasters;FC Goa;Jamshedpur FC;NorthEast United;Odisha FC;Chennaiyin FC;Punjab FC;Inter Kashi;Mohammedan SC']};
+const LGT={};
+function lgTeams(lg){if(LGT[lg])return LGT[lg];const r=LGR[lg],own=CLUBS.filter(c=>c.lg===lg).map(c=>c.n);if(!r)return LGT[lg]=own;const out=own.slice();for(const n of r[2].split(';')){if(out.length>=r[0])break;if(out.includes(n))continue;if(CLM[n]&&CLM[n].lg!==lg)continue;out.push(n)}return LGT[lg]=out}
+const lgMinT=lg=>Math.min(...CLUBS.filter(c=>c.lg===lg).map(c=>c.t),5);
+const oppC=(n,lg)=>CLM[n]||{n,lg,t:lgMinT(lg),c1:hcol(n,0),c2:hcol(n,1)};
+const tStr=c=>50+c.t*8+(aHash(c.n)%9-4);
+const xg=(a,b,h)=>Math.max(.2,1.3*Math.exp((a-b)/40)+(h?.18:-.06));
+function pois(l){let k=0,p=1;const L=Math.exp(-l);do{k++;p*=R()}while(p>L&&k<12);return k-1}
+function mkFix(){const c=club();if(!c||S.phase!=='pro'){S.fx=null;return}
+ const r=LGR[c.lg],M0=r?r[1]:34,opp=lgTeams(c.lg).filter(n=>n!==c.n);if(!opp.length){S.fx=null;return}
+ const from=Math.min(S.prog,.9),M=Math.max(1,Math.round(M0*(1-from)));let list=[];let p=0;
+ while(list.length<M){const sh=opp.slice().sort(()=>R()-.5);sh.forEach((n,i)=>list.push({o:n,h:(i+p)%2}));p++}
+ list=list.slice(0,M).map((m,i)=>Object.assign(m,{at:+(from+.03+(i+.5)*((.95-from)/M)).toFixed(4)}));
+ const old=S.fx&&S.fx.y===S.yr?S.fx:null;
+ S.fx={y:S.yr,c:c.n,lg:c.lg,M0,list,i:0,apps:old?old.apps:0,st:old?old.st:0,g:old?old.g:0,a:old?old.a:0,rs:old?old.rs:0,mom:old?old.mom:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,inj:S.inj||0,out:old?old.out:0}}
+function fireMatches(){if(S.phase!=='pro'||!club()){S.fx=null;return}
+ if(!S.fx||S.fx.y!==S.yr||S.fx.c!==S.club)mkFix();if(!S.fx)return;let n=0;
+ while(!cur&&S.fx&&S.fx.i<S.fx.list.length&&S.fx.list[S.fx.i].at<=S.prog&&n<60){playMatch();n++}
+ if(n){save();if(tab==='log'||tab==='home')renderMain()}}
+function playMatch(){flushD();const f=S.fx,m=f.list[f.i++],c=club(),o=oppC(m.o,c.lg),pos=S.pos||'MF';
+ const us=tStr(c)+(S.ovr-REQ[c.t])*.12,th=tStr(o);
+ const gu=pois(xg(us,th,m.h)),gt=pois(xg(th,us,!m.h));
+ if((S.inj||0)>f.inj){f.out+=Math.round((S.inj-f.inj)*f.M0/10);f.inj=S.inj}
+ let st='',mn=0,start=0;
+ if(f.out>0){f.out--;st='inj'}
+ else{const d=S.ovr-REQ[c.t],base=S.role==='ตัวจริง'?31:S.role==='หมุนเวียน'?22:12,p=cl((base+d*1.8)/38,.04,.97,);
+  if(R()<p){start=R()<(S.role==='ตัวจริง'?.92:S.role==='หมุนเวียน'?.55:.22);mn=start?(R()<.78?90:ri(58,89)):ri(8,35)}else st='bench'}
+ let g=0,a=0,rt=0;
+ if(mn){const k=(S.ovr/80)**3,sg={FW:.32,MF:.12,DF:.045,GK:0}[pos]*k*mn/90,sa={FW:.15,MF:.2,DF:.07,GK:.01}[pos]*k*mn/90;
+  for(let i=0;i<gu;i++){if(R()<Math.min(.7,sg))g++;else if(R()<Math.min(.55,sa))a++}
+  const res=gu>gt?.35:gu<gt?-.35:0,def=pos==='GK'||pos==='DF'?(gt===0?.55:-gt*.15):0;
+  rt=+cl(6.3+res+g*.9+a*.5+def+(S.ovr-REQ[c.t])*.03+gauss()*.42-(mn<30?.25:0),4.5,10).toFixed(1);
+  f.apps++;if(start)f.st++;f.g+=g;f.a+=a;f.rs+=rt;if(rt>=8.5)f.mom++}
+ f.gf+=gu;f.ga+=gt;if(gu>gt){f.w++;f.pts+=3}else if(gu===gt){f.d++;f.pts++}else f.l++;
+ const e={a:S.age,c:'match',k:g>=3?'big good':'',m:{o:m.o,h:m.h,us:gu,th:gt,mn,st,g,a,r:rt,n:f.M0-f.list.length+f.i,M:f.M0,lg:c.lg,c:c.n,ys:S.yr},i:S.lseq=(S.lseq||0)+1};
+ S.log.unshift(e);if(S.log.length>700)S.log.pop();
+ if(g&&S.fired.debut&&!S.fired.firstgoal){S.fired.firstgoal=1;curCat='career';ch({hp:6,fa:2});const cn_=c.n,on=m.o;L(()=>tr(`ยิงประตูแรกในอาชีพให้ ${cn_} ในเกมพบ ${on} วิ่งไปกอดแฟนบอลข้างสนาม`,`Scored your first professional goal for ${cn_} against ${on} and ran to hug the fans`),'big good');curCat='life'}
+ if(mn&&!S.fired.debut){S.fired.debut=1}
+ if(g>=3){ch({fa:1,hp:3},1)}}
+function matchItem(e){const m=e.m,c=CLM[m.c]||oppC(m.c,m.lg),o=oppC(m.o,m.lg),H=m.h?c:o,A=m.h?o:c,hs=m.h?m.us:m.th,as=m.h?m.th:m.us;
+ const res=m.us>m.th?'W':m.us<m.th?'L':'D',rc={W:'#3fb950',D:'#8a978f',L:'#ff4d6d'}[res],rl=tr({W:'ชนะ',D:'เสมอ',L:'แพ้'}[res],{W:'Won',D:'Draw',L:'Lost'}[res]);
+ const row=(t,sc,os)=>`<div class="tr ${t===c?'me':''} ${sc>os?'win':''}">${crest(t,22)}<b>${esc(t.n)}</b><span>${sc}</span></div>`;
+ let chips='';
+ if(m.mn){chips+=`<span class="mk">${m.mn}'</span>`;if(m.g)chips+=`<span class="mk up">⚽ ${m.g>1?'×'+m.g:''}${tr(' ประตู',m.g>1?' goals':' goal')}</span>`;if(m.a)chips+=`<span class="mk up">👟 ${m.a>1?'×'+m.a:''}${tr(' แอสซิสต์',m.a>1?' assists':' assist')}</span>`;
+  const rcol=m.r>=8?'#3fb950':m.r>=7?'var(--accT)':m.r>=6?'var(--mute)':'#ff4d6d';chips+=`<span class="mk rt" style="color:${rcol};border-color:color-mix(in srgb,${rcol} 45%,transparent)">★ ${m.r.toFixed(1)}</span>`;if(m.r>=8.5)chips+=`<span class="mk gd">${tr('แมนออฟเดอะแมตช์','Player of the match')}</span>`}
+ else chips+=`<span class="mk dim">${m.st==='inj'?tr('บาดเจ็บ ไม่ได้ลงสนาม','Injured, did not play'):tr('ไม่ได้ลงสนาม','Unused')}</span>`;
+ return `<div class="ti mt ${/big/.test(e.k)?'big':''}"><span class="a">${e.a}</span><span class="d" style="background:${rc};box-shadow:0 0 8px ${rc}"></span><div class="glass c mc ${m.mn?'':'off'}"><div class="tag row"><span class="sp" style="color:var(--accT)">${tr('นัดที่','MATCHDAY')} ${m.n} · ${esc(lgn(m.lg))} · ${m.h?tr('เหย้า','HOME'):tr('เยือน','AWAY')}</span><span class="rs" style="background:${rc}">${rl}</span></div>
+ <div class="sb">${row(H,hs,as)}${row(A,as,hs)}</div><div class="mks">${chips}</div></div></div>`}
+function seasonTable(f,c){const lg=c.lg,M=f.M0,teams=lgTeams(lg).filter(n=>n!==c.n).map(n=>oppC(n,lg)),all=teams.concat([c]);
+ const pts=teams.map(t=>{let p=0;for(let i=0;i<M;i++){let o=all[Math.floor(R()*all.length)];if(o===t)o=c;const h=i%2,a=pois(xg(tStr(t),tStr(o),h)),b=pois(xg(tStr(o),tStr(t),!h));p+=a>b?3:a===b?1:0}return p});
+ const ours=Math.round(f.pts*M/Math.max(1,f.i));return 1+pts.filter(p=>p>ours).length}
+
 function season(){
  const c=club();if(!c)return;const d=S.ovr-REQ[c.t];
  const base=S.role==='ตัวจริง'?30:S.role==='หมุนเวียน'?22:12;
- let apps=cl(Math.round(base+d*1.8+gauss()*4-S.inj*3.2),0,38);
- const k=(S.ovr/80)**3,pos=S.pos||'MF';
- const g=Math.round(apps*{FW:.5,MF:.14,DF:.04,GK:0}[pos]*k*(.7+R()*.6)),a=Math.round(apps*{FW:.18,MF:.25,DF:.06,GK:.01}[pos]*k*(.7+R()*.6));
- const rt=cl(6.2+d*.07+gauss()*.25+(apps?g/apps:0)*.8,5.5,9.5);
- S.seasons.push({y:S.yr,c:c.n,t:c.t,apps,g,a,r:+rt.toFixed(2),o:Math.round(S.ovr)});
+ const f=S.fx&&S.fx.y===S.yr&&S.fx.i?S.fx:null,pos=S.pos||'MF';let apps,g,a,rt,lp=0;
+ if(f){apps=f.apps;g=f.g;a=f.a;rt=apps?f.rs/apps:0;lp=seasonTable(f,c)}
+ else{apps=cl(Math.round(base+d*1.8+gauss()*4-S.inj*3.2),0,38);const k=(S.ovr/80)**3;g=Math.round(apps*{FW:.5,MF:.14,DF:.04,GK:0}[pos]*k*(.7+R()*.6));a=Math.round(apps*{FW:.18,MF:.25,DF:.06,GK:.01}[pos]*k*(.7+R()*.6));rt=cl(6.2+d*.07+gauss()*.25+(apps?g/apps:0)*.8,5.5,9.5)}
+ S.seasons.push({y:S.yr,c:c.n,t:c.t,apps,g,a,r:+rt.toFixed(2),o:Math.round(S.ovr),p:lp});
+ S.fx=null;S.log=S.log.filter(e=>e.c!=='match'||e.a>=S.age-2);
  const ys=`${S.yr}/${String(S.yr+1).slice(2)}`;const won=[];
  if(apps>=10){
-  if(R()<[0,.07,.06,.06,.1,.28][c.t])won.push([`แชมป์${c.lg}`,`${lgn_en(c.lg)} title`]);
+  if(lp?lp===1:R()<[0,.07,.06,.06,.1,.28][c.t])won.push([`แชมป์${c.lg}`,`${lgn_en(c.lg)} title`]);
   if(R()<[0,.08,.08,.08,.1,.15][c.t])won.push(CUPN[c.home]||['ถ้วยในประเทศ','Domestic cup']);
   const rg=REGN[c.home]||'EU';const pc=rg==='EU'?[0,0,0,.005,.03,.11][c.t]:[0,.04,.12,.12,.12,.12][c.t];if(R()<pc)won.push(CCL[rg]);
  }
@@ -821,7 +918,7 @@ function season(){
  if(rt>=7.5&&R()<.35)S.aw.push({n:[`นักเตะยอดเยี่ยมประจำฤดูกาล ${c.lg}`,`${lgn_en(c.lg)} Player of the Season`],y:S.yr});
  S.fame=cl(S.fame+(apps/38)*c.t*1.8*(S.ovr/80)**3+g*.12+won.length*3-2.2);
  S.money+=S.wage*52*.6;if(S.fin)S.fin.wage+=S.wage*52*.6;curCat=won.length?'trophy':'career';
- L(()=>tr(`ฤดูกาล ${ys} กับ ${c.n}: ลงสนาม ${apps} นัด ${g} ประตู ${a} แอสซิสต์ เรตติ้ง ${rt.toFixed(2)}`,`${ys} season with ${c.n}: ${apps} apps, ${g} goals, ${a} assists, rating ${rt.toFixed(2)}`)+(won.length?tr(` · คว้า${won.map(tx).join(', ')}`,` · won ${won.map(tx).join(', ')}`):''),won.length?'big good':'');
+ const nT=lgTeams(c.lg).length;L(()=>tr(`ฤดูกาล ${ys} กับ ${c.n}: ลงสนาม ${apps} นัด ${g} ประตู ${a} แอสซิสต์${apps?` เรตติ้ง ${rt.toFixed(2)}`:''}`,`${ys} season with ${c.n}: ${apps} apps, ${g} goals, ${a} assists${apps?`, rating ${rt.toFixed(2)}`:''}`)+(lp?tr(` · ทีมจบอันดับ ${lp} จาก ${nT} ทีมใน${c.lg}`,` · finished ${lp}${lp===1?'st':lp===2?'nd':lp===3?'rd':'th'} of ${nT} in the ${lgn_en(c.lg)}`):'')+(won.length?tr(` · คว้า${won.map(tx).join(', ')}`,` · won ${won.map(tx).join(', ')}`):''),won.length?'big good':'');
  if(won.length){confetti();ch({hp:8*won.length},1)}
  if(S.ovr>=89&&apps>=30&&S.fame>=80&&R()<(S.ovr-88)*.07+(won.includes(CCL.EU)?.2:0)+(g>=30?.12:0)){S.aw.push({n:['บัลลงดอร์','Ballon d’Or'],y:S.yr});ch({fa:10,hp:15},1);const y=S.yr;L(()=>tr(`คว้ารางวัลบัลลงดอร์ ${y} นักเตะที่ดีที่สุดในโลก`,`Won the ${y} Ballon d’Or: best player in the world`),'big good');confetti()}
  curCat='national';national(g);curCat='life';S.ctr--;S.inj=0;S.peakF=Math.max(S.peakF,S.fame);
@@ -1225,13 +1322,13 @@ function tabHome(){
  <div class="tl">${recent.map(logItem).join('')}</div>`;
 }
 function dChips(e){if(!e.d||!e.d.length)return'';const h=e.d.map(([k,v])=>{if(k==='mo'){if(Math.abs(v)<1)return'';return `<span class="dc ${v>0?'up':'dn'} mo">${v>0?'+':'−'}${baht(Math.abs(v))}</span>`}const r=Math.round(v);if(!r||!SN[k])return'';return `<span class="dc ${r>0?'up':'dn'}"><i>${r>0?'▲':'▼'}</i>${r>0?'+':'−'}${Math.abs(r)} <em>${esc(tx(SN[k]))}</em></span>`}).join('');return h?`<div class="dcs">${h}</div>`:''}
-function logItem(e){const k=CATC[e.c]||CATC.life;const big=/big/.test(e.k);const col=e.k&&/bad/.test(e.k)&&e.c==='life'?'red':k[2];return `<div class="ti ${big?'big':''} ${e.d&&e.i>freshI?'new':''}"><span class="a">${e.a}</span><span class="d" style="background:${cdot(col)};box-shadow:0 0 10px ${cdot(col)}"></span><div class="glass c"><div class="tag" style="color:${ccol(col)}">${EN()?k[1]:k[0]}</div><div class="x">${esc(tx(e.t))}</div>${dChips(e)}${e.f?`<div class="f">${tr('ข้อมูล','Fact')} · ${esc(tx(e.f))}</div>`:''}</div></div>`}
+function logItem(e){if(e.m)return matchItem(e);const k=CATC[e.c]||CATC.life;const big=/big/.test(e.k);const col=e.k&&/bad/.test(e.k)&&e.c==='life'?'red':k[2];return `<div class="ti ${big?'big':''} ${e.d&&e.i>freshI?'new':''}"><span class="a">${e.a}</span><span class="d" style="background:${cdot(col)};box-shadow:0 0 10px ${cdot(col)}"></span><div class="glass c"><div class="tag" style="color:${ccol(col)}">${EN()?k[1]:k[0]}</div><div class="x">${esc(tx(e.t))}</div>${dChips(e)}${e.f?`<div class="f">${tr('ข้อมูล','Fact')} · ${esc(tx(e.f))}</div>`:''}</div></div>`}
 
 /* ---------- แท็บ: บันทึก ---------- */
-const LF={all:()=>1,career:e=>['career','trophy','national','injury'].includes(e.c),family:e=>e.c==='family',money:e=>e.c==='money',big:e=>/big/.test(e.k)};
+const LF={all:()=>1,match:e=>e.c==='match',career:e=>['career','trophy','national','injury'].includes(e.c),family:e=>e.c==='family',money:e=>e.c==='money',big:e=>/big/.test(e.k)};
 function tabLog(){const arr=S.log.filter(LF[logFilter]||LF.all).slice(0,200);
  return `<div class="lbl">${tr('Life log','Life log')}</div><h2 class="h2">${tr('บันทึกชีวิต','Your life story')}</h2>
- <div class="filters">${[['all',['ทั้งหมด','All']],['career',['อาชีพ','Career']],['family',['ครอบครัว','Family']],['money',['การเงิน','Money']],['big',['สำคัญ ★','Highlights ★']]].map(([k,l])=>`<button data-lf="${k}" class="${logFilter===k?'on':''}">${tx(l)}</button>`).join('')}</div>
+ <div class="filters">${[['all',['ทั้งหมด','All']],['match',['แมตช์','Matches']],['career',['อาชีพ','Career']],['family',['ครอบครัว','Family']],['money',['การเงิน','Money']],['big',['สำคัญ ★','Highlights ★']]].map(([k,l])=>`<button data-lf="${k}" class="${logFilter===k?'on':''}">${tx(l)}</button>`).join('')}</div>
  <div class="tl">${arr.length?arr.map(logItem).join(''):`<p style="color:var(--mute)">${tr('ยังไม่มีเหตุการณ์ในหมวดนี้','Nothing here yet')}</p>`}</div>`}
 
 /* ---------- แท็บ: นักเตะ ---------- */
@@ -1378,7 +1475,7 @@ document.addEventListener('click',e=>{
   case'bRn':S.first=pick(cty().m);$('#iName').value=fullName();break;
   case'bStart':if(!S.first)S.first='Player';migrate(S);curCat='life';L(()=>birthText(),'big');planYear();tab='home';show('game');renderAll();save();break;
   case'bPause':S.run=S.run?0:1;renderHud();break;
-  case'bNext':if(cur)break;S.prog=1;fireDue();if(!cur)endYear();break;
+  case'bNext':if(cur)break;S.prog=1;fireDue();if(!cur)fireMatches();if(!cur)endYear();break;
   case'bMin':$('#ov').classList.add('hid');$('#pill').textContent=tr('กลับไปตัดสินใจ: ','Back to decision: ')+cur.title;$('#pill').classList.remove('hid');break;
   case'pill':$('#ov').classList.remove('hid');$('#pill').classList.add('hid');break;
   case'bAuto':S.auto=1;autoPick();break;
@@ -1387,7 +1484,7 @@ document.addEventListener('click',e=>{
 function loop(now){
  const dt=Math.min(now-lastT,250);lastT=now;
  if(S&&!S.dead&&!$('#game').classList.contains('hid')){
-  if(S.run&&!cur){S.prog+=dt*S.speed/YEAR_MS;fireDue();if(!cur&&S.prog>=1)endYear();if(S&&!S.dead)updHead()}
+  if(S.run&&!cur){S.prog+=dt*S.speed/YEAR_MS;fireDue();if(!cur)fireMatches();if(!cur&&S.prog>=1)endYear();if(S&&!S.dead)updHead()}
   if(now-lastDraw>600){lastDraw=now;paintScene($('#scene'),sceneMode(),S)}
  }else if(!$('#intro').classList.contains('hid')&&now-lastDraw>600){lastDraw=now;paintScene($('#iscene'),'pro',null)}
  requestAnimationFrame(loop);
