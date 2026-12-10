@@ -24,8 +24,8 @@
    COLOUR and TYPE: ดำอมเขียวหรือขาวอมเขียว + เขียวมะนาวนีออนสีเดียว / Tektur ตัวเลข, Outfit + Anuphan ข้อความ, Geist Mono ป้ายกำกับ
    LAYOUT: คอลัมน์มือถือ HUD ติดบน แถบนำทางลอยด้านล่าง */
 :root{--bg:#05080c;--s1:rgba(255,255,255,.045);--ln:rgba(255,255,255,.09);--ink:#eef3f1;--mute:#8a978f;--acc:#c8ff2e;--accT:#c8ff2e;--onacc:#0a0f02;--cy:#3de8ff;--red:#ff4d6d;--gold:#ffc83d;--pink:#ff7ab6;--trk:#ffffff14;--sheet:linear-gradient(180deg,#121a16,#0a0e10);--sheetsh:0 -20px 60px #000;--navbg:rgba(14,20,18,.78);--cardG:linear-gradient(160deg,#0e1612,#070a0d 60%);--pcard:linear-gradient(150deg,#1b2a12,#0b1208 55%,#060a07);--glow1:#c8ff2e22;--gridc:#ffffff06;--shadow:none;--veil:#05080cd9;--input:#ffffff0d;color-scheme:dark}
-:root[data-theme=light]{--bg:#f2f5f0;--s1:rgba(255,255,255,.88);--ln:rgba(13,22,18,.09);--ink:#0d1612;--mute:#5f6d65;--accT:#3b7a00;--cy:#0090ad;--red:#d61f44;--gold:#b37a00;--pink:#c93a7e;--trk:#0d161210;--sheet:#ffffff;--sheetsh:0 -20px 60px #0d16122e;--navbg:rgba(255,255,255,.9);--cardG:linear-gradient(160deg,#ffffff,#eef6e2);--pcard:linear-gradient(150deg,#e4ffa6,#f5fbe9 55%,#ffffff);--glow1:#c8ff2e66;--gridc:#0d16120b;--shadow:0 1px 2px #0d16120d,0 10px 24px -14px #0d161233;--veil:#f2f5f0e0;--input:#ffffff;color-scheme:light}
-@media(prefers-color-scheme:light){:root[data-theme=auto]{--bg:#f2f5f0;--s1:rgba(255,255,255,.88);--ln:rgba(13,22,18,.09);--ink:#0d1612;--mute:#5f6d65;--accT:#3b7a00;--cy:#0090ad;--red:#d61f44;--gold:#b37a00;--pink:#c93a7e;--trk:#0d161210;--sheet:#ffffff;--sheetsh:0 -20px 60px #0d16122e;--navbg:rgba(255,255,255,.9);--cardG:linear-gradient(160deg,#ffffff,#eef6e2);--pcard:linear-gradient(150deg,#e4ffa6,#f5fbe9 55%,#ffffff);--glow1:#c8ff2e66;--gridc:#0d16120b;--shadow:0 1px 2px #0d16120d,0 10px 24px -14px #0d161233;--veil:#f2f5f0e0;--input:#ffffff;color-scheme:light}}
+:root[data-theme=light]{--bg:#f2f5f0;--s1:rgba(255,255,255,.88);--ln:rgba(13,22,18,.09);--ink:#0d1612;--mute:#5f6d65;--accT:#3b7a00;--cy:#0090ad;--red:#d61f44;--gold:#b37a00;--pink:#c93a7e;--trk:#0d161210;--sheet:#ffffff;--sheetsh:0 -20px 60px #0d16122e;--navbg:rgba(255,255,255,.9);--cardG:linear-gradient(160deg,#ffffff,#eef6e2);--pcard:linear-gradient(150deg,#e4ffa6,#f5fbe9 55%,#ffffff);--glow1:#c8ff2e66;--gridc:#0d16120b;--shadow:0 1px 2px #0d16120d,0 10px 24px -14px #0d161233;--veil:#f2f5f0e0;--input:#ffffff;--dcU:#3f8a12;--dcD:#d32f4c;color-scheme:light}
+@media(prefers-color-scheme:light){:root[data-theme=auto]{--bg:#f2f5f0;--s1:rgba(255,255,255,.88);--ln:rgba(13,22,18,.09);--ink:#0d1612;--mute:#5f6d65;--accT:#3b7a00;--cy:#0090ad;--red:#d61f44;--gold:#b37a00;--pink:#c93a7e;--trk:#0d161210;--sheet:#ffffff;--sheetsh:0 -20px 60px #0d16122e;--navbg:rgba(255,255,255,.9);--cardG:linear-gradient(160deg,#ffffff,#eef6e2);--pcard:linear-gradient(150deg,#e4ffa6,#f5fbe9 55%,#ffffff);--glow1:#c8ff2e66;--gridc:#0d16120b;--shadow:0 1px 2px #0d16120d,0 10px 24px -14px #0d161233;--veil:#f2f5f0e0;--input:#ffffff;--dcU:#3f8a12;--dcD:#d32f4c;color-scheme:light}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.55 "Outfit","Anuphan",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100svh}
@@ -168,6 +168,11 @@ td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono",monospace
 .ti .c{padding:10px 13px;border-radius:16px}
 .ti .tag{font:10px "Geist Mono",monospace;letter-spacing:.12em}
 .ti .x{font-size:14.5px;line-height:1.5;margin-top:2px}
+.dcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dc{display:inline-flex;align-items:center;gap:5px;font:600 12px/1 "Geist Mono",monospace;border-radius:999px;padding:5px 10px 5px 8px;white-space:nowrap}
+.dc i{font-style:normal;font-size:9px}.dc em{font-style:normal;font-family:Anuphan,sans-serif;font-weight:500}
+.dc.up{background:color-mix(in srgb,#7ed321 16%,transparent);color:var(--dcU,#b6f25a)}.dc.dn{background:color-mix(in srgb,#ff4d6d 14%,transparent);color:var(--dcD,#ff7a90)}
+.ti.new .c{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 22px color-mix(in srgb,var(--acc) 35%,transparent)}
 .ti .f{font:12px/1.5 "Geist Mono",monospace;color:var(--mute);margin-top:6px}
 .ti.big .c{border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 12%,transparent),var(--s1))}
 .pc{border-radius:28px;padding:20px;position:relative;overflow:hidden;background:var(--pcard);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:0 20px 50px -24px #c8ff2e66}
@@ -431,10 +436,13 @@ function cloudSave(force){
  window.FB.save(n,S,fullName()).then(()=>{syncMsg=[`บันทึกขึ้นคลาวด์ล่าสุด ${new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}`,`Last cloud save ${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`]}).catch(e=>{syncMsg=both(()=>tr('บันทึกขึ้นคลาวด์ไม่สำเร็จ: ','Cloud save failed: ')+thErr(e))});
 }
 let curCat='life';
-function L(t,k='',f=''){S.log.unshift({a:S.age,t:both(t),k,f:both(f),c:curCat});if(S.log.length>400)S.log.pop()}
+let pD=[],lastE=null,freshI=0;
+function flushD(){pD=[];lastE=null;freshI=S?S.lseq||0:0}
+function addD(arr,k,v){const x=arr.find(z=>z[0]===k);if(x)x[1]+=v;else arr.push([k,v])}
+function L(t,k='',f=''){const e={a:S.age,t:both(t),k,f:both(f),c:curCat,i:S.lseq=(S.lseq||0)+1};if(pD.length){e.d=pD;pD=[]}lastE=e;S.log.unshift(e);if(S.log.length>400)S.log.pop()}
 const SN={h:['สุขภาพ','Health'],hp:['ความสุข','Happiness'],sm:['ความรู้','Smarts'],so:['ความสัมพันธ์','Relations'],fa:['ชื่อเสียง','Fame'],pa:['ใจรักฟุตบอล','Passion'],ovr:['ฝีเท้า','Ability']};
 const SK={h:'health',hp:'happy',sm:'smart',so:'social',fa:'fame',pa:'passion',ovr:'ovr'};
-function ch(o,quiet){const out=[];for(const k in o){const v=o[k];if(!v)continue;if(k==='mo'){S.money=Math.max(0,S.money+v);out.push((v>0?'+':'−')+baht(Math.abs(v)))}else if(k==='fam'){S.fam=Math.max(0,S.fam+v)}else{const key=SK[k];S[key]=cl(S[key]+v,k==='ovr'?1:0,k==='ovr'?99:100);out.push(`${v>0?'+':'−'}${Math.abs(Math.round(v))} ${tx(SN[k])}`)}}if(S.age<18)S.health=Math.max(S.health,6);if(!quiet&&out.length)toast(out)}
+function ch(o,quiet){const out=[];for(const k in o){const v=o[k];if(!v)continue;if(k==='mo'){S.money=Math.max(0,S.money+v);out.push((v>0?'+':'−')+baht(Math.abs(v)))}else if(k==='fam'){S.fam=Math.max(0,S.fam+v)}else{const key=SK[k];S[key]=cl(S[key]+v,k==='ovr'?1:0,k==='ovr'?99:100);out.push(`${v>0?'+':'−'}${Math.abs(Math.round(v))} ${tx(SN[k])}`)}}if(S.age<18)S.health=Math.max(S.health,6);if(!quiet){for(const k in o){const v=o[k];if(!v||k==='fam')continue;if(lastE){lastE.d=lastE.d||[];addD(lastE.d,k,v)}else addD(pD,k,v)}}}
 function toast(list){const box=$('#toasts');while(box.children.length>3)box.firstChild.remove();list.slice(0,4).forEach((t,i)=>{const d=document.createElement('div');d.textContent=t;d.style.animationDelay=i*.12+'s';box.appendChild(d);setTimeout(()=>d.remove(),3000)})}
 function confetti(){const b=$('#conf');for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=R()*100+'%';e.style.background=pick(['#f2c230','#0d5a37','#c8102e','#fff','#4fd08a']);e.style.animationDelay=R()*.6+'s';e.style.animationDuration=1.8+R()*1.4+'s';b.appendChild(e);setTimeout(()=>e.remove(),3600)}}
 
@@ -737,7 +745,7 @@ Object.assign(EV,{
 });
 EV.sick.cd=3;EV.tv.cd=3;EV.street.cd=3;EV.exam.cd=3;EV.farm.cd=3;EV.scam.cd=20;EV.sunday.cd=6;EV.sunday.c=()=>ph('amateur')&&S.age<=55;EV.promo.cd=3;EV.promo.c=()=>ph('amateur')&&S.job&&S.age<=60;EV.charitymatch.cd=7;EV.charitymatch.c=()=>ph('pro','retired')&&S.fame>=25&&S.age<=65;EV.coachkids.cd=9;EV.hospital.cd=5;EV.garden.cd=8;EV.trip.cd=5;EV.anniv.cd=7;EV.haters.cd=4;EV.charity.cd=5;EV.invest.cd=6;EV.scare.cd=6;EV.grandkid.cd=4;
 SE('oldday',()=>S.age>=55,()=>pick([['นัดเพื่อนเก่ากินกาแฟตอนเช้า คุยเรื่องฟุตบอลสมัยก่อน','Morning coffee with old friends, talking football from the old days'],['นั่งดูฟุตบอลคู่ใหญ่ที่ร้านใกล้บ้าน ทุกคนยังขอให้เล่าเรื่องสมัยเป็นนักบอล','Watched a big match at the local café; everyone still asks for your old stories'],['ลูกหลานพากลับมาเยี่ยมบ้านเกิด เดินดูสนามที่เคยเตะบอลตอนเด็ก','Family took you back to your hometown to see the pitch where you started'],['เก็บของในบ้านแล้วเจอรองเท้าสตั๊ดคู่แรกที่เคยใส่','Clearing out the house, you found your very first pair of boots'],['ร่วมกิจกรรมชุมชนกับเพื่อนบ้าน','Joined neighbours for a community event'],['เขียนจดหมายถึงตัวเองตอนอายุ 10 ขวบ เล่าว่าชีวิตไปไกลแค่ไหน','Wrote a letter to your 10-year-old self about how far life went']]),{hp:3,so:2},'',{cd:2});
-SE('midday',()=>A(25,55),()=>pick([['ย้ายบ้านไปอยู่ย่านใหม่ที่เงียบกว่าเดิม','Moved to a quieter neighbourhood'],['เริ่มวิ่งมาราธอนครั้งแรก เข้าเส้นชัยแบบขาสั่น','Ran your first marathon and crossed the line on shaking legs'],['ป่วยเป็นไข้หวัดใหญ่หนัก ต้องพักหลายวัน','A bad bout of flu laid you up for days'],['ช่วยงานแต่งของญาติ เหนื่อยแต่สนุก','Helped out at a relative’s wedding: exhausting but fun'],...((S.mom.alive||S.dad.alive)?[['พ่อแม่ป่วยต้องพาไปหาหมอบ่อยขึ้น','Your parents needed more trips to the doctor']]:[]),['เปิดร้านกาแฟเล็ก ๆ กับเพื่อน แต่ขายไม่ค่อยดี','Opened a small café with a friend; business was slow']]),{hp:2},'',{cd:3});
+SE('midday',()=>A(25,55),()=>{const l=[[['ย้ายบ้านไปอยู่ย่านใหม่ที่เงียบกว่าเดิม','Moved to a quieter neighbourhood'],{hp:3}],[['เริ่มวิ่งมาราธอนครั้งแรก เข้าเส้นชัยแบบขาสั่น','Ran your first marathon and crossed the line on shaking legs'],{h:3,hp:3}],[['ป่วยเป็นไข้หวัดใหญ่หนัก ต้องพักหลายวัน','A bad bout of flu laid you up for days'],{h:-4,hp:-2}],[['ช่วยงานแต่งของญาติ เหนื่อยแต่สนุก','Helped out at a relative’s wedding: exhausting but fun'],{hp:2,so:3}],...((S.mom.alive||S.dad.alive)?[[['พ่อแม่ป่วยต้องพาไปหาหมอบ่อยขึ้น','Your parents needed more trips to the doctor'],{hp:-3,so:2}]]:[]),[['เปิดร้านกาแฟเล็ก ๆ กับเพื่อน แต่ขายไม่ค่อยดี','Opened a small café with a friend; business was slow'],{hp:-1,so:2}]];const x=pick(l);S._mdfx=x[1];return x[0]},()=>{const f=S._mdfx||{hp:2};delete S._mdfx;return f},'',{cd:3});
 function planYear(){
  const MS={0:'preterm',2:'temper',5:'firstball',7:'hobby',9:'academy',12:'position',13:'school',15:'trial',17:'firstpro'};
  const p=[];const m=MS[S.age];if(m)p.push({at:.45,id:m});
@@ -750,7 +758,7 @@ function planYear(){
  for(let i=0;i<n;i++){const cand=Object.keys(EV).filter(k=>EV[k].r&&(!EV[k].c||EV[k].c())&&!(EV[k].once&&S.fired[k])&&!p.some(x=>x.id===k)&&!(S.evl[k]!=null&&S.age-S.evl[k]<(EV[k].cd??4)));if(!cand.length)break;const id=wpick(cand,k=>typeof EV[k].w==='function'?EV[k].w():EV[k].w||1);p.push({at:.15+R()*.75,id})}
  p.sort((a,b)=>a.at-b.at);S.plan=p;
 }
-function runEv(id){const e=EV[id];if(!e||!e.f)return;if(e.r&&e.c&&!e.c())return;if(e.once)S.fired[id]=1;if(e.r){S.evl=S.evl||{};S.evl[id]=S.age}curCat=catOf(id);const r=e.f();curCat='life';if(r&&r.dec){S.pend=id;openDec(r)}else save();renderAll()}
+function runEv(id){const e=EV[id];if(!e||!e.f)return;flushD();if(e.r&&e.c&&!e.c())return;if(e.once)S.fired[id]=1;if(e.r){S.evl=S.evl||{};S.evl[id]=S.age}curCat=catOf(id);const r=e.f();curCat='life';if(r&&r.dec){S.pend=id;openDec(r)}else save();renderAll()}
 function fireDue(){while(!cur&&S.plan.length&&S.plan[0].at<=S.prog){runEv(S.plan.shift().id)}}
 
 /* ---------- จบปี ---------- */
@@ -831,7 +839,7 @@ function family(){
 function rivals(){for(const r of S.rivals){if(r.done)continue;const a=S.age+1;r.ovr=cl(r.ovr+(r.pot*tf(a)-r.ovr)*.45+gauss()*1.1,1,99);r.best=Math.max(r.best,r.ovr);
  if(a>=17&&r.ovr>=REQ[1]-4){let t=1;for(let k=1;k<=5;k++)if(r.ovr>=REQ[k])t=k;if(!r.club||(CLM[r.club].t!==t&&R()<.6)){const pc=pool(t);const loc=pc.filter(x=>x.home===C[r.ci].n);r.club=(loc.length&&R()<.5?pick(loc):pick(pc)).n}}
  if(a>=r.ret&&r.club)r.done=1}}
-function endYear(){
+function endYear(){flushD();
  migrate(S);S.fin={wage:0,job:0,inv:0,living:0,up:0,life:0};
  if(S.inv>0){const r=S.inv*(.06+gauss()*.15);S.inv=Math.max(0,S.inv+r);S.fin.inv+=r}
  if(S.money>0&&S.age>=16){const it=S.money*.01;S.money+=it;S.fin.inv+=it}
@@ -955,13 +963,13 @@ const followers=f=>{const n=Math.round(Math.pow(f,3)*120+f*40);return n>=1e6?(n/
 function migrate(s){if(!s.own)s.own=[];if(!s.gps){const S0=S;S=s;mkGps(s);S=S0}if(s.house&&!s.fired.mh){s.fired.mh=1;s.own.push(['h_studio','h_house','h_pool','h_mansion'][s.house-1])}if(s.car&&!s.fired.mc){s.fired.mc=1;s.own.push(['v_used','v_sedan','v_sport','v_super'][s.car-1])}if(s.fired&&s.fired.par&&!s.own.includes('f_parents'))s.own.push('f_parents');s.inv=s.inv||0;s.xy=s.xy||{};s.fin=s.fin||null;return s}
 const homeLv=s=>Math.max(0,...(s.own||[]).map(id=>SHM[id]&&SHM[id].lv||0));
 const bestCar=s=>{let b=-1;(s.own||[]).forEach(id=>{const x=SHM[id];if(x&&x.car!=null&&x.car>b)b=x.car});return b};
-function buy(id){const x=SHM[id];const p=priceOf(x);if(p<1||p>S.money)return;if(x.x&&S.xy[id]===S.yr)return;
+function buy(id){flushD();const x=SHM[id];const p=priceOf(x);if(p<1||p>S.money)return;if(x.x&&S.xy[id]===S.yr)return;
  curCat='money';ch({mo:-p,hp:x.hp,fa:x.fa||0,so:x.so||0,h:x.h||0});
  if(x.x)S.xy[id]=S.yr;else S.own.push(id);
  if(id==='f_give')S.fam+=p;
  const n=x.n,pp=p;L(()=>x.x?tr(`${tx(n)} (${baht(pp)})`,`${tx(n)} (${baht(pp)})`):tr(`ซื้อ${tx(n)} ราคา ${baht(pp)}`,`Bought: ${tx(n)} for ${baht(pp)}`),x.p>=3e7||x.cat==='fam'?'big good':'good');curCat='life';
  if(x.p>=1e8)confetti();save();renderAll()}
-function sell(id){const x=SHM[id];const v=Math.round(x.p*.6);S.own=S.own.filter(o=>o!==id);curCat='money';ch({mo:v,hp:-2});const n=x.n;L(()=>tr(`ขาย${tx(n)} ได้เงิน ${baht(v)}`,`Sold: ${tx(n)} for ${baht(v)}`));curCat='life';save();renderAll()}
+function sell(id){flushD();const x=SHM[id];const v=Math.round(x.p*.6);S.own=S.own.filter(o=>o!==id);curCat='money';ch({mo:v,hp:-2});const n=x.n;L(()=>tr(`ขาย${tx(n)} ได้เงิน ${baht(v)}`,`Sold: ${tx(n)} for ${baht(v)}`));curCat='life';save();renderAll()}
 function invest(frac){if(frac>0){const v=Math.round(S.money*frac);if(v<1)return;S.money-=v;S.inv+=v;toast([tr(`ลงทุน ${baht(v)}`,`Invested ${baht(v)}`)])}else{S.money+=S.inv;toast([tr(`ถอน ${baht(S.inv)}`,`Withdrew ${baht(S.inv)}`)]);S.inv=0}save();renderAll()}
 
 /* ---------- ฉากพิกเซล ---------- */
@@ -1115,7 +1123,8 @@ function tabHome(){
  <div class="row" style="margin:18px 0 8px"><span class="lbl sp">${tr('ล่าสุด','Latest')}</span><button class="chip" data-tab="log" style="font-size:12px">${tr('ดูทั้งหมด','See all')} ›</button></div>
  <div class="tl">${recent.map(logItem).join('')}</div>`;
 }
-function logItem(e){const k=CATC[e.c]||CATC.life;const big=/big/.test(e.k);const col=e.k&&/bad/.test(e.k)&&e.c==='life'?'red':k[2];return `<div class="ti ${big?'big':''}"><span class="a">${e.a}</span><span class="d" style="background:${cdot(col)};box-shadow:0 0 10px ${cdot(col)}"></span><div class="glass c"><div class="tag" style="color:${ccol(col)}">${EN()?k[1]:k[0]}</div><div class="x">${esc(tx(e.t))}</div>${e.f?`<div class="f">${tr('ข้อมูล','Fact')} · ${esc(tx(e.f))}</div>`:''}</div></div>`}
+function dChips(e){if(!e.d||!e.d.length)return'';const h=e.d.map(([k,v])=>{if(k==='mo'){if(Math.abs(v)<1)return'';return `<span class="dc ${v>0?'up':'dn'} mo">${v>0?'+':'−'}${baht(Math.abs(v))}</span>`}const r=Math.round(v);if(!r||!SN[k])return'';return `<span class="dc ${r>0?'up':'dn'}"><i>${r>0?'▲':'▼'}</i>${r>0?'+':'−'}${Math.abs(r)} <em>${esc(tx(SN[k]))}</em></span>`}).join('');return h?`<div class="dcs">${h}</div>`:''}
+function logItem(e){const k=CATC[e.c]||CATC.life;const big=/big/.test(e.k);const col=e.k&&/bad/.test(e.k)&&e.c==='life'?'red':k[2];return `<div class="ti ${big?'big':''} ${e.d&&e.i>freshI?'new':''}"><span class="a">${e.a}</span><span class="d" style="background:${cdot(col)};box-shadow:0 0 10px ${cdot(col)}"></span><div class="glass c"><div class="tag" style="color:${ccol(col)}">${EN()?k[1]:k[0]}</div><div class="x">${esc(tx(e.t))}</div>${dChips(e)}${e.f?`<div class="f">${tr('ข้อมูล','Fact')} · ${esc(tx(e.f))}</div>`:''}</div></div>`}
 
 /* ---------- แท็บ: บันทึก ---------- */
 const LF={all:()=>1,career:e=>['career','trophy','national','injury'].includes(e.c),family:e=>e.c==='family',money:e=>e.c==='money',big:e=>/big/.test(e.k)};
@@ -1207,7 +1216,7 @@ function openDec(d,keep){cur=d;if(!keep)cur.cat=catOf(S.pend);$('#pill').classLi
  <div class="minr"><button id="bMin">${tr('พับเก็บไว้ก่อน','Minimise')}</button><button id="bAuto">${tr('ตัดสินใจอัตโนมัติตั้งแต่นี้ไป','Auto-decide from now on')}</button></div>`;
  $('#ov').classList.remove('hid');if(S.auto&&!keep)setTimeout(autoPick,350)}
 function autoPick(){if(!cur||cur.shop)return;const ok=cur.opts.map((o,i)=>i).filter(i=>cur.opts[i].ok);choose(ok[0]===0&&ok.length>1&&R()<.4?pick(ok):ok[Math.floor(R()*Math.min(ok.length,2))])}
-function choose(i){const o=cur&&cur.opts&&cur.opts[i];if(!o||!o.ok)return;const cat=cur.cat;cur=null;S.pend=null;$('#ov').classList.add('hid');$('#pill').classList.add('hid');curCat=cat||'life';o.go();curCat='life';save();renderAll()}
+function choose(i){const o=cur&&cur.opts&&cur.opts[i];if(!o||!o.ok)return;flushD();const cat=cur.cat;cur=null;S.pend=null;$('#ov').classList.add('hid');$('#pill').classList.add('hid');curCat=cat||'life';o.go();curCat='life';save();renderAll()}
 
 /* ---------- จบชีวิต ---------- */
 function showEnd(){
