@@ -51,6 +51,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .pri:active{transform:translateY(2px)}
 .bar{height:6px;border-radius:6px;background:var(--trk);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;transition:width .5s}
 canvas.px{image-rendering:pixelated;width:100%;display:block}
+.scv{aspect-ratio:12/5;width:100%;overflow:hidden;border-radius:19px;background:#5cc26a}.obit .scv{border-radius:0}.scv .art,#pf .art{display:block;width:100%;height:100%}
+.a-cl{animation:aCl linear infinite}@keyframes aCl{from{transform:translateX(-120px)}to{transform:translateX(560px)}}
+.a-tw{animation:aTw 2.4s ease-in-out infinite}@keyframes aTw{50%{opacity:.2}}
+.a-bob{animation:aBob 1.6s ease-in-out infinite}@keyframes aBob{50%{transform:translateY(-3px)}}
+.a-bounce{animation:aBn .9s cubic-bezier(.5,0,.5,1) infinite alternate}@keyframes aBn{to{transform:translateY(-16px)}}
+.a-kickball{animation:aKb 1.6s ease-in-out infinite}@keyframes aKb{50%{transform:translate(6px,-6px) rotate(90deg)}}
+.a-sun{animation:aSun 30s linear infinite}@keyframes aSun{to{transform:rotate(360deg)}}
+.a-jet{animation:aJet 14s linear infinite}@keyframes aJet{from{transform:translateX(-100px)}to{transform:translateX(560px)}}
+@media(prefers-reduced-motion:reduce){.art *{animation:none!important}}
 .sec{margin-top:12px}
 .row{display:flex;align-items:center;gap:10px}
 .sp{flex:1}
@@ -67,7 +76,7 @@ canvas.px{image-rendering:pixelated;width:100%;display:block}
 #intro{padding:calc(14px + env(safe-area-inset-top)) 0 40px}
 .topbar{display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;gap:8px;align-items:center}
-.logo i{width:32px;height:32px;border-radius:10px;background:var(--acc);display:grid;place-items:center}
+.logo i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;box-shadow:0 2px 10px #c8ff2e40}
 .hero h1{font:700 clamp(46px,14vw,64px)/.95 "Tektur","Outfit",sans-serif;margin-top:12px;letter-spacing:-.01em}
 .hero h1 span{color:var(--accT)}
 .hero p{color:var(--mute);margin-top:12px;font-size:15.5px;max-width:42ch}
@@ -178,7 +187,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono",monospace
 .pc{border-radius:28px;padding:20px;position:relative;overflow:hidden;background:var(--pcard);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:0 20px 50px -24px #c8ff2e66}
 .pc::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,#ffffff06 0 2px,transparent 2px 14px);pointer-events:none}
 .pc .ovr{font:700 64px/.9 "Tektur",sans-serif;color:var(--accT);text-shadow:0 0 24px #c8ff2e55}
-.pc canvas{background:radial-gradient(closest-side,#00000014,transparent);width:120px;height:150px;image-rendering:pixelated;border-radius:16px;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.pc .pcv{width:120px;height:150px;flex:none}.pc .pcv .art{width:100%;height:100%;display:block}.pc canvas{background:radial-gradient(closest-side,#00000014,transparent);width:120px;height:150px;image-rendering:pixelated;border-radius:16px;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
 .ab{display:grid;gap:9px;padding:14px;border-radius:20px}
 .ab .r{display:flex;justify-content:space-between;font:11px "Geist Mono",monospace}
 .ab .r span{color:var(--mute)}
@@ -972,56 +981,142 @@ function buy(id){flushD();const x=SHM[id];const p=priceOf(x);if(p<1||p>S.money)r
 function sell(id){flushD();const x=SHM[id];const v=Math.round(x.p*.6);S.own=S.own.filter(o=>o!==id);curCat='money';ch({mo:v,hp:-2});const n=x.n;L(()=>tr(`ขาย${tx(n)} ได้เงิน ${baht(v)}`,`Sold: ${tx(n)} for ${baht(v)}`));curCat='life';save();renderAll()}
 function invest(frac){if(frac>0){const v=Math.round(S.money*frac);if(v<1)return;S.money-=v;S.inv+=v;toast([tr(`ลงทุน ${baht(v)}`,`Invested ${baht(v)}`)])}else{S.money+=S.inv;toast([tr(`ถอน ${baht(S.inv)}`,`Withdrew ${baht(S.inv)}`)]);S.inv=0}save();renderAll()}
 
-/* ---------- ฉากพิกเซล ---------- */
-function px(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))}
-function person(g,x,yb,h,skin,shirt,shorts,hair){const s=h/16,r=(dx,dy,w,hh,c)=>px(g,x+dx*s,yb-h+dy*s,w*s,hh*s,c);
- r(1,1,4,3,skin);r(1,0,4,1.2,hair);r(0,4,6,5,shirt);r(-.5,4.5,1,3.5,skin);r(5.5,4.5,1,3.5,skin);r(1,9,4,2,shorts);r(1,11,1.3,4,skin);r(3.7,11,1.3,4,skin);r(.6,15,2,1,'#111');r(3.4,15,2,1,'#111')}
-function house(g,x,lv,nt){const by=86,w=nt?'#ffd66b':'#9cc9e6';
- if(lv<=1){px(g,x,by-18,30,18,'#9c7a52');px(g,x-3,by-24,36,7,'#c9a25c');px(g,x+12,by-10,6,10,'#5a3d22')}
- else if(lv===2){px(g,x,by-20,34,20,'#d9cdb5');px(g,x-3,by-27,40,8,'#8a5a3b');px(g,x+14,by-11,7,11,'#6b4423');px(g,x+4,by-16,6,5,w)}
- else if(lv===3){px(g,x,by-24,40,24,'#f2efe8');px(g,x-4,by-32,48,9,'#b3412f');px(g,x+17,by-12,7,12,'#6b4423');px(g,x+5,by-19,8,6,w);px(g,x+28,by-19,8,6,w)}
- else if(lv===4){px(g,x,by-34,52,34,'#efe9de');px(g,x-4,by-40,60,7,'#3d4a5a');for(let i=0;i<4;i++){px(g,x+4+i*12,by-30,8,7,w);px(g,x+4+i*12,by-17,8,7,w)}px(g,x+22,by-10,8,10,'#4a3020')}
- else{px(g,x-4,by-40,70,40,'#f6f1e6');px(g,x-8,by-46,78,7,'#2f3b4a');for(let i=0;i<6;i++)px(g,x+i*11,by-36,3,36,'#e2d8c4');for(let i=0;i<5;i++){px(g,x+4+i*11,by-30,6,8,w);px(g,x+4+i*11,by-16,6,8,w)}px(g,x+26,by-12,10,12,'#4a3020');px(g,x+70,by-6,22,6,'#5fb7e0')}}
-function tree(g,x){px(g,x+4,70,4,16,'#6b4a2b');px(g,x-2,56,16,10,'#3f8f4a');px(g,x,52,12,6,'#4fa75a')}
-function sky(g,cols){cols.forEach((c,i)=>px(g,0,i*13,240,13,c))}
-function clouds(g,t,c){for(let i=0;i<3;i++){const x=((i*90+t*(4+i))%300)-40,y=8+i*9;px(g,x,y,22,4,c);px(g,x+4,y-3,12,4,c)}}
-function stars(g){for(let i=0;i<34;i++)px(g,(i*53)%240,(i*17)%32,1,1,'#ffffff99')}
-function drawScene(g,mode,t,st){
- g.clearRect(0,0,240,100);const s=st||S,LT=isLight();const skin=s?SKIN[s.skin]:SKIN[3];
- if(mode==='pro'){
-  sky(g,LT?['#8fd0ee','#a2d8f0','#b6e0f3','#cbe9f6','#dff1f9','#dff1f9']:['#04070b','#060b12','#08111a','#0a1620','#0c1a26','#0c1a26']);
-  if(LT){clouds(g,t,'#fff')}else stars(g);
-  px(g,0,16,240,40,LT?'#c4ced8':'#0d141c');const cc=s&&s.club&&CLM[s.club]?CLM[s.club]:{c1:'#c8ff2e',c2:'#3de8ff'};
-  const base=LT?['#9aa6b2','#7d8996','#b6c0ca','#6c7784']:['#2a3340','#1d2530','#36404e','#151b24'];
-  for(let y=20;y<54;y+=3)for(let x=0;x<240;x+=3){const h=(x*7+y*13)%11;const fl=((x*31+y*17+Math.floor(t*6))%89)===0;px(g,x,y,2,2,fl?'#fff':h<3?cc.c1:h<5?cc.c2:base[h%4])}
-  px(g,0,14,240,3,LT?'#a9b3bd':'#1a222d');[8,226].forEach(x=>{px(g,x,0,3,22,'#5b6576');px(g,x-4,0,11,4,'#f4ffd0');if(!LT){g.fillStyle='#c8ff2e12';g.beginPath();g.moveTo(x-4,4);g.lineTo(x-50,100);g.lineTo(x+56,100);g.closePath();g.fill()}});
-  for(let x=0;x<240;x+=40)px(g,x,54,40,4,x%80?'#c8ff2e':(LT?'#1d4f9c':'#0f1a14'));
-  for(let i=0;i<8;i++)px(g,i*30,58,30,42,LT?(i%2?'#3f9a4e':'#48a657'):(i%2?'#16492c':'#1a5532'));px(g,0,58,240,1,LT?'#e8f5e8':'#c8ff2e88');px(g,120,58,1,42,'#ffffff66');px(g,226,64,2,22,'#fff');px(g,226,64,12,2,'#fff');
-  const bx=120+Math.sin(t*1.3)*60;person(g,bx-14,92,24,skin,cc.c1,cc.c2,s?s.hair:'#111');person(g,bx+30,88,22,SKIN[0],'#e9e9e9','#222','#6b4423');const by=86-Math.abs(Math.sin(t*5))*5;px(g,bx+2,by,3,3,'#fff');px(g,bx+3,by+1,1,1,'#222');return}
- const dusk=mode==='end';
- if(mode==='youth'||mode==='semi'){sky(g,LT?['#7fbfe0','#93cbe6','#a9d6ec','#bfe1f0','#d2eaf3','#d2eaf3']:['#0b1630','#122244','#1a2f58','#22396a','#2a4478','#2a4478']);if(LT)clouds(g,t,'#fff');else stars(g);px(g,0,50,240,14,LT?'#5e9c6a':'#24452c');for(let i=0;i<8;i++)px(g,i*30,60,30,40,LT?(i%2?'#3f9a4e':'#48a657'):(i%2?'#1c5a33':'#21663b'));px(g,0,60,240,1,'#e8f5e8');px(g,200,66,2,22,'#fff');px(g,200,66,24,2,'#fff');px(g,222,66,2,22,'#fff');
-  if(!LT)[20,220].forEach(x=>{px(g,x,20,2,40,'#5b6576');px(g,x-3,18,8,3,'#f4ffd0')});
-  for(let i=0;i<4;i++)px(g,40+i*25,88,4,3,'#f2771a');
-  const bx=60+((t*25)%120);person(g,bx-10,94,20,skin,'#c8ff2e','#1a1a1a',s.hair);px(g,bx+2,89,3,3,'#fff');person(g,20,92,22,SKIN[1],'#1d4f9c','#1d4f9c','#2b1d12');return}
- const nt=!LT&&!dusk;
- sky(g,dusk?['#2d2140','#4a2f55','#8a3f5f','#c95c5c','#e88a5a','#f2b06a']:nt?['#0b1630','#122244','#1a2f58','#22396a','#2a4478','#2a4478']:['#86c5e3','#99cfe7','#acd8eb','#c0e1ef','#d3e9f2','#d3e9f2']);
- if(nt){stars(g);px(g,200,10,8,8,'#f4f1d8');px(g,203,9,6,6,'#2a4478')}else if(!dusk){px(g,200,10,10,10,'#fff3b0');px(g,198,12,14,6,'#fff3b0')}
- if(!nt)clouds(g,t,dusk?'#e7a2a2':'#fff');
- if(s.own&&s.own.includes('v_jet')){const jx=((t*18)%300)-30;px(g,jx,20,16,3,'#e9eef3');px(g,jx+5,16,4,10,'#e9eef3');px(g,jx+14,18,3,3,'#e9eef3')}
- const poor=s.wealth<=2&&!homeLv(s);px(g,0,72,240,28,poor?(nt?'#6b5a3e':'#a88a5e'):(nt?'#2e5e33':'#6aa84f'));px(g,0,72,240,2,poor?'#8b6f48':(nt?'#24502a':'#5a9640'));
- for(let x=0;x<240;x+=8)px(g,x,78,1,8,'#7a5a3a');px(g,0,80,240,1,'#7a5a3a');
- const lv=homeLv(s)||s.wealth;house(g,10,lv,nt);tree(g,lv>=4?100:70);
- const old=s.age>=58,hair=old?'#c9c9c9':s.hair;
- if(mode==='baby'){person(g,136,93,22,skin,'#d46a6a','#3b3b6b',s.hair);person(g,152,93,23,skin,'#5a7fb0','#2b2b2b',s.hair);s.sib.slice(0,3).forEach((b,i)=>person(g,178+i*13,93,12+Math.min(b.a,10)*.7,skin,['#e8a33d','#7fbf7f','#b07fd0'][i],'#444',s.hair));person(g,146,94,8,skin,'#fff','#fff',s.hair);return}
- if(mode==='child'){const k=Math.sin(t*2.2);const bx=160+k*30;px(g,215,84,3,3,'#888');px(g,232,84,3,3,'#888');person(g,124,94,15,skin,'#c8ff2e','#1d3f8f',s.hair);person(g,196,94,15,skin,'#3f9a4e','#333',s.hair);px(g,bx,90-Math.abs(Math.cos(t*2.2))*7,3,3,s.wealth<=1?'#c9c9c9':'#fff');return}
- const x=136;person(g,x,94,22,skin,mode==='retired'||mode==='end'?'#7a8a9a':'#c8102e','#2b2b3b',hair);
- if(s.partner)person(g,x+14,94,21,skin,'#d46aa0','#3b3b6b',old?'#bbb':s.hair);
- s.kids.slice(0,3).forEach((k,i)=>person(g,x+30+i*13,94,Math.min(21,10+k.a*.6),skin,['#e8a33d','#7fbf7f','#b07fd0'][i],'#444',s.hair));
- if(mode==='amateur'){const bx=118+Math.sin(t*3)*4;px(g,bx,89,3,3,'#fff')}
- const cb=bestCar(s);if(cb>=0){const cc=['#3a3a3a','#8a8a8a','#3a6ea5','#2f3b4a','#d42a2a','#f2c230'][cb];if(cb===0){px(g,198,84,16,3,cc);px(g,196,87,5,5,'#111');px(g,210,87,5,5,'#111')}else{px(g,190,82,34,7,cc);px(g,196,77,18,6,cc);px(g,198,78,6,4,'#9cc9e6');px(g,193,88,5,4,'#111');px(g,214,88,5,4,'#111')}}
+/* ---------- ภาพการ์ตูนลายเส้น (SVG) ---------- */
+const AK='#17201b';let artN=0;
+const aS=(w=3,c=AK)=>`stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const aHash=t=>{let h=7;for(const ch of String(t||''))h=(h*31+ch.charCodeAt(0))>>>0;return h};
+function chibi(o){
+ const lw=3,S=aS(lw),sk=o.skin,ag=o.age||'adult',kid=ag==='kid'||ag==='baby',baby=ag==='baby',old=ag==='old',fem=!!o.f;
+ const c1=o.c1||'#c8ff2e',c2=o.c2||AK,kick=o.pose==='kick',wave=o.pose==='wave';let g='';
+ const cap=(d,w,c)=>`<path d="${d}" stroke="${AK}" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w-lw*2}" stroke-linecap="round" fill="none"/>`;
+ const boot=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-8 -4Q-8 -9 -2 -9L4 -9Q12 -8 13 -2Q13 3 8 3L-6 3Q-8 3 -8 -4Z" fill="${o.boot||(baby?'#f4f4f4':'#262626')}" ${S}/></g>`;
+ const sock=baby?sk:(o.sock||c2);
+ if(baby){g+=cap('M54 110 L53 128',14,sk)+cap('M66 110 L67 128',14,sk)+boot(53,134,0)+boot(68,134,0)}
+ else if(kick){g+=cap('M54 112 L50 124',15,sk)+cap('M50 124 L44 136',15,sock)+boot(42,141,-10)+cap('M68 112 L80 118',15,sk)+cap('M80 118 L92 116',15,sock)+boot(97,113,-70)}
+ else{g+=cap('M53 112 L52 124',15,sk)+cap('M52 124 L51 136',15,sock)+boot(52,141,0)+cap('M67 112 L68 124',15,sk)+cap('M68 124 L69 136',15,sock)+boot(70,141,0)}
+ if(fem&&!kid)g+=`<path d="M44 98L76 98L82 120Q60 125 38 120Z" fill="${c2}" ${S}/>`;
+ else g+=`<path d="M44 100L76 100L78 116Q70 118 62 114L60 110L58 114Q50 118 42 116Z" fill="${baby?c1:c2}" ${S}/>`;
+ const arm=d=>cap(d,12,sk);
+ if(kick)g+=arm('M42 80Q30 84 26 72')+arm('M78 80Q90 88 96 96');
+ else if(wave)g+=arm('M42 80Q34 92 36 102')+arm('M78 80Q90 70 92 56');
+ else g+=arm('M42 80Q34 92 36 102')+arm('M78 80Q86 92 84 102');
+ g+=`<path d="M44 74Q60 68 76 74L80 86L76 88L77 102Q60 106 43 102L44 88L40 86Z" fill="${c1}" ${S}/>`;
+ g+=`<path d="M54 72Q60 78 66 72" fill="none" stroke="${baby?'#fff':c2}" stroke-width="3.5" stroke-linecap="round"/>`;
+ if(o.num)g+=`<text x="60" y="97" text-anchor="middle" font-family="Tektur,Outfit,sans-serif" font-size="15" font-weight="700" fill="${c2}" stroke="${AK}" stroke-width="1" paint-order="stroke">${o.num}</text>`;
+ else if(o.logo)g+=`<circle cx="60" cy="88" r="5" fill="${c2}" ${aS(2)}/>`;
+ const hx=60,hy=44,hair=o.hair;
+ if(fem&&!kid)g+=`<path d="M32 44Q28 86 44 80L76 80Q92 86 88 44Z" fill="${hair}" ${S}/>`;
+ g+=`<circle cx="31" cy="48" r="6" fill="${sk}" ${S}/><circle cx="89" cy="48" r="6" fill="${sk}" ${S}/>`;
+ g+=`<ellipse cx="${hx}" cy="${hy}" rx="29" ry="27" fill="${sk}" ${S}/>`;
+ const HS=[`M31 44Q28 18 50 14Q56 6 66 12Q86 12 89 36Q90 44 88 46Q82 32 74 30Q76 36 70 38Q66 28 56 30Q50 38 40 36Q34 40 31 44Z`,
+  `M31 42Q30 16 60 14Q90 16 89 42Q84 28 72 26L74 34L64 27L60 35L54 27L46 34L46 27Q36 30 31 42Z`,
+  `M31 40Q34 12 60 12Q88 12 89 40Q86 24 60 22Q36 24 31 40Z`,
+  `M31 46Q26 14 60 12Q94 14 89 46Q84 26 64 24Q58 34 44 34Q36 36 31 46Z`,
+  `M50 18Q52 8 60 12Q62 6 68 12Q64 16 60 18Q56 14 50 18Z`,
+  `M31 40Q30 30 36 28Q34 36 38 38Q34 40 31 40ZM89 40Q90 30 84 28Q86 36 82 38Q86 40 89 40Z`];
+ const hs=baby?4:fem&&!kid?3:old&&o.bald?5:(o.hs||0)%3;
+ g+=`<path d="${HS[hs]}" fill="${hair}" ${S}/>`;
+ if(hs<4)g+=`<path d="M48 20Q56 16 64 18" fill="none" stroke="#ffffff55" stroke-width="3" stroke-linecap="round"/>`;
+ const eye=x=>baby?`<path d="M${x-4} ${hy+6}Q${x} ${hy+10} ${x+4} ${hy+6}" fill="none" ${aS(2.6)}/>`:`<ellipse cx="${x}" cy="${hy+6}" rx="4.4" ry="5.6" fill="${AK}"/><circle cx="${x+1.6}" cy="${hy+3.6}" r="1.8" fill="#fff"/><circle cx="${x-1.4}" cy="${hy+8.4}" r=".9" fill="#fff"/>`;
+ g+=eye(49)+eye(71);
+ if(!baby)g+=`<path d="M44 ${hy-4}Q49 ${hy-8} 54 ${hy-5}M66 ${hy-5}Q71 ${hy-8} 76 ${hy-4}" fill="none" ${aS(2.5)}/>`;
+ if(old)g+=`<circle cx="49" cy="${hy+6}" r="8" fill="#ffffff22" ${aS(2.2)}/><circle cx="71" cy="${hy+6}" r="8" fill="#ffffff22" ${aS(2.2)}/><path d="M57 ${hy+5}H63" ${aS(2.2)}/>`;
+ g+=`<ellipse cx="42" cy="${hy+14}" rx="5" ry="3" fill="#ff8f8f" opacity=".55"/><ellipse cx="78" cy="${hy+14}" rx="5" ry="3" fill="#ff8f8f" opacity=".55"/>`;
+ g+=kick||wave?`<path d="M55 ${hy+15}Q60 ${hy+22} 66 ${hy+15}Z" fill="#7a2a2a" ${aS(2.4)}/>`:`<path d="M54 ${hy+16}Q60 ${hy+21} 66 ${hy+16}" fill="none" ${aS(2.5)}/>`;
+ return g;
 }
+function aBall(x,y,r,cls=''){return `<g transform="translate(${x} ${y})"><g class="${cls}"><circle r="${r}" fill="#fff" ${aS(2.6)}/><path d="M0 ${-r*.42}L${r*.4} ${-r*.12}L${r*.25} ${r*.34}L${-r*.25} ${r*.34}L${-r*.4} ${-r*.12}Z" fill="${AK}"/><path d="M0 ${-r*.42}V${-r}M${r*.4} ${-r*.12}L${r*.95} ${-r*.3}M${r*.25} ${r*.34}L${r*.55} ${r*.82}M${-r*.25} ${r*.34}L${-r*.55} ${r*.82}M${-r*.4} ${-r*.12}L${-r*.95} ${-r*.3}" stroke="${AK}" stroke-width="1.6"/></g></g>`}
+function aCloud(x,y,sc,dur,col='#fff'){return `<g transform="translate(${x} ${y}) scale(${sc})"><g class="a-cl" style="animation-duration:${dur}s;animation-delay:-${(x/480*dur).toFixed(1)}s"><path d="M0 22q0-14 16-14q6-10 18-6q14-2 16 10q12 2 10 12Z" fill="${col}" ${aS(3/sc)}/></g></g>`}
+function aPerson(x,y,sc,o,cls=''){return `<ellipse cx="${x+60*sc}" cy="${y+146*sc}" rx="${26*sc}" ry="${4.5*sc}" fill="#00000030"/><g transform="translate(${x} ${y}) scale(${sc})"><g class="${cls}">${chibi(o)}</g></g>`}
+function aSky(id,mood,sx=414){const c={day:['#bfe8ff','#eaf8ff'],night:['#0d1330','#26305e'],dusk:['#3a2a5a','#f2a46a'],eve:['#1b2a55','#5a6aa8']}[mood];
+ let s=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="480" height="200" fill="url(#${id})"/>`;
+ if(mood==='night'||mood==='eve'){for(let i=0;i<24;i++){const x=(i*97)%470+5,y=(i*53)%56+6;s+=`<path class="a-tw" style="animation-delay:-${(i%5)*.7}s" d="M${x} ${y-3}V${y+3}M${x-3} ${y}H${x+3}" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="${.45+(i%3)*.2}"/>`}}
+ if(mood==='night')s+=`<circle cx="${sx-4}" cy="32" r="13" fill="#fff6cf" ${aS()}/><circle cx="${sx+2}" cy="28" r="11" fill="${c[0]}"/>`;
+ else if(mood==='day')s+=`<g transform="translate(${sx} 36)"><g class="a-sun"><circle r="17" fill="#ffd84d" ${aS()}/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path d="M${(Math.cos(r)*24).toFixed(1)} ${(Math.sin(r)*24).toFixed(1)}L${(Math.cos(r)*30).toFixed(1)} ${(Math.sin(r)*30).toFixed(1)}" ${aS(2.5)}/>`}).join('')}</g></g>`;
+ else if(mood==='dusk')s+=`<circle cx="400" cy="150" r="34" fill="#ffb15c" ${aS()}/>`;
+ if(mood==='day'||mood==='dusk'){const col=mood==='dusk'?'#f6c7b8':'#fff';s+=aCloud(60,24,1,70,col)+aCloud(250,14,.8,90,col)+aCloud(330,48,.6,110,col)}
+ return s}
+function aPitch(y,dark){let s=`<path d="M-5 ${y}H485V205H-5Z" fill="${dark?'#2f8f4e':'#5cc26a'}" ${aS()}/>`;for(let i=0;i<8;i+=2)s+=`<path d="M${i*62-10} ${y}L${i*62+52} ${y}L${i*62+44} 205L${i*62-22} 205Z" fill="${dark?'#2a8046':'#52b460'}"/>`;return s}
+function aGoal(x,y,w,h,net){let s=`<path d="M${x} ${y+h}V${y}L${x+w} ${y-6}V${y+h-6}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>`;if(net)for(let i=1;i<4;i++)s+=`<path d="M${x+3} ${y+i*h/4}L${x+w-3} ${y+i*h/4-6}M${x+i*w/4} ${y-i*1.5}V${y+h-i*1.5}" stroke="#ffffffaa" stroke-width="1.2"/>`;return s+`<path d="M${x} ${y+h}V${y}L${x+w} ${y-6}V${y+h-6}" fill="none" ${aS(1.4)} opacity=".45"/>`}
+function aHouse(x,lv,lit){const by=150,w=lit?'#ffd66b':'#9cd3f0',S=aS();let s='';
+ const win=(wx,wy,ww=16,wh=14)=>`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="3" fill="${w}" ${aS(2.5)}/><path d="M${wx+ww/2} ${wy}V${wy+wh}M${wx} ${wy+wh/2}H${wx+ww}" ${aS(1.6)}/>`;
+ const door=(dx,dw=16,dh=26,c='#8a5a3b')=>`<rect x="${dx}" y="${by-dh}" width="${dw}" height="${dh}" rx="3" fill="${c}" ${aS(2.5)}/><circle cx="${dx+dw-4}" cy="${by-dh/2}" r="1.6" fill="${AK}"/>`;
+ if(lv<=1){s+=`<path d="M${x} ${by}V${by-34}H${x+64}V${by}Z" fill="#c69a64" ${S}/><path d="M${x+12} ${by-34}V${by}M${x+26} ${by-34}V${by}M${x+40} ${by-34}V${by}M${x+52} ${by-34}V${by}" stroke="#00000022" stroke-width="2"/><path d="M${x-8} ${by-32}L${x+32} ${by-52}L${x+72} ${by-32}Z" fill="#9aa4ad" ${S}/><path d="M${x+4} ${by-38}L${x+60} ${by-38}" stroke="#00000022" stroke-width="2"/>`+door(x+24)}
+ else if(lv===2){s+=`<path d="M${x} ${by}V${by-40}H${x+76}V${by}Z" fill="#f1e4c9" ${S}/><path d="M${x-8} ${by-38}L${x+38} ${by-66}L${x+84} ${by-38}Z" fill="#c0603e" ${S}/>`+win(x+10,by-32)+door(x+46)}
+ else if(lv===3){s+=`<path d="M${x} ${by}V${by-50}H${x+96}V${by}Z" fill="#fbf7ef" ${S}/><path d="M${x-10} ${by-48}L${x+48} ${by-84}L${x+106} ${by-48}Z" fill="#d2453a" ${S}/><rect x="${x+68}" y="${by-84}" width="10" height="20" fill="#9a4a3a" ${aS(2.5)}/>`+win(x+10,by-38,20,16)+win(x+66,by-38,20,16)+door(x+38,18,30)}
+ else if(lv===4){s+=`<path d="M${x} ${by}V${by-78}H${x+110}V${by}Z" fill="#eef1f4" ${S}/><path d="M${x-8} ${by-78}H${x+118}V${by-88}H${x-8}Z" fill="#34404f" ${S}/><path d="M${x} ${by-40}H${x+110}" ${aS(2.5)}/>`+[0,1,2,3].map(i=>win(x+8+i*26,by-70,18,20)).join('')+win(x+8,by-32,18,18)+win(x+82,by-32,18,18)+door(x+46,18,32,'#4a3020')}
+ else{s+=`<path d="M${x} ${by}V${by-84}H${x+136}V${by}Z" fill="#fbf6ea" ${S}/><path d="M${x-10} ${by-84}L${x+68} ${by-110}L${x+146} ${by-84}Z" fill="#2f3b4a" ${S}/>`+[0,1,2,3,4,5].map(i=>`<rect x="${x+6+i*24}" y="${by-80}" width="7" height="80" fill="#efe6d2" ${aS(2)}/>`).join('')+[0,1,2,3,4].map(i=>win(x+15+i*24,by-70,12,18)+win(x+15+i*24,by-38,12,18)).join('')+door(x+58,20,34,'#4a3020')+`<path d="M${x+142} ${by}Q${x+142} ${by-8} ${x+150} ${by-8}H${x+196}Q${x+204} ${by-8} ${x+204} ${by}Z" fill="#6cc6ee" ${S}/><path d="M${x+156} ${by-4}q5-3 10 0t10 0t10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`}
+ return s}
+function aTree(x,y=150,big=1){return `<path d="M${x} ${y}V${y-30*big}" stroke="${AK}" stroke-width="10" stroke-linecap="round"/><path d="M${x} ${y}V${y-30*big}" stroke="#8a5a3b" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="${y-44*big}" r="${22*big}" fill="#4fbf6c" ${aS()}/><circle cx="${x+12*big}" cy="${y-36*big}" r="${12*big}" fill="#3fa860" ${aS()}/><circle cx="${x-8*big}" cy="${y-50*big}" r="${5*big}" fill="#7ad88a"/>`}
+function aCar(x,y,k){const S=aS();
+ if(k===0)return `<g transform="translate(${x} ${y})"><circle cx="0" cy="0" r="9" fill="#333" ${S}/><circle cx="40" cy="0" r="9" fill="#333" ${S}/><path d="M0 0L14 -16H30L40 0M14 -16L10 -26H4" fill="none" ${S}/><path d="M12 -6H30Q32 -16 22 -16H16Z" fill="#e8a33d" ${S}/></g>`;
+ const col=['#3a3a3a','#8a8a8a','#3a6ea5','#2f3b4a','#e23a3a','#f2c230'][k]||'#3a6ea5',sport=k>=4;
+ return `<g transform="translate(${x} ${y})"><path d="${sport?'M-4 -6Q-4 -16 10 -18L26 -28Q44 -32 60 -26L78 -16Q90 -14 90 -6Z':'M-2 -6V-18Q-2 -22 4 -22L14 -36H56L70 -22Q86 -22 86 -14V-6Z'}" fill="${col}" ${S}/><path d="${sport?'M30 -26Q44 -29 58 -24L66 -18H24Z':'M18 -33H34V-22H12ZM38 -33H54L64 -22H38Z'}" fill="#bfe6fa" ${aS(2.2)}/><circle cx="16" cy="-4" r="9" fill="#333" ${S}/><circle cx="66" cy="-4" r="9" fill="#333" ${S}/><circle cx="16" cy="-4" r="3" fill="#ccc"/><circle cx="66" cy="-4" r="3" fill="#ccc"/></g>`}
+function aJet(){return `<g class="a-jet"><g transform="translate(0 30)"><path d="M0 8Q0 0 10 0H56Q66 0 70 6L76 8Q70 12 56 12H10Q0 12 0 8Z" fill="#f2f5f8" ${aS(2.4)}/><path d="M26 6L18 -8H26L40 6ZM26 10L18 22H26L40 10Z" fill="#c8d2dc" ${aS(2.2)}/><path d="M4 6L0 -4H6L12 4Z" fill="#c8102e" ${aS(2)}/><circle cx="48" cy="6" r="1.6" fill="${AK}"/><circle cx="54" cy="6" r="1.6" fill="${AK}"/></g></g>`}
+function artNum(s){return s&&s.pos?({GK:1,DF:4,CB:4,LB:3,RB:2,MF:8,CM:8,DM:6,AM:10,LW:11,RW:7,FW:9,ST:9,CF:9}[s.pos]||10):0}
+function artMe(s,extra={}){if(!s)return Object.assign({skin:'#e8b98f',hair:'#2b1d12',hs:0,c1:'#c8102e',c2:'#fff',num:9},extra);
+ const a=s.age,old=a>=58,c=s.club&&CLM[s.club];const o={skin:SKIN[s.skin],hair:old?'#d4d4d4':s.hair,hs:aHash(s.id)%3,age:a<2?'baby':a<13?'kid':old?'old':'adult',bald:old&&aHash(s.id)%2};
+ if(c&&!s.dead&&s.phase==='pro'){o.c1=c.c1;o.c2=c.c2;o.num=artNum(s)}
+ else if(s.phase==='youth'||s.phase==='semi'){o.c1='#c8ff2e';o.c2=AK;o.num=artNum(s)||7}
+ else if(a<13){o.c1=['#ff8a5c','#5fb7ff','#ffd84d','#9be07a'][aHash(s.id)%4];o.c2='#2d4a8a';o.logo=1}
+ else{o.c1='#ffffff';o.c2='#4a5a6a';o.logo=1;o.sock='#fff'}
+ return Object.assign(o,extra)}
+function artScene(mode,s,LT){
+ const id='ag'+(++artN),dark=!LT,club=s&&s.club&&CLM[s.club];let v=`<svg class="art" viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">`;
+ if(mode==='pro'){
+  const c1=club?club.c1:'#c8ff2e',c2=club?club.c2:'#3de8ff';
+  v+=aSky(id,dark?'night':'day',360);
+  v+=`<path d="M-5 110V58Q240 30 485 58V110Z" fill="${dark?'#2b3557':'#c9d3e6'}" ${aS()}/>`;
+  const crowd=[c1,c2,c1,dark?'#8b95c9':'#f7f7f7',dark?'#5d6796':'#ffc83d',c2];
+  for(let r=0;r<3;r++)for(let i=0;i<34;i++){const x=6+i*14+(r%2)*7,y=66+r*12-Math.sin(i/33*Math.PI)*(14-r*2);v+=`<circle ${((i*5+r*7)%9===0)?`class="a-tw" style="animation-delay:-${(i%7)*.4}s"`:''} cx="${x}" cy="${y.toFixed(1)}" r="5" fill="${crowd[(i*7+r*3)%6]}" stroke="${AK}" stroke-width="1.6"/>`}
+  v+=`<path d="M-5 98H485V110H-5Z" fill="${dark?'#c8ff2e':'#1d4f9c'}" ${aS()}/><text x="240" y="107.5" text-anchor="middle" font-family="Geist Mono,monospace" font-size="8.5" font-weight="700" fill="${dark?'#0d1612':'#fff'}" letter-spacing="3">${esc((club?club.n:'FOOTBALL LIFE SIM').toUpperCase())} · FOOTBALL · LIFE · SIM · ${esc((club?club.n:'FOOTBALL LIFE SIM').toUpperCase())}</text>`;
+  [[30,1],[450,-1]].forEach(([x,d])=>{if(dark)v+=`<path d="M${x-10} 16L${x-120*d} 200L${x+140*d} 200Z" fill="#fffbd0" opacity=".13"/>`;v+=`<path d="M${x} 20V64" ${aS()}/><rect x="${x-14}" y="6" width="28" height="16" rx="4" fill="#fffbd0" ${aS()}/><path d="M${x-7} 6V22M${x} 6V22M${x+7} 6V22" stroke="${AK}" stroke-width="1.6"/>`});
+  v+=aPitch(110,dark)+`<path d="M240 110V205" stroke="#fff" stroke-width="2.5" opacity=".85"/><ellipse cx="240" cy="160" rx="60" ry="22" fill="none" stroke="#fff" stroke-width="2.5" opacity=".85"/>`+aGoal(410,128,52,44,1);
+  v+=aPerson(150,66,.84,artMe(s,{pose:'kick'}),'a-bob')+aBall(250,160,9,'a-kickball')+`<path d="M232 152h-14M234 160h-20M232 168h-12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`;
+  return v+'</svg>'}
+ if(mode==='youth'||mode==='semi'){
+  v+=aSky(id,dark?'eve':'day');
+  v+=`<path d="M-5 112Q80 84 170 104Q260 82 360 100Q430 88 485 100V120H-5Z" fill="${dark?'#3c7a4e':'#7fcf7a'}" ${aS()}/>`;
+  [[120,98],[330,90],[390,96]].forEach(([x,y],i)=>v+=aTree(x,y+22,.55+i%2*.1));
+  if(dark)[[24,1],[456,-1]].forEach(([x,d])=>v+=`<path d="M${x-8} 30L${x-70*d} 200L${x+110*d} 200Z" fill="#fffbd0" opacity=".12"/><path d="M${x} 34V118" ${aS()}/><rect x="${x-11}" y="22" width="22" height="13" rx="3" fill="#fffbd0" ${aS()}/>`);
+  v+=aPitch(118,dark)+aGoal(380,134,60,42,0);
+  [90,140,190].forEach(x=>v+=`<path d="M${x-8} 184L${x} 168L${x+8} 184Z" fill="#ff8a2a" ${aS(2.4)}/><path d="M${x-4} 178H${x+4}" stroke="#fff" stroke-width="2"/>`);
+  v+=aPerson(-6,78,.78,{skin:SKIN[1],hair:'#2b1d12',hs:2,c1:'#1d4f9c',c2:'#1d4f9c',pose:'wave',logo:1});
+  v+=aPerson(240,74,.8,artMe(s,{pose:'stand'}),'a-bob')+aBall(318,182,8,'a-bounce');
+  return v+'</svg>'}
+ // บ้าน: baby / child / amateur / retired / end
+ const dusk=mode==='end',mood=dusk?'dusk':dark?'night':'day',poor=s.wealth<=2&&!homeLv(s),lv=homeLv(s)||s.wealth||1;
+ v+=aSky(id,mood);
+ if(s.own&&s.own.includes('v_jet'))v+=aJet();
+ v+=`<path d="M-5 128Q120 100 240 120Q360 102 485 122V140H-5Z" fill="${dusk?'#7a6a8a':dark?'#2c5a3c':'#8fd88a'}" ${aS()}/>`;
+ v+=`<path d="M-5 140H485V205H-5Z" fill="${poor?(dark?'#7a6346':'#d6b07a'):(dusk?'#5f8a5a':dark?'#2f6e43':'#6ccd6f')}" ${aS()}/>`;
+ v+=aHouse(14,lv,dark||dusk)+aTree(lv>=5?236:lv>=4?160:lv>=3?144:122,150,lv>=4?.8:.9);
+ v+=`<path d="M-5 160H485" ${aS(2.5)} opacity=".35"/>`+[...Array(16)].map((_,i)=>`<path d="M${i*32+8} 152V168" ${aS(2.5)} opacity=".35"/>`).join('');
+ const cb=bestCar(s);if(cb>=0&&mode!=='baby'&&mode!=='child')v+=aCar(370,196,cb);
+ const me=artMe(s),fam=(x,sc,o)=>aPerson(x,200-150*sc-2,sc,o);
+ if(mode==='baby'){
+  v+=fam(230,.72,{skin:SKIN[s.skin],hair:s.hair,hs:1,c1:'#5a7fb0',c2:'#2b2b3b',logo:1});
+  v+=fam(282,.72,{skin:SKIN[s.skin],hair:s.hair,f:1,c1:'#e57aa0',c2:'#3b3b6b'});
+  v+=fam(262,.38,Object.assign(me,{pose:'wave'}));
+  s.sib.slice(0,3).forEach((b,i)=>v+=fam(330+i*34,.42+Math.min(b.a,12)*.012,{skin:SKIN[s.skin],hair:s.hair,hs:i,age:b.a<2?'baby':'kid',f:!b.g&&b.a>=5,c1:['#e8a33d','#7fbf7f','#b07fd0'][i],c2:'#444',logo:1}));
+  return v+'</svg>'}
+ if(mode==='child'){
+  v+=fam(214,.56,Object.assign(me,{pose:'kick'}))+aBall(286,182,7,'a-bounce');
+  v+=fam(320,.54,{skin:SKIN[(s.skin+1)%5],hair:'#1e150e',hs:1,age:'kid',c1:'#3f9a4e',c2:'#333',logo:1,pose:'wave'});
+  v+=`<path d="M420 190V150H452V190" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+  return v+'</svg>'}
+ const old=s.age>=58;let x=cb>=0?196:240;
+ v+=fam(x,.62,Object.assign(me,{pose:mode==='amateur'?'stand':'wave'}));
+ if(mode==='amateur')v+=aBall(x-12,190,6,'a-bounce');
+ if(s.partner){x+=46;v+=fam(x,.6,{skin:SKIN[s.skin],hair:old?'#d4d4d4':s.hair,f:1,age:old?'old':'adult',c1:'#e57aa0',c2:'#3b3b6b'})}
+ if(cb<0)s.kids.slice(0,3).forEach((k,i)=>{v+=fam(x+50+i*36,Math.min(.6,.36+k.a*.012),{skin:SKIN[s.skin],hair:s.hair,hs:i+1,age:k.a<2?'baby':k.a<13?'kid':'adult',f:!k.g&&k.a>=5,c1:['#e8a33d','#7fbf7f','#b07fd0'][i],c2:'#444',logo:1})});
+ return v+'</svg>'}
+function artPortrait(s,crop){const o=artMe(s,{pose:'stand'});const vb=crop?'14 6 92 112':'4 0 112 152';
+ return `<svg class="art" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="72" r="52" fill="color-mix(in srgb,var(--acc) 22%,transparent)"/>${chibi(o)}</svg>`}
+function sceneKey(mode,s){return [mode,isLight()?1:0,s?[s.club,s.phase,s.age<2?0:s.age<13?1:s.age<58?2:3,homeLv(s),s.wealth,bestCar(s),!!s.partner,(s.kids||[]).length,(s.sib||[]).length,s.own&&s.own.includes('v_jet'),s.pos].join('|'):''].join('#')}
+function paintScene(el,mode,s){if(!el)return;const k=sceneKey(mode,s);if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=artScene(mode,s,isLight())}
 function sceneMode(){if(!S)return'pro';if(S.dead)return'end';return S.phase}
-function portrait(cv,st){const g=cv.getContext('2d');g.clearRect(0,0,24,30);const c=st.club&&CLM[st.club];px(g,0,24,24,6,'#00000000');const sk=SKIN[st.skin];px(g,7,6,10,10,sk);px(g,7,4,10,3,st.age>=58?'#ccc':st.hair);px(g,9,10,2,2,'#fff');px(g,9,10,1,1,'#111');px(g,13,10,2,2,'#fff');px(g,13,10,1,1,'#111');px(g,10,14,4,1,'#3a1d10');px(g,10,16,4,3,sk);px(g,3,19,18,11,c?c.c1:'#c8ff2e');px(g,10,19,4,2,c?c.c2:'#0a0f02');px(g,3,19,1,11,'#ffffff33')}
+
 
 /* ---------- ส่วนประกอบ ---------- */
 function ringSVG(v,col,sz=54,w=4){const r=sz/2-w-1,cir=2*Math.PI*r;return `<svg viewBox="0 0 ${sz} ${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--trk)" stroke-width="${w}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${cir.toFixed(1)}" stroke-dashoffset="${(cir*(1-cl(v)/100)).toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})" style="filter:drop-shadow(0 0 4px ${col})"/><text x="${sz/2}" y="${sz/2+5}" text-anchor="middle" font-family="Tektur,sans-serif" font-size="15" fill="currentColor">${Math.round(v)}</text></svg>`}
@@ -1035,10 +1130,10 @@ const tagChip=(t,col)=>`<span class="chip mono" style="font-size:11px;color:${co
 /* ---------- หน้าแรก ---------- */
 function renderIntro(){
  const LT=isLight();
- $('#introIn').innerHTML=`<div class="topbar"><div class="logo"><i><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#0a0f02" stroke-width="2.4"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="#0a0f02"/></svg></i><b class="tek" style="font-size:15px;letter-spacing:.06em">FLS</b></div>
+ $('#introIn').innerHTML=`<div class="topbar"><div class="logo"><i><img src="icons/icon-192.png" alt="" width="32" height="32" style="display:block;width:32px;height:32px;border-radius:9px"></i><b class="tek" style="font-size:15px;letter-spacing:.06em">FLS</b></div>
   <div class="gq-space"></div></div>
  <div class="hero" style="margin-top:26px"><div class="lbl" style="color:var(--accT)">● ${tr('ซีซัน 2026 · เกมจำลองชีวิต','Season 2026 · Life simulator')}</div><h1>FOOTBALL<br>LIFE<span>.</span></h1><p>${tr('จากลูกบอลพลาสติกในซอยแคบ สู่สเตเดียมใต้แสงไฟ ใช้ชีวิตนักเตะหนึ่งคน ตั้งแต่เกิดจนวันสุดท้าย','From a plastic-bag ball in a narrow alley to a floodlit stadium. Live one footballer’s life, from birth to the very last day.')}</p></div>
- <div class="glass scard sec" style="margin-top:20px"><canvas id="iscene" class="px" width="240" height="100"></canvas><div class="ov-chips"><span class="chip mono"><span class="dot"></span>LIVE SIM</span><span class="chip mono">24 COUNTRIES</span></div></div>
+ <div class="glass scard sec" style="margin-top:20px"><div id="iscene" class="scv"></div><div class="ov-chips"><span class="chip mono"><span class="dot"></span>LIVE SIM</span><span class="chip mono">24 COUNTRIES</span></div></div>
  <div class="tiles t3 sec"><div class="glass tile"><b>170+</b><div class="lbl">${tr('สโมสรจริง','real clubs')}</div></div><div class="glass tile"><b>5</b><div class="lbl">${tr('ระดับฐานะ','wealth tiers')}</div></div><div class="glass tile"><b>200+</b><div class="lbl">${tr('เหตุการณ์','life events')}</div></div></div>
  <div id="acct" class="sec" style="margin-top:18px"></div>`;
  renderAcct();
@@ -1046,7 +1141,11 @@ function renderIntro(){
 const ERRS={'auth/invalid-credential':['อีเมลหรือรหัสผ่านไม่ถูกต้อง ถ้าเคยล็อกอินด้วย Google ด้วยอีเมลนี้ ให้กดปุ่ม Google หรือกดลืมรหัสผ่านเพื่อตั้งรหัสใหม่','Wrong email or password. If you have signed in with Google using this email, use the Google button or reset your password.'],'auth/wrong-password':['รหัสผ่านไม่ถูกต้อง ถ้าเคยล็อกอินด้วย Google ด้วยอีเมลนี้ ให้กดปุ่ม Google หรือกดลืมรหัสผ่านเพื่อตั้งรหัสใหม่','Wrong password. If you have signed in with Google using this email, use the Google button or reset your password.'],'auth/user-not-found':['ไม่พบบัญชีนี้ กดสมัครสมาชิกก่อน','No account found. Sign up first.'],'auth/email-already-in-use':['อีเมลนี้สมัครไว้แล้ว ลองกดเข้าสู่ระบบ','This email is already registered. Try signing in.'],'auth/weak-password':['รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร','Password must be at least 6 characters.'],'auth/invalid-email':['รูปแบบอีเมลไม่ถูกต้อง','That email address isn’t valid.'],'auth/missing-password':['กรอกรหัสผ่านด้วย','Please enter a password.'],'auth/unauthorized-domain':['โดเมนนี้ยังไม่ได้รับอนุญาตใน Firebase (ดู README ขั้นที่ 3)','This domain isn’t authorised in Firebase (see README step 3).'],'auth/network-request-failed':['เชื่อมต่ออินเทอร์เน็ตไม่ได้','No internet connection.'],'auth/too-many-requests':['ลองผิดหลายครั้งเกินไป รอสักครู่แล้วลองใหม่','Too many attempts. Wait a moment and try again.'],'auth/operation-not-allowed':['ยังไม่ได้เปิดวิธีล็อกอินนี้ใน Firebase (ดู README ขั้นที่ 3)','This sign-in method isn’t enabled in Firebase (see README step 3).'],'permission-denied':['ไม่มีสิทธิ์อ่านหรือเขียนข้อมูล ตรวจ Firestore Rules (ดู README ขั้นที่ 4)','Permission denied. Check your Firestore Rules (see README step 4).'],'unavailable':['เชื่อมต่อฐานข้อมูลไม่ได้ในตอนนี้','The database is unreachable right now.']};
 function thErr(e){return (e&&ERRS[e.code]&&tx(ERRS[e.code]))||(e&&e.code?tr('เกิดข้อผิดพลาด','Something went wrong')+' ('+e.code+')':tr('เกิดข้อผิดพลาด','Something went wrong'))}
 async function doAuth(kind){const em=$('#iEm').value.trim(),pw=$('#iPw').value;acctMsg=tr('กำลังดำเนินการ…','Working…');renderAcct();try{await (kind==='up'?window.FB.emailUp(em,pw):window.FB.emailIn(em,pw));acctMsg=''}catch(err){acctMsg=thErr(err);renderAcct()}}
-function refreshSlots(){slots=null;arm='';acctMsg='';renderAcct();if(!FBu())return;window.FB.list().then(x=>{slots=x;renderAcct()}).catch(err=>{slots={};acctMsg=thErr(err);renderAcct()})}
+let slotsUid=null,slotsOk=false,listTry=0,listRetry=null;
+function refreshSlots(){arm='';acctMsg='';const u=FBu();if(!u){slots=null;slotsUid=null;slotsOk=false;renderAcct();return}if(slotsUid!==u.uid){slots=null;slotsOk=false;slotsUid=u.uid}renderAcct();fetchSlots()}
+function fetchSlots(){const u=FBu();if(!u)return;clearTimeout(listRetry);const my=++listTry;
+ Promise.race([window.FB.list(),new Promise((_,rj)=>setTimeout(()=>rj({code:'timeout'}),8000))]).then(x=>{if(my!==listTry)return;slots=x;slotsOk=true;acctMsg='';renderAcct()}).catch(err=>{if(my!==listTry)return;if(!slots)slots={};slotsOk=false;acctMsg=['ยังเชื่อมต่อคลาวด์ไม่ได้ แสดงเซฟที่อยู่ในเครื่องนี้ก่อน กำลังลองใหม่…','Can’t reach the cloud yet; showing saves on this device. Retrying…'];renderAcct();listRetry=setTimeout(()=>{if(!S)fetchSlots()},5000)})}
+function retryCloud(){if(S)return;if(window.FB&&window.FB.disabled&&window.FB.reason==='load'){location.reload();return}if(FBu()&&!slotsOk)fetchSlots()}
 function slotData(n){const d=slots&&slots[n];let s=null;try{s=d?JSON.parse(d.data):null}catch(e){}const lb=readLocal(LKEY(n));if(lb&&(!s||(lb.savedAt||0)>(s.savedAt||0)))s=lb;return s}
 function startGame(s){S=migrate(s);tab='home';if(S.dead){showEnd();return}show('game');renderAll();resumePend()}
 function playSlot(n){const s=slotData(n);if(!s)return;slot=n;startGame(s)}
@@ -1057,14 +1156,16 @@ function renderAcct(){
  const gs=readLocal('fls1');
  const guest=(lab,pri)=>`<div style="display:grid;gap:10px"><button class="btn ${pri?'pri':''}" id="bNew">${lab}</button>${gs&&!gs.dead?`<button class="btn" id="bCont" style="font-size:15px">${tr('เล่นต่อ','Continue')}: ${esc(nameOf(gs))} · ${tr('อายุ','age')} ${gs.age}</button>`:''}</div>`;
  if(!fb){box.innerHTML=`<p class="amsg" style="margin-bottom:10px">${tr('กำลังโหลดระบบบัญชี…','Loading accounts…')}</p>`+guest(tr('สุ่มชีวิตใหม่ (บันทึกในเครื่อง)','New life (saved on this device)'),1);return}
- if(fb.disabled){box.innerHTML=`<p class="amsg" style="margin-bottom:10px">${fb.reason==='config'?tr('ยังไม่ได้ตั้งค่า Firebase ในไฟล์ firebase-config.js จึงบันทึกได้เฉพาะในเครื่องนี้','Firebase isn’t set up in firebase-config.js yet, so saves stay on this device'):tr('โหลดระบบบัญชีไม่สำเร็จ ตอนนี้บันทึกได้เฉพาะในเครื่องนี้','Couldn’t load accounts; saves stay on this device for now')}</p>`+guest(tr('สุ่มชีวิตใหม่','New life'),1);return}
+ if(fb.disabled){box.innerHTML=`<p class="amsg" style="margin-bottom:10px">${fb.reason==='config'?tr('ยังไม่ได้ตั้งค่า Firebase ในไฟล์ firebase-config.js จึงบันทึกได้เฉพาะในเครื่องนี้','Firebase isn’t set up in firebase-config.js yet, so saves stay on this device'):tr('โหลดระบบบัญชีไม่สำเร็จ อาจเพราะอินเทอร์เน็ตยังไม่พร้อม แตะลองใหม่เพื่อโหลดเซฟบนคลาวด์','Couldn’t load accounts, maybe the connection wasn’t ready. Tap Retry to load your cloud saves')}</p>${fb.reason==='load'?`<button class="btn pri" id="bRetry" style="margin-bottom:10px">${tr('ลองใหม่','Retry')}</button>`:''}`+guest(tr('สุ่มชีวิตใหม่','New life'),fb.reason!=='load');return}
+ if(!fb.ready){box.innerHTML=`<p class="amsg">${tr('กำลังตรวจสอบบัญชี…','Checking your account…')}</p>`;return}
  if(!fb.user){box.innerHTML=`<div style="display:grid;gap:10px"><button class="btn gbtn" id="bG">${GLOGO}<span>${tr('เข้าสู่ระบบด้วย Google','Sign in with Google')}</span></button>
   ${showEmail?`<form id="fEmail" class="glass acc"><input class="inp" id="iEm" type="email" placeholder="${tr('อีเมล','Email')}" autocomplete="email" value="${esc(em)}"><input class="inp" id="iPw" type="password" placeholder="${tr('รหัสผ่าน อย่างน้อย 6 ตัว','Password, at least 6 characters')}" autocomplete="current-password"><div class="tiles t2"><button type="submit" class="btn pri" style="min-height:48px;font-size:16px">${tr('เข้าสู่ระบบ','Sign in')}</button><button type="button" class="btn" id="bSignUp" style="min-height:48px;font-size:16px">${tr('สมัครสมาชิก','Sign up')}</button></div><button type="button" class="link" id="bReset">${tr('ลืมรหัสผ่าน','Forgot password')}</button></form>`:''}
   ${acctMsg?`<p class="amsg">${esc(tx(acctMsg))}</p>`:''}
   <div class="tiles t2">${showEmail?'':`<button class="btn" id="bEmail" style="font-size:15px">${tr('อีเมล','Email')}</button>`}<button class="btn" id="bNew" style="font-size:15px;color:var(--mute);${showEmail?'grid-column:1/-1':''}">${tr('เล่นแบบไม่ล็อกอิน','Play without signing in')}</button></div>
   ${gs&&!gs.dead?`<button class="btn" id="bCont" style="font-size:15px">${tr('เล่นต่อในเครื่อง','Continue on this device')}: ${esc(nameOf(gs))} · ${gs.age}</button>`:''}</div>`;return}
  const u=fb.user;
- const card=n=>{if(!slots)return `<div class="glass slot"><span class="lbl">${tr('ช่องที่','Slot')} ${n}</span><span class="d">${tr('กำลังโหลด…','Loading…')}</span></div>`;const s=slotData(n);
+ const card=n=>{const s=slotData(n);
+  if(!s&&!slotsOk)return `<div class="glass slot"><span class="lbl">${tr('ช่องที่','Slot')} ${n}</span><span class="d">${tr('กำลังโหลดจากคลาวด์…','Loading from the cloud…')}</span></div>`;
   if(!s)return `<div class="glass slot"><span class="lbl">${tr('ช่องที่','Slot')} ${n}</span><b>${tr('ว่าง','Empty')}</b><div class="acts"><button class="p" data-new="${n}">${tr('เริ่มชีวิตใหม่','New life')}</button></div></div>`;
   const c=s.club&&CLM[s.club];return `<div class="glass slot"><div class="row"><span class="lbl sp">${tr('ช่องที่','Slot')} ${n}</span>${c?crest(c,22):''}</div><b class="tek" style="text-transform:uppercase">${esc(nameOf(s))}</b><span class="d">${C[s.ci]?cn(C[s.ci].n):''} · ${tr('อายุ','age')} ${s.age} · ${s.yr} · ${s.dead?tr('จบชีวิตแล้ว','life ended'):esc(s.club||tx(PN[s.phase])||'')}</span><div class="acts"><button class="p" data-play="${n}">${s.dead?tr('ดูสรุปชีวิต','View summary'):tr('เล่นต่อ','Continue')}</button><button data-new="${n}" class="${arm==='new'+n?'w':''}">${arm==='new'+n?tr('แตะอีกครั้ง: เขียนทับ','Tap again to overwrite'):tr('เริ่มใหม่','New life')}</button><button data-del="${n}" class="w">${arm==='del'+n?tr('แตะอีกครั้งเพื่อลบ','Tap again to delete'):tr('ลบ','Delete')}</button></div></div>`};
  const unv=!u.emailVerified&&(u.providerData||[]).some(p=>p.providerId==='password');
@@ -1081,7 +1182,7 @@ function renderBirth(){
  $('#birthIn').innerHTML=`<div class="row" style="padding-right:96px;min-height:40px"><span class="lbl sp">${tr('ขั้นที่ 1 · แรกเกิด','Step 01 · Birth')}</span></div>
  <div class="idc sec"><div><span class="glo"></span>
   <div class="row" style="align-items:flex-start;gap:14px"><div class="sp"><div class="lbl">${tr('ใบแจ้งเกิด','Birth ID')} · #${S.id}</div><input id="iName" value="${esc(fullName())}" maxlength="40" aria-label="${tr('ชื่อนักเตะ','Player name')}"><div style="color:var(--mute);font-size:13.5px;margin-top:4px">${tx(MON[S.bm])} 2026 · ${esc(tx(S.place))} · ${cn(c.n)}</div></div>
-   <div style="display:grid;gap:6px;justify-items:center"><canvas id="pf" width="24" height="30" style="width:64px;height:80px;image-rendering:pixelated;border-radius:12px;border:1px solid var(--ln);background:color-mix(in srgb,var(--acc) 10%,transparent)"></canvas><button class="chip" id="bRn" style="font-size:11px">${ico('refresh','ico')}${tr('สุ่มชื่อ','Name')}</button></div></div>
+   <div style="display:grid;gap:6px;justify-items:center"><div id="pf" style="width:64px;height:80px;border-radius:12px;border:1px solid var(--ln);background:color-mix(in srgb,var(--acc) 10%,transparent);overflow:hidden"></div><button class="chip" id="bRn" style="font-size:11px">${ico('refresh','ico')}${tr('สุ่มชื่อ','Name')}</button></div></div>
   <p style="font-size:14.5px;margin-top:14px;line-height:1.6">${esc(birthText())}</p>
   <div class="fg"><div><div class="lbl">${tr('ประเทศ','Country')}</div><b>${flag(c)}${cn(c.n)}</b></div><div><div class="lbl">${tr('ศาสนา','Faith')}</div><b>${esc(rel())}</b></div>
    <div style="grid-column:1/-1"><div class="lbl row"><span class="sp">${tr('ฐานะครอบครัว','Family wealth')} · ${tx(WN[S.wealth])}</span><span style="color:var(--accT)">TIER ${S.wealth} / 5</span></div><div class="seg5">${[1,2,3,4,5].map(i=>`<i class="${i<=S.wealth?'on':''}"></i>`).join('')}</div></div>
@@ -1094,7 +1195,7 @@ function renderBirth(){
  <div class="glass sec" style="padding:14px 16px"><div class="lbl" style="margin-bottom:4px">${tr('นักเตะที่เกิดปีเดียวกัน','Born the same year · rivals')}</div><div class="rv">${S.rivals.map(r=>`<div><span style="color:var(--ink);font:15px Outfit,Anuphan,sans-serif">${esc(tx(r.n))}</span><span>${C[r.ci].e.slice(0,3).toUpperCase()} · TIER ${r.w}</span></div>`).join('')}</div></div>
  <p class="lbl" style="margin-top:12px;text-transform:none;letter-spacing:.02em">${tr('ตัวเลขประเทศเป็นค่าประมาณเพื่อใช้ในเกม · 1 ปีในเกม ≈ 20 วินาทีที่ความเร็ว 1×','Country figures are approximate · one game year ≈ 20 seconds at 1×')}</p>`;
  $('#iName').oninput=e=>{const p=e.target.value.trim().split(/\s+/);S.first=p[0]||'Player';S.last=p.slice(1).join(' ')};
- portrait($('#pf'),S);
+ $('#pf').innerHTML=artPortrait(S,1);
  $('#bReroll').innerHTML=ico('refresh')+tr('สุ่มใหม่','Re-roll');$('#bStart').textContent=tr('เริ่มชีวิตนี้ →','Start this life →');
 }
 
@@ -1114,7 +1215,7 @@ function tabHome(){
  const c=club(),f=S.fin;const nw=netWorth(S);
  const list=FOC[S.phase];
  const recent=S.log.slice(0,3);
- return `<div class="glass scard"><canvas id="scene" class="px" width="240" height="100"></canvas><div class="ov-chips"><span class="chip mono"><span class="dot" style="${S.phase==='pro'?'background:#ff4d6d;box-shadow:0 0 8px #ff4d6d':''}"></span>${c?esc(lgn(c.lg)).toUpperCase():esc(tx(PN[S.phase])).toUpperCase()}</span>${S.nt?`<span class="chip mono">${flag(cty())}${tr('ทีมชาติ','NATIONAL')}</span>`:''}</div><div style="padding:9px 10px 4px;font-size:13.5px;color:var(--mute)" class="row"><span class="sp">${c?esc(c.n)+(S.role?' · '+roleN(S.role):''):S.phase==='youth'&&S.ytm?tr(`ทีมเยาวชน ${esc(S.ytm)}`,`${esc(S.ytm)} youth`):S.phase==='retired'?esc(tx(S.postN)||tx(PN.retired)):S.phase==='amateur'&&S.job?esc(tx(S.job.n)):esc(placeTxt())}</span>${c?`<span class="mono" style="font-size:11px">${baht(S.wage)}${wk()}</span>`:''}</div></div>
+ return `<div class="glass scard"><div id="scene" class="scv"></div><div class="ov-chips"><span class="chip mono"><span class="dot" style="${S.phase==='pro'?'background:#ff4d6d;box-shadow:0 0 8px #ff4d6d':''}"></span>${c?esc(lgn(c.lg)).toUpperCase():esc(tx(PN[S.phase])).toUpperCase()}</span>${S.nt?`<span class="chip mono">${flag(cty())}${tr('ทีมชาติ','NATIONAL')}</span>`:''}</div><div style="padding:9px 10px 4px;font-size:13.5px;color:var(--mute)" class="row"><span class="sp">${c?esc(c.n)+(S.role?' · '+roleN(S.role):''):S.phase==='youth'&&S.ytm?tr(`ทีมเยาวชน ${esc(S.ytm)}`,`${esc(S.ytm)} youth`):S.phase==='retired'?esc(tx(S.postN)||tx(PN.retired)):S.phase==='amateur'&&S.job?esc(tx(S.job.n)):esc(placeTxt())}</span>${c?`<span class="mono" style="font-size:11px">${baht(S.wage)}${wk()}</span>`:''}</div></div>
  <div class="rings sec">${[['h',S.health,'#5ee2a0',['สุขภาพ','Health']],['hp',S.happy,'#ffc83d',['ความสุข','Happiness']],['sm',S.smart,'#3de8ff',['ความรู้','Smarts']],['so',S.social,'#ff7ab6',['สัมพันธ์','Relations']]].map(([k,v,col,l])=>`<div class="glass rg">${ringSVG(v,col)}<span>${tx(l)}</span></div>`).join('')}</div>
  <div class="tiles sec" style="grid-template-columns:1.25fr 1fr">${S.age>=16?`<button class="glass tile" data-tab="shop" style="text-align:left;min-height:0"><div class="lbl">${tr('เงินสด','Cash')}</div><b>${baht(S.money)}</b><div class="mono" style="font-size:11px;color:${f&&f.net<0?'var(--red)':'var(--accT)'};margin-top:3px">${f?(f.net>=0?'▲ ':'▼ ')+baht(Math.abs(f.net))+tr(' ปีที่แล้ว',' last yr'):tr('มูลค่าสุทธิ ','Net worth ')+baht(nw)}</div></button>`:`<div class="glass tile"><div class="lbl">${tr('ฐานะครอบครัว','Family wealth')}</div><b style="color:var(--accT);font-size:17px">${dots(S.wealth)}</b><div class="mono" style="font-size:11px;color:var(--mute);margin-top:3px">${tx(WN[S.wealth])}</div></div>`}
   <div class="glass tile"><div class="lbl">${tr('ชื่อเสียง','Fame')}</div><b>${Math.round(S.fame)}</b><div class="bar" style="margin-top:6px"><i style="width:${cl(S.fame)}%;background:linear-gradient(90deg,var(--gold),var(--pink))"></i></div><div class="mono" style="font-size:10.5px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${fameTier(S.fame)}</div></div></div>
@@ -1141,7 +1242,7 @@ function tabPlayer(){
  const abbr={pac:'PAC',sho:'SHO',pas:'PAS',dri:'DRI',def:'DEF',phy:'PHY'},abg={pac:'DIV',sho:'HAN',pas:'KIC',dri:'POS',def:'REF',phy:'PHY'};
  const lab=k=>S.pos==='GK'?abg[k]:abbr[k];
  return `<div class="row"><span class="lbl sp">${tr('โปรไฟล์นักเตะ','Player profile')}</span><span class="lbl" style="color:var(--accT)">● ${fameTier(S.fame)}</span></div>
- <div class="pc sec"><div class="row" style="align-items:flex-start;position:relative"><div class="sp"><div class="ovr">${Math.round(S.ovr)}</div><div class="tek" style="font-size:18px;margin-top:4px">${S.pos||'—'}</div><div class="row" style="gap:6px;margin-top:10px">${flag(ct)}${c?crest(c,22):''}</div></div><canvas id="pcv" width="24" height="30"></canvas></div>
+ <div class="pc sec"><div class="row" style="align-items:flex-start;position:relative"><div class="sp"><div class="ovr">${Math.round(S.ovr)}</div><div class="tek" style="font-size:18px;margin-top:4px">${S.pos||'—'}</div><div class="row" style="gap:6px;margin-top:10px">${flag(ct)}${c?crest(c,22):''}</div></div><div id="pcv" class="pcv"></div></div>
   <div class="tek" style="position:relative;font-size:24px;margin-top:8px;text-transform:uppercase;letter-spacing:.03em">${esc(fullName())}</div>
   <div class="mono" style="position:relative;font-size:11.5px;color:var(--mute)">${stars} ${tr('ศักยภาพ','POTENTIAL')} · ${S.age} ${tr('ปี','YRS')} · ${S.pos?tx(POS[S.pos]).toUpperCase():''}</div></div>
  <div class="tiles t2 sec"><div class="glass" style="padding:10px;border-radius:20px;display:grid;place-items:center;color:var(--ink)">${radarSVG(keys.map(attr),keys.map(lab))}</div>
@@ -1203,7 +1304,7 @@ function tabMore(){
  <div class="lbl" style="margin:20px 0 8px">${esc(cn(ct.n))}</div>
  <div class="glass" style="padding:16px"><div class="kv"><div>${tr('อายุคาดเฉลี่ย (ชาย)','Life expectancy (male)')}</div><div>${ct.le}</div><div>GDP/cap (PPP)</div><div>$${ct.gdp.toLocaleString('en-US')}</div><div>${tr('ความแข็งแกร่งทีมชาติ','National team strength')}</div><div>${dots(ct.str)}</div><div>${tr('เกณฑ์ติดทีมชาติ','Call-up threshold')}</div><div>OVR ${TH[ct.str]}+</div></div><p class="lbl" style="margin-top:10px;text-transform:none;letter-spacing:.02em">${tr('ตัวเลขเป็นค่าประมาณเพื่อใช้ในเกม','Figures are approximate, for gameplay only')}</p></div>`}
 
-function renderMain(){const m=$('#gMain');m.innerHTML=({home:tabHome,log:tabLog,player:tabPlayer,shop:tabShop,more:tabMore}[tab]||tabHome)();if(tab==='player'&&$('#pcv'))portrait($('#pcv'),S);if(tab==='home'&&$('#scene'))drawScene($('#scene').getContext('2d'),sceneMode(),performance.now()/1000)}
+function renderMain(){const m=$('#gMain');m.innerHTML=({home:tabHome,log:tabLog,player:tabPlayer,shop:tabShop,more:tabMore}[tab]||tabHome)();if(tab==='player'&&$('#pcv'))$('#pcv').innerHTML=artPortrait(S);if(tab==='home')paintScene($('#scene'),sceneMode(),S)}
 function renderAll(){if(!S||S.dead)return;renderHud();renderNav();renderMain()}
 function rerender(){renderGQ();const vis=id=>!$('#'+id).classList.contains('hid');if(vis('intro'))renderIntro();if(vis('birth')&&S)renderBirth();if(vis('game')&&S){renderAll();if(cur&&!cur.shop)openDec(cur,1)}if(vis('end')&&S)showEnd()}
 function scrTop(){document.querySelectorAll('.scr').forEach(e=>e.scrollTop=0)}
@@ -1225,7 +1326,7 @@ function showEnd(){
  const clubs=[...new Set(s.seasons.map(x=>x.c))];const best=[...s.rivals].sort((a,b)=>b.best-a.best)[0];
  const sum=tr(`${fullName()} (${cn(ct.n)}, 2026–${s.yr}) อายุ ${s.age} ปี · ${tot.apps} นัด ${tot.g} ประตู · ${s.tro.length} ถ้วย · ทีมชาติ ${s.caps} นัด · ฝีเท้าสูงสุด ${Math.round(s.peak)} · Football Life Simulator`,`${fullName()} (${cn(ct.n)}, 2026–${s.yr}), aged ${s.age} · ${tot.apps} apps, ${tot.g} goals · ${s.tro.length} trophies · ${s.caps} caps · peak ability ${Math.round(s.peak)} · Football Life Simulator`);
  $('#endIn').innerHTML=`<div class="row" style="padding-right:96px;min-height:40px"><span class="lbl sp">${tr('สรุปชีวิต','Life summary')}</span><span class="chip mono" style="font-size:11px">2026 – ${s.yr}</span></div>
- <div class="glass obit sec"><canvas id="escene" class="px" width="240" height="100"></canvas><div style="padding:18px"><div class="tek" style="font-size:30px;text-transform:uppercase;line-height:1.05">${esc(fullName())}</div><p style="color:var(--mute);margin-top:6px">${flag(ct)}${esc(cn(ct.n))} · ${tr(`จากไปด้วย${esc(tx(s.cause))} ในวัย ${s.age} ปี`,`died of ${esc(tx(s.cause))} aged ${s.age}`)}</p></div></div>
+ <div class="glass obit sec"><div id="escene" class="scv"></div><div style="padding:18px"><div class="tek" style="font-size:30px;text-transform:uppercase;line-height:1.05">${esc(fullName())}</div><p style="color:var(--mute);margin-top:6px">${flag(ct)}${esc(cn(ct.n))} · ${tr(`จากไปด้วย${esc(tx(s.cause))} ในวัย ${s.age} ปี`,`died of ${esc(tx(s.cause))} aged ${s.age}`)}</p></div></div>
  <div class="tiles t3 sec">${[[tot.apps,['ลงสนาม','Apps']],[tot.g,['ประตู','Goals']],[s.tro.length,['ถ้วยรางวัล','Trophies']],[s.caps,['ทีมชาติ','Caps']],[Math.round(s.peak),['ฝีเท้าสูงสุด','Peak OVR']],[Math.round(Math.max(s.peakF,s.fame)),['ชื่อเสียงสูงสุด','Peak fame']]].map(([v,l])=>`<div class="glass tile"><b>${v}</b><div class="lbl">${tx(l)}</div></div>`).join('')}</div>
  <div class="glass sec" style="padding:16px"><div class="kv"><div>${tr('มรดก (มูลค่าสุทธิ)','Estate (net worth)')}</div><div>${baht(netWorth(s))}</div><div>${tr('ลูก','Children')}</div><div>${s.kids.length}</div><div>${tr('ชีวิตหลังเลิกเล่น','After football')}</div><div>${esc(tx(s.postN)||(s.job?tx(s.job.n):'—'))}</div></div>
   <div class="lbl" style="margin:14px 0 8px">${tr('เส้นทางสโมสร','Club path')}</div><div class="row" style="flex-wrap:wrap;gap:8px">${clubs.length?clubs.map(n=>`<span class="chip" style="padding:4px 10px 4px 6px">${crest(CLM[n],18)}${esc(n)}</span>`).join(''):`<span style="color:var(--mute)">${tr('ไม่ได้เป็นนักฟุตบอลอาชีพ','Never turned professional')}</span>`}</div>
@@ -1234,7 +1335,7 @@ function showEnd(){
  <div class="tiles t2 sec"><button class="btn" id="bCopy" style="font-size:15px">${tr('คัดลอกสรุป','Copy summary')}</button><button class="btn pri" id="bAgain" style="font-size:15px">${tr('เริ่มชีวิตใหม่','New life')}</button></div>
  <button class="btn sec" id="bHome2" style="font-size:15px">${tr('กลับหน้าหลัก','Home')}</button>
  <div class="lbl" style="margin:22px 0 8px">${tr('บันทึกชีวิต','Life log')}</div><div class="tl">${s.log.slice(0,160).map(logItem).join('')}</div>`;
- show('end');drawScene($('#escene').getContext('2d'),'end',0,s);
+ show('end');paintScene($('#escene'),'end',s);
  $('#bCopy').onclick=async e=>{try{await navigator.clipboard.writeText(sum);e.target.textContent=tr('คัดลอกแล้ว','Copied')}catch(x){e.target.textContent=tr('คัดลอกไม่ได้','Couldn’t copy')}};
  $('#bAgain').onclick=()=>{roll();renderBirth();show('birth')};
 }
@@ -1254,7 +1355,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.th){setTheme(t.dataset.th);return}
  if(t.dataset.o&&cur&&!cur.shop){choose(+t.dataset.o);return}
  if(t.dataset.play){playSlot(+t.dataset.play);return}
- if(t.dataset.new){const n=+t.dataset.new;if(slots&&slotData(n)&&arm!=='new'+n){arm='new'+n;renderAcct();return}arm='';slot=n;roll();renderBirth();show('birth');return}
+ if(t.dataset.new){const n=+t.dataset.new;if(slotData(n)&&arm!=='new'+n){arm='new'+n;renderAcct();return}arm='';slot=n;roll();renderBirth();show('birth');return}
  if(t.dataset.del){const n=+t.dataset.del;if(arm!=='del'+n){arm='del'+n;renderAcct();return}arm='';window.FB.del(n).then(()=>{delete slots[n];try{localStorage.removeItem(LKEY(n))}catch(x){}acctMsg=[`ลบช่องที่ ${n} แล้ว`,`Slot ${n} deleted`];renderAcct()}).catch(err=>{acctMsg=thErr(err);renderAcct()});return}
  switch(t.id){
   case'bLang':case'mLang':setLang(EN()?'th':'en');break;
@@ -1263,6 +1364,7 @@ document.addEventListener('click',e=>{
   case'bNew':slot=0;roll();renderBirth();show('birth');break;
   case'bCont':slot=0;{const s=load();if(s)startGame(s)}break;
   case'bEmail':showEmail=true;renderAcct();break;
+  case'bRetry':location.reload();break;
   case'bG':window.FB.google().catch(err=>{if(err&&err.code==='auth/popup-closed-by-user')return;acctMsg=thErr(err);renderAcct()});break;
   case'bSignUp':doAuth('up');break;
   case'bReset':{const em=$('#iEm').value.trim();if(!em){acctMsg=['กรอกอีเมลก่อน แล้วกดลืมรหัสผ่านอีกครั้ง','Enter your email first, then tap Forgot password again'];renderAcct();break}window.FB.reset(em).then(()=>{acctMsg=['ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว','Password reset link sent to your email'];renderAcct()}).catch(err=>{acctMsg=thErr(err);renderAcct()});break}
@@ -1286,15 +1388,17 @@ function loop(now){
  const dt=Math.min(now-lastT,250);lastT=now;
  if(S&&!S.dead&&!$('#game').classList.contains('hid')){
   if(S.run&&!cur){S.prog+=dt*S.speed/YEAR_MS;fireDue();if(!cur&&S.prog>=1)endYear();if(S&&!S.dead)updHead()}
-  if(now-lastDraw>110){lastDraw=now;const c=$('#scene');if(c)drawScene(c.getContext('2d'),sceneMode(),now/1000)}
- }else if(!$('#intro').classList.contains('hid')&&now-lastDraw>110){lastDraw=now;const c=$('#iscene');if(c)drawScene(c.getContext('2d'),'pro',now/1000,null)}
+  if(now-lastDraw>600){lastDraw=now;paintScene($('#scene'),sceneMode(),S)}
+ }else if(!$('#intro').classList.contains('hid')&&now-lastDraw>600){lastDraw=now;paintScene($('#iscene'),'pro',null)}
  requestAnimationFrame(loop);
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&S){save();cloudSave(true)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S){save();cloudSave(true)}else if(!document.hidden)retryCloud()});
+addEventListener('online',retryCloud);
+addEventListener('pageshow',e=>{if(e.persisted)retryCloud()});
 applyTheme();document.documentElement.lang=lang;renderIntro();renderGQ();
 addEventListener('fb-ready',renderAcct);
 addEventListener('fb-auth',refreshSlots);
-setTimeout(()=>{if(!window.FB){window.FB={disabled:true,reason:'load'};renderAcct()}},9000);
+setTimeout(()=>{if(!window.FB){window.FB={disabled:true,reason:'load'};renderAcct()}},12000);
 requestAnimationFrame(loop);
 
 }
@@ -1308,9 +1412,9 @@ try{
  if(!cfg||!cfg.apiKey||cfg.apiKey.startsWith('YOUR'))done({disabled:true,reason:'config'});
  else{
   const [{initializeApp},A,F]=await Promise.all([import(U+'firebase-app.js'),import(U+'firebase-auth.js'),import(U+'firebase-firestore.js')]);
-  const app=initializeApp(cfg),auth=A.getAuth(app),db=F.getFirestore(app);
+  const app=initializeApp(cfg),auth=A.getAuth(app);let db;try{db=F.initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(x){db=F.getFirestore(app)}
   const ref=n=>F.doc(db,'users',FB.user.uid,'slots',String(n));
-  const FB={user:null,
+  const FB={user:null,ready:false,
    google:async()=>{const p=new A.GoogleAuthProvider();try{await A.signInWithPopup(auth,p)}catch(e){if(e.code==='auth/popup-blocked')await A.signInWithRedirect(auth,p);else throw e}},
    emailIn:(e,p)=>A.signInWithEmailAndPassword(auth,e,p),
    emailUp:async(e,p)=>{const c=await A.createUserWithEmailAndPassword(auth,e,p);try{await A.sendEmailVerification(c.user)}catch(x){}return c},
@@ -1320,10 +1424,10 @@ try{
    list:async()=>{const o={};(await F.getDocs(F.collection(db,'users',FB.user.uid,'slots'))).forEach(d=>o[d.id]=d.data());return o},
    save:(n,S,nm)=>F.setDoc(ref(n),{data:JSON.stringify(S),name:nm||'',age:S.age,dead:!!S.dead,updatedAt:F.serverTimestamp()}),
    del:n=>F.deleteDoc(ref(n))};
-  A.onAuthStateChanged(auth,u=>{FB.user=u;dispatchEvent(new Event('fb-auth'))});
+  A.onAuthStateChanged(auth,u=>{const same=FB.ready&&(FB.user&&FB.user.uid)===(u&&u.uid);FB.user=u;FB.ready=true;try{sessionStorage.removeItem('fls_rl')}catch(x){}if(!same)dispatchEvent(new Event('fb-auth'))});
   done(FB);
  }
-}catch(e){console.warn('Firebase',e);done({disabled:true,reason:'load'})}
+}catch(e){console.warn('Firebase',e);let n=0;try{n=+sessionStorage.getItem('fls_rl')||0}catch(x){}if(n<2){try{sessionStorage.setItem('fls_rl',n+1)}catch(x){}setTimeout(()=>{if(document.getElementById('intro')&&!document.getElementById('intro').classList.contains('hid'))location.reload()},navigator.onLine?2500:4000)}done({disabled:true,reason:'load'})}
 </script>
 </body>
 </html>
