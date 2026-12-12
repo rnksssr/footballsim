@@ -346,13 +346,252 @@ const C=[
 const CEN={'สกอตแลนด์':'Scotland','ตุรกี':'Turkey','ซาอุดีอาระเบีย':'Saudi Arabia','เบลเยียม':'Belgium'};C.forEach(c=>CEN[c.n]=c.e);
 const cn=n=>EN()?(CEN[n]||n):n;
 const RELE={'ศาสนาพุทธ':'Buddhism','ศาสนาคริสต์':'Christianity','ไม่นับถือศาสนาใด':'no religion','ศาสนาอิสลาม':'Islam','ศาสนาชินโตและพุทธ':'Shinto and Buddhism','ศาสนาฮินดู':'Hinduism','ศาสนาซิกข์':'Sikhism'};
+
+/* ---------- ประเทศสมาชิกฟีฟ่าทั้งหมด (เพิ่มจาก 24 ประเทศเดิม) ---------- */
+const NP={
+SCO:['Callum Ross Euan Craig Lewis Ryan Scott Kieran Andrew Billy','Robertson McGinn Campbell MacLeod Fraser Stewart Murray McTominay Gilmour Adams','Isla Eilidh Morven Freya Kirsty Ailsa'],
+WAL:['Gareth Aaron Rhys Dylan Ethan Owen Iwan Joe Harry Brennan','Jones Davies Williams Evans Thomas Roberts Griffiths Lewis Ampadu Moore','Cerys Ffion Seren Megan Carys Nia'],
+IRL:['Seán Conor Cian Darragh Liam Ronan Niall Shane Evan Caoimhín','Murphy O\'Brien Kelly Byrne Doyle McCarthy Walsh Ryan O\'Shea Duffy','Aoife Saoirse Niamh Ciara Róisín Orla'],
+NOR:['Lars Erik Mikkel Jonas Kasper Oscar Magnus Emil Viktor Sander','Hansen Nielsen Andersen Larsen Johansson Lindqvist Berg Eriksen Ødegaard Isak','Freja Ida Emma Ingrid Astrid Sofie'],
+FIN:['Teemu Lukas Jere Joel Glen Robin Onni Eero Fredrik Leo','Pukki Virtanen Korhonen Nieminen Mäkinen Hämäläinen Lehtonen Koskinen Kamara Pohjanpalo','Aino Ella Venla Helmi Sanna Emilia'],
+ISL:['Gylfi Aron Jóhann Hörður Arnór Ísak Hákon Albert Orri Kristian','Sigurðsson Gunnarsson Guðmundsson Jónsson Þórsson Ólafsson Magnússon Einarsson Haraldsson Óskarsson','Guðrún Sara Katrín Anna Sigríður Helga'],
+BAL:['Kristaps Mantas Arvydas Karl Markus Rokas Edgars Henri Gvidas Vladislavs','Kazlauskas Petrauskas Bērziņš Kalniņš Tamm Saar Jankauskas Ozols Sorga Gutkovskis','Laura Ieva Liis Anna Kristīne Gabija'],
+WSL:['Jakub Kacper Piotr Tomáš Martin Michał Ondřej Patrik Lukáš Robert','Kowalski Nowak Wiśniewski Novák Dvořák Svoboda Zieliński Hamšík Kamiński Souček','Zuzanna Julia Tereza Natalia Lucie Martyna'],
+ESL:['Aleksandr Dmitri Artem Mykola Andriy Ivan Sergei Oleksandr Maksim Vitaliy','Ivanov Petrov Smirnov Kovalenko Shevchenko Bondarenko Volkov Morozov Zinchenko Golovin','Anastasia Daria Olena Yulia Maria Kateryna'],
+SSL:['Luka Marko Ivan Nikola Stefan Dušan Josip Mateo Aleksandar Andrej','Modrić Petrović Jovanović Kovačević Babić Horvat Marić Popović Perišić Šeško','Ana Milica Jelena Ivana Petra Marija'],
+BGM:['Georgi Dimitar Ivaylo Nikola Hristo Stefan Elif Todor Kiril Martin','Georgiev Dimitrov Petrov Stoichkov Berbatov Nikolov Pandev Trajkovski Despodov Elmas','Elena Maria Viktoria Desislava Radka Teodora'],
+ROU:['Andrei Alexandru Ianis Răzvan Florin Ionuț Cristian Denis Nicolae Vlad','Popescu Ionescu Stanciu Hagi Drăguș Marin Rusu Munteanu Rațiu Man','Ioana Elena Andreea Maria Alexandra Bianca'],
+HUN:['Dominik Bence Ádám Balázs Roland Márton Zsolt Milos Dániel Attila','Szoboszlai Nagy Kovács Tóth Szabó Horváth Varga Sallai Gulácsi Kerkez','Anna Eszter Réka Dóra Zsófia Petra'],
+GRE:['Giorgos Kostas Dimitris Nikos Vangelis Christos Andreas Giannis Anastasios Fotis','Papadopoulos Konstantinou Georgiou Nikolaou Pavlidis Tzolis Masouras Christodoulou Bakasetas Mavropanos','Maria Eleni Katerina Sofia Georgia Christina'],
+ALB:['Arbër Ermal Granit Armando Kristjan Elseid Milot Vedat Nedim Jasir','Hoxha Berisha Krasniqi Shala Gashi Xhaka Rashica Muriqi Asani Bajrami','Ardita Besa Elira Teuta Dafina Blerina'],
+TUR:['Arda Kerem Emre Burak Hakan Yusuf Mert Ozan Barış Kenan','Yılmaz Kaya Demir Çelik Şahin Aydın Öztürk Arslan Çalhanoğlu Akgün','Elif Zeynep Ayşe Defne Ece Merve'],
+AZE:['Emin Ramil Tural Elvin Mahir Renat Rufat Toral Bahlul Namik','Mammadov Aliyev Huseynov Hasanov Guliyev Ismayilov Abdullayev Babayev Dadashov Musayev','Leyla Aysel Nigar Gunel Sabina Aynur'],
+CAS:['Nurlan Abbos Eldor Azamat Timur Jaloliddin Bakhtiyor Rustam Otabek Islam','Nurmagambetov Shomurodov Fayzullaev Bekov Abdullaev Tursunov Karimov Islamov Masharipov Zhaksylykov','Aigerim Madina Dilnoza Nilufar Aruzhan Zarina'],
+GEO:['Khvicha Giorgi Levan Luka Otar Zuriko Saba Davit Guram Lasha','Kvaratskhelia Mikautadze Mamardashvili Kochorashvili Zivzivadze Beridze Lobjanidze Davitashvili Kashia Chakvetadze','Nino Mariam Ana Tamar Salome Ketevan'],
+ARM:['Henrikh Tigran Aram Davit Narek Gor Artur Karen Vahan Eduard','Mkhitaryan Hovhannisyan Petrosyan Grigoryan Harutyunyan Sargsyan Barseghyan Spertsyan Bichakhchyan Tiknizyan','Anahit Lilit Mariam Ani Narine Gayane'],
+ISR:['Yonatan Eran Manor Oscar Dor Itay Omri Liel Mohammad Gavriel','Cohen Levi Mizrahi Peretz Biton Gloukh Zahavi Solomon Abada Kanichowsky','Noa Tamar Maya Shira Yael Adi'],
+MLT:['Jurgen Kyrian Teddy Matthew Joseph Luke Zach Jodi Paul Ryan','Borg Camilleri Vella Farrugia Zammit Galea Grech Mifsud Muscat Attard','Maria Claire Rebecca Nicole Martina Elisa'],
+ARB:['Mohammed Ahmed Ali Omar Yousef Khalid Hassan Abdullah Faisal Salem','Al-Hashimi Al-Dosari Al-Saadi Haddad Khalil Mansour Al-Amri Nasser Al-Rawi Saleh','Fatima Noor Layla Mariam Sara Huda'],
+MGH:['Riyad Youcef Hamza Aïssa Ismaël Ellyes Anis Wahbi Mohamed Amine','Mahrez Belaïli Bennacer Khazri Msakni Slimani Bensebaini Haddadi Laïdouni Benrahma','Amina Yasmine Imane Sabrina Nour Meriem'],
+PER:['Mehdi Ali Sardar Alireza Reza Saman Amir Milad Morteza Ehsan','Taremi Azmoun Jahanbakhsh Beiranvand Hosseini Karimi Rezaei Ahmadi Ghoddos Mohammadi','Zahra Fatemeh Maryam Sara Narges Parisa'],
+SAM:['Muhammad Hamza Rahim Ali Jamal Tariq Zahid Ibrahim Hasan Imran','Khan Ahmed Hossain Rahman Islam Chowdhury Shah Malik Hamid Iqbal','Ayesha Fatima Nusrat Sana Hina Mariam'],
+SAO:['Sandeep Anjan Kiran Nuwan Kasun Tashi Bimal Rohan Dilan Sanjay','Thapa Shrestha Gurung Perera Fernando Silva Dorji Rai Tamang Jayasuriya','Sita Anjali Dilani Pema Nisha Sarita'],
+CHN:['Wei Lei Hao Jun Ming Zhi Kai Chen Yuxuan Jiahao','Wang Li Zhang Liu Chen Wu Zhao Huang Lin Zhou','Mei Ling Xin Yan Jing Hui'],
+MNG:['Bat-Erdene Ganbold Temuujin Naranbaatar Munkh-Erdene Tsogt Bilguun Enkhjin Oyunbold Anar','Batbayar Ganbaatar Erdenebat Tsend Altangerel Purevdorj Dorj Sukhbaatar Byambaa Nyamaa','Anu Saruul Oyun Nomin Khulan Solongo'],
+MAL:['Muhammad Ahmad Hakimi Safawi Faisal Syafiq Arif Aiman Faiz Haziq','bin Ismail bin Abdullah bin Hassan Rasid Halim Rahman Ramli Yusof Mat Akhyar','Nur_Aisyah Siti Farah Aina Nurul Amira'],
+PHI:['Juan Miguel Paolo Jesse Kevin Neil Patrick Carlo Mark Sandro','Reyes Santos Cruz Bautista Garcia Mendoza Villanueva Dela_Cruz Ramos Torres','Maria Angel Kristine Jasmine Andrea Bea'],
+MYA:['Aung Kyaw Zaw Htet Min Thant Win Ye Hein Lwin','Naing Htun Oo Lwin Aung Myint Soe Thura Kyaw Moe','Su Thida Hnin Nilar Ei Khin'],
+KHM:['Sok Dara Vannak Sovann Piseth Rithy Chanthea Visal Sieng Leng','Chan Sok Kim Heng Ly Seng Pich Mao Prak Sam','Sreymom Sophea Bopha Kanha Dalin Chenda'],
+LAO:['Somphone Bounmy Phouvong Khamla Souksavanh Vilay Anousone Sengphet Ekkamai Phithack','Phommachanh Sisavath Keomany Vongsa Inthavong Souvannavong Khamphoui Chanthavong Sihavong Phomsavanh','Malee Souda Noy Phonesavanh Keo Dalavanh'],
+PAC:['Tevita Sione Roy Joseph Ratu Viliami Junior Peni Iosefa Lui','Krishna Tuilagi Fifita Kakai Waqa Tafa Vea Mataio Tagoai Lote','Mele Losana Seini Ana Litia Vika'],
+POL:['Teaonui Raimana Heimano Teva Roy Alvin Georges Bertrand Sandro Tumu','Tehau Vahirua Gope Kaï Wajoka Tiaou Moana Paama Kaspar Hmae','Hinano Vaimiti Tiare Moana Heiata Maeva'],
+FAF:['Moussa Ibrahima Aboubakar Franck Serge Jean-Pierre Christian Cédric Seydou Yves','Traoré Koné Diallo Ekambi Mbemba Bakambu Ndombele Toko Kouassi Mbeumo','Aminata Fatoumata Grâce Mariam Awa Christelle'],
+LAF:['João Manuel Gelson Ryan Garry Bruno Jamiro Fredy Hélder Domingos','Mendes Monteiro Semedo Tavares Rodrigues Cabral Lopes Gomes Mabululu Catamo','Ana Joana Isabel Maria Celeste Rosa'],
+EAF:['Michael Victor Emmanuel Joseph Mbwana Simon Allan Brian Kelvin Denis','Wanyama Olunga Samatta Okwi Mugisha Otieno Kamau Msuva Omondi Mutyaba','Grace Faith Neema Wanjiku Amani Mercy'],
+HRN:['Abel Getaneh Shimeles Mohamed Abdi Ahmed Dawit Yonas Mesud Ramkel','Tesfaye Kebede Bekele Haile Abdullahi Hassan Gebremedhin Warsame Lomoro Adam','Hana Selam Ayan Hodan Meron Ruth'],
+SAF:['Thabo Sipho Teboho Percy Patson Tendai Themba Lebo Ronwen Gabadinho','Mokoena Ndlovu Dube Daka Musona Zwane Khumalo Nkosi Williams Mhango','Thandi Lerato Naledi Zanele Chipo Nomsa'],
+CAR:['Leon Andre Shamar Kevin Damion Ricardo Junior Dwayne Demarai Kasey','Bailey Nicholson Johnson Williams Campbell Morgan Phillips Grant Gray Palmer','Shanice Tanisha Kerry-Ann Monique Ashanti Keisha'],
+HAI:['Frantzdy Duckens Jean Derrick Mikaël Kervens Bryan Ricardo Danley Woobens','Pierrot Nazon Etienne Joseph Jean-Baptiste Belfort Guerrier Bellegarde Sainté Arcus','Marie Nadège Roseline Fabiola Mirlande Kettie'],
+DCA:['Leandro Juninho Sheraldo Gervane Kenji Riechedly Tahith Jürgen Sheraldo Shurandy','Bacuna Martina Gorré Kastaneer Locadia Margaritha Chong Kluivert Sambo Obispo','Shanaya Chanel Naomi Jade Ashley Kimberly']};
+const C2RAW=`SC|สกอตแลนด์|Scotland|EU|.5|78|50|4|3|C,N|0|SCO|
+WA|เวลส์|Wales|EU|.4|80|46|3|3|C,N|0|WAL|อังกฤษ
+NI|ไอร์แลนด์เหนือ|Northern Ireland|EU|.25|80|44|3|2|C,N|0|IRL|อังกฤษ
+IE|ไอร์แลนด์|Republic of Ireland|EU|.4|82|105|3|3|C,N|0|IRL|อังกฤษ
+BE|เบลเยียม|Belgium|EU|.6|82|62|4|4|C,N|0,0,3,4|เนเธอร์แลนด์|
+DK|เดนมาร์ก|Denmark|EU|.45|81|70|4|4|C,N|0|NOR|เนเธอร์แลนด์
+NO|นอร์เวย์|Norway|EU|.4|83|90|3|3|C,N|0|NOR|เนเธอร์แลนด์
+SE|สวีเดน|Sweden|EU|.6|83|62|3|3|C,N|0,0,3|NOR|เนเธอร์แลนด์
+FI|ฟินแลนด์|Finland|EU|.3|82|58|2|2|C,N|0|FIN|เยอรมนี
+IS|ไอซ์แลนด์|Iceland|EU|.12|83|67|3|2|C,N|0|ISL|เนเธอร์แลนด์
+FO|หมู่เกาะแฟโร|Faroe Islands|EU|.06|82|60|2|1|C|0|NOR|เนเธอร์แลนด์
+CH|สวิตเซอร์แลนด์|Switzerland|EU|.5|84|84|4|4|C,N|0,0,3|เยอรมนี|เยอรมนี
+AT|ออสเตรีย|Austria|EU|.5|82|66|4|4|C,N|0|เยอรมนี|เยอรมนี
+LI|ลิกเตนสไตน์|Liechtenstein|EU|.05|83|140|2|1|C|0|เยอรมนี|เยอรมนี
+LU|ลักเซมเบิร์ก|Luxembourg|EU|.08|83|130|2|1|C,N|0|ฝรั่งเศส|ฝรั่งเศส
+PL|โปแลนด์|Poland|EU|.8|78|45|4|3|C|0|WSL|เยอรมนี
+CZ|เช็กเกีย|Czech Republic|EU|.5|79|50|4|3|N,C|0|WSL|เยอรมนี
+SK|สโลวาเกีย|Slovakia|EU|.35|77|40|3|3|C|0|WSL|เยอรมนี
+HU|ฮังการี|Hungary|EU|.45|76|42|4|3|C|0|HUN|เยอรมนี
+EE|เอสโตเนีย|Estonia|EU|.12|78|46|2|1|N,C|0|BAL|เยอรมนี
+LV|ลัตเวีย|Latvia|EU|.12|75|38|2|1|C,N|0|BAL|เยอรมนี
+LT|ลิทัวเนีย|Lithuania|EU|.15|76|48|2|1|C|0|BAL|เยอรมนี
+RU|รัสเซีย|Russia|EU|.8|73|36|4|3|C,N|0|ESL|เยอรมนี
+UA|ยูเครน|Ukraine|EU|.7|72|16|4|3|C|0|ESL|เยอรมนี
+BY|เบลารุส|Belarus|EU|.3|74|23|3|2|C|0|ESL|เยอรมนี
+MD|มอลโดวา|Moldova|EU|.12|71|17|2|1|C|0|ROU|อิตาลี
+RO|โรมาเนีย|Romania|EU|.45|76|42|4|3|C|0|ROU|อิตาลี
+BG|บัลแกเรีย|Bulgaria|EU|.3|75|33|3|2|C|0,1|BGM|อิตาลี
+MK|มาซิโดเนียเหนือ|North Macedonia|EU|.15|76|22|3|2|C,I|0,1|BGM|อิตาลี
+HR|โครเอเชีย|Croatia|EU|.4|78|42|5|4|C|0|SSL|อิตาลี
+RS|เซอร์เบีย|Serbia|EU|.45|75|25|4|3|C|0|SSL|อิตาลี
+BA|บอสเนียและเฮอร์เซโกวีนา|Bosnia and Herzegovina|EU|.25|77|19|4|2|I,C|0|SSL|อิตาลี
+ME|มอนเตเนโกร|Montenegro|EU|.1|76|28|3|2|C|0|SSL|อิตาลี
+SI|สโลวีเนีย|Slovenia|EU|.15|81|50|3|2|C|0|SSL|อิตาลี
+AL|แอลเบเนีย|Albania|EU|.2|78|19|3|2|I,C|0,1|ALB|อิตาลี
+XK|โคโซโว|Kosovo|EU|.15|76|14|3|2|I|0,1|ALB|อิตาลี
+GR|กรีซ|Greece|EU|.4|81|38|4|3|C|0,1|GRE|อิตาลี
+CY|ไซปรัส|Cyprus|EU|.1|81|50|3|1|C|0,1|GRE|อิตาลี
+MT|มอลตา|Malta|EU|.08|83|58|2|1|C|0,1|MLT|อิตาลี
+SM|ซานมารีโน|San Marino|EU|.04|84|70|1|1|C|0|อิตาลี|อิตาลี
+AD|อันดอร์รา|Andorra|EU|.04|84|65|1|1|C|0|สเปน|สเปน
+GI|ยิบรอลตาร์|Gibraltar|EU|.04|82|60|1|1|C|0|อังกฤษ|สเปน
+TR|ตุรกี|Turkey|EU|.9|78|38|5|3|I|0,1|TUR|
+GE|จอร์เจีย|Georgia|EU|.2|74|20|4|3|C|0,1|GEO|ตุรกี
+AM|อาร์เมเนีย|Armenia|EU|.15|75|19|3|2|C|0,1|ARM|ตุรกี
+AZ|อาเซอร์ไบจาน|Azerbaijan|EU|.2|74|17|2|1|I|1|AZE|ตุรกี
+KZ|คาซัคสถาน|Kazakhstan|EU|.3|74|30|2|2|I,C|1,2|CAS|ตุรกี
+IL|อิสราเอล|Israel|EU|.3|83|50|3|2|J|0,1|ISR|เบลเยียม
+AU|ออสเตรเลีย|Australia|AS|.6|83|62|3|3|C,N|0,0,1|อังกฤษ|อังกฤษ
+CN|จีน|China|AS|1.2|78|23|2|2|N,B|1|CHN|ญี่ปุ่น
+TW|ไต้หวัน|Chinese Taipei|AS|.2|81|65|1|1|B,N|1|CHN|ญี่ปุ่น
+HK|ฮ่องกง|Hong Kong|AS|.12|85|69|2|1|N,B|1|CHN|ญี่ปุ่น
+MO|มาเก๊า|Macau|AS|.04|85|60|1|1|B,N|1|CHN|ญี่ปุ่น
+KP|เกาหลีเหนือ|North Korea|AS|.2|73|2|2|2|N|1|เกาหลีใต้|ญี่ปุ่น
+MN|มองโกเลีย|Mongolia|AS|.08|72|14|1|1|B|1,2|MNG|ญี่ปุ่น
+IR|อิหร่าน|Iran|AS|.8|77|18|4|3|I|1,2|PER|ซาอุดีอาระเบีย
+IQ|อิรัก|Iraq|AS|.4|72|11|4|2|I|1,2|ARB|ซาอุดีอาระเบีย
+SA|ซาอุดีอาระเบีย|Saudi Arabia|AS|.4|77|55|4|3|I|1,2|ARB|
+AE|สหรัฐอาหรับเอมิเรตส์|United Arab Emirates|AS|.2|79|78|3|2|I|1,2|ARB|ซาอุดีอาระเบีย
+QA|กาตาร์|Qatar|AS|.12|80|110|3|2|I|1,2|ARB|ซาอุดีอาระเบีย
+KW|คูเวต|Kuwait|AS|.1|79|50|2|1|I|1,2|ARB|ซาอุดีอาระเบีย
+BH|บาห์เรน|Bahrain|AS|.08|79|55|2|1|I|1,2|ARB|ซาอุดีอาระเบีย
+OM|โอมาน|Oman|AS|.1|78|38|2|1|I|1,2|ARB|ซาอุดีอาระเบีย
+YE|เยเมน|Yemen|AS|.2|66|2|2|1|I|2|ARB|ซาอุดีอาระเบีย
+JO|จอร์แดน|Jordan|AS|.2|76|11|3|2|I|1,2|ARB|ซาอุดีอาระเบีย
+SY|ซีเรีย|Syria|AS|.25|72|3|3|2|I|1,2|ARB|ซาอุดีอาระเบีย
+LB|เลบานอน|Lebanon|AS|.12|76|13|2|1|I,C|1|ARB|ซาอุดีอาระเบีย
+PS|ปาเลสไตน์|Palestine|AS|.15|74|6|3|1|I|1,2|ARB|ซาอุดีอาระเบีย
+AF|อัฟกานิสถาน|Afghanistan|AS|.25|64|2|1|1|I|1,2|PER|อินเดีย
+UZ|อุซเบกิสถาน|Uzbekistan|AS|.35|74|10|3|2|I|1,2|CAS|ตุรกี
+KG|คีร์กีซสถาน|Kyrgyzstan|AS|.1|72|6|2|1|I|1,2|CAS|ตุรกี
+TJ|ทาจิกิสถาน|Tajikistan|AS|.1|71|5|2|1|I|1,2|CAS|ตุรกี
+TM|เติร์กเมนิสถาน|Turkmenistan|AS|.08|69|16|1|1|I|1,2|CAS|ตุรกี
+PK|ปากีสถาน|Pakistan|AS|.5|67|6|1|1|I|2,3|SAM|อินเดีย
+BD|บังกลาเทศ|Bangladesh|AS|.5|73|8|2|1|I|2,3|SAM|อินเดีย
+MV|มัลดีฟส์|Maldives|AS|.04|80|25|2|1|I|2,3|SAM|อินเดีย
+NP|เนปาล|Nepal|AS|.2|71|5|2|1|H,B|2|SAO|อินเดีย
+LK|ศรีลังกา|Sri Lanka|AS|.15|77|15|1|1|B,H|2,3|SAO|อินเดีย
+BT|ภูฏาน|Bhutan|AS|.04|72|13|1|1|B|1,2|SAO|อินเดีย
+MY|มาเลเซีย|Malaysia|AS|.45|76|36|3|2|I,B|1,2|MAL|ไทย
+SG|สิงคโปร์|Singapore|AS|.12|84|130|2|1|B,N,I|1|CHN|ไทย
+BN|บรูไน|Brunei|AS|.04|75|80|1|1|I|1,2|MAL|ไทย
+PH|ฟิลิปปินส์|Philippines|AS|.5|71|11|2|1|C|1,2|PHI|ไทย
+MM|เมียนมา|Myanmar|AS|.35|67|5|3|1|B|2|MYA|ไทย
+KH|กัมพูชา|Cambodia|AS|.25|70|6|2|1|B|2|KHM|ไทย
+LA|ลาว|Laos|AS|.15|68|9|2|1|B|1,2|LAO|ไทย
+TL|ติมอร์-เลสเต|Timor-Leste|AS|.06|70|5|1|1|C|2,3|โปรตุเกส|ไทย
+GU|กวม|Guam|AS|.03|76|40|1|1|C|2|PHI|สหรัฐอเมริกา
+NZ|นิวซีแลนด์|New Zealand|OC|.3|82|50|2|2|C,N|0,0,2|อังกฤษ|อังกฤษ
+FJ|ฟิจิ|Fiji|OC|.08|68|13|2|1|C,H|3,4|PAC|อังกฤษ
+PG|ปาปัวนิวกินี|Papua New Guinea|OC|.1|65|4|1|1|C|4|PAC|อังกฤษ
+SB|หมู่เกาะโซโลมอน|Solomon Islands|OC|.05|70|3|2|1|C|4|PAC|อังกฤษ
+VU|วานูอาตู|Vanuatu|OC|.04|70|3|1|1|C|4|PAC|อังกฤษ
+WS|ซามัว|Samoa|OC|.04|73|7|1|1|C|3|PAC|อังกฤษ
+TO|ตองกา|Tonga|OC|.03|71|7|1|1|C|3|PAC|อังกฤษ
+AS|อเมริกันซามัว|American Samoa|OC|.02|74|12|1|1|C|3|PAC|สหรัฐอเมริกา
+CK|หมู่เกาะคุก|Cook Islands|OC|.02|76|20|1|1|C|3|PAC|อังกฤษ
+PF|ตาฮีตี|Tahiti|OC|.04|78|30|2|1|C|2,3|POL|ฝรั่งเศส
+NC|นิวแคลิโดเนีย|New Caledonia|OC|.04|78|35|2|1|C|0,3,4|POL|ฝรั่งเศส
+CA|แคนาดา|Canada|NA|.6|82|58|3|3|C,N|0,0,1,3,4|อังกฤษ|สหรัฐอเมริกา
+CR|คอสตาริกา|Costa Rica|NA|.25|80|25|4|2|C|1,2|เม็กซิโก|เม็กซิโก
+PA|ปานามา|Panama|NA|.2|78|38|3|2|C|2,3,4|เม็กซิโก|เม็กซิโก
+HN|ฮอนดูรัส|Honduras|NA|.2|75|7|4|2|C|2,3|เม็กซิโก|เม็กซิโก
+SV|เอลซัลวาดอร์|El Salvador|NA|.15|73|11|3|1|C|2|เม็กซิโก|เม็กซิโก
+GT|กัวเตมาลา|Guatemala|NA|.25|72|11|3|1|C|2|เม็กซิโก|เม็กซิโก
+NIC|นิการากัว|Nicaragua|NA|.12|75|7|1|1|C|2|เม็กซิโก|เม็กซิโก
+BZ|เบลีซ|Belize|NA|.04|72|11|1|1|C|3,4|CAR|สหรัฐอเมริกา
+CU|คิวบา|Cuba|NA|.2|78|12|2|1|C,N|1,3,4|เม็กซิโก|เม็กซิโก
+DO|สาธารณรัฐโดมินิกัน|Dominican Republic|NA|.2|74|24|2|1|C|2,3|เม็กซิโก|เม็กซิโก
+PR|เปอร์โตริโก|Puerto Rico|NA|.1|80|40|1|1|C|1,2,3|เม็กซิโก|สหรัฐอเมริกา
+HT|เฮติ|Haiti|NA|.2|64|3|3|1|C|4|HAI|ฝรั่งเศส
+JM|จาเมกา|Jamaica|NA|.25|71|11|4|2|C|4|CAR|อังกฤษ
+TT|ตรินิแดดและโตเบโก|Trinidad and Tobago|NA|.12|73|28|3|1|C,H|3,4|CAR|สหรัฐอเมริกา
+BB|บาร์เบโดส|Barbados|NA|.04|77|17|1|1|C|4|CAR|อังกฤษ
+BS|บาฮามาส|Bahamas|NA|.04|74|38|1|1|C|4|CAR|สหรัฐอเมริกา
+BM|เบอร์มิวดา|Bermuda|NA|.03|81|80|2|1|C|3,4|CAR|อังกฤษ
+KY|หมู่เกาะเคย์แมน|Cayman Islands|NA|.02|82|70|1|1|C|3,4|CAR|สหรัฐอเมริกา
+VG|หมู่เกาะบริติชเวอร์จิน|British Virgin Islands|NA|.02|79|40|1|1|C|4|CAR|สหรัฐอเมริกา
+VI|หมู่เกาะเวอร์จินของสหรัฐอเมริกา|United States Virgin Islands|NA|.02|79|40|1|1|C|4|CAR|สหรัฐอเมริกา
+AI|แองกวิลลา|Anguilla|NA|.02|79|20|1|1|C|4|CAR|อังกฤษ
+MS|มอนต์เซอร์รัต|Montserrat|NA|.02|75|15|1|1|C|4|CAR|อังกฤษ
+TC|หมู่เกาะเติกส์และเคคอส|Turks and Caicos Islands|NA|.02|80|30|1|1|C|4|CAR|สหรัฐอเมริกา
+AG|แอนติกาและบาร์บูดา|Antigua and Barbuda|NA|.03|78|25|1|1|C|4|CAR|อังกฤษ
+KN|เซนต์คิตส์และเนวิส|Saint Kitts and Nevis|NA|.03|72|30|1|1|C|4|CAR|อังกฤษ
+LC|เซนต์ลูเชีย|Saint Lucia|NA|.03|73|20|1|1|C|4|CAR|อังกฤษ
+VC|เซนต์วินเซนต์และเกรนาดีนส์|Saint Vincent and the Grenadines|NA|.03|71|18|1|1|C|4|CAR|อังกฤษ
+GD|เกรนาดา|Grenada|NA|.03|75|19|1|1|C|4|CAR|อังกฤษ
+DM|ดอมินีกา|Dominica|NA|.03|73|15|1|1|C|4|CAR|อังกฤษ
+GY|กายอานา|Guyana|NA|.04|70|60|1|1|C,H|3,4|CAR|สหรัฐอเมริกา
+SR|ซูรินาม|Suriname|NA|.05|72|18|2|1|C,H,I|3,4|DCA|เนเธอร์แลนด์
+CW|กือราเซา|Curaçao|NA|.04|78|30|3|2|C|3,4|DCA|เนเธอร์แลนด์
+AW|อารูบา|Aruba|NA|.03|76|45|1|1|C|2,3|DCA|เนเธอร์แลนด์
+UY|อุรุกวัย|Uruguay|SA|.5|78|30|5|4|C,N|0,1|อาร์เจนตินา|อาร์เจนตินา
+CL|ชิลี|Chile|SA|.45|81|31|4|3|C|1|อาร์เจนตินา|อาร์เจนตินา
+PY|ปารากวัย|Paraguay|SA|.3|74|16|4|3|C|1,2|อาร์เจนตินา|อาร์เจนตินา
+BO|โบลิเวีย|Bolivia|SA|.25|68|10|3|2|C|2|อาร์เจนตินา|อาร์เจนตินา
+PE|เปรู|Peru|SA|.4|76|16|4|2|C|1,2|โคลอมเบีย|โคลอมเบีย
+EC|เอกวาดอร์|Ecuador|SA|.4|78|14|4|3|C|2,3,4|โคลอมเบีย|โคลอมเบีย
+VE|เวเนซุเอลา|Venezuela|SA|.4|72|8|3|2|C|1,2,3|โคลอมเบีย|โคลอมเบีย
+DZ|แอลจีเรีย|Algeria|AF|.5|77|15|4|3|I|1,2|MGH|โมร็อกโก
+TN|ตูนิเซีย|Tunisia|AF|.3|77|14|4|3|I|1,2|MGH|โมร็อกโก
+LY|ลิเบีย|Libya|AF|.15|72|23|3|1|I|1,2|MGH|อียิปต์
+MR|มอริเตเนีย|Mauritania|AF|.08|65|7|2|1|I|2,4|MGH|เซเนกัล
+CM|แคเมอรูน|Cameroon|AF|.5|61|5|5|3|C,I|4|FAF|ฝรั่งเศส
+CI|โกตดิวัวร์|Ivory Coast|AF|.5|60|7|5|4|I,C|4|FAF|เซเนกัล
+GN|กินี|Guinea|AF|.25|60|3|4|2|I|4|FAF|เซเนกัล
+BF|บูร์กินาฟาโซ|Burkina Faso|AF|.25|60|2.5|4|2|I,C|4|FAF|มาลี
+NE|ไนเจอร์|Niger|AF|.15|62|1.5|2|1|I|4|FAF|มาลี
+TG|โตโก|Togo|AF|.12|61|2.5|3|1|C,I|4|FAF|กานา
+BJ|เบนิน|Benin|AF|.15|60|4|3|1|C,I|4|FAF|ไนจีเรีย
+GW|กินี-บิสเซา|Guinea-Bissau|AF|.06|59|2.2|3|1|I,C|4|LAF|โปรตุเกส
+CV|เคปเวิร์ด|Cape Verde|AF|.06|74|8|3|2|C|3|LAF|โปรตุเกส
+ST|เซาตูเมและปรินซิปี|São Tomé and Príncipe|AF|.02|69|5|1|1|C|4|LAF|โปรตุเกส
+AO|แองโกลา|Angola|AF|.3|62|7|3|1|C|4|LAF|โปรตุเกส
+MZ|โมซัมบิก|Mozambique|AF|.2|59|1.5|2|1|C,I|4|LAF|โปรตุเกส
+GM|แกมเบีย|Gambia|AF|.06|62|2.8|3|1|I|4|FAF|เซเนกัล
+LR|ไลบีเรีย|Liberia|AF|.08|61|1.8|3|1|C|4|CAR|กานา
+SL|เซียร์ราลีโอน|Sierra Leone|AF|.1|61|2|3|1|I,C|4|CAR|กานา
+GA|กาบอง|Gabon|AF|.08|67|20|3|2|C|4|FAF|ฝรั่งเศส
+CG|คองโก|Congo|AF|.1|64|7|3|1|C|4|FAF|ฝรั่งเศส
+CD|ดีอาร์คองโก|DR Congo|AF|.5|61|1.4|4|2|C|4|FAF|ฝรั่งเศส
+CF|สาธารณรัฐแอฟริกากลาง|Central African Republic|AF|.06|55|1|2|1|C,I|4|FAF|ฝรั่งเศส
+TD|ชาด|Chad|AF|.1|53|1.8|1|1|I,C|4|FAF|ฝรั่งเศส
+GQ|อิเควทอเรียลกินี|Equatorial Guinea|AF|.04|61|18|3|2|C|4|FAF|สเปน
+BI|บุรุนดี|Burundi|AF|.08|62|0.9|2|1|C|4|FAF|อียิปต์
+RW|รวันดา|Rwanda|AF|.08|67|2.8|2|1|C|4|FAF|อียิปต์
+DJ|จิบูตี|Djibouti|AF|.03|63|6|1|1|I|3,4|HRN|อียิปต์
+KM|คอโมโรส|Comoros|AF|.03|64|3.5|2|1|I|3,4|FAF|ฝรั่งเศส
+MG|มาดากัสการ์|Madagascar|AF|.15|65|1.8|2|1|C|2,3,4|FAF|ฝรั่งเศส
+MU|มอริเชียส|Mauritius|AF|.04|74|27|1|1|H,C|2,3,4|FAF|ฝรั่งเศส
+SYC|เซเชลส์|Seychelles|AF|.02|74|35|1|1|C|3,4|FAF|ฝรั่งเศส
+KE|เคนยา|Kenya|AF|.3|63|6|2|1|C|4|EAF|อังกฤษ
+TZ|แทนซาเนีย|Tanzania|AF|.25|66|3.5|3|1|C,I|4|EAF|อังกฤษ
+UG|ยูกันดา|Uganda|AF|.2|63|3|3|1|C|4|EAF|อังกฤษ
+ET|เอธิโอเปีย|Ethiopia|AF|.3|65|3|2|1|C,I|3,4|HRN|อียิปต์
+ER|เอริเทรีย|Eritrea|AF|.04|66|2|1|1|C,I|3,4|HRN|อียิปต์
+SO|โซมาเลีย|Somalia|AF|.1|56|1.6|1|1|I|3,4|HRN|อียิปต์
+SD|ซูดาน|Sudan|AF|.2|65|3|3|1|I|3,4|HRN|อียิปต์
+SS|ซูดานใต้|South Sudan|AF|.06|56|1|1|1|C|4|HRN|อียิปต์
+ZA|แอฟริกาใต้|South Africa|AF|.45|63|15|4|2|C|4,4,4,0,2|SAF|อังกฤษ
+ZM|แซมเบีย|Zambia|AF|.2|62|4|3|1|C|4|SAF|อังกฤษ
+ZW|ซิมบับเว|Zimbabwe|AF|.15|61|3|3|1|C|4|SAF|อังกฤษ
+BW|บอตสวานา|Botswana|AF|.04|66|18|1|1|C|4|SAF|อังกฤษ
+NA|นามิเบีย|Namibia|AF|.04|64|11|2|1|C|4|SAF|อังกฤษ
+MW|มาลาวี|Malawi|AF|.1|65|1.7|2|1|C|4|SAF|อังกฤษ
+LS|เลโซโท|Lesotho|AF|.03|53|2.8|1|1|C|4|SAF|อังกฤษ
+SZ|เอสวาตินี|Eswatini|AF|.03|58|10|1|1|C|4|SAF|อังกฤษ`;
+const RELK={B:'ศาสนาพุทธ',C:'ศาสนาคริสต์',I:'ศาสนาอิสลาม',H:'ศาสนาฮินดู',N:'ไม่นับถือศาสนาใด',J:'ศาสนายูดาห์'};
+C2RAW.split('\n').forEach(line=>{const [iso,n,e,reg,w,le,gdp,cul,str,rel,sk,pool,hb]=line.split('|');if(!n||C.some(c=>c.e===e))return;
+ let m,l,f;if(NP[pool]){[m,l,f]=NP[pool].map(s=>s.split(' ').map(x=>x.replace(/_/g,' ')))}else{const src=C.find(c=>c.n===pool)||C[1];m=src.m;l=src.l;f=src.f}
+ C.push({n,e,w:+w,le:+le,gdp:Math.round(+gdp*1000),cul:+cul,str:+str,reg,rel:rel.split(',').map(k=>RELK[k]),sk:sk.split(',').map(Number),fl:['#888','#ccc'],m,l,f,cl:[],hb:hb||''})});
+
 const REGN={'สกอตแลนด์':'EU','ตุรกี':'EU','ซาอุดีอาระเบีย':'AS','เบลเยียม':'EU'};C.forEach(c=>REGN[c.n]=c.reg);
 const LGC={'พรีเมียร์ลีก':'อังกฤษ','ลาลีกา':'สเปน','บุนเดสลีกา':'เยอรมนี','เซเรียอา':'อิตาลี','ลีกเอิง':'ฝรั่งเศส','ลีกาโปรตุกัล':'โปรตุเกส','เอเรดิวิซี':'เนเธอร์แลนด์','สกอตติชพรีเมียร์ชิป':'สกอตแลนด์','ซือเปร์ลีก':'ตุรกี','ซาอุดีโปรลีก':'ซาอุดีอาระเบีย','โปรลีกเบลเยียม':'เบลเยียม','บราซิล เซเรียอา':'บราซิล','ลีกาโปรเฟซิอองนัล':'อาร์เจนตินา','เอ็มแอลเอส':'สหรัฐอเมริกา','อียิปต์พรีเมียร์ลีก':'อียิปต์'};
 const LGE={'ไทยลีก':'Thai League 1','อีเอฟแอล แชมเปียนชิป':'EFL Championship','พรีเมียร์ลีก':'Premier League','ลาลีกา':'La Liga','เซกุนดา ดิบิซิออน':'Segunda División','ลีกเอิง':'Ligue 1','ลีกเดอ':'Ligue 2','บุนเดสลีกา':'Bundesliga','2. บุนเดสลีกา':'2. Bundesliga','เซเรียอา':'Serie A','เซเรียบี':'Serie B','บราซิล เซเรียอา':'Brasileirão Série A','ลีกาโปรเฟซิอองนัล':'Liga Profesional','ลีกาโปรตุกัล':'Primeira Liga','ลีกาโปรตุกัล 2':'Liga Portugal 2','เอเรดิวิซี':'Eredivisie','เอเรสเตอดีวิซี':'Eerste Divisie','เอ็นพีเอฟแอล':'NPFL','ลีกเซเนกัล':'Senegal Ligue 1','กานาพรีเมียร์ลีก':'Ghana Premier League','ลีกมาลี':'Malian Première Division','อียิปต์พรีเมียร์ลีก':'Egyptian Premier League','โบตอลาโปร':'Botola Pro','เจลีก':'J1 League','เคลีก 1':'K League 1','ลีกาเอ็มเอ็กซ์':'Liga MX','เอ็มแอลเอส':'MLS','ลีกาเบเตเพลย์':'Liga BetPlay','ซูเปอร์ลีกอินโดนีเซีย':'Indonesian Super League','วีลีก':'V.League 1','อินเดียนซูเปอร์ลีก':'Indian Super League','สกอตติชพรีเมียร์ชิป':'Scottish Premiership','ซือเปร์ลีก':'Süper Lig','ซาอุดีโปรลีก':'Saudi Pro League','โปรลีกเบลเยียม':'Belgian Pro League'};
 const lgn=l=>EN()?(LGE[l]||l):l;
 const CUPN={'อังกฤษ':['เอฟเอ คัพ','FA Cup'],'สเปน':['โกปา เดล เรย์','Copa del Rey'],'เยอรมนี':['เดเอฟเบ โพคาล','DFB-Pokal'],'อิตาลี':['โกปปา อิตาเลีย','Coppa Italia'],'ฝรั่งเศส':['กูป เดอ ฟร็องส์','Coupe de France'],'โปรตุเกส':['ตาซา เด โปรตุกัล','Taça de Portugal'],'เนเธอร์แลนด์':['เคเอ็นวีบี คัพ','KNVB Cup'],'ไทย':['ช้าง เอฟเอ คัพ','Thai FA Cup']};
 const CCL={EU:['ยูฟ่า แชมเปียนส์ลีก','UEFA Champions League'],AS:['เอเอฟซี แชมเปียนส์ลีก เอลีท','AFC Champions League Elite'],AF:['คาฟ แชมเปียนส์ลีก','CAF Champions League'],SA:['โกปา ลิเบร์ตาโดเรส','Copa Libertadores'],NA:['คอนคาแคฟ แชมเปียนส์คัพ','CONCACAF Champions Cup']};
-const CNT={EU:['ยูโร','EURO'],SA:['โคปา อเมริกา','Copa América'],AF:['แอฟริกา คัพ ออฟ เนชันส์','Africa Cup of Nations'],AS:['เอเชียน คัพ','AFC Asian Cup'],NA:['คอนคาแคฟ โกลด์ คัพ','CONCACAF Gold Cup']};
+const CNT={EU:['ยูโร','EURO'],SA:['โคปา อเมริกา','Copa América'],AF:['แอฟริกา คัพ ออฟ เนชันส์','Africa Cup of Nations'],AS:['เอเชียน คัพ','AFC Asian Cup'],NA:['คอนคาแคฟ โกลด์ คัพ','CONCACAF Gold Cup'],OC:['โอเอฟซี เนชันส์ คัพ','OFC Nations Cup']};
 
 /* ---------- สโมสร ---------- */
 const GL=`Real Madrid|ลาลีกา|5|#ffffff|#c9a227
@@ -531,6 +770,214 @@ Indonesia:`<rect width="30" height="20" fill="#fff"/><rect width="30" height="10
 Vietnam:`<rect width="30" height="20" fill="#DA251D"/>`+fStar(15,10,6,'#FFFF00'),
 India:fH(['#FF9933','#fff','#138808'])+`<g transform="translate(15 10)"><circle r="2.7" fill="none" stroke="#000080" stroke-width=".35"/>${[...Array(24)].map((_,i)=>`<path d="M0 0L${(2.6*Math.cos(i*Math.PI/12)).toFixed(2)} ${(2.6*Math.sin(i*Math.PI/12)).toFixed(2)}" stroke="#000080" stroke-width=".14"/>`).join('')}<circle r=".45" fill="#000080"/></g>`};
 const flag=c=>`<span class="flag">${FLG[c.e]?`<svg viewBox="0 0 30 20" preserveAspectRatio="none">${FLG[c.e]}</svg>`:c.fl.map(x=>`<i style="background:${x}"></i>`).join('')}</span>`;
+/* ---------- ธงชาติสมาชิกฟีฟ่า (เพิ่มเติม) ---------- */
+const fHw=a=>{const t=a.reduce((s,x)=>s+x[1],0);let y=0;return a.map(([c,w])=>{const h=20*w/t,r=`<rect y="${y.toFixed(3)}" width="30" height="${(h+.05).toFixed(3)}" fill="${c}"/>`;y+=h;return r}).join('')};
+const fVw=a=>{const t=a.reduce((s,x)=>s+x[1],0);let x=0;return a.map(([c,w])=>{const ww=30*w/t,r=`<rect x="${x.toFixed(3)}" width="${(ww+.05).toFixed(3)}" height="20" fill="${c}"/>`;x+=ww;return r}).join('')};
+const fTri=(c,d=10)=>`<path d="M0 0L${d} 10L0 20Z" fill="${c}"/>`;
+const fNord=(bg,cr,bd)=>`<rect width="30" height="20" fill="${bg}"/>${bd?`<rect x="8.33" width="5" height="20" fill="${bd}"/><rect y="7.5" width="30" height="5" fill="${bd}"/>`:''}<rect x="${bd?9.33:8.5}" width="${bd?3:3.7}" height="20" fill="${cr}"/><rect y="${bd?8.5:8.15}" width="30" height="${bd?3:3.7}" fill="${cr}"/>`;
+const fCres=(cx,cy,r,c,bg,dx=.28)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/><circle cx="${cx+r*dx}" cy="${cy}" r="${r*.8}" fill="${bg}"/>`;
+const fUJ=(w=15,h=10)=>`<svg width="${w}" height="${h}" viewBox="0 0 60 30" preserveAspectRatio="none"><clipPath id="ujc"><rect width="60" height="30"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg>`;
+const fEns=(bg,badge)=>`<rect width="30" height="20" fill="${bg}"/>${fUJ()}${badge||''}`;
+const fShield=(cx,cy,s,f,st='#fff')=>`<path d="M${cx-s} ${cy-s*1.1}h${2*s}v${s*1.1}q0 ${s*1.2}-${s} ${s*1.6}q-${s}-${s*.4}-${s}-${s*1.6}z" fill="${f}" stroke="${st}" stroke-width=".35"/>`;
+const fSun=(cx,cy,r,c,n=12)=>`<g transform="translate(${cx} ${cy})">${[...Array(n)].map((_,i)=>`<path d="M0 0L${(r*1.7*Math.cos(i*2*Math.PI/n)).toFixed(2)} ${(r*1.7*Math.sin(i*2*Math.PI/n)).toFixed(2)}" stroke="${c}" stroke-width="${(r*.35).toFixed(2)}"/>`).join('')}<circle r="${r}" fill="${c}"/></g>`;
+const fStars=(pts,r,c)=>pts.map(([x,y])=>fStar(x,y,r,c)).join('');
+const arcStars=(cx,cy,R,n,a0,a1,r,c)=>[...Array(n)].map((_,i)=>{const a=(a0+(a1-a0)*(n===1?.5:i/(n-1)))*Math.PI/180;return fStar(cx+R*Math.cos(a),cy+R*Math.sin(a),r,c)}).join('');
+Object.assign(FLG,{
+/* AFC */
+Afghanistan:fV(['#000','#D32011','#007A36'])+`<circle cx="15" cy="10" r="3" fill="none" stroke="#fff" stroke-width=".6"/><rect x="13.8" y="8.6" width="2.4" height="2.2" fill="#fff"/>`,
+Australia:fEns('#012169',`${fStar(7.5,15.5,2.4,'#fff')}${fStars([[22.5,15.5],[18.5,8.5],[22.5,4],[26,7.5]],1.1,'#fff')}${fStar(24.2,11,.6,'#fff')}`),
+Bahrain:`<rect width="30" height="20" fill="#CE1126"/><path d="M0 0H8L11 2 8 4 11 6 8 8 11 10 8 12 11 14 8 16 11 18 8 20H0Z" fill="#fff"/>`,
+Bangladesh:`<rect width="30" height="20" fill="#006A4E"/><circle cx="13.5" cy="10" r="6" fill="#F42A41"/>`,
+Bhutan:`<path d="M0 0H30L0 20Z" fill="#FFD520"/><path d="M30 0V20H0Z" fill="#FF4E12"/><path d="M8 13q3-5 7-3t7-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+Brunei:`<rect width="30" height="20" fill="#F7E017"/><path d="M0 4 30 13V17.5L0 8.5Z" fill="#fff"/><path d="M0 8.5 30 17.5V20H28L0 12.5Z" fill="#000"/><circle cx="15" cy="10.5" r="2.6" fill="#CF1126"/><path d="M12.5 8a2.5 2.5 0 0 0 5 0" stroke="#CF1126" stroke-width=".8" fill="none"/>`,
+Cambodia:fHw([['#032EA1',1],['#E00025',2],['#032EA1',1]])+`<path d="M10.5 13.5h9v-1.5h-1v-2h-1v-2.5l-.6-1.5-.6 1.5V10h-1.2V7l-.6-1.8-.6 1.8V10h-1.2V8l-.6-1.5-.6 1.5v2.5h-1v2h-1z" fill="#fff" stroke="#000" stroke-width=".15"/>`,
+China:`<rect width="30" height="20" fill="#EE1C25"/>${fStar(5,5,3,'#FFFF00')}${fStars([[10,2],[12,4],[12,7],[10,9]],1,'#FFFF00')}`,
+'Chinese Taipei':`<rect width="30" height="20" fill="#fff"/>${[0,1,2,3,4].map(i=>{const a=(-90+i*72)*Math.PI/180;return `<circle cx="${(15+3.2*Math.cos(a)).toFixed(2)}" cy="${(10+3.2*Math.sin(a)).toFixed(2)}" r="2.6" fill="#E8344E"/>`}).join('')}<circle cx="15" cy="10" r="2.4" fill="#fff"/><circle cx="15" cy="10" r="1.9" fill="#12329F"/>${fSun(15,10,.8,'#fff',12)}`,
+Guam:`<rect width="30" height="20" fill="#BF0D3E"/><rect x="1" y="1" width="28" height="18" fill="#00297B"/><ellipse cx="15" cy="10" rx="3.2" ry="4.5" fill="#6CACE4" stroke="#BF0D3E" stroke-width=".4"/><path d="M12.2 11.5h5.6v1.8q-2.8 1.5-5.6 0z" fill="#F1C400"/><path d="M15 6.5v5" stroke="#00843D" stroke-width=".5"/>`,
+'Hong Kong':`<rect width="30" height="20" fill="#DE2910"/>${[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72} 15 10)" d="M15 10q-2.6-2-1.2-5.6q2.8.6 2.6 3.4z" fill="#fff"/>`).join('')}`,
+Iran:fH(['#239F40','#fff','#DA0000'])+`<g transform="translate(15 10)" fill="#DA0000"><path d="M-.3-2.4h.6v4.6h-.6z"/><path d="M-1.8-1.6q-1 2 .6 3.8l.3-.4q-1.2-1.6-.4-3.2zM1.8-1.6q1 2-.6 3.8l-.3-.4q1.2-1.6.4-3.2z"/></g>`,
+Iraq:fH(['#CE1126','#fff','#000'])+`<path d="M10 11.5q1.5-2 3 0t3 0 3 0q.8-1 1.2-2.5M12 9v2.4M17.5 8.6v2.8" stroke="#007A3D" stroke-width=".7" fill="none" stroke-linecap="round"/>`,
+Jordan:fH(['#000','#fff','#007A3D'])+`<path d="M0 0 14 10 0 20Z" fill="#CE1126"/>`+fStar(4.6,10,1.6,'#fff'),
+Kuwait:fH(['#007A3D','#fff','#CE1126'])+`<path d="M0 0 7.5 6.67V13.33L0 20Z" fill="#000"/>`,
+Kyrgyzstan:`<rect width="30" height="20" fill="#E8112D"/>${fSun(15,10,3,'#FFEF00',40)}<circle cx="15" cy="10" r="2.6" fill="#FFEF00"/><circle cx="15" cy="10" r="2" fill="none" stroke="#E8112D" stroke-width=".4"/><path d="M13.1 9.2q1.9-1.3 3.8 0M13.1 10.8q1.9 1.3 3.8 0M13.5 10h3" stroke="#E8112D" stroke-width=".35" fill="none"/>`,
+Laos:fHw([['#CE1126',1],['#002868',2],['#CE1126',1]])+`<circle cx="15" cy="10" r="4" fill="#fff"/>`,
+Lebanon:fHw([['#ED1C24',1],['#fff',2],['#ED1C24',1]])+`<path d="M15 5.6 18.6 12.8H11.4Z" fill="#00A651"/><path d="M15 7.5 17.4 12.2H12.6Z" fill="#00A651"/><rect x="14.5" y="12.6" width="1" height="1.6" fill="#00A651"/>`,
+Macau:`<rect width="30" height="20" fill="#00785E"/>${arcStars(15,9,4.5,5,-150,-30,.75,'#FBD116')}<path d="M12 11q3-5 6 0q-3 1.5-6 0z" fill="#fff"/><path d="M11 13.4h8M12 14.6h6" stroke="#fff" stroke-width=".6"/>`,
+Malaysia:[...Array(14)].map((_,i)=>`<rect y="${(i*20/14).toFixed(3)}" width="30" height="${(20/14+.03).toFixed(3)}" fill="${i%2?'#fff':'#CC0001'}"/>`).join('')+`<rect width="15" height="11.43" fill="#010066"/>${fCres(6.2,5.7,3.6,'#FC0','#010066',.32)}${fStar(10.6,5.7,2,'#FC0')}`,
+Maldives:`<rect width="30" height="20" fill="#D21034"/><rect x="5" y="5" width="20" height="10" fill="#007E3A"/>${fCres(15.8,10,3,'#fff','#007E3A',.35)}`,
+Mongolia:fV(['#C4272F','#015197','#C4272F'])+`<g fill="#F9CF02"><circle cx="5" cy="5.2" r=".9"/><path d="M4.1 6.6h1.8v.7H4.1zM4.1 15h1.8v.7H4.1z"/><circle cx="5" cy="10.5" r="1.3"/><path d="M3.3 8v7.6h.6V8zM6.1 8v7.6h.6V8z"/></g>`,
+Myanmar:fH(['#FECB00','#34B233','#EA2839'])+fStar(15,10.8,6.4,'#fff'),
+Nepal:`<path d="M2 0 22 11.5H9L22 20H2Z" fill="#003893"/><path d="M3.2 2.2 18.4 10.6H6.8L18.4 18.8H3.2Z" fill="#DC143C"/><path d="M5.2 6.8a2.6 2.6 0 0 0 5 0a2.6 2 0 0 1-5 0z" fill="#fff"/>${fSun(7.7,15,1.1,'#fff',12)}`,
+'North Korea':fHw([['#024FA2',6],['#fff',1],['#ED1C27',13],['#fff',1],['#024FA2',6]])+`<circle cx="10" cy="10" r="3.4" fill="#fff"/>${fStar(10,10,3.2,'#ED1C27')}`,
+Oman:fH(['#fff','#DB161B','#008000'])+`<rect width="8.5" height="20" fill="#DB161B"/><path d="M2.4 2.5 6 6M6 2.5 2.4 6M4.2 1.8v4.6" stroke="#fff" stroke-width=".6"/>`,
+Pakistan:`<rect width="30" height="20" fill="#01411C"/><rect width="7.5" height="20" fill="#fff"/><circle cx="19.5" cy="10.5" r="5.2" fill="#fff"/><circle cx="21.1" cy="9.1" r="4.5" fill="#01411C"/>${fStar(22.6,7.6,1.6,'#fff',-50)}`,
+Palestine:fH(['#000','#fff','#149954'])+`<path d="M0 0 10 10 0 20Z" fill="#E4312B"/>`,
+Philippines:`<rect width="30" height="10" fill="#0038A8"/><rect y="10" width="30" height="10" fill="#CE1126"/><path d="M0 0 17.3 10 0 20Z" fill="#fff"/>${fSun(5.8,10,1.5,'#FCD116',8)}${fStars([[1.6,2.3],[1.6,17.7],[14.2,10]],.9,'#FCD116')}`,
+Qatar:`<rect width="30" height="20" fill="#8A1538"/><path d="M0 0H8.5L10.8 1.11 8.5 2.22 10.8 3.33 8.5 4.44 10.8 5.55 8.5 6.66 10.8 7.77 8.5 8.88 10.8 10 8.5 11.11 10.8 12.22 8.5 13.33 10.8 14.44 8.5 15.55 10.8 16.66 8.5 17.77 10.8 18.88 8.5 20H0Z" fill="#fff"/>`,
+'Saudi Arabia':`<rect width="30" height="20" fill="#006C35"/><path d="M8.5 8.2q1-1.5 2 0t2 0 2 0 2 0 2 0 2 0q.8-.8 1.2-2M10 6.2v2.4M14 5.8v2.8M18.5 6v2.6" stroke="#fff" stroke-width=".7" fill="none" stroke-linecap="round"/><path d="M8.5 13.2H21.5l-1.2-.6M9.2 13.2l-.9.7" stroke="#fff" stroke-width=".7" fill="none"/>`,
+Singapore:`<rect width="30" height="10" fill="#EF3340"/><rect y="10" width="30" height="10" fill="#fff"/>${fCres(6,5,3.2,'#fff','#EF3340',.34)}${arcStars(9.6,5.1,1.8,5,-90,198,.55,'#fff').replace(/./g,c=>c)}`,
+'Sri Lanka':`<rect width="30" height="20" fill="#FFBE29"/><rect x="1" y="1" width="3.5" height="18" fill="#00534E"/><rect x="4.5" y="1" width="3.5" height="18" fill="#EB7400"/><rect x="9" y="1" width="20" height="18" fill="#8D153A"/><path d="M14 14v-4l2-3h4l1.5 2v5M16 10h4" stroke="#FFBE29" stroke-width="1.1" fill="none"/><path d="M20 7.5l2.5-1.5" stroke="#FFBE29" stroke-width=".8"/>`,
+Syria:fH(['#007A3D','#fff','#000'])+fStars([[9.5,10],[15,10],[20.5,10]],1.8,'#CE1126'),
+Tajikistan:fHw([['#CC0000',2],['#fff',3],['#006600',2]])+`<path d="M13.4 10.4q1.6-1.3 3.2 0v.6h-3.2z" fill="#F8C300"/>${arcStars(15,10.4,2.8,7,-160,-20,.45,'#F8C300')}`,
+'Timor-Leste':`<rect width="30" height="20" fill="#DC241F"/><path d="M0 0 15 10 0 20Z" fill="#FFC726"/><path d="M0 0 10 10 0 20Z" fill="#000"/>${fStar(3.6,10,2.2,'#fff',-60)}`,
+Turkmenistan:`<rect width="30" height="20" fill="#00843D"/><rect x="3" width="5.5" height="20" fill="#D22630"/>${[...Array(5)].map((_,i)=>`<circle cx="5.75" cy="${2.6+i*3.7}" r="1.2" fill="#F4C542" stroke="#fff" stroke-width=".3"/>`).join('')}${fCres(12.5,5,2.6,'#fff','#00843D',.4)}${fStars([[14.6,2.8],[16.2,4],[16.4,6],[14.8,7.4],[16.8,2.4]],.5,'#fff')}`,
+'United Arab Emirates':fH(['#00732F','#fff','#000'])+`<rect width="7.5" height="20" fill="#FF0000"/>`,
+Uzbekistan:fHw([['#0099B5',62],['#CE1126',3],['#fff',60],['#CE1126',3],['#1EB53A',62]])+fCres(4.2,3.4,2.2,'#fff','#0099B5',.36)+[...Array(12)].map((_,i)=>{const r=i<3?0:i<7?1:2,c=i<3?i+2:i<7?i-3:i-7;return fStar(8.2+c*1.55,1.6+r*1.7,.45,'#fff')}).join(''),
+Yemen:fH(['#CE1126','#fff','#000']),
+/* CAF */
+Algeria:fVw([['#006233',1],['#fff',1]])+fCres(16,10,4.6,'#D21034','#fff',.3)+fStar(18.4,10,1.9,'#D21034',180),
+Angola:`<rect width="30" height="10" fill="#CC092F"/><rect y="10" width="30" height="10" fill="#000"/><path d="M13 11.8q4-1 4.6-5.4" stroke="#FFCB00" stroke-width="1.1" fill="none"/><path d="M12 13.4 17.4 8.4" stroke="#FFCB00" stroke-width=".9"/>${fStar(15.4,7.3,.9,'#FFCB00')}`,
+Benin:`<rect width="30" height="10" fill="#FCD116"/><rect y="10" width="30" height="10" fill="#E8112D"/><rect width="12" height="20" fill="#008751"/>`,
+Botswana:fHw([['#75AADB',9],['#fff',1],['#000',4],['#fff',1],['#75AADB',9]]),
+'Burkina Faso':`<rect width="30" height="10" fill="#EF2B2D"/><rect y="10" width="30" height="10" fill="#009E49"/>${fStar(15,10,3,'#FCD116')}`,
+Burundi:`<rect width="30" height="20" fill="#1EB53A"/><path d="M0 0H30L15 10ZM0 20H30L15 10Z" fill="#CE1126"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="2.6"/><circle cx="15" cy="10" r="4.4" fill="#fff"/>${fStars([[15,8],[13.4,11],[16.6,11]],1,'#CE1126')}`,
+Cameroon:fV(['#007A5E','#CE1126','#FCD116'])+fStar(15,10,2.6,'#FCD116'),
+'Cape Verde':`<rect width="30" height="20" fill="#003893"/><rect y="10" width="30" height="5" fill="#fff"/><rect y="11.67" width="30" height="1.67" fill="#CF2027"/>${arcStars(11,12.5,4.4,10,0,324,.55,'#F7D116')}`,
+'Central African Republic':fH(['#003082','#fff','#289728','#FFCE00'].slice(0,4))+`<rect x="13" width="4" height="20" fill="#D21034"/>${fStar(4.5,2.5,1.4,'#FFCE00')}`,
+Chad:fV(['#002664','#FECB00','#C60C30']),
+Comoros:fH(['#FFC61E','#fff','#CE1126','#3A75C4'])+`<path d="M0 0 12 10 0 20Z" fill="#3D8E33"/>${fCres(4.2,10,3,'#fff','#3D8E33',.35)}${fStars([[5.6,7.5],[6.2,9.2],[6.2,10.8],[5.6,12.5]],.45,'#fff')}`,
+Congo:`<path d="M0 0H20L0 20Z" fill="#009543"/><path d="M30 0V20H10Z" fill="#DC241F"/><path d="M20 0H30L10 20H0Z" fill="#FBDE4A"/>`,
+'DR Congo':`<rect width="30" height="20" fill="#007FFF"/><path d="M-1 20.7L31-.7" stroke="#F7D618" stroke-width="6"/><path d="M-1 20.7L31-.7" stroke="#CE1021" stroke-width="4.2"/>${fStar(5,4,2.6,'#F7D618')}`,
+Djibouti:`<rect width="30" height="10" fill="#6AB2E7"/><rect y="10" width="30" height="10" fill="#12AD2B"/><path d="M0 0 17.3 10 0 20Z" fill="#fff"/>${fStar(6,10,2.1,'#D7141A')}`,
+'Equatorial Guinea':fH(['#3E9A00','#fff','#E32118'])+`<path d="M0 0 7 10 0 20Z" fill="#0073CE"/>${fShield(15,9.8,1.3,'#9a9a9a','#E32118')}`,
+Eritrea:`<path d="M0 0H30V10H0Z" fill="#12AD2B"/><path d="M0 10H30V20H0Z" fill="#4189DD"/><path d="M0 0 30 10 0 20Z" fill="#EA0437"/><circle cx="7" cy="10" r="3.2" fill="none" stroke="#FFC726" stroke-width=".7"/><path d="M7 7.6v5" stroke="#FFC726" stroke-width=".6"/>`,
+Eswatini:fHw([['#3E5EB9',3],['#FFD900',1],['#B10C0C',8],['#FFD900',1],['#3E5EB9',3]])+`<path d="M7 10h16" stroke="#FFD900" stroke-width=".5"/><ellipse cx="15" cy="10" rx="4.6" ry="2.6" fill="#fff"/><path d="M15 7.4a4.6 2.6 0 0 1 0 5.2z" fill="#000"/><path d="M10.4 10a4.6 2.6 0 0 0 4.6 2.6v-5.2" fill="#fff"/>`,
+Ethiopia:fH(['#078930','#FCDD09','#DA121A'])+`<circle cx="15" cy="10" r="4.4" fill="#0F47AF"/>${fStar(15,10.2,3.2,'#FCDD09')}<circle cx="15" cy="10" r="1.6" fill="#0F47AF"/>`,
+Gabon:fH(['#009E60','#FCD116','#3A75C4']),
+Gambia:fHw([['#CE1126',6],['#fff',1],['#0C1C8C',4],['#fff',1],['#3A7728',6]]),
+Guinea:fV(['#CE1126','#FCD116','#009460']),
+'Guinea-Bissau':`<rect width="30" height="10" fill="#FCD116"/><rect y="10" width="30" height="10" fill="#009E49"/><rect width="10" height="20" fill="#CE1126"/>${fStar(5,10,2.6,'#000')}`,
+'Ivory Coast':fV(['#F77F00','#fff','#009E60']),
+Kenya:fHw([['#000',6],['#fff',1],['#BB0000',6],['#fff',1],['#006600',6]])+`<path d="M11.5 4.5 18.5 15.5M18.5 4.5 11.5 15.5" stroke="#fff" stroke-width=".5"/><ellipse cx="15" cy="10" rx="2.4" ry="5.6" fill="#BB0000" stroke="#000" stroke-width=".2"/><path d="M15 4.4a2.4 5.6 0 0 0 0 11.2z" fill="#000" opacity=".9"/><path d="M15 4.4a2.4 5.6 0 0 0-1.6 2.4h1.6zM15 15.6a2.4 5.6 0 0 1-1.6-2.4h1.6z" fill="#BB0000"/><ellipse cx="15" cy="10" rx=".8" ry="1.8" fill="#fff"/>`,
+Lesotho:fHw([['#00209F',3],['#fff',4],['#009543',3]])+`<path d="M15 6.6 18 12.2H12Z" fill="#000"/><path d="M14.4 6.2h1.2l-.3 1h-.6z" fill="#000"/>`,
+Liberia:[...Array(11)].map((_,i)=>`<rect y="${(i*20/11).toFixed(3)}" width="30" height="${(20/11+.03).toFixed(3)}" fill="${i%2?'#fff':'#BF0A30'}"/>`).join('')+`<rect width="9.09" height="9.09" fill="#002868"/>${fStar(4.55,4.6,3,'#fff')}`,
+Libya:fHw([['#E70013',1],['#000',2],['#239E46',1]])+fCres(14.2,10,2.6,'#fff','#000',.3)+fStar(17,10,1.1,'#fff',180),
+Madagascar:`<rect width="30" height="10" fill="#FC3D32"/><rect y="10" width="30" height="10" fill="#007E3A"/><rect width="10" height="20" fill="#fff"/>`,
+Malawi:fH(['#000','#CE1126','#339E35'])+`<path d="M9.5 6.67a5.5 5.5 0 0 1 11 0z" fill="#CE1126"/>${[...Array(15)].map((_,i)=>{const a=Math.PI+(i+.5)*Math.PI/15;return `<path d="M${(15+5.4*Math.cos(a)).toFixed(2)} ${(6.67+5.4*Math.sin(a)).toFixed(2)}L${(15+6.4*Math.cos(a)).toFixed(2)} ${(6.67+6.4*Math.sin(a)).toFixed(2)}" stroke="#CE1126" stroke-width=".6"/>`}).join('')}`,
+Mauritania:`<rect width="30" height="20" fill="#00A95C"/><rect width="30" height="3" fill="#D01C1F"/><rect y="17" width="30" height="3" fill="#D01C1F"/><path d="M10.5 8.5a4.5 4.5 0 0 0 9 0a4.5 3.6 0 0 1-9 0z" fill="#FFD700"/>${fStar(15,7.2,1.6,'#FFD700')}`,
+Mauritius:fH(['#EA2839','#1A206D','#FFD500','#00A551']),
+Mozambique:fHw([['#007168',6],['#fff',1],['#000',6],['#fff',1],['#FCE100',6]])+`<path d="M0 0 13 10 0 20Z" fill="#D21034"/>${fStar(4.8,10,3.4,'#FCE100')}<path d="M3.2 11.6 6.6 8.6M3.2 8.6l3.4 3" stroke="#000" stroke-width=".45"/>`,
+Namibia:`<path d="M0 0H30L0 20Z" fill="#003580"/><path d="M30 0V20H0Z" fill="#009543"/><path d="M-1 20.7L31-.7" stroke="#fff" stroke-width="6"/><path d="M-1 20.7L31-.7" stroke="#D21034" stroke-width="4.2"/>${fSun(6,5,1.8,'#FFCE00',12)}`,
+Niger:fH(['#E05206','#fff','#0DB02B'])+`<circle cx="15" cy="10" r="2.4" fill="#E05206"/>`,
+Rwanda:fHw([['#00A1DE',2],['#FAD201',1],['#20603D',1]])+fSun(25,4.2,1.5,'#E5BE01',24),
+'São Tomé and Príncipe':fHw([['#12AD2B',2],['#FFCE00',3],['#12AD2B',2]])+`<path d="M0 0 9 10 0 20Z" fill="#D21034"/>${fStars([[14.5,10],[21.5,10]],2,'#000')}`,
+Seychelles:`<rect width="30" height="20" fill="#007A3D"/><path d="M0 20 0 0H10Z" fill="#003F87"/><path d="M0 20 10 0H20Z" fill="#FCD856"/><path d="M0 20 20 0H30V6.67Z" fill="#D62828"/><path d="M0 20 30 6.67V13.33Z" fill="#fff"/>`,
+'Sierra Leone':fH(['#1EB53A','#fff','#0072C6']),
+Somalia:`<rect width="30" height="20" fill="#4189DD"/>${fStar(15,10,4,'#fff')}`,
+'South Africa':`<rect width="30" height="10" fill="#E03C31"/><rect y="10" width="30" height="10" fill="#001489"/><path d="M-1-.7L15 10H31M-1 20.7L15 10" stroke="#fff" stroke-width="6.6" fill="none"/><path d="M-1-.7L15 10H31M-1 20.7L15 10" stroke="#007749" stroke-width="4" fill="none"/><path d="M0 2.4 11.4 10 0 17.6Z" fill="#FFB81C"/><path d="M0 4 9 10 0 16Z" fill="#000"/>`,
+'South Sudan':fHw([['#000',6],['#fff',1],['#DA121A',6],['#fff',1],['#078930',6]])+`<path d="M0 0 13 10 0 20Z" fill="#0F47AF"/>${fStar(4.3,10,2.6,'#FCDD09')}`,
+Sudan:fH(['#D21034','#fff','#000'])+`<path d="M0 0 10 10 0 20Z" fill="#007229"/>`,
+Tanzania:`<path d="M0 0H30L0 20Z" fill="#1EB53A"/><path d="M30 0V20H0Z" fill="#00A3DD"/><path d="M-1 20.7L31-.7" stroke="#FCD116" stroke-width="6.4"/><path d="M-1 20.7L31-.7" stroke="#000" stroke-width="4.4"/>`,
+Togo:[...Array(5)].map((_,i)=>`<rect y="${i*4}" width="30" height="4.05" fill="${i%2?'#FFCE00':'#006A4E'}"/>`).join('')+`<rect width="12" height="12" fill="#D21034"/>${fStar(6,6,3.6,'#fff')}`,
+Tunisia:`<rect width="30" height="20" fill="#E70013"/><circle cx="15" cy="10" r="5" fill="#fff"/>${fCres(15,10,3.75,'#E70013','#fff',.25)}${fStar(15.8,10,2,'#E70013',-90)}`,
+Uganda:[...Array(6)].map((_,i)=>`<rect y="${(i*20/6).toFixed(3)}" width="30" height="${(20/6+.03).toFixed(3)}" fill="${['#000','#FCDC04','#D90000'][i%3]}"/>`).join('')+`<circle cx="15" cy="10" r="3.6" fill="#fff"/><path d="M14 13v-3.5l1.6-2.2 1 .4-.8 1.8.9 1.2-1.4 2.3z" fill="#9CA69C"/><circle cx="15.6" cy="7.3" r=".6" fill="#D90000"/>`,
+Zambia:`<rect width="30" height="20" fill="#198A00"/><rect x="18" y="8" width="4" height="12" fill="#DE2010"/><rect x="22" y="8" width="4" height="12" fill="#000"/><rect x="26" y="8" width="4" height="12" fill="#EF7D00"/><path d="M22 5.5q2-2 4 0l-2 1.6z" fill="#EF7D00"/><path d="M20.5 4.8q1.8.4 3.5 1.2 1.7-.8 3.5-1.2" stroke="#EF7D00" stroke-width=".6" fill="none"/>`,
+Zimbabwe:[...Array(7)].map((_,i)=>`<rect y="${(i*20/7).toFixed(3)}" width="30" height="${(20/7+.03).toFixed(3)}" fill="${['#006400','#FFD200','#D40000','#000','#D40000','#FFD200','#006400'][i]}"/>`).join('')+`<path d="M0 0 11.5 10 0 20Z" fill="#fff" stroke="#000" stroke-width=".4"/>${fStar(4.4,10,3,'#D40000')}<path d="M3.6 11.4v-3l1.4-.6.2 1-.6.6.4 2z" fill="#FFD200"/>`,
+/* CONCACAF */
+Anguilla:fEns('#012169',`<path d="M19.5 5h6v6q0 3.5-3 4.6q-3-1.1-3-4.6z" fill="#fff"/><path d="M19.6 12.4q2.9 1 5.8 0q-.5 2.5-2.9 3.2q-2.4-.7-2.9-3.2z" fill="#00A2E8"/><g fill="#F28C28"><circle cx="21" cy="7.4" r=".9"/><circle cx="24" cy="7.4" r=".9"/><circle cx="22.5" cy="10.4" r=".9"/></g>`),
+'Antigua and Barbuda':`<rect width="30" height="20" fill="#CE1126"/><path d="M0 0H30L24.45 7.4H5.55Z" fill="#000"/>${fSun(15,7.4,2.4,'#FCD116',16)}<path d="M5.55 7.4H24.45L21 12H9Z" fill="#0072C6"/><path d="M9 12H21L15 20Z" fill="#fff"/>`,
+Aruba:`<rect width="30" height="20" fill="#418FDE"/><rect y="13.3" width="30" height="1" fill="#FBE122"/><rect y="15.3" width="30" height="1" fill="#FBE122"/><path d="M5.5 1.6 6.4 5.1 9.9 6 6.4 6.9 5.5 10.4 4.6 6.9 1.1 6 4.6 5.1Z" fill="#EF3340" stroke="#fff" stroke-width=".45"/>`,
+Bahamas:fH(['#00778B','#FFC72C','#00778B'])+`<path d="M0 0 13 10 0 20Z" fill="#000"/>`,
+Barbados:fV(['#00267F','#FFC726','#00267F'])+`<path d="M15 4v12M12.2 5.4q.2 4.4 2.8 4.8 2.6-.4 2.8-4.8M12.2 5.4l-.6.8M17.8 5.4l.6.8M15 4l-.6.8M15 4l.6.8M13.6 13h2.8" stroke="#000" stroke-width=".9" fill="none"/>`,
+Belize:`<rect width="30" height="20" fill="#CE1126"/><rect y="1.4" width="30" height="17.2" fill="#003F87"/><circle cx="15" cy="10" r="6" fill="#fff"/><circle cx="15" cy="10" r="5.2" fill="none" stroke="#2D8C3C" stroke-width=".7" stroke-dasharray="1 .5"/>${fShield(15,9.6,1.8,'#fff','#2D8C3C')}<path d="M13.2 9.6h3.6M15 7.6v4" stroke="#2D8C3C" stroke-width=".5"/>`,
+Bermuda:fEns('#CF142B',`<path d="M19.5 4.5h6v6.4q0 3.4-3 4.6q-3-1.2-3-4.6z" fill="#fff" stroke="#00247D" stroke-width=".3"/><path d="M19.8 10.5h5.4q-.6 3.4-2.7 4.4q-2.1-1-2.7-4.4z" fill="#2E8B57"/><path d="M20.6 6.2h3.8l-1.9 3.6z" fill="#CF142B"/>`),
+'British Virgin Islands':fEns('#012169',`<path d="M19.5 5h6v6.4q0 3.4-3 4.6q-3-1.2-3-4.6z" fill="#00A651" stroke="#fff" stroke-width=".35"/><path d="M21.8 7h1.4l.6 6h-2.6z" fill="#fff"/><circle cx="22.5" cy="6.4" r=".6" fill="#F7D117"/><g fill="#F7D117">${[0,1,2,3].map(i=>`<circle cx="${20.2+i*1.53}" cy="5.6" r=".35"/>`).join('')}</g>`),
+Canada:`<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#D80621"/><rect x="22.5" width="7.5" height="20" fill="#D80621"/><path d="M15 3.4l1.1 2.1 1.2-.6-.5 3.1 1.6-1.6.4 1 1.9-.4-.7 2.1.8.4-3 2.6.3 1.1-2.8-.4v2.6h-.6v-2.6l-2.8.4.3-1.1-3-2.6.8-.4-.7-2.1 1.9.4.4-1 1.6 1.6-.5-3.1 1.2.6z" fill="#D80621"/>`,
+'Cayman Islands':fEns('#012169',`<path d="M19.5 6.8h6v4.4q0 3.4-3 4.6q-3-1.2-3-4.6z" fill="#fff" stroke="#C8102E" stroke-width=".3"/><path d="M19.5 6.8h6v2h-6z" fill="#C8102E"/><path d="M19.8 10.4q1 .6 2.7 0t2.7 0M19.8 12q1 .6 2.7 0t2.7 0" stroke="#012169" stroke-width=".55" fill="none"/>${fStars([[21,12.9],[22.5,13.8],[24,12.9]],.5,'#2E8B57')}<path d="M21 6.4q1.5-2.2 3 0" fill="#2E8B57"/>`),
+'Costa Rica':fHw([['#002B7F',1],['#fff',1],['#CE1126',2],['#fff',1],['#002B7F',1]]),
+Cuba:[...Array(5)].map((_,i)=>`<rect y="${i*4}" width="30" height="4.05" fill="${i%2?'#fff':'#002A8F'}"/>`).join('')+`<path d="M0 0 17.3 10 0 20Z" fill="#CF142B"/>${fStar(5.8,10,2.8,'#fff')}`,
+'Curaçao':`<rect width="30" height="20" fill="#002B7F"/><rect y="12.5" width="30" height="2.5" fill="#F9E814"/>${fStar(3.6,3.6,1.3,'#fff')}${fStar(7.2,7.2,1.7,'#fff')}`,
+Dominica:`<rect width="30" height="20" fill="#006B3F"/><rect x="12.4" width="5.2" height="20" fill="#000"/><rect y="7.4" width="30" height="5.2" fill="#000"/><rect x="12.4" width="1.73" height="20" fill="#FCD116"/><rect y="7.4" width="30" height="1.73" fill="#FCD116"/><rect x="15.87" width="1.73" height="20" fill="#fff"/><rect y="10.87" width="30" height="1.73" fill="#fff"/><circle cx="15" cy="10" r="4.6" fill="#D41C30"/>${arcStars(15,10,3.6,10,0,324,.5,'#006B3F')}<path d="M14.4 8.4q1.6-.4 1.4 1.6l-.6 2.6h-.8z" fill="#7B3F99"/>`,
+'Dominican Republic':`<rect width="30" height="20" fill="#fff"/><rect width="12.5" height="8.33" fill="#002D62"/><rect x="17.5" width="12.5" height="8.33" fill="#CE1126"/><rect y="11.67" width="12.5" height="8.33" fill="#CE1126"/><rect x="17.5" y="11.67" width="12.5" height="8.33" fill="#002D62"/>${fShield(15,9.6,1.2,'#002D62','#CE1126')}<path d="M14.2 10.4q.8.8 1.6 0" stroke="#2E8B57" stroke-width=".4" fill="none"/>`,
+'El Salvador':fH(['#0F47AF','#fff','#0F47AF'])+`<path d="M15 7.6 17.4 11.6H12.6Z" fill="#FFD700" stroke="#2E8B57" stroke-width=".3"/><circle cx="15" cy="10.2" r="3.1" fill="none" stroke="#2E8B57" stroke-width=".35"/>`,
+Grenada:`<rect width="30" height="20" fill="#CE1126"/><path d="M3 3H27V17H3Z" fill="#007A5E"/><path d="M3 3H27L15 10ZM3 17H27L15 10Z" fill="#FCD116"/>${fStars([[10,1.5],[15,1.5],[20,1.5],[10,18.5],[15,18.5],[20,18.5]],.9,'#FCD116')}<circle cx="15" cy="10" r="2" fill="#CE1126"/>${fStar(15,10,1.4,'#FCD116')}<ellipse cx="6.4" cy="10.4" rx=".9" ry="1.4" fill="#FCD116" stroke="#CE1126" stroke-width=".25"/>`,
+Guatemala:fV(['#4997D0','#fff','#4997D0'])+`<circle cx="15" cy="10" r="2.8" fill="none" stroke="#3F8F3F" stroke-width=".6"/><path d="M13.4 9h3.2v2h-3.2z" fill="#FFF1C1" stroke="#999" stroke-width=".2"/><path d="M14.4 8.4l1.6-1" stroke="#3F8F3F" stroke-width=".8"/>`,
+Guyana:`<rect width="30" height="20" fill="#009E49"/><path d="M0 0 30 10 0 20Z" fill="#fff"/><path d="M0 1.1 27.4 10 0 18.9Z" fill="#FCD116"/><path d="M0 0 15 10 0 20Z" fill="#000"/><path d="M0 1.4 13 10 0 18.6Z" fill="#CE1126"/>`,
+Haiti:`<rect width="30" height="10" fill="#00209F"/><rect y="10" width="30" height="10" fill="#D21034"/><rect x="11" y="6.6" width="8" height="6.8" fill="#fff"/><path d="M15 7.4v4M12.5 12.4h5" stroke="#016A16" stroke-width=".7"/><path d="M13.4 8.4q1.6-1.4 3.2 0" stroke="#016A16" stroke-width=".7" fill="none"/>`,
+Honduras:fH(['#00BCE4','#fff','#00BCE4'])+fStars([[15,10],[11.5,8.5],[11.5,11.5],[18.5,8.5],[18.5,11.5]],.8,'#00BCE4'),
+Jamaica:`<rect width="30" height="20" fill="#009B3A"/><path d="M0 0 15 10 0 20ZM30 0 15 10 30 20Z" fill="#000"/><path d="M0 0 30 20M30 0 0 20" stroke="#FED100" stroke-width="2.6"/>`,
+Montserrat:fEns('#012169',`<path d="M19.5 5h6v6.4q0 3.4-3 4.6q-3-1.2-3-4.6z" fill="#00A2E8" stroke="#fff" stroke-width=".35"/><path d="M19.5 12.4h6q-.5 2.6-3 3.6q-2.5-1-3-3.6z" fill="#8B5A2B"/><path d="M21.6 8h1.8l.5 4.5h-2.8z" fill="#2E8B57"/><circle cx="22.5" cy="7.2" r=".7" fill="#F2C9A0"/><path d="M24.4 6.4v5M23.6 7.6h1.6" stroke="#8B5A2B" stroke-width=".4"/>`),
+Nicaragua:fH(['#0067C6','#fff','#0067C6'])+`<path d="M15 7.6 17.5 11.8H12.5Z" fill="#0067C6" stroke="#E8C547" stroke-width=".35"/><circle cx="15" cy="10.2" r="3.1" fill="none" stroke="#E8C547" stroke-width=".35"/>`,
+Panama:`<rect width="30" height="20" fill="#fff"/><rect x="15" width="15" height="10" fill="#D21034"/><rect y="10" width="15" height="10" fill="#005293"/>${fStar(7.5,5,2.2,'#005293')}${fStar(22.5,15,2.2,'#D21034')}`,
+'Puerto Rico':[...Array(5)].map((_,i)=>`<rect y="${i*4}" width="30" height="4.05" fill="${i%2?'#fff':'#ED0000'}"/>`).join('')+`<path d="M0 0 17.3 10 0 20Z" fill="#0050F0"/>${fStar(5.8,10,2.8,'#fff')}`,
+'Saint Kitts and Nevis':`<path d="M0 0H30L0 20Z" fill="#009E49"/><path d="M30 0V20H0Z" fill="#CE1126"/><path d="M-1 20.7L31-.7" stroke="#FCD116" stroke-width="7.4"/><path d="M-1 20.7L31-.7" stroke="#000" stroke-width="5.2"/>${fStar(10.6,12.9,1.6,'#fff',-56)}${fStar(19.4,7.1,1.6,'#fff',-56)}`,
+'Saint Lucia':`<rect width="30" height="20" fill="#65CFFF"/><path d="M15 3.4 20.4 16.6H9.6Z" fill="#fff"/><path d="M15 4.8 19.6 16.6H10.4Z" fill="#000"/><path d="M15 10 20.4 16.6H9.6Z" fill="#FCD116"/>`,
+'Saint Vincent and the Grenadines':fVw([['#002674',1],['#FCD022',2],['#009E60',1]])+`<path d="M12.6 8.2l1.2-1.8 1.2 1.8-1.2 1.8zM15 11.8l1.2-1.8 1.2 1.8-1.2 1.8zM15 11.8l-1.2-1.8-1.2 1.8 1.2 1.8z" fill="#009E60"/><path d="M15 8.2l1.2-1.8 1.2 1.8-1.2 1.8z" fill="#009E60"/>`,
+Suriname:fHw([['#377E3F',2],['#fff',1],['#B40A2D',4],['#fff',1],['#377E3F',2]])+fStar(15,10,3.2,'#ECC81D'),
+'Trinidad and Tobago':`<rect width="30" height="20" fill="#CE1126"/><path d="M-1-.7L31 20.7" stroke="#fff" stroke-width="7"/><path d="M-1-.7L31 20.7" stroke="#000" stroke-width="5"/>`,
+'Turks and Caicos Islands':fEns('#012169',`<path d="M19.5 5h6v6.4q0 3.4-3 4.6q-3-1.2-3-4.6z" fill="#F4C400" stroke="#fff" stroke-width=".35"/><path d="M20.4 7.4q1-1.4 2 0q-1 1.2-2 0z" fill="#F28C28"/><path d="M23.4 6.6q1.4 1 1 2.6l-.8-.4z" fill="#CF142B"/><path d="M22.5 10.4v4M21.6 11.6h1.8" stroke="#2E8B57" stroke-width=".55"/>`),
+'United States Virgin Islands':`<rect width="30" height="20" fill="#fff"/><path d="M12.6 7.4q2.4-2.4 4.8 0l-.4 5q-2 1.6-4 0z" fill="#F7D117" stroke="#162E6E" stroke-width=".3"/><path d="M13.4 8.6h3.2v3.6h-3.2z" fill="#162E6E"/><path d="M13.4 9.8h3.2M13.4 11h3.2" stroke="#CF142B" stroke-width=".4"/><path d="M8.6 7.6l1 4.6 1-4.6M19.6 7.6v4.6" stroke="#162E6E" stroke-width=".8" fill="none"/>`,
+/* CONMEBOL */
+Bolivia:fH(['#D52B1E','#F9E300','#007934']),
+Chile:`<rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#D52B1E"/><rect width="10" height="10" fill="#0039A6"/>${fStar(5,5,2.4,'#fff')}`,
+Ecuador:fHw([['#FFDD00',2],['#034EA2',1],['#ED1C24',1]])+`<ellipse cx="15" cy="9.4" rx="2" ry="2.6" fill="#6CACE4" stroke="#8B5A2B" stroke-width=".3"/><path d="M13.4 7.4q1.6-1.8 3.2 0" stroke="#000" stroke-width=".5" fill="none"/>`,
+Paraguay:fH(['#D52B1E','#fff','#0038A8'])+`<circle cx="15" cy="10" r="2.2" fill="none" stroke="#2E8B57" stroke-width=".45"/>${fStar(15,10,1,'#FFD100')}`,
+Peru:fV(['#D91023','#fff','#D91023']),
+Uruguay:[...Array(9)].map((_,i)=>`<rect y="${(i*20/9).toFixed(3)}" width="30" height="${(20/9+.03).toFixed(3)}" fill="${i%2?'#0038A8':'#fff'}"/>`).join('')+`<rect width="11.11" height="11.11" fill="#fff"/>${fSun(5.55,5.55,1.7,'#FCD116',16)}`,
+Venezuela:fH(['#FFCC00','#00247D','#CF142B'])+arcStars(15,13.4,5.6,8,-155,-25,.55,'#fff'),
+/* OFC */
+'American Samoa':`<rect width="30" height="20" fill="#002B7F"/><path d="M30 0V20L0 10Z" fill="#fff"/><path d="M30 1.6V18.4L4.6 10Z" fill="#BF0D3E"/><path d="M15 10q4-3 8-2.4l-2 1.4q3 .2 5 1.6l-3 .2 1.4 1.6q-4 .6-9.4-2.4z" fill="#FFF" stroke="#5A3A22" stroke-width=".3"/>`,
+'Cook Islands':fEns('#012169',arcStars(22.5,10,4.2,15,0,336,.55,'#fff')),
+Fiji:fEns('#68BFE5',`<path d="M19.5 4.6h6v6.6q0 3.4-3 4.6q-3-1.2-3-4.6z" fill="#fff" stroke="#000" stroke-width=".2"/><path d="M19.5 4.6h6v2h-6z" fill="#CE1126"/><path d="M22.5 6.6v8.8M19.5 10h6" stroke="#CE1126" stroke-width=".55"/>`),
+'New Caledonia':fH(['#0035AD','#E3001B','#009046'])+`<circle cx="12" cy="10" r="4.6" fill="#FFE000" stroke="#000" stroke-width=".35"/><path d="M12 6.2v7.6M10.4 8h3.2M10.8 10h2.4M11 12h2" stroke="#000" stroke-width=".55"/>`,
+'New Zealand':fEns('#012169',`${fStars([[22.5,16],[22.5,5],[19.6,9.4],[26,8.6]],1.1,'#fff')}${fStars([[22.5,16],[22.5,5],[19.6,9.4],[26,8.6]],.8,'#C8102E')}`),
+'Papua New Guinea':`<path d="M0 0H30V20Z" fill="#CE1126"/><path d="M0 0V20H30Z" fill="#000"/>${fStars([[7.5,8],[4.6,12],[10,12.4],[7.5,16.6]],.9,'#fff')}${fStar(8.8,14,.5,'#fff')}<path d="M18 7q3-3 7-1.6l-2.4.8q2.6.6 3.4 2.6l-3-.6.6 1.8q-3-.4-5.6-3z" fill="#FCD116"/>`,
+Samoa:`<rect width="30" height="20" fill="#CE1126"/><rect width="15" height="10" fill="#002B7F"/>${fStars([[7.4,2.2],[4.6,5],[10.2,4.4],[7.4,8],[9,6.4]],1,'#fff')}`,
+'Solomon Islands':`<path d="M0 0H30L0 20Z" fill="#0051BA"/><path d="M30 0V20H0Z" fill="#215B33"/><path d="M-1 20.7L31-.7" stroke="#FCD116" stroke-width="1.3"/>${fStars([[3,3],[9,3],[6,5.6],[3,8],[9,8]],1,'#fff')}`,
+Tahiti:fHw([['#CE1126',1],['#fff',2],['#CE1126',1]])+`<circle cx="15" cy="10" r="3.2" fill="#F4A100"/><path d="M11.8 10h6.4v1.4h-6.4z" fill="#fff"/><path d="M11.8 11.4h6.4v.6h-6.4zM11.8 12.4h6.4v.6h-6.4z" fill="#003DA5"/><path d="M12.6 10q2.4 2.2 4.8 0" fill="#CE1126"/>`,
+Tonga:`<rect width="30" height="20" fill="#C10000"/><rect width="12" height="10" fill="#fff"/><rect x="5" y="1.6" width="2" height="6.8" fill="#C10000"/><rect x="2.6" y="4" width="6.8" height="2" fill="#C10000"/>`,
+Vanuatu:`<rect width="30" height="10" fill="#D21034"/><rect y="10" width="30" height="10" fill="#009543"/><path d="M0 0 15 8.4H30V11.6H15L0 20Z" fill="#000"/><path d="M0 1.4 13.2 9.2H30V10.8H13.2L0 18.6Z" fill="#FDCE12"/><path d="M0 3 11.2 10 0 17Z" fill="#000"/><path d="M4.6 8a2.2 2.2 0 1 0 1.6 3.4" stroke="#FDCE12" stroke-width=".7" fill="none"/>`,
+/* UEFA */
+Albania:`<rect width="30" height="20" fill="#E41E20"/><path d="M15 5.2l.9 1.6 2.6-1.4-.6 2 2.4-.4-1.4 1.8 1.8.6-2.4 1.2 1 1.6-2.6-.4-.6 2.6-1.1-1.4-1.1 1.4-.6-2.6-2.6.4 1-1.6-2.4-1.2 1.8-.6-1.4-1.8 2.4.4-.6-2 2.6 1.4z" fill="#000"/>`,
+Andorra:fVw([['#10069F',1],['#FEDF00',1.12],['#D50032',1]])+fShield(15,9.6,1.7,'#D50032','#C8A100')+`<path d="M15 7.8v3.6M13.3 9.5h3.4" stroke="#FEDF00" stroke-width=".5"/>`,
+Armenia:fH(['#D90012','#0033A0','#F2A800']),
+Austria:fH(['#ED2939','#fff','#ED2939']),
+Azerbaijan:fH(['#0092BC','#E4002B','#00AF66'])+fCres(14.2,10,2.6,'#fff','#E4002B',.3)+fStar(17.3,10,1.2,'#fff'),
+Belarus:`<rect width="30" height="20" fill="#C8313E"/><rect y="13.33" width="30" height="6.67" fill="#4AA657"/><rect width="2.8" height="20" fill="#fff"/><path d="M1.4 0v20" stroke="#C8313E" stroke-width="1.6" stroke-dasharray="1.2 .8"/>`,
+Belgium:fV(['#000','#FDDA24','#EF3340']),
+'Bosnia and Herzegovina':`<rect width="30" height="20" fill="#002395"/><path d="M7.6 0H22.6V15Z" fill="#FECB00"/>${[...Array(9)].map((_,i)=>fStar(5+i*2.35,-1+i*2.35,1,'#fff')).join('')}`,
+Bulgaria:fH(['#fff','#00966E','#D62612']),
+Croatia:fH(['#FF0000','#fff','#171796'])+`<g transform="translate(12.5 5)">${[...Array(25)].map((_,i)=>`<rect x="${i%5}" y="${Math.floor(i/5)*1.1}" width="1" height="1.1" fill="${(i%5+Math.floor(i/5))%2?'#fff':'#FF0000'}"/>`).join('')}<path d="M0 0h5v5.5q0 2.6-2.5 3.3Q0 8.1 0 5.5z" fill="none" stroke="#171796" stroke-width=".3"/></g>`,
+Cyprus:`<rect width="30" height="20" fill="#fff"/><path d="M9.5 9.6l3-.8 3-1.4 2.6-1.6 2.8-.6-.8 1.6-2 .8-1.6 1.6-.4 1.6-2.6.8-2.6-.2z" fill="#D57800"/><path d="M11 13.6q4 2 8 0M12 14.8q3 1.4 6 0" stroke="#4E5B31" stroke-width=".6" fill="none"/>`,
+'Czech Republic':`<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#D7141A"/><path d="M0 0 15 10 0 20Z" fill="#11457E"/>`,
+Denmark:fNord('#C8102E','#fff'),
+Estonia:fH(['#0072CE','#000','#fff']),
+'Faroe Islands':fNord('#fff','#EF303E','#005EB8'),
+Finland:fNord('#fff','#002F6C'),
+Georgia:`<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#FF0000"/><rect y="8" width="30" height="4" fill="#FF0000"/>${[[6.5,4],[23.5,4],[6.5,16],[23.5,16]].map(([x,y])=>`<path d="M${x-.4} ${y-2}h.8v1.6h1.6v.8h-1.6v1.6h-.8v-1.6h-1.6v-.8h1.6z" fill="#FF0000"/>`).join('')}`,
+Gibraltar:`<rect width="30" height="20" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#DA000C"/><path d="M11.5 12.6V8.8h1.4V7.4h1.2v1.4h1.8V7.4h1.2v1.4h1.4v3.8z" fill="#DA000C" stroke="#000" stroke-width=".2"/><path d="M15 12.6v3.4m-.6-.6h1.2" stroke="#F8D80F" stroke-width=".6"/>`,
+Greece:[...Array(9)].map((_,i)=>`<rect y="${(i*20/9).toFixed(3)}" width="30" height="${(20/9+.03).toFixed(3)}" fill="${i%2?'#fff':'#0D5EAF'}"/>`).join('')+`<rect width="11.11" height="11.11" fill="#0D5EAF"/><rect x="4.44" width="2.22" height="11.11" fill="#fff"/><rect y="4.44" width="11.11" height="2.22" fill="#fff"/>`,
+Hungary:fH(['#CE2939','#fff','#477050']),
+Iceland:fNord('#02529C','#DC1E35','#fff'),
+Israel:`<rect width="30" height="20" fill="#fff"/><rect y="2" width="30" height="2.8" fill="#0038B8"/><rect y="15.2" width="30" height="2.8" fill="#0038B8"/><path d="M15 6.4 18.1 11.8H11.9ZM15 13.6 11.9 8.2H18.1Z" fill="none" stroke="#0038B8" stroke-width=".7"/>`,
+Kazakhstan:`<rect width="30" height="20" fill="#00AFCA"/>${fSun(15,8.6,2.6,'#FEC50C',32)}<path d="M10 13q5 3 10 0q-2 2.6-5 2.6T10 13z" fill="#FEC50C"/><path d="M2.4 1v18" stroke="#FEC50C" stroke-width="1.2" stroke-dasharray="1.2 .8"/>`,
+Kosovo:`<rect width="30" height="20" fill="#244AA5"/><path d="M11.4 8.8l2.4-1.6 2.6.4 1.6-.6 2 1.4.4 2.2-1.4 2.2-2.4 1.6-2.4-.4-1.4-1.8-1.6-1z" fill="#D0A650"/>${arcStars(15,11,6,6,-140,-40,.7,'#fff')}`,
+Latvia:fHw([['#9E3039',2],['#fff',1],['#9E3039',2]]),
+Liechtenstein:`<rect width="30" height="10" fill="#002B7F"/><rect y="10" width="30" height="10" fill="#CE1126"/><path d="M5 6.6h4.4l.4-2.4-1.2.8-1-1.6-1 1.6-1.2-.8z" fill="#FFD83D" stroke="#000" stroke-width=".15"/><circle cx="7.2" cy="3" r=".45" fill="#FFD83D"/>`,
+Lithuania:fH(['#FDB913','#006A44','#C1272D']),
+Luxembourg:fH(['#ED2939','#fff','#00A1DE']),
+Malta:`<rect width="30" height="20" fill="#fff"/><rect x="15" width="15" height="20" fill="#CF142B"/><path d="M2.6 1.6h1.6v1.2h1.2v1.6H4.2v1.2H2.6V4.4H1.4V2.8h1.2z" fill="#A0A0A0" stroke="#CF142B" stroke-width=".2"/>`,
+Moldova:fV(['#0046AE','#FFD200','#CC092F'])+`<path d="M13.4 7.6q1.6-1.2 3.2 0v3q0 1.6-1.6 2.2-1.6-.6-1.6-2.2z" fill="#CC092F" stroke="#B07E28" stroke-width=".3"/><path d="M14.2 8.8h1.6v1.8h-1.6z" fill="#0046AE"/><path d="M12.4 8.6l-.6 3.6M17.6 8.6l.6 3.6" stroke="#B07E28" stroke-width=".5"/>`,
+Montenegro:`<rect width="30" height="20" fill="#C40308"/><rect x="1" y="1" width="28" height="18" fill="#D3AE3B"/><rect x="1.6" y="1.6" width="26.8" height="16.8" fill="#C40308"/><path d="M15 5.4l.9 1.6 2.4-1.2-.5 2 2.2-.2-1.4 1.6 1.4.8-2.2 1-.2 2.4-2.6-1.2-2.6 1.2-.2-2.4-2.2-1 1.4-.8-1.4-1.6 2.2.2-.5-2 2.4 1.2z" fill="#D3AE3B"/><path d="M14 10.6h2v2.2q0 .8-1 1.2-1-.4-1-1.2z" fill="#1C5978"/>`,
+'North Macedonia':`<rect width="30" height="20" fill="#D20000"/><path d="M0 0H4.5L15 8.6 25.5 0H30L17.4 10 30 20H25.5L15 11.4 4.5 20H0L12.6 10Z" fill="#FFE600"/><path d="M13.2 0H16.8L15 8ZM13.2 20H16.8L15 12ZM0 8.2V11.8L12.4 10ZM30 8.2V11.8L17.6 10Z" fill="#FFE600"/><circle cx="15" cy="10" r="2.8" fill="#D20000"/><circle cx="15" cy="10" r="2.2" fill="#FFE600"/>`,
+'Northern Ireland':`<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#CC0000"/><rect y="8" width="30" height="4" fill="#CC0000"/>${fStar(15,10,3.2,'#fff')}<path d="M14.2 9.2h1.6v2.4h-1.6z" fill="#CC0000"/><path d="M14 5.2h2l.3-1-.8.4-.5-.9-.5.9-.8-.4z" fill="#F0C800"/>`,
+Norway:fNord('#BA0C2F','#00205B','#fff'),
+Poland:`<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#DC143C"/>`,
+'Republic of Ireland':fV(['#169B62','#fff','#FF883E']),
+Romania:fV(['#002B7F','#FCD116','#CE1126']),
+Russia:fH(['#fff','#0039A6','#D52B1E']),
+'San Marino':`<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#5EB6E4"/><path d="M13.2 8.6q1.8-1.4 3.6 0v2.6q0 1.6-1.8 2.2-1.8-.6-1.8-2.2z" fill="#5EB6E4" stroke="#F1BF31" stroke-width=".4"/><path d="M14 10.6v-1.2l.3-.4.3.4V10.6M15.4 10.6V9.4l.3-.4.3.4v1.2" stroke="#fff" stroke-width=".45" fill="none"/><path d="M14.4 7.2h1.2l.2-.8-.5.3-.3-.6-.3.6-.5-.3z" fill="#F1BF31"/>`,
+Scotland:`<rect width="30" height="20" fill="#005EB8"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="3.2"/>`,
+Serbia:fH(['#C6363C','#0C4076','#fff'])+`<path d="M8.2 6.4h3.6v3.8q0 1.8-1.8 2.6-1.8-.8-1.8-2.6z" fill="#C6363C" stroke="#EDB92E" stroke-width=".35"/><path d="M10 6.8v5.6M8.4 9h3.2" stroke="#fff" stroke-width=".5"/><path d="M8.6 5.6h2.8l.2-.8-.6.3-.4-.7-.4.7-.6-.3z" fill="#EDB92E"/>`,
+Slovakia:fH(['#fff','#0B4EA2','#EE1C25'])+`<path d="M7.6 4.6h5.6v5.6q0 3-2.8 4.4-2.8-1.4-2.8-4.4z" fill="#EE1C25" stroke="#fff" stroke-width=".6"/><path d="M10.4 6v6.2M8.9 7.6h3M8.4 9.4h4" stroke="#fff" stroke-width=".65"/><path d="M7.9 12.4q1.2-1.6 2.5-.2 1.3-1.4 2.5.2-1 1.6-2.5 2-1.5-.4-2.5-2z" fill="#0B4EA2"/>`,
+Slovenia:fH(['#fff','#0000FF','#FF0000'])+`<path d="M6.6 4.2h3.6v3.6q0 1.6-1.8 2.4-1.8-.8-1.8-2.4z" fill="#0000FF" stroke="#FF0000" stroke-width=".3"/><path d="M6.9 8l.9-1.4.6.8.6-.8.9 1.4" stroke="#fff" stroke-width=".4" fill="none"/>${fStars([[7.6,5],[9.2,5],[8.4,5.8]],.35,'#FFDD00')}`,
+Sweden:fNord('#006AA7','#FECC00'),
+Switzerland:`<rect width="30" height="20" fill="#DA291C"/><rect x="13.2" y="4.6" width="3.6" height="10.8" fill="#fff"/><rect x="9.6" y="8.2" width="10.8" height="3.6" fill="#fff"/>`,
+Turkey:`<rect width="30" height="20" fill="#E30A17"/>${fCres(11,10,5,'#fff','#E30A17',.25)}${fStar(16.4,10,2.1,'#fff',180)}`,
+Ukraine:`<rect width="30" height="10" fill="#0057B7"/><rect y="10" width="30" height="10" fill="#FFD700"/>`,
+Wales:`<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#00B140"/><path d="M8 13.8l1.6-2.4 3-1.4 2.6.4 2.4-2.6 1.8-.2 1.2-1.6 1.2.4-.6 1.6 1.8.4-1.6 1-.4 1.6 1.4 1.6-2 .2-1 2.2-1-1.4-2.2.8-.6 1.8-1.4-1.2-1.8.8-.4-1.4-2.2-.4z" fill="#D30731"/>`
+});
+
 const dots=w=>'●'.repeat(w)+'○'.repeat(5-w);
 /* ---------- เหตุการณ์ ---------- */
 const O=(t,sub,go,ok=true)=>({t,sub,go,ok});
@@ -539,7 +986,8 @@ const ph=(...p)=>p.includes(S.phase);
 const yr=n=>tr(`${n} ปี`,`${n} yr${n===1?'':'s'}`);
 const offSub=o=>`${lgn(o.lg)} · ${tr({ตัวจริง:'ตัวจริง',หมุนเวียน:'หมุนเวียน',สำรอง:'สำรอง'}[o.role],{ตัวจริง:'Starter',หมุนเวียน:'Rotation',สำรอง:'Bench'}[o.role])} · ${baht(o.w)}${wk()} · ${yr(o.y)}`;
 const roleN=r=>tr(r,{ตัวจริง:'Starter',หมุนเวียน:'Rotation',สำรอง:'Bench'}[r]||r);
-function localClub(t){const c=cty();const loc=CLUBS.filter(x=>x.home===c.n&&(!t||x.t<=t));return loc.length?pick(loc):pick(pool(1))}
+const homeOf=c=>CLUBS.some(x=>x.home===c.n)?c.n:(c.hb||c.n);
+function localClub(t){const c=cty(),hm=homeOf(c),all=CLUBS.filter(x=>x.home===hm);let loc=all.filter(x=>!t||x.t<=t);if(!loc.length&&all.length){const mt=Math.min(...all.map(x=>x.t));loc=all.filter(x=>x.t===mt)}return loc.length?pick(loc):pick(pool(1))}
 function wageFor(t,o){return BASEW[t]*cl((Math.max(0,o-45)/35)**2.2,.15,4)*(S.fame>60?1+(S.fame-60)/80:1)}
 function genOffers(n,youth){
  const eff=S.ovr+S.fame/25+(youth?4:0);let best=0;for(let t=1;t<=5;t++)if(eff>=REQ[t]-2)best=t;
@@ -547,7 +995,7 @@ function genOffers(n,youth){
  const res=[],used=new Set([S.club]);
  for(let i=0;i<n*3&&res.length<n;i++){
   let t=cl(best+pick([-1,0,0,1]),1,5);if(eff<REQ[t]-4)t=best;
-  const home=cty().n;let cand=pool(t).filter(c=>!used.has(c.n));
+  const home=homeOf(cty());let cand=pool(t).filter(c=>!used.has(c.n));
   const loc=cand.filter(c=>c.home===home);if(loc.length&&R()<(t<=2?.6:.3))cand=loc;
   if(!cand.length)continue;const c=pick(cand);used.add(c.n);
   const d=eff-REQ[t],role=d>=4?'ตัวจริง':d>=-1?'หมุนเวียน':'สำรอง';
