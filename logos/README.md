@@ -28,13 +28,13 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Rayo Vallecano | `rayo-vallecano.png` | ✅ |
 | Osasuna | `osasuna.png` | ✅ |
 | Celta Vigo | `celta-vigo.png` | ✅ |
-| Alavés | `alaves.png` | ⬜ |
-| Elche | `elche.png` | ⬜ |
-| Espanyol | `espanyol.png` | ⬜ |
-| Girona | `girona.png` | ⬜ |
-| Levante | `levante.png` | ⬜ |
-| Mallorca | `mallorca.png` | ⬜ |
-| Real Oviedo | `real-oviedo.png` | ⬜ |
+| Alavés | `alaves.png` | ✅ |
+| Elche | `elche.png` | ✅ |
+| Espanyol | `espanyol.png` | ✅ |
+| Girona | `girona.png` | ✅ |
+| Levante | `levante.png` | ✅ |
+| Mallorca | `mallorca.png` | ✅ |
+| Real Oviedo | `real-oviedo.png` | ✅ |
 
 ### พรีเมียร์ลีก (Premier League) · 17/20
 
@@ -57,9 +57,9 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Leeds United | `leeds-united.png` | ✅ |
 | Sunderland | `sunderland.png` | ✅ |
 | Burnley | `burnley.png` | ✅ |
-| Bournemouth | `bournemouth.png` | ⬜ |
-| Nottingham Forest | `nottingham-forest.png` | ⬜ |
-| Wolverhampton Wanderers | `wolverhampton-wanderers.png` | ⬜ |
+| Bournemouth | `bournemouth.png` | ✅ |
+| Nottingham Forest | `nottingham-forest.png` | ✅ |
+| Wolverhampton Wanderers | `wolverhampton-wanderers.png` | ✅ |
 
 ### บุนเดสลีกา (Bundesliga) · 11/18
 
@@ -76,13 +76,13 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Mainz 05 | `mainz-05.png` | ✅ |
 | SC Freiburg | `sc-freiburg.png` | ✅ |
 | Hamburger SV | `hamburger-sv.png` | ✅ |
-| FC Augsburg | `fc-augsburg.png` | ⬜ |
-| Werder Bremen | `werder-bremen.png` | ⬜ |
-| 1. FC Heidenheim | `1-fc-heidenheim.png` | ⬜ |
-| TSG Hoffenheim | `tsg-hoffenheim.png` | ⬜ |
-| 1. FC Köln | `1-fc-koln.png` | ⬜ |
-| Borussia Mönchengladbach | `borussia-monchengladbach.png` | ⬜ |
-| FC St. Pauli | `fc-st-pauli.png` | ⬜ |
+| FC Augsburg | `fc-augsburg.png` | ✅ |
+| Werder Bremen | `werder-bremen.png` | ✅ |
+| 1. FC Heidenheim | `1-fc-heidenheim.png` | ✅ |
+| TSG Hoffenheim | `tsg-hoffenheim.png` | ✅ |
+| 1. FC Köln | `1-fc-koln.png` | ✅ |
+| Borussia Mönchengladbach | `borussia-monchengladbach.png` | ✅ |
+| FC St. Pauli | `fc-st-pauli.png` | ✅ |
 
 ### ลีกเอิง (Ligue 1) · 10/18
 
@@ -124,9 +124,9 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Genoa | `genoa.png` | ✅ |
 | Udinese | `udinese.png` | ✅ |
 | Parma | `parma.png` | ✅ |
-| Cagliari | `cagliari.png` | ⬜ |
-| Como | `como.png` | ⬜ |
-| Cremonese | `cremonese.png` | ⬜ |
+| Cagliari | `cagliari.png` | ✅ |
+| Como | `como.png` | ✅ |
+| Cremonese | `cremonese.png` | ✅ |
 | Hellas Verona | `hellas-verona.png` | ⬜ |
 | Lecce | `lecce.png` | ⬜ |
 | Pisa | `pisa.png` | ⬜ |
