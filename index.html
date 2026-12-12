@@ -1890,8 +1890,8 @@ function renderIntro(){
  $('#introIn').innerHTML=`<div class="topbar"><div class="logo"><i><img src="icons/icon-192.png" alt="" width="32" height="32" style="display:block;width:32px;height:32px;border-radius:9px"></i><b class="tek" style="font-size:15px;letter-spacing:.06em">FLS</b></div>
   <div class="gq-space"></div></div>
  <div class="hero" style="margin-top:26px"><div class="lbl" style="color:var(--accT)">● ${tr('ซีซัน 2026 · เกมจำลองชีวิต','Season 2026 · Life simulator')}</div><h1>FOOTBALL<br>LIFE<span>.</span></h1><p>${tr('จากลูกบอลพลาสติกในซอยแคบ สู่สเตเดียมใต้แสงไฟ ใช้ชีวิตนักเตะหนึ่งคน ตั้งแต่เกิดจนวันสุดท้าย','From a plastic-bag ball in a narrow alley to a floodlit stadium. Live one footballer’s life, from birth to the very last day.')}</p></div>
- <div class="glass scard sec" style="margin-top:20px"><div id="iscene" class="scv"></div><div class="ov-chips"><span class="chip mono"><span class="dot"></span>LIVE SIM</span><span class="chip mono">24 COUNTRIES</span></div></div>
- <div class="tiles t3 sec"><div class="glass tile"><b>170+</b><div class="lbl">${tr('สโมสรจริง','real clubs')}</div></div><div class="glass tile"><b>5</b><div class="lbl">${tr('ระดับฐานะ','wealth tiers')}</div></div><div class="glass tile"><b>200+</b><div class="lbl">${tr('เหตุการณ์','life events')}</div></div></div>
+ <div class="glass scard sec" style="margin-top:20px"><div id="iscene" class="scv"></div><div class="ov-chips"><span class="chip mono"><span class="dot"></span>LIVE SIM</span><span class="chip mono">${C.length} ${tr('ประเทศ','COUNTRIES')}</span></div></div>
+ <div class="tiles t3 sec"><div class="glass tile"><b>${Math.floor(new Set(CLUBS.map(c=>c.n).concat(...Object.values(LGR).map(r=>r[2].split(';')))).size/10)*10}+</b><div class="lbl">${tr('สโมสรจริง','real clubs')}</div></div><div class="glass tile"><b>5</b><div class="lbl">${tr('ระดับฐานะ','wealth tiers')}</div></div><div class="glass tile"><b>${Math.floor(Object.keys(EV).length/10)*10}+</b><div class="lbl">${tr('เหตุการณ์','life events')}</div></div></div>
  <div id="acct" class="sec" style="margin-top:18px"></div>`;
  renderAcct();
 }
