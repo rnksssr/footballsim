@@ -172,6 +172,14 @@ button:active:not(:disabled){transform:scale(.96)}
 .nav button.on::after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accT);box-shadow:0 0 8px var(--acc)}
 .opt .n{box-shadow:0 3px 0 #7fae00}
 .item .ic{box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 45%,transparent),inset 0 1px 0 #ffffff40}
+
+/* --- docked minimal nav --- */
+#nav.nav{left:0;right:0;transform:none;width:auto;bottom:0;height:auto;padding:8px max(8px,calc((100vw - 560px)/2 + 8px)) calc(6px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 -12px 32px -24px #0d161266}
+:root:not([data-theme=light]) #nav.nav{box-shadow:0 -14px 34px -22px #000}
+#nav.nav button{min-height:58px}
+#nav.nav button.on::after{display:none}
+body #game{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body .pill{bottom:calc(86px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
