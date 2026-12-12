@@ -95,9 +95,9 @@ canvas.px{image-rendering:pixelated;width:100%;display:block}
 .nav button .bdg{position:absolute;top:0;right:calc(50% - 26px);font:700 10px/1 "Geist Mono",monospace;font-style:normal;background:var(--red);color:#fff;border-radius:999px;padding:3px 5px;box-shadow:0 0 0 2px var(--bg)}
 .nav button{position:relative}
 /* ===== UI A: Neon HUD ===== */
-:root{--card:#0c1310;--card2:#101914;--edge:linear-gradient(150deg,#c8ff2e66,#ffffff12 32%,#ffffff0a 68%,#3de8ff4d);--lift:0 18px 40px -22px #000,0 0 0 1px #ffffff05}
-:root[data-theme=light]{--card:#ffffff;--card2:#fbfdf7;--edge:linear-gradient(150deg,#9bd41a99,#0d16121a 30%,#0d16120d 70%,#00b4d866);--lift:0 1px 2px #0d16120f,0 14px 30px -18px #1d3a0a40}
-@media(prefers-color-scheme:light){:root[data-theme=auto]{--card:#ffffff;--card2:#fbfdf7;--edge:linear-gradient(150deg,#9bd41a99,#0d16121a 30%,#0d16120d 70%,#00b4d866);--lift:0 1px 2px #0d16120f,0 14px 30px -18px #1d3a0a40}}
+:root{--card:#0c1310;--card2:#101914;--edge:linear-gradient(180deg,#ffffff24,#ffffff0d 45%,#ffffff08);--lift:0 18px 40px -22px #000,0 0 0 1px #ffffff05}
+:root[data-theme=light]{--card:#ffffff;--card2:#fbfdf7;--edge:linear-gradient(180deg,#0d16121f,#0d161214 50%,#0d16121a);--lift:0 1px 2px #0d16120f,0 14px 30px -18px #1d3a0a40}
+@media(prefers-color-scheme:light){:root[data-theme=auto]{--card:#ffffff;--card2:#fbfdf7;--edge:linear-gradient(180deg,#0d16121f,#0d161214 50%,#0d16121a);--lift:0 1px 2px #0d16120f,0 14px 30px -18px #1d3a0a40}}
 body::before{background:radial-gradient(60% 34% at 20% -6%,var(--glow1),transparent 70%),radial-gradient(50% 30% at 95% 0%,color-mix(in srgb,var(--cy) 18%,transparent),transparent 70%);animation:aur 18s ease-in-out infinite alternate}
 @keyframes aur{to{transform:translate3d(0,14px,0) scale(1.06)}}
 .glass{background:linear-gradient(180deg,var(--card2),var(--card)) padding-box,var(--edge) border-box;border:1px solid transparent;box-shadow:var(--lift),inset 0 1px 0 #ffffff10}
@@ -147,7 +147,7 @@ button:active:not(:disabled){transform:scale(.96)}
 /* --- A extra decoration --- */
 :root{--cn:#c8ff2e}
 :root[data-theme=light]{--cn:#8cc800}
-.glass{background:linear-gradient(90deg,var(--cn),var(--cn)) 22px 0/22px 2px no-repeat border-box,linear-gradient(90deg,var(--cn),transparent) 46px 0/18px 2px no-repeat border-box,linear-gradient(90deg,transparent,color-mix(in srgb,var(--cy) 80%,transparent)) calc(100% - 22px) 100%/30px 2px no-repeat border-box,linear-gradient(180deg,var(--card2),var(--card)) padding-box,var(--edge) border-box}
+.glass{background:linear-gradient(180deg,var(--card2),var(--card)) padding-box,var(--edge) border-box}
 .ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,transparent);animation:orb 24s linear infinite}
 @keyframes orb{to{transform:rotate(360deg)}}
 .rings .rg::after{content:"";position:absolute;left:22%;right:22%;top:0;height:3px;border-radius:0 0 4px 4px;background:var(--rc,#5ee2a0);box-shadow:0 0 12px var(--rc,#5ee2a0)}
