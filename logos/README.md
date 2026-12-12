@@ -36,7 +36,7 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Mallorca | `mallorca.png` | ⬜ |
 | Real Oviedo | `real-oviedo.png` | ⬜ |
 
-### พรีเมียร์ลีก (Premier League) · 16/20
+### พรีเมียร์ลีก (Premier League) · 17/20
 
 | สโมสร / Club | ชื่อไฟล์ / File name | |
 |---|---|---|
@@ -54,12 +54,12 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Crystal Palace | `crystal-palace.png` | ✅ |
 | Fulham | `fulham.png` | ✅ |
 | Brentford | `brentford.png` | ✅ |
+| Leeds United | `leeds-united.png` | ✅ |
 | Sunderland | `sunderland.png` | ✅ |
 | Burnley | `burnley.png` | ✅ |
 | Bournemouth | `bournemouth.png` | ⬜ |
 | Nottingham Forest | `nottingham-forest.png` | ⬜ |
 | Wolverhampton Wanderers | `wolverhampton-wanderers.png` | ⬜ |
-| Leicester City | `leicester-city.png` | ⬜ |
 
 ### บุนเดสลีกา (Bundesliga) · 11/18
 
@@ -401,11 +401,10 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Ayutthaya United | `ayutthaya-united.png` | ⬜ |
 | Rayong | `rayong.png` | ⬜ |
 
-### อีเอฟแอล แชมเปียนชิป (EFL Championship) · 3/24
+### อีเอฟแอล แชมเปียนชิป (EFL Championship) · 2/24
 
 | สโมสร / Club | ชื่อไฟล์ / File name | |
 |---|---|---|
-| Leeds United | `leeds-united.png` | ✅ |
 | Norwich City | `norwich-city.png` | ✅ |
 | Stoke City | `stoke-city.png` | ✅ |
 | Sheffield United | `sheffield-united.png` | ⬜ |
@@ -429,6 +428,7 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Birmingham City | `birmingham-city.png` | ⬜ |
 | Leicester City | `leicester-city.png` | ⬜ |
 | Ipswich Town | `ipswich-town.png` | ⬜ |
+| Southampton | `southampton.png` | ⬜ |
 
 ### เซกุนดา ดิบิซิออน (Segunda División) · 1/22
 
