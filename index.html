@@ -70,6 +70,7 @@ canvas.px{image-rendering:pixelated;width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style id="ui-fx">
+.mk.lvu,.dc.lvu{background:linear-gradient(180deg,#e0ff74,#b8f01a);color:#0a0f02;border-color:transparent;font-weight:700}
 .tbl{padding:14px 14px 12px}
 .trw{display:grid;grid-template-columns:4px 20px 18px minmax(0,1fr) 26px 34px 30px;align-items:center;gap:7px;padding:6px 2px;font-size:13.5px;border-top:1px solid var(--ln)}
 .trw.th{border-top:0;font:10px "Geist Mono",monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
@@ -1431,7 +1432,7 @@ function euMatch(m){flushD();const f=S.fx,c=club(),o=CLM[m.o]||oppC(m.o,m.olg),e
  if(m.stg==='lp'){tbAdd2(e.lp,gu,gt)}
  else if(e.ko){e.ko.a.push([gu,gt]);if(!m.leg||m.leg===2){const A=e.ko.a.reduce((s,x)=>s+x[0],0),B=e.ko.a.reduce((s,x)=>s+x[1],0);let adv=A>B;if(A===B){adv=R()<.5+(us-th)/120;note=adv?'pw':'pl'}
    e.ko.res=[A,B,note];if(adv){if(m.stg==='f')euWin(f,c)}else{e.out=1;e.st='out'}}}
- const e2={a:S.age,c:'match',k:(m.stg==='f'||m.stg==='sf')?'big':'',m:{o:m.o,olg:o.lg,h:neu?0:m.h,us:gu,th:gt,mn:P.mn,st:mgr?'mg':P.st,g:P.g,a:P.a,r:P.rt,x:xp,sd:Math.floor(R()*1e9),lg:c.lg,c:c.n,ys:S.yr,cup:m.cup,stg:m.stg,leg:m.leg||0,fin:m.fin||0,ag:(m.leg===2||m.fin)&&e.ko&&e.ko.res?e.ko.res:null,mg:mgr?1:0,cf:mgr?Math.round(S.mg.conf):null},i:S.lseq=(S.lseq||0)+1};
+ const e2={a:S.age,c:'match',k:(m.stg==='f'||m.stg==='sf')?'big':'',m:{lu:luTake(),o:m.o,olg:o.lg,h:neu?0:m.h,us:gu,th:gt,mn:P.mn,st:mgr?'mg':P.st,g:P.g,a:P.a,r:P.rt,x:xp,sd:Math.floor(R()*1e9),lg:c.lg,c:c.n,ys:S.yr,cup:m.cup,stg:m.stg,leg:m.leg||0,fin:m.fin||0,ag:(m.leg===2||m.fin)&&e.ko&&e.ko.res?e.ko.res:null,mg:mgr?1:0,cf:mgr?Math.round(S.mg.conf):null},i:S.lseq=(S.lseq||0)+1};
  S.log.unshift(e2);if(S.log.length>700)S.log.pop();
  if(m.stg==='lp'&&e.lp.n>=e.N)euAfterLP(f,c);
  else if(m.stg!=='lp'&&(!m.leg||m.leg===2)){const k=e.k;curCat='career';
@@ -1508,8 +1509,10 @@ function spD(k){const w=PW[S.pos||'MF'],t=Object.values(w).reduce((a,b)=>a+b,0);
 function recAttr(){const w=PW[S.pos||'MF'];return Object.keys(AN).filter(k=>attr(k)<99).sort((a,b)=>w[b]*(100-attr(b))-w[a]*(100-attr(a)))[0]}
 function spendSP(k){if(!(S.spt>0)||attr(k)>=99)return false;const d=spD(k);S.spt--;S.off[k]=(S.off[k]||0)+1;S.ovr=cl(S.ovr+d,1,99);S.xb=(S.xb||0)+d;S.peak=Math.max(S.peak,S.ovr);S.spU=S.spU||{};S.spU[k]=(S.spU[k]||0)+1;return true}
 function autoSpend(){let n=0;while(S.spt>0){const k=recAttr();if(!k||!spendSP(k))break;n++}return n}
+function luTake(){const x=S._lu;S._lu=null;return x||undefined}
+function luFlush(){const x=luTake();if(x){addD(lastE?(lastE.d=lastE.d||[]):pD,'lv',x.lv);addD(lastE?lastE.d:pD,'sp',x.up)}}
 function gainXP(n){n=Math.round(n);if(!(n>0))return 0;S.lv=S.lv||1;S.xp=(S.xp||0)+n;let up=0;while(S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;S.spt=(S.spt||0)+1;up++}
- if(up){const lv=S.lv;if(S.autoSP)autoSpend();toast([tr(`เลเวลอัป! Lv ${lv} · ได้ ${up} Skill Point${S.autoSP?' (อัปอัตโนมัติแล้ว)':''}`,`Level up! Lv ${lv} · +${up} skill point${up>1?'s':''}${S.autoSP?' (auto-assigned)':''}`)]);if(typeof renderNav==='function')renderNav()}
+ if(up){const lv=S.lv;if(S.autoSP)autoSpend();S._lu={lv,up:(S._lu?S._lu.up:0)+up};if(typeof renderNav==='function')renderNav()}
  return up}
 /* ---------- ต่อสัญญาล่วงหน้า ---------- */
 EV.renew={f(){if(S.phase!=='pro'||!club()||S.ctr!==1||S.loan)return null;const c=club(),f=S.fx&&S.fx.y===S.yr&&S.fx.c===c.n?S.fx:null;
@@ -1699,7 +1702,7 @@ SE('mgyouth',()=>ph('manager')&&club()&&S.mg.yth>=45,()=>{const c=club();return[
 SE('mgmonth',()=>ph('manager')&&club(),()=>{const c=club();if(S.mg.mor<1.5)return null;return[`ได้รับรางวัลผู้จัดการทีมยอดเยี่ยมประจำเดือนของ${c.lg}`,`Named ${lgn_en(c.lg)} Manager of the Month`]},{fa:1,hp:4},'good',{cd:2,run:()=>{S.mg.rep=cl(S.mg.rep+1)}});
 function yearFx(){
  const f=S.focus,p=S.phase;let m=.45,inc=0;const q={};
- if(p==='youth'||p==='semi')gainXP(110+(f==='train'?70:0));else if(p==='pro')gainXP(20+(f==='extra'?60:0));
+ if(p==='youth'||p==='semi')gainXP(110+(f==='train'?70:0));else if(p==='pro')gainXP(20+(f==='extra'?60:0));if(S._lu){const x=luTake(),c0=curCat;curCat='career';const d0=pD;pD=[['lv',x.lv],['sp',x.up]];L(()=>tr('การซ้อมตลอดปีทำให้ได้ประสบการณ์เพิ่มจนเลเวลอัป','A year of training earned you enough experience to level up'),'good');pD=d0;curCat=c0}
  const add=(k,v)=>q[k]=(q[k]||0)+v;
  if(p==='child'){if(f==='ball'){m=1;add('hp',2);add('pa',4)}else if(f==='study')add('sm',5);else if(f==='chores'){add('so',2);add('h',2)}else if(f==='friends'){add('so',5);add('hp',3);m=.55}else if(f==='coach'){const c=S.wealth>=5?1.5e6:3e5;m=S.fam>=c?1.35:1;S.fam=Math.max(0,S.fam-c);add('pa',3)}}
  else if(p==='youth'||p==='semi'){m=.9;if(f==='train'){m=1.2;add('h',-2);add('pa',2)}else if(f==='study'){m=.5;add('sm',5)}else if(f==='social'){m=.6;add('so',5);add('hp',4)}else if(f==='fit'){m=.85;add('h',5)}else if(f==='work'){m=.45;add('hp',-2);inc+=gdpB()*.15}if(p==='semi')inc+=gdpB()*.4}
@@ -1797,7 +1800,7 @@ function playMatch(){const m0=S.fx.list[S.fx.i];if(m0&&m0.cup){S.fx.i++;return e
  const P=pPart(f,c,gu,gt,pos),st=P.st,mn=P.mn,start=P.start,g=P.g,a=P.a,rt=P.rt;
  let xp=0;if(mn){xp=Math.round((start?12:6)+g*15+a*10+(rt>=8.5?25:0)+Math.max(0,(rt-6.5)*6)+((pos==='GK'||pos==='DF')&&gt===0&&mn>=60?10:0));gainXP(xp)}
  f.gf+=gu;f.ga+=gt;if(gu>gt){f.w++;f.pts+=3}else if(gu===gt){f.d++;f.pts++}else f.l++;f.md=(f.md||0)+1;tbRound(f,c,[m.o,gu,gt]);
- const e={a:S.age,c:'match',k:g>=3?'big good':'',m:{o:m.o,h:m.h,us:gu,th:gt,mn,st,g,a,r:rt,x:xp,sd:Math.floor(R()*1e9),n:(f.off||0)+f.md,M:f.M0,lg:c.lg,c:c.n,ys:S.yr},i:S.lseq=(S.lseq||0)+1};
+ const e={a:S.age,c:'match',k:g>=3?'big good':'',m:{lu:luTake(),o:m.o,h:m.h,us:gu,th:gt,mn,st,g,a,r:rt,x:xp,sd:Math.floor(R()*1e9),n:(f.off||0)+f.md,M:f.M0,lg:c.lg,c:c.n,ys:S.yr},i:S.lseq=(S.lseq||0)+1};
  S.log.unshift(e);if(S.log.length>700)S.log.pop();
  if(g&&S.fired.debut&&!S.fired.firstgoal){S.fired.firstgoal=1;curCat='career';ch({hp:6,fa:2});const cn_=c.n,on=m.o;L(()=>tr(`ยิงประตูแรกในอาชีพให้ ${cn_} ในเกมพบ ${on} วิ่งไปกอดแฟนบอลข้างสนาม`,`Scored your first professional goal for ${cn_} against ${on} and ran to hug the fans`),'big good');curCat='life'}
  if(mn&&!S.fired.debut){S.fired.debut=1}
@@ -1808,7 +1811,7 @@ function matchItem(e){const m=e.m,c=CLM[m.c]||oppC(m.c,m.lg),o=oppC(m.o,m.lg),H=
  let chips='';
  if(m.mg){chips+=`<span class="mk">${tr('คุมทีม','Manager')}</span>`;if(m.cf!=null){const cc=m.cf>=60?'#3fb950':m.cf>=35?'var(--mute)':'#ff4d6d';chips+=`<span class="mk" style="color:${cc}">${tr('บอร์ด','Board')} ${m.cf}</span>`}}
  else if(m.mn){chips+=`<span class="mk">${m.mn}'</span>`;if(m.g)chips+=`<span class="mk up">⚽ ${m.g>1?'×'+m.g:''}${tr(' ประตู',m.g>1?' goals':' goal')}</span>`;if(m.a)chips+=`<span class="mk up">👟 ${m.a>1?'×'+m.a:''}${tr(' แอสซิสต์',m.a>1?' assists':' assist')}</span>`;
-  const rcol=m.r>=8?'#3fb950':m.r>=7?'var(--accT)':m.r>=6?'var(--mute)':'#ff4d6d';chips+=`<span class="mk rt" style="color:${rcol};border-color:color-mix(in srgb,${rcol} 45%,transparent)">★ ${m.r.toFixed(1)}</span>`;if(m.r>=8.5)chips+=`<span class="mk gd">${tr('แมนออฟเดอะแมตช์','Player of the match')}</span>`;if(m.x)chips+=`<span class="mk xp">+${m.x} EXP</span>`}
+  const rcol=m.r>=8?'#3fb950':m.r>=7?'var(--accT)':m.r>=6?'var(--mute)':'#ff4d6d';chips+=`<span class="mk rt" style="color:${rcol};border-color:color-mix(in srgb,${rcol} 45%,transparent)">★ ${m.r.toFixed(1)}</span>`;if(m.r>=8.5)chips+=`<span class="mk gd">${tr('แมนออฟเดอะแมตช์','Player of the match')}</span>`;if(m.x)chips+=`<span class="mk xp">+${m.x} EXP</span>`;if(m.lu)chips+=`<span class="mk lvu">⬆ Lv ${m.lu.lv} · +${m.lu.up} SP</span>`}
  else chips+=`<span class="mk dim">${m.st==='inj'?tr('บาดเจ็บ ไม่ได้ลงสนาม','Injured, did not play'):tr('ไม่ได้ลงสนาม','Unused')}</span>`;
  const op=OPENM.has(e.i);return `<div class="ti mt ${/big/.test(e.k)?'big':''}" data-mi="${e.i}"><span class="a">${e.a}</span><span class="d" style="background:${rc};box-shadow:0 0 8px ${rc}"></span><div class="glass c mc ${m.mn||m.mg?'':'off'}"><div class="tag row"><span class="sp" style="color:var(--accT)">${m.cup?esc(cupTag(m)):`${tr('นัดที่','MATCHDAY')} ${m.n} · ${esc(lgn(m.lg))}`} · ${m.fin?tr('สนามกลาง','NEUTRAL'):m.h?tr('เหย้า','HOME'):tr('เยือน','AWAY')}${m.ag?` · ${tr('รวม','AGG')} ${m.ag[0]}-${m.ag[1]}${m.ag[2]?(m.ag[2]==='pw'?tr(' (ชนะจุดโทษ)',' (won pens)'):tr(' (แพ้จุดโทษ)',' (lost pens)')):''}`:''}</span><span class="rs" style="background:${rc}">${rl}</span></div>
  <div class="sb">${row(H,hs,as)}${row(A,as,hs)}</div><div class="mks">${chips}<span class="mk more">${op?tr('ซ่อน ▲','Hide ▲'):tr('รายละเอียด ▼','Details ▼')}</span></div>${op?matchDetail(e):''}</div></div>`}
@@ -2430,7 +2433,7 @@ function tabHome(){
  <div class="row" style="margin:18px 0 8px"><span class="lbl sp">${tr('ล่าสุด','Latest')}</span><button class="chip" data-tab="log" style="font-size:12px">${tr('ดูทั้งหมด','See all')} ›</button></div>
  <div class="tl">${recent.map(logItem).join('')}</div>`;
 }
-function dChips(e){if(!e.d||!e.d.length)return'';const h=e.d.map(([k,v])=>{if(k==='mo'){if(Math.abs(v)<1)return'';return `<span class="dc ${v>0?'up':'dn'} mo">${v>0?'+':'−'}${baht(Math.abs(v))}</span>`}const r=Math.round(v);if(!r||!SN[k])return'';return `<span class="dc ${r>0?'up':'dn'}"><i>${r>0?'▲':'▼'}</i>${r>0?'+':'−'}${Math.abs(r)} <em>${esc(tx(SN[k]))}</em></span>`}).join('');return h?`<div class="dcs">${h}</div>`:''}
+function dChips(e){if(!e.d||!e.d.length)return'';const h=e.d.map(([k,v])=>{if(k==='lv')return `<span class="dc lvu"><i>⬆</i>Lv ${v}</span>`;if(k==='sp')return v?`<span class="dc lvu">+${v} <em>Skill Point</em></span>`:'';if(k==='mo'){if(Math.abs(v)<1)return'';return `<span class="dc ${v>0?'up':'dn'} mo">${v>0?'+':'−'}${baht(Math.abs(v))}</span>`}const r=Math.round(v);if(!r||!SN[k])return'';return `<span class="dc ${r>0?'up':'dn'}"><i>${r>0?'▲':'▼'}</i>${r>0?'+':'−'}${Math.abs(r)} <em>${esc(tx(SN[k]))}</em></span>`}).join('');return h?`<div class="dcs">${h}</div>`:''}
 function logItem(e){if(e.m)return matchItem(e);const k=CATC[e.c]||CATC.life;const big=/big/.test(e.k);const col=e.k&&/bad/.test(e.k)&&e.c==='life'?'red':k[2];return `<div class="ti ${big?'big':''} ${e.d&&e.i>freshI?'new':''}"><span class="a">${e.a}</span><span class="d" style="background:${cdot(col)};box-shadow:0 0 10px ${cdot(col)}"></span><div class="glass c"><div class="tag" style="color:${ccol(col)}">${EN()?k[1]:k[0]}</div><div class="x">${esc(tx(e.t))}</div>${dChips(e)}${e.f?`<div class="f">${tr('ข้อมูล','Fact')} · ${esc(tx(e.f))}</div>`:''}</div></div>`}
 
 /* ---------- แท็บ: บันทึก ---------- */
