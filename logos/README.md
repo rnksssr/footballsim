@@ -177,3 +177,51 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Bengaluru FC | `bengaluru-fc.png` |
 | Mumbai City | `mumbai-city.png` |
 | Kerala Blasters | `kerala-blasters.png` |
+
+## โลโก้ลีกและถ้วยยุโรป / League & competition logos
+
+ใส่ไว้ในโฟลเดอร์ `logos/` เดียวกันนี้ ตั้งชื่อตามตาราง ถ้าไม่มีไฟล์ เกมจะใช้ป้ายตัวย่อสีประจำลีกแทน
+
+| ลีก / League | ชื่อไฟล์ / File name |
+|---|---|
+| ไทยลีก (Thai League 1) | `league-thai-league-1.png` |
+| อีเอฟแอล แชมเปียนชิป (EFL Championship) | `league-efl-championship.png` |
+| พรีเมียร์ลีก (Premier League) | `league-premier-league.png` |
+| ลาลีกา (La Liga) | `league-la-liga.png` |
+| เซกุนดา ดิบิซิออน (Segunda División) | `league-segunda-division.png` |
+| ลีกเอิง (Ligue 1) | `league-ligue-1.png` |
+| ลีกเดอ (Ligue 2) | `league-ligue-2.png` |
+| บุนเดสลีกา (Bundesliga) | `league-bundesliga.png` |
+| 2. บุนเดสลีกา (2. Bundesliga) | `league-2-bundesliga.png` |
+| เซเรียอา (Serie A) | `league-serie-a.png` |
+| เซเรียบี (Serie B) | `league-serie-b.png` |
+| บราซิล เซเรียอา (Brasileirão Série A) | `league-brasileirao-serie-a.png` |
+| ลีกาโปรเฟซิอองนัล (Liga Profesional) | `league-liga-profesional.png` |
+| ลีกาโปรตุกัล (Primeira Liga) | `league-primeira-liga.png` |
+| ลีกาโปรตุกัล 2 (Liga Portugal 2) | `league-liga-portugal-2.png` |
+| เอเรดิวิซี (Eredivisie) | `league-eredivisie.png` |
+| เอเรสเตอดีวิซี (Eerste Divisie) | `league-eerste-divisie.png` |
+| เอ็นพีเอฟแอล (NPFL) | `league-npfl.png` |
+| ลีกเซเนกัล (Senegal Ligue 1) | `league-senegal-ligue-1.png` |
+| กานาพรีเมียร์ลีก (Ghana Premier League) | `league-ghana-premier-league.png` |
+| ลีกมาลี (Malian Première Division) | `league-malian-premiere-division.png` |
+| อียิปต์พรีเมียร์ลีก (Egyptian Premier League) | `league-egyptian-premier-league.png` |
+| โบตอลาโปร (Botola Pro) | `league-botola-pro.png` |
+| เจลีก (J1 League) | `league-j1-league.png` |
+| เคลีก 1 (K League 1) | `league-k-league-1.png` |
+| ลีกาเอ็มเอ็กซ์ (Liga MX) | `league-liga-mx.png` |
+| เอ็มแอลเอส (MLS) | `league-mls.png` |
+| ลีกาเบเตเพลย์ (Liga BetPlay) | `league-liga-betplay.png` |
+| ซูเปอร์ลีกอินโดนีเซีย (Indonesian Super League) | `league-indonesian-super-league.png` |
+| วีลีก (V.League 1) | `league-v-league-1.png` |
+| อินเดียนซูเปอร์ลีก (Indian Super League) | `league-indian-super-league.png` |
+| สกอตติชพรีเมียร์ชิป (Scottish Premiership) | `league-scottish-premiership.png` |
+| ซือเปร์ลีก (Süper Lig) | `league-super-lig.png` |
+| ซาอุดีโปรลีก (Saudi Pro League) | `league-saudi-pro-league.png` |
+| โปรลีกเบลเยียม (Belgian Pro League) | `league-belgian-pro-league.png` |
+
+| ถ้วย / Competition | ชื่อไฟล์ / File name |
+|---|---|
+| ยูฟ่า แชมเปียนส์ลีก | `uefa-champions-league.png` |
+| ยูฟ่า ยูโรปาลีก | `uefa-europa-league.png` |
+| ยูฟ่า คอนเฟอเรนซ์ลีก | `uefa-conference-league.png` |
