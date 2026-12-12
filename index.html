@@ -2166,7 +2166,7 @@ const LF={all:()=>1,match:e=>e.c==='match',career:e=>['career','trophy','nationa
 function tabLog(){const arr=S.log.filter(LF[logFilter]||LF.all).slice(0,200);
  return `<div class="lbl">${tr('Life log','Life log')}</div><h2 class="h2">${tr('บันทึกชีวิต','Your life story')}</h2>
  <div class="filters">${[['all',['ทั้งหมด','All']],['match',['แมตช์','Matches']],['career',['อาชีพ','Career']],['family',['ครอบครัว','Family']],['money',['การเงิน','Money']],['big',['สำคัญ ★','Highlights ★']]].map(([k,l])=>`<button data-lf="${k}" class="${logFilter===k?'on':''}">${tx(l)}</button>`).join('')}</div>
- <div class="tl">${arr.length?arr.map(logItem).join(''):`<p style="color:var(--mute)">${tr('ยังไม่มีเหตุการณ์ในหมวดนี้','Nothing here yet')}</p>`}</div>`}
+ ${arr.length?`<div class="tl">${arr.map(logItem).join('')}</div>`:`<p style="color:var(--mute)">${tr('ยังไม่มีเหตุการณ์ในหมวดนี้','Nothing here yet')}</p>`}`}
 
 /* ---------- แท็บ: นักเตะ ---------- */
 function tabPlayer(){
