@@ -98,14 +98,14 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Rennes | `rennes.png` | ✅ |
 | Brest | `brest.png` | ✅ |
 | Nantes | `nantes.png` | ✅ |
-| Angers | `angers.png` | ⬜ |
-| Auxerre | `auxerre.png` | ⬜ |
-| Le Havre | `le-havre.png` | ⬜ |
-| Lorient | `lorient.png` | ⬜ |
-| Metz | `metz.png` | ⬜ |
-| Paris FC | `paris-fc.png` | ⬜ |
-| Strasbourg | `strasbourg.png` | ⬜ |
-| Toulouse | `toulouse.png` | ⬜ |
+| Angers | `angers.png` | ✅ |
+| Auxerre | `auxerre.png` | ✅ |
+| Le Havre | `le-havre.png` | ✅ |
+| Lorient | `lorient.png` | ✅ |
+| Metz | `metz.png` | ✅ |
+| Paris FC | `paris-fc.png` | ✅ |
+| Strasbourg | `strasbourg.png` | ✅ |
+| Toulouse | `toulouse.png` | ✅ |
 
 ### เซเรียอา (Serie A) · 13/20
 
@@ -127,10 +127,10 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Cagliari | `cagliari.png` | ✅ |
 | Como | `como.png` | ✅ |
 | Cremonese | `cremonese.png` | ✅ |
-| Hellas Verona | `hellas-verona.png` | ⬜ |
-| Lecce | `lecce.png` | ⬜ |
-| Pisa | `pisa.png` | ⬜ |
-| Sassuolo | `sassuolo.png` | ⬜ |
+| Hellas Verona | `hellas-verona.png` | ✅ |
+| Lecce | `lecce.png` | ✅ |
+| Pisa | `pisa.png` | ✅ |
+| Sassuolo | `sassuolo.png` | ✅ |
 
 ### ลีกาโปรตุกัล (Primeira Liga) · 6/18
 
