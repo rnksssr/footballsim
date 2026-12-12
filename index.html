@@ -86,6 +86,7 @@ canvas.px{image-rendering:pixelated;width:100%;display:block}
 .pbar{display:flex;height:8px;border-radius:8px;overflow:hidden;margin-top:12px;gap:2px}.pbar i{display:block;height:100%}.ipick{margin-top:14px}.ipick input{width:100%;accent-color:var(--acc);margin-top:6px}.pas{display:grid;gap:10px;margin-top:10px}.pa{padding:14px 16px}.pdot{width:10px;height:10px;border-radius:50%;flex:none}.risk{font-size:11px;color:var(--mute);display:flex;align-items:center;gap:6px}.rd{display:inline-flex;gap:3px}.rd i{width:6px;height:6px;border-radius:50%;background:var(--trk)}.rd i.on{background:var(--red)}.pd{font-size:12.5px;color:var(--mute);margin:8px 0 10px;line-height:1.5}.pbtn{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}.pbtn button{min-height:40px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--ink);font:600 13px/1 inherit;font-family:inherit}.pbtn button.buy{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;border:0;font-weight:700}.pbtn button:disabled{opacity:.45}.pbtn button:only-child{grid-column:1/-1}
 #hMeta{font:500 10.5px/1.3 "Geist Mono","Anuphan",monospace;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud .hname{font-size:18px;line-height:1.15;white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;margin-top:3px}
+input.hsw{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:2}button:disabled>input.hsw{display:none}
 .bdgL.lg{background:#fff;border-radius:22%;box-shadow:0 0 0 1px var(--ln)}.bdgL.lg img{inset:9%;width:82%;height:82%}
 .spb{min-height:0;width:24px;height:24px;padding:0;border-radius:8px;display:grid;place-items:center;font:700 15px/1 "Geist Mono",monospace;background:var(--trk);border:1px solid var(--ln);color:var(--ink)}
 .spb.on{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;border-color:transparent;box-shadow:0 2px 0 #7fae00}
@@ -2545,7 +2546,11 @@ function slotData(n){const d=slots&&slots[n];let s=null;try{s=d?JSON.parse(d.dat
 function startGame(s){S=migrate(s);tab='home';cur=null;if(S.dead){showEnd();return}show('game');renderAll();try{resumePend()}catch(err){console.error(err);S.pend=null;cur=null;$('#ov').classList.add('hid')}}
 let HAP=(()=>{try{return localStorage.getItem('fls_hap')!=='0'}catch(e){return true}})(),hapEl=null,hapT=0;
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function haptic(){if(!HAP)return;const now=Date.now();if(now-hapT<40)return;hapT=now;try{if(!IOS&&navigator.vibrate){navigator.vibrate(8);return}if(!hapEl){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);hapEl=l}hapEl.click()}catch(e){}}
+function haptic(){if(!HAP||IOS)return;const now=Date.now();if(now-hapT<40)return;hapT=now;try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
+/* iOS: Safari ไม่มี API สั่น ใช้สวิตช์ใสซ้อนบนปุ่มจริง เมื่อนิ้วแตะสวิตช์ iOS จะสั่นเอง */
+let hapRaf=0;function hapScan(){hapRaf=0;if(!IOS)return;if(!HAP){document.querySelectorAll('input.hsw').forEach(x=>x.remove());document.querySelectorAll('button[data-hs]').forEach(b=>b.removeAttribute('data-hs'));return}
+ document.querySelectorAll('button:not([data-hs]):not([type=submit])').forEach(b=>{b.dataset.hs='1';if(getComputedStyle(b).position==='static')b.style.position='relative';const t=document.createElement('input');t.type='checkbox';t.setAttribute('switch','');t.className='hsw';t.tabIndex=-1;t.setAttribute('aria-hidden','true');b.appendChild(t)})}
+if(IOS)new MutationObserver(()=>{if(!hapRaf)hapRaf=requestAnimationFrame(hapScan)}).observe(document.documentElement,{childList:true,subtree:true});
 function playSlot(n){let s=slotData(n);if(!s){const lb=readLocal(LKEY(n));if(lb)s=lb}if(!s){acctMsg=['ยังโหลดเซฟช่องนี้ไม่เสร็จ ลองแตะอีกครั้ง','This slot hasn’t loaded yet, tap again'];renderAcct();if(FBu())fetchSlots();return}slot=n;try{startGame(s)}catch(err){console.error(err);const lb=readLocal(LKEY(n));if(lb&&lb!==s){try{startGame(lb);return}catch(e2){}}S=null;show('intro');acctMsg=['เปิดเซฟไม่สำเร็จ ('+(err&&err.message||err)+') ลองอีกครั้ง','Couldn’t open this save ('+(err&&err.message||err)+'), try again'];renderAcct()}}
 function resumePend(){if(S&&S.pend&&EV[S.pend]){const r=EV[S.pend].f();if(r&&r.dec)openDec(r);else S.pend=null}}
 function goHome(){if(S){save();cloudSave(true)}cur=null;S=null;['#ov','#pill'].forEach(x=>$(x).classList.add('hid'));show('intro');renderIntro();if(FBu())refreshSlots()}
@@ -2693,7 +2698,7 @@ function tabMore(){
   <p style="font-size:12.5px;color:var(--mute);margin-top:10px">${tr('โหมดอัตโนมัติจะสลับสว่างหรือมืดตามการตั้งค่าของเครื่อง','Auto follows your device’s light or dark setting')}</p></div>
  <div class="glass sec" style="padding:2px 16px">
   <button class="srow" id="mLang"><span class="si">${ico('globe')}</span><span class="sp">${tr('ภาษา','Language')}</span><span class="chip mono" style="font-size:12px">${EN()?'TH / <b style="color:var(--accT)">EN</b>':'<b style="color:var(--accT)">TH</b> / EN'}</span></button>
-  <button class="srow" id="mHap"><span class="si">${ico('vib')}</span><span class="sp">${tr('สั่นเมื่อแตะ','Haptic feedback')}<div class="mono" style="font-size:11px;color:var(--mute)">${tr('iPhone ต้องเป็น iOS 18 ขึ้นไป','iPhone needs iOS 18 or later')}</div></span><span class="tog ${HAP?'on':''}"><i></i></span></button>
+  <button class="srow" id="mHap"><span class="si">${ico('vib')}</span><span class="sp">${tr('สั่นเมื่อแตะ','Haptic feedback')}<div class="mono" style="font-size:11px;color:var(--mute)">${tr('iPhone ต้องเป็น iOS 17.4 ขึ้นไป','iPhone needs iOS 17.4 or later')}</div></span><span class="tog ${HAP?'on':''}"><i></i></span></button>
   <button class="srow" id="mAuto"><span class="si">${ico('bolt')}</span><span class="sp">${tr('ตัดสินใจอัตโนมัติ','Auto-decide')}</span><span class="tog ${S.auto?'on':''}"><i></i></span></button>
   ${slot?`<button class="srow" id="mSync"><span class="si">${ico('cloud')}</span><span class="sp">${tr('บันทึกขึ้นคลาวด์ตอนนี้','Save to cloud now')}<div class="mono" style="font-size:11px;color:var(--mute)">${esc(tx(syncMsg)||tr('ช่องที่ '+slot,'Slot '+slot))}</div></span>›</button>`:''}
   <button class="srow" id="mHome"><span class="si">${ico('home')}</span><span class="sp">${tr('กลับหน้าหลัก','Back to home screen')}</span>›</button>
@@ -2739,7 +2744,7 @@ function showEnd(){
  <button class="btn sec" id="bHome2" style="font-size:15px">${tr('กลับหน้าหลัก','Home')}</button>
  <div class="lbl" style="margin:22px 0 8px">${tr('บันทึกชีวิต','Life log')}</div><div class="tl">${s.log.slice(0,160).map(logItem).join('')}</div>`;
  show('end');paintScene($('#escene'),'end',s);
- $('#bCopy').onclick=async e=>{try{await navigator.clipboard.writeText(sum);e.target.textContent=tr('คัดลอกแล้ว','Copied')}catch(x){e.target.textContent=tr('คัดลอกไม่ได้','Couldn’t copy')}};
+ $('#bCopy').onclick=async e=>{try{await navigator.clipboard.writeText(sum);e.currentTarget.textContent=tr('คัดลอกแล้ว','Copied')}catch(x){e.currentTarget.textContent=tr('คัดลอกไม่ได้','Couldn’t copy')}};
  $('#bAgain').onclick=()=>{roll();renderBirth();show('birth')};
 }
 
@@ -2785,7 +2790,7 @@ document.addEventListener('click',e=>{
   case'bVerify':window.FB.verify().then(()=>{acctMsg=['ส่งอีเมลยืนยันอีกครั้งแล้ว','Verification email sent again'];renderAcct()}).catch(err=>{acctMsg=thErr(err);renderAcct()});break;
   case'mSync':save();cloudSave(true);toast([tr('กำลังบันทึกขึ้นคลาวด์','Saving to the cloud')]);break;
   case'mHome':case'bHome2':goHome();break;
-  case'mHap':HAP=!HAP;try{localStorage.setItem('fls_hap',HAP?'1':'0')}catch(x){}if(HAP)haptic();renderMain();break;
+  case'mHap':HAP=!HAP;try{localStorage.setItem('fls_hap',HAP?'1':'0')}catch(x){}if(HAP)haptic();renderMain();hapScan();break;
   case'mAuto':S.auto=S.auto?0:1;renderMain();save();break;
   case'mNew':if(menuArm){menuArm=false;try{localStorage.removeItem(LKEY())}catch(x){}cur=null;$('#ov').classList.add('hid');roll();renderBirth();show('birth')}else{menuArm=true;renderMain()}break;
   case'bReroll':roll();renderBirth();scrTop();break;
