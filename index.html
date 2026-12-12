@@ -679,7 +679,7 @@ const HOUSE=[{n:['คอนโดมิเนียม','Condo'],p:2.5e6,hp:4},{
 const CAR=[{n:['รถมือสอง','Used car'],p:4e5,hp:2},{n:['รถเก๋งป้ายแดง','New sedan'],p:1.3e6,hp:3},{n:['รถสปอร์ต','Sports car'],p:12e6,hp:5},{n:['ซูเปอร์คาร์','Supercar'],p:38e6,hp:7}];
 
 let S=null,cur=null,lastT=performance.now(),lastDraw=0,tab='log',menuArm=false;
-const BIRTHY=2008,YEAR_MS=40000,SEASON_MS=180000,SPEEDS=[1,2,4,8,16];
+const BIRTHY=2008,YEAR_MS=50000,SEASON_MS=270000,SPEEDS=[1,2,4,8,16];
 const yearMs=()=>S&&(S.phase==='pro'||S.phase==='manager')&&S.club?SEASON_MS:YEAR_MS;
 const surv=(a,L)=>{const B=.09,A=B*Math.LN2/(Math.exp(B*L)-1);return Math.exp(-(A/B)*(Math.exp(B*a)-1))};
 const cty=()=>C[S.ci];
@@ -1004,7 +1004,7 @@ function genOffers(n,youth){
  return res.sort((a,b)=>b.t-a.t||b.w-a.w);
 }
 function sign(o,first){
- const was=S.club;S.club=o.n;S.wage=o.w;S.ctr=o.y;S.role=o.role;S.phase='pro';if(!['extra','rest','media','family','party'].includes(S.focus))S.focus='extra';
+ const was=S.club;S.club=o.n;S.wage=o.w;S.ctr=o.y;S.noRen=0;S.role=o.role;S.phase='pro';if(!['extra','rest','media','family','party'].includes(S.focus))S.focus='extra';
  const bonus=o.w*ri(2,8);ch({mo:bonus,fa:o.t*2,hp:6});
  if(first||!was)L(()=>tr(`เซ็นสัญญาอาชีพฉบับแรกกับ ${o.n} (${lgn(o.lg)}) ${o.y} ปี ค่าเหนื่อย ${baht(o.w)}/สัปดาห์ ในบทบาท${roleN(o.role)}`,`Signed a first professional contract with ${o.n} (${lgn(o.lg)}): ${o.y} years, ${baht(o.w)}/wk, as a ${roleN(o.role).toLowerCase()} player`),'big');
  else L(()=>tr(`ย้ายจาก ${was} ไป ${o.n} (${lgn(o.lg)}) สัญญา ${o.y} ปี ค่าเหนื่อย ${baht(o.w)}/สัปดาห์`,`Transferred from ${was} to ${o.n} (${lgn(o.lg)}): ${o.y}-year deal, ${baht(o.w)}/wk`),'big');
@@ -1067,9 +1067,9 @@ const EV={
   return D(tr('มีทีมอาชีพสนใจ','A pro club is interested'),tr('ผลงานในลีกกึ่งอาชีพเข้าตาแมวมอง','Your semi-pro form caught a scout’s eye'),[...offs.map(o=>O(o.n,offSub(o),()=>sign(o,1))),O(tr('อยู่ทีมเดิม','Stay where you are'),'',()=>{})])}},
  window:{f(){if(S.phase!=='pro')return null;const c=club(),exp=S.ctr<=0;
   if(!exp&&R()>(S.role==='สำรอง'?.8:.38))return null;
-  const offs=genOffers(ri(3,5));const ren=exp&&S.ovr>=REQ[c.t]-5,rw=Math.round(wageFor(c.t,S.ovr)/1000)*1000;
+  const offs=genOffers(ri(3,5));const ren=exp&&S.ovr>=REQ[c.t]-5&&S.noRen!==S.yr,rw=Math.round(wageFor(c.t,S.ovr)/1000)*1000;
   const opts=offs.map(o=>O(o.n,offSub(o),()=>sign(o)));
-  if(exp){opts.push(O(tr(`ต่อสัญญากับ ${c.n}`,`Renew with ${c.n}`),ren?`${baht(rw)}${wk()} · ${yr(2)}`:tr('สโมสรไม่ต่อสัญญา','The club won’t renew'),()=>{S.ctr=2;S.wage=rw;L(()=>tr(`ต่อสัญญากับ ${c.n} อีก 2 ปี`,`Signed a 2-year extension with ${c.n}`))},ren));if(S.age>=30||!offs.length)opts.push(O(tr('แขวนสตั๊ด','Retire'),'',()=>retire()))}
+  if(exp){opts.push(O(tr(`ต่อสัญญากับ ${c.n}`,`Renew with ${c.n}`),ren?`${baht(rw)}${wk()} · ${yr(2)}`:S.noRen===S.yr?tr('สโมสรปล่อยฟรีแล้ว','The club have released you'):tr('สโมสรไม่ต่อสัญญา','The club won’t renew'),()=>{S.ctr=2;S.wage=rw;L(()=>tr(`ต่อสัญญากับ ${c.n} อีก 2 ปี`,`Signed a 2-year extension with ${c.n}`))},ren));if(S.age>=30||!offs.length)opts.push(O(tr('แขวนสตั๊ด','Retire'),'',()=>retire()))}
   else opts.unshift(O(tr(`อยู่กับ ${c.n} ต่อ`,`Stay at ${c.n}`),tr(`เหลือสัญญา ${S.ctr} ปี`,`${yr(S.ctr)} left on contract`),()=>L(()=>tr(`ปฏิเสธข้อเสนอทั้งหมด อยู่กับ ${c.n} ต่อ`,`Rejected every offer and stayed at ${c.n}`))));
   return D(exp?tr('สัญญาหมดแล้ว','Contract expired'):tr('ตลาดซื้อขายนักเตะ','Transfer window'),exp?tr(`สัญญากับ ${c.n} สิ้นสุดลง ฝีเท้าตอนนี้ ${Math.round(S.ovr)} จะไปต่อที่ไหน?`,`Your ${c.n} contract is over. Ability ${Math.round(S.ovr)}. Where next?`):tr(`ช่วงตลาดซื้อขายฤดูร้อน มี ${offs.length} สโมสรยื่นข้อเสนอเข้ามา`,`Summer window: ${offs.length} clubs have made offers`),opts)}},
  retire:{f(){if(S.phase!=='pro')return null;const forced=S.age>=40||S.ovr<REQ[1]-6;if(!forced&&R()>(S.age-32)*.22)return null;
@@ -1259,6 +1259,7 @@ function planYear(){
  const p=[];const m=MS[S.age];if(m)p.push({at:.45,id:m});
  if(S.phase==='youth'&&S.age>=18)p.push({at:.2,id:'firstpro'});
  if(S.phase==='pro'&&S.age>=18)p.push({at:.05,id:'window'});
+ if(S.phase==='pro'&&S.club&&S.ctr===1)p.push({at:.45,id:'renew'});
  if(S.phase==='pro'&&S.age>=33)p.push({at:.02,id:'retire'});
  if(S.phase==='semi')p.push({at:.3,id:'semitry'});
  const n=S.age===0?0:S.phase==='baby'?(R()<.5?1:2):S.age>=55?(R()<.5?1:2):R()<.25?1:R()<.75?2:3;
@@ -1278,6 +1279,21 @@ const FOC={
  amateur:[['work',['ทุ่มเทกับงาน','Focus on work'],['รายได้↑','Income↑']],['ball',['เตะบอลสมัครเล่น','Amateur football'],['ความสุข↑ สุขภาพ↑','Happiness↑ Health↑']],['family',['เวลากับครอบครัว','Family time'],['ความสัมพันธ์↑','Relations↑']],['health',['ดูแลสุขภาพ','Look after health'],['สุขภาพ↑','Health↑']]],
  retired:[['relax',['ใช้ชีวิตสบาย','Take it easy'],['ความสุข↑','Happiness↑']],['work',['ทำงานและธุรกิจ','Work and business'],['รายได้↑','Income↑']],['family',['เวลากับครอบครัว','Family time'],['ความสัมพันธ์↑','Relations↑']],['health',['ดูแลสุขภาพ','Look after health'],['สุขภาพ↑','Health↑']],['charity',['งานการกุศล','Charity work'],['ชื่อเสียง↑ ความสุข↑','Fame↑ Happiness↑']]]};
 FOC.semi=FOC.youth;
+/* ---------- ต่อสัญญาล่วงหน้า ---------- */
+EV.renew={f(){if(S.phase!=='pro'||!club()||S.ctr!==1)return null;const c=club(),f=S.fx&&S.fx.y===S.yr&&S.fx.c===c.n?S.fx:null;
+ const gap=S.ovr-REQ[c.t],role=S.role,share=f&&f.i?f.apps/f.i:.6,avg=f&&f.apps>=5?f.rs/f.apps:6.6+(share-.5);
+ const keep=gap>=-4&&!(S.age>=33&&gap<-1)&&!(role==='สำรอง'&&share<.3&&S.age>=28);
+ if(!keep){S.noRen=S.yr+1;curCat='career';L(()=>tr(`${c.n} แจ้งว่าจะไม่ต่อสัญญาที่จะหมดลงสิ้นฤดูกาลนี้ คุณจะเป็นนักเตะอิสระย้ายทีมได้ฟรี`,`${c.n} told you they won’t renew your contract when it ends this season: you’ll leave on a free`),'bad',()=>tr('นักเตะที่สัญญาเหลือไม่ถึง 6 เดือน เจรจากับสโมสรอื่นล่วงหน้าได้ตามกฎบอสแมน','Under the Bosman ruling, players with under six months left can agree terms with other clubs'));curCat='life';return null}
+ const roleF=role==='ตัวจริง'?1.1:role==='หมุนเวียน'?.95:.8,formF=cl(.85+(avg-6.6)*.2,.75,1.25),ageF=S.age>=32?.85:S.age>=30?.93:1;
+ const nw=Math.max(1e3,Math.round(wageFor(c.t,S.ovr)*roleF*formF*ageF/1e3)*1e3),yrs=S.age<26?ri(4,5):S.age<30?ri(3,4):S.age<33?2:1;
+ const pct=S.wage?Math.round((nw/S.wage-1)*100):0,why=pct>=8?tr('สโมสรพอใจกับฟอร์มและบทบาทของคุณ','The club are pleased with your form and role'):pct<=-8?(role==='สำรอง'?tr('คุณเป็นตัวสำรองเป็นส่วนใหญ่ สโมสรจึงขอลดค่าเหนื่อย','You’re mostly on the bench, so the club want to cut your wages'):S.age>=30?tr('อายุที่มากขึ้นทำให้สโมสรขอลดค่าเหนื่อย','Your age means the club want to cut your wages'):tr('ฟอร์มช่วงนี้ยังไม่ดีพอ สโมสรจึงขอลดค่าเหนื่อย','Your recent form isn’t good enough, so the club want to cut your wages')):tr('สโมสรเสนอค่าเหนื่อยใกล้เคียงเดิม','The club offer roughly the same money');
+ const sg=(w,y,txt)=>{S.wage=w;S.ctr=1+y;S.noRen=0;L(()=>tr(`${txt?txt+' ':''}เซ็นสัญญาใหม่กับ ${c.n} ${y} ปี ค่าเหนื่อย ${baht(w)}/สัปดาห์`,`${txt?txt+' ':''}Signed a new ${y}-year deal with ${c.n} at ${baht(w)}/wk`),'good')};
+ const pNeg=cl(.25+(role==='ตัวจริง'?.25:role==='หมุนเวียน'?.1:-.1)+S.fame/300+gap/40,.05,.85);
+ return D(tr('สโมสรยื่นสัญญาใหม่','A new contract offer'),tr(`สัญญากับ ${c.n} จะหมดสิ้นฤดูกาลนี้ สโมสรยื่นสัญญาใหม่ล่วงหน้า ${yrs} ปี ค่าเหนื่อย ${baht(nw)}/สัปดาห์ (${pct>=0?'+':''}${pct}% จากเดิม ${baht(S.wage)}) · ${why}`,`Your ${c.n} deal ends this season. They offer a new ${yrs}-year contract early at ${baht(nw)}/wk (${pct>=0?'+':''}${pct}% on your current ${baht(S.wage)}) · ${why}`),[
+  O(tr('เซ็นสัญญาเลย','Sign it'),`${baht(nw)}${wk()} · ${yr(yrs)}`,()=>sg(nw,yrs)),
+  O(tr('ต่อรองขอเพิ่ม','Negotiate for more'),tr(`โอกาสสำเร็จราว ${Math.round(pNeg*100)}% · เสี่ยงโดนถอนข้อเสนอ`,`About ${Math.round(pNeg*100)}% chance · the offer could be withdrawn`),()=>{const r=R();if(r<pNeg){const w2=Math.round(nw*1.15/1e3)*1e3;sg(w2,yrs,tr('เอเยนต์ต่อรองสำเร็จ','Your agent got a better deal:'))}else if(r<pNeg+(1-pNeg)*.55)sg(nw,yrs,tr('สโมสรยืนยันข้อเสนอเดิม','The club held firm:'));else{S.noRen=S.yr+1;L(()=>tr(`การเจรจากับ ${c.n} ล้มเหลว สโมสรถอนข้อเสนอ คุณจะย้ายออกฟรีเมื่อสัญญาหมด`,`Talks with ${c.n} broke down and the offer was withdrawn: you’ll leave on a free`),'bad')}}),
+  O(tr('ปฏิเสธ รอเป็นนักเตะอิสระ','Refuse and run down your contract'),tr('สัญญาหมดแล้วย้ายทีมได้ฟรี','Leave on a free when it expires'),()=>{S.noRen=S.yr+1;L(()=>tr(`ปฏิเสธสัญญาใหม่ของ ${c.n} เตรียมย้ายทีมแบบไม่มีค่าตัวเมื่อสัญญาหมด`,`Turned down ${c.n}’s new deal and will leave on a free when it expires`))})],
+  tr('สโมสรมักยื่นต่อสัญญาล่วงหน้าเพื่อไม่ให้เสียนักเตะไปฟรี ๆ','Clubs usually offer new deals early so they don’t lose players for nothing'))}};
 /* ---------- ผู้จัดการทีม ---------- */
 PN.manager=['ผู้จัดการทีม','Manager'];
 const LICN=[['ยังไม่มีไลเซนส์','No licence'],['ไลเซนส์ C','C Licence'],['ไลเซนส์ B','B Licence'],['ไลเซนส์ A','A Licence'],['โปรไลเซนส์','Pro Licence']];
@@ -1829,7 +1845,7 @@ const IC={
  chart:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',cloud:'<path d="M7 18a5 5 0 01-.5-10A6 6 0 0118 9a4.5 4.5 0 01-1 9z"/>',
  user:'<path d="M17 18a5 5 0 00-10 0M12 13a4 4 0 100-8 4 4 0 000 8z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
- plane:'<path d="M2 16l20-8-7 13-3-6z"/>',boat:'<path d="M3 17l2 3h14l2-3zM12 3v14M12 4l7 10H12"/>',bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/>',gift:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7s-1-4-4-4-2 4 4 4M12 7s1-4 4-4 2 4-4 4"/>'};
+ plane:'<path d="M2 16l20-8-7 13-3-6z"/>',boat:'<path d="M3 17l2 3h14l2-3zM12 3v14M12 4l7 10H12"/>',bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/>',boot:'<path d="M4 5h6l1.5 6 7 2.2a2.5 2.5 0 011.5 2.3V18H4z"/><path d="M6 18v2M10 18v2M14 18v2M18 18v2"/>',shirt:'<path d="M9 3L3 6l2 4 2-1v12h10V9l2 1 2-4-6-3a3 3 0 01-6 0z"/>',gift:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7s-1-4-4-4-2 4 4 4M12 7s1-4 4-4 2 4-4 4"/>'};
 const ico=(k,cls='ico')=>`<svg class="${cls}" viewBox="0 0 24 24">${IC[k]||''}</svg>`;
 const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -1848,7 +1864,7 @@ const CATC={career:['อาชีพ','CAREER','acc'],trophy:['ถ้วยร�
 const ccol=k=>({acc:'var(--accT)',gold:'var(--gold)',cy:'var(--cy)',pink:'var(--pink)',red:'var(--red)',mute:'var(--mute)'})[k];
 const cdot=k=>({acc:'#c8ff2e',gold:'#ffc83d',cy:'#3de8ff',pink:'#ff7ab6',red:'#ff4d6d',mute:'#8a978f'})[k];
 
-const CATMAP={career:'firstpro semitry window retire post interview sponsor viral scandal coachchg fight homesick fanmeet debut firstgoal redcard owngoal derby penmiss gksave chant teammate doping apartment language gamerating haters charitymatch knee youngster captain licence pressure agentscam academy trial position scout ycup boots coachfav hattrick cleansheet tourabroad dropped comeback sunday coachwin testimonial hof docu autobio coachkids street camp studyfb oldknee rivalmeet tattoo mgjob mgwindow mgcrisis mgsack mgretire mgstar mgpress mgpoach mgnat mgcall mgyouth mgmonth',injury:'inj injy arm pox',family:'love wed baby kidstep kidschool kidgrad kidwed anniv sibborn crush kiss heartbreak nephew widow rocky kidball grandkid parentsfight famcash bday grandstory friendwed bfsick friendgone',money:'invest lottery scam charity promo motorbike'};
+const CATMAP={career:'firstpro semitry window retire post interview sponsor viral scandal coachchg fight homesick fanmeet debut firstgoal redcard owngoal derby penmiss gksave chant teammate doping apartment language gamerating haters charitymatch knee youngster captain licence pressure agentscam academy trial position scout ycup boots coachfav hattrick cleansheet tourabroad dropped comeback sunday coachwin testimonial hof docu autobio coachkids street camp studyfb oldknee rivalmeet tattoo renew mgjob mgwindow mgcrisis mgsack mgretire mgstar mgpress mgpoach mgnat mgcall mgyouth mgmonth',injury:'inj injy arm pox',family:'love wed baby kidstep kidschool kidgrad kidwed anniv sibborn crush kiss heartbreak nephew widow rocky kidball grandkid parentsfight famcash bday grandstory friendwed bfsick friendgone',money:'invest lottery scam charity promo motorbike'};
 const CATOF={};for(const k in CATMAP)CATMAP[k].split(' ').forEach(id=>CATOF[id]=k);
 function catOf(id){return CATOF[id]||'life'}
 function upkeep(){return(S.own||[]).reduce((a,id)=>{const x=SHM[id];if(!x)return a;return a+x.p*(x.up||(x.cat==='veh'?.05:x.cat==='home'?.01:x.asset?.005:0))},0)}
@@ -1885,6 +1901,24 @@ const SHOP=[
  {id:'l_jewel',cat:'fun',n:['เครื่องประดับเพชร','Diamond jewellery'],p:8e5,hp:3,fa:1,own:1,asset:1},
  {id:'l_watch',cat:'fun',n:['นาฬิกาหรู','Luxury watch'],p:2e6,hp:4,fa:1,own:1,asset:1},
  {id:'l_art',cat:'fun',n:['งานศิลปะสะสม','Art collection'],p:15e6,hp:4,fa:1,own:1,asset:1},
+ {id:'g_vapor',cat:'gear',sub:'boot',n:['Nike Mercurial Vapor 16 Academy','Nike Mercurial Vapor 16 Academy'],p:3200,hp:2,own:1},
+ {id:'g_merc',cat:'gear',sub:'boot',n:['Nike Mercurial Superfly 10 Elite','Nike Mercurial Superfly 10 Elite'],p:10500,hp:3,own:1},
+ {id:'g_phantom',cat:'gear',sub:'boot',n:['Nike Phantom GX 2 Elite','Nike Phantom GX 2 Elite'],p:9900,hp:3,own:1},
+ {id:'g_tiempo',cat:'gear',sub:'boot',n:['Nike Tiempo Legend 10 Elite','Nike Tiempo Legend 10 Elite'],p:8900,hp:3,own:1},
+ {id:'g_pred',cat:'gear',sub:'boot',n:['adidas Predator Elite','adidas Predator Elite'],p:9500,hp:3,own:1},
+ {id:'g_f50',cat:'gear',sub:'boot',n:['adidas F50 Elite','adidas F50 Elite'],p:9500,hp:3,own:1},
+ {id:'g_copa',cat:'gear',sub:'boot',n:['adidas Copa Pure 2 Elite','adidas Copa Pure 2 Elite'],p:8500,hp:3,own:1},
+ {id:'g_future',cat:'gear',sub:'boot',n:['PUMA Future 8 Ultimate','PUMA Future 8 Ultimate'],p:8900,hp:3,own:1},
+ {id:'g_ultra',cat:'gear',sub:'boot',n:['PUMA Ultra 5 Ultimate','PUMA Ultra 5 Ultimate'],p:8900,hp:3,own:1},
+ {id:'g_morelia',cat:'gear',sub:'boot',n:['Mizuno Morelia Neo IV β Japan','Mizuno Morelia Neo IV β Japan'],p:9800,hp:3,own:1},
+ {id:'g_furon',cat:'gear',sub:'boot',n:['New Balance Furon v7+ Pro','New Balance Furon v7+ Pro'],p:7900,hp:3,own:1},
+ {id:'g_gloves',cat:'gear',sub:'wear',n:['ถุงมือผู้รักษาประตู adidas Predator Pro','adidas Predator Pro goalkeeper gloves'],p:4500,hp:2,own:1},
+ {id:'g_shin',cat:'gear',sub:'wear',n:['สนับแข้ง Nike Mercurial Lite','Nike Mercurial Lite shin guards'],p:1100,hp:1,own:1},
+ {id:'g_track',cat:'gear',sub:'wear',n:['ชุดวอร์ม adidas Tiro 24','adidas Tiro 24 tracksuit'],p:3600,hp:2,own:1},
+ {id:'g_tech',cat:'gear',sub:'wear',n:['ชุด Nike Tech Fleece','Nike Tech Fleece set'],p:7500,hp:2,own:1},
+ {id:'g_jersey',cat:'gear',sub:'wear',n:['เสื้อแข่งสโมสรรุ่นนักเตะ (Authentic)','Authentic club match shirt'],p:4500,hp:2,own:1},
+ {id:'g_stone',cat:'gear',sub:'wear',n:['แจ็กเก็ต Stone Island Soft Shell-R','Stone Island Soft Shell-R jacket'],p:38000,hp:3,fa:1,own:1},
+ {id:'g_suit',cat:'gear',sub:'wear',n:['สูท Tom Ford สำหรับงานประกาศรางวัล','Tom Ford suit for awards nights'],p:180000,hp:4,fa:1,own:1},
  {id:'f_give',cat:'fam',n:['ให้เงินครอบครัว 10%','Give family 10%'],pf:.1,hp:4,so:6,x:1},
  {id:'f_parents',cat:'fam',n:['ซื้อบ้านให้พ่อแม่','Buy your parents a house'],p:5e6,hp:8,so:10,own:1,req:()=>S.mom.alive||S.dad.alive},
  {id:'f_school',cat:'fam',n:['ทุนการศึกษาเด็กในบ้านเกิด','Hometown scholarships'],p:1e6,hp:5,fa:2,so:3,x:1},
@@ -1892,7 +1926,7 @@ const SHOP=[
  {id:'f_found',cat:'fam',n:['ก่อตั้งมูลนิธิของตัวเอง','Start your own foundation'],p:50e6,hp:8,fa:8,so:5,own:1},
  {id:'f_donate',cat:'fam',n:['บริจาคเพื่อการกุศล 10%','Donate 10% to charity'],pf:.1,hp:5,fa:3,x:1}];
 const SHM={};SHOP.forEach(x=>SHM[x.id]=x);
-const SCATS=[['home',['ที่อยู่อาศัย','Homes'],'house'],['veh',['พาหนะ','Vehicles'],'car'],['fun',['ไลฟ์สไตล์','Lifestyle'],'star'],['fam',['ครอบครัวและสังคม','Family & giving'],'heart'],['fin',['การเงิน','Finance'],'chart']];
+const SCATS=[['home',['ที่อยู่อาศัย','Homes'],'house'],['veh',['พาหนะ','Vehicles'],'car'],['fun',['ไลฟ์สไตล์','Lifestyle'],'star'],['gear',['เครื่องแต่งกาย','Boots & gear'],'boot'],['fam',['ครอบครัวและสังคม','Family & giving'],'heart'],['fin',['การเงิน','Finance'],'chart']];
 const owned=id=>(S.own||[]).includes(id);
 const isAsset=x=>x.cat==='home'||x.cat==='veh'||x.asset;
 const priceOf=x=>x.pf?Math.round(S.money*x.pf):x.p;
@@ -2208,7 +2242,7 @@ function tabShop(){
  const items=SHOP.filter(x=>x.cat===shopCat);
  const mine=(S.own||[]).map(id=>SHM[id]).filter(x=>x&&x.cat===shopCat);
  return head+cats+(mine.length?`<div class="lbl" style="margin:4px 0 8px">${tr('ของที่มีอยู่','You own')} · ${mine.length}</div>`:'')+`<div class="items">${items.map(x=>{const p=priceOf(x),own=owned(x.id),done=x.x&&S.xy[x.id]===S.yr,okReq=!x.req||x.req();const fx=[x.hp?`+${x.hp} ${tr('สุข','HAP')}`:'',x.fa?`+${x.fa} ${tr('ชื่อเสียง','FAME')}`:'',x.so?`+${x.so} ${tr('สัมพันธ์','REL')}`:'',x.h?`${x.h>0?'+':''}${x.h} ${tr('สุขภาพ','HP')}`:''].filter(Boolean).join(' · ');
-  const ic=x.cat==='home'?'house':x.cat==='veh'?(x.id==='v_jet'?'plane':x.id==='v_yacht'?'boat':'car'):x.cat==='fam'?'heart':'bag';
+  const ic=x.cat==='gear'?(x.sub==='boot'?'boot':'shirt'):x.cat==='home'?'house':x.cat==='veh'?(x.id==='v_jet'?'plane':x.id==='v_yacht'?'boat':'car'):x.cat==='fam'?'heart':'bag';
   let b;if(own)b=isAsset(x)?`<button data-sell="${x.id}">${tr('ขาย','Sell')} ${baht(x.p*.6)}</button>`:`<button disabled>${tr('มีแล้ว','Owned')}</button>`;else if(done)b=`<button disabled>${tr('ทำแล้วปีนี้','Done this year')}</button>`;else if(!okReq)b=`<button disabled>${tr('ไม่สามารถทำได้','Unavailable')}</button>`;else b=`<button class="buy" data-buy="${x.id}" ${p>S.money||p<1?'disabled':''}>${p>S.money?tr('เงินไม่พอ','Not enough'):tr('ซื้อ','Buy')}</button>`;
   return `<div class="glass item ${own?'own':''}"><div class="ic">${ico(ic)}</div><b>${tx(x.n)}</b><div class="pr">${baht(p)}</div><div class="fx">${fx}${isAsset(x)?' · '+tr('ค่าบำรุง/ปี ','upkeep ')+baht(x.p*(x.up||(x.cat==='veh'?.05:.01))):''}</div>${b}</div>`}).join('')}</div>`}
 
