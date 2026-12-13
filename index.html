@@ -87,6 +87,12 @@ canvas.px{image-rendering:pixelated;width:100%;display:block}
 #hMeta{font:500 10.5px/1.3 "Geist Mono","Anuphan",monospace;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud .hname{font-size:18px;line-height:1.15;white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;margin-top:3px}
 input.hsw{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:2}button:disabled>input.hsw{display:none}
+.vit{padding:4px 16px}.vx-r{display:grid;grid-template-columns:78px minmax(0,1fr) 36px;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--ln)}.vx-r:first-child{border-top:0}
+.vx-l{font-size:14px;line-height:1.2}.vx-l small{display:block;font:10.5px "Geist Mono",monospace;color:var(--mute);margin-top:2px}
+.vx-t{position:relative;height:10px;border-radius:6px;background:var(--trk);overflow:hidden}.vx-t i{position:absolute;inset:0 auto 0 0;border-radius:6px;transition:width .5s}
+.vx-t::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.5px),var(--card) calc(10% - 1.5px) 10%)}
+.vx-v{font:700 19px/1 "Tektur","Outfit",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.scv.img{aspect-ratio:4/3;background:#0b1424}.scv.img img{display:block;width:100%;height:100%;object-fit:cover}.scv.img::after{background:linear-gradient(180deg,#00000040,transparent 30%,transparent 70%,#0000004d)!important;animation:none!important}
 .bdgL.lg{background:#fff;border-radius:22%;box-shadow:0 0 0 1px var(--ln)}.bdgL.lg img{inset:9%;width:82%;height:82%}
 .spb{min-height:0;width:24px;height:24px;padding:0;border-radius:8px;display:grid;place-items:center;font:700 15px/1 "Geist Mono",monospace;background:var(--trk);border:1px solid var(--ln);color:var(--ink)}
 .spb.on{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;border-color:transparent;box-shadow:none}
@@ -2126,7 +2132,7 @@ function matchDetail(e){const m=e.m;let d;try{d=matchEvents(e)}catch(err){return
    case'y':ic='<i class="cd y"></i>';tx1=nmP(ev.a);break;
    case'y2':ic='<i class="cd y"></i><i class="cd r"></i>';tx1=nmP(ev.a);tx2=tr('ใบเหลืองใบที่สอง ถูกไล่ออก','Second yellow, sent off');break;
    case'r':ic='<i class="cd r"></i>';tx1=nmP(ev.a);tx2=tr('ใบแดงตรง','Straight red card');break;
-   case'var':ic='<span class="vr">VAR</span>';tx1=tr('ริบประตู: ','Goal ruled out: ')+nmP(ev.a);tx2=tx(WHY[ev.why]);break;
+   case'var':ic='<span class="vx-r">VAR</span>';tx1=tr('ริบประตู: ','Goal ruled out: ')+nmP(ev.a);tx2=tx(WHY[ev.why]);break;
    case'sub':ic='<span class="sbi">⇅</span>';tx1=tr('ลงสนาม: ','On: ')+nmP(ev.a);tx2=tr('ออก: ','Off: ')+esc(tx(ev.b.n));break;
    case'subout':ic='<span class="sbi">⇅</span>';tx1=tr('ลงสนาม: ','On: ')+`<b>${esc(tx(ev.b.n))}</b>`;tx2=tr('ออก: ','Off: ')+nmP(ev.a);break}
   return `<div class="ev ${ev.s}"><span class="mn">${ml}</span><span class="ic">${ic}</span><span class="wt">${tx1}${tx2?`<small>${tx2}</small>`:''}</span></div>`};
@@ -2517,7 +2523,11 @@ function artScene(mode,s,LT){
 function artPortrait(s,crop){const o=artMe(s,{pose:'stand'});const vb=crop?'14 6 92 112':'4 0 112 152';
  return `<svg class="art" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="72" r="52" fill="color-mix(in srgb,var(--acc) 22%,transparent)"/>${chibi(o)}</svg>`}
 function sceneKey(mode,s){return [mode,isLight()?1:0,s?[s.club,s.phase,s.age<2?0:s.age<13?1:s.age<58?2:3,homeLv(s),s.wealth,bestCar(s),!!s.partner,(s.kids||[]).length,(s.sib||[]).length,s.own&&s.own.includes('v_jet'),s.pos].join('|'):''].join('#')}
-function paintScene(el,mode,s){if(!el)return;const k=sceneKey(mode,s);if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=artScene(mode,s,isLight())}
+const SCIMG={pro:'scenes/pro.webp'};
+function sceneImg(mode,s){if(s&&s.phase==='manager')return null;return SCIMG[mode]||null}
+function paintScene(el,mode,s){if(!el)return;const im=sceneImg(mode,s),k=im?'img:'+im:sceneKey(mode,s);if(el.dataset.k===k)return;el.dataset.k=k;
+ if(im){el.classList.add('img');el.innerHTML=`<img src="${im}" alt="" decoding="async">`;el.firstChild.onerror=()=>{el.classList.remove('img');el.dataset.k=sceneKey(mode,s);el.innerHTML=artScene(mode,s,isLight())}}
+ else{el.classList.remove('img');el.innerHTML=artScene(mode,s,isLight())}}
 function sceneMode(){if(!S)return'pro';if(S.dead)return'end';if(S.phase==='manager')return S.club?'pro':'retired';return S.phase}
 
 
@@ -2627,7 +2637,7 @@ function tabHome(){
  const recent=S.log.slice(0,3);
  return `<div class="glass scard"><div id="scene" class="scv"></div><div class="ov-chips"><span class="chip mono"><span class="dot" style="${S.phase==='pro'||(S.phase==='manager'&&c)?'background:#ff4d6d;box-shadow:0 0 8px #ff4d6d':''}"></span>${c?esc(lgn(c.lg)).toUpperCase():esc(tx(PN[S.phase])).toUpperCase()}</span>${S.nt?`<span class="chip mono">${flag(cty())}${tr('ทีมชาติ','NATIONAL')}</span>`:''}</div><div style="padding:9px 10px 4px;font-size:13.5px;color:var(--mute)" class="row"><span class="sp">${c?esc(c.n)+(S.phase==='manager'?' · '+tr('ผู้จัดการทีม','Manager'):S.role?' · '+roleN(S.role):''):S.phase==='manager'?esc(mgSub()):S.phase==='youth'&&S.ytm?tr(`ทีมเยาวชน ${esc(S.ytm)}`,`${esc(S.ytm)} youth`):S.phase==='retired'?esc(tx(S.postN)||tx(PN.retired)):S.phase==='amateur'&&S.job?esc(tx(S.job.n)):esc(placeTxt())}</span>${c?`<span class="mono" style="font-size:11px">${baht(S.wage)}${wk()}</span>`:''}</div></div>
  ${S.phase==='manager'?mgCard(0):''}
- <div class="rings sec">${[['h',S.health,'#5ee2a0',['สุขภาพ','Health']],['hp',S.happy,'#ffc83d',['ความสุข','Happiness']],['sm',S.smart,'#3de8ff',['ความรู้','Smarts']],['so',S.social,'#ff7ab6',['สัมพันธ์','Relations']]].map(([k,v,col,l])=>`<div class="glass rg">${ringSVG(v,col)}<span>${tx(l)}</span></div>`).join('')}</div>
+ <div class="glass sec vit">${[['h',S.health,'#2fd17f',['สุขภาพ','Health']],['hp',S.happy,'#ffb800',['ความสุข','Happiness']],['sm',S.smart,'#19c8f0',['ความรู้','Smarts']],['so',S.social,'#ff5fa8',['สัมพันธ์','Relations']]].map(([k,v,col,l])=>{v=Math.round(v);const lv=v>=85?tr('ยอดเยี่ยม','Excellent'):v>=65?tr('ดี','Good'):v>=40?tr('ปานกลาง','Fair'):v>=20?tr('ต่ำ','Low'):tr('วิกฤต','Critical');return `<div class="vx-r"><div class="vx-l">${tx(l)}<small${v<20?' style="color:var(--red)"':''}>${lv}</small></div><div class="vx-t"><i style="width:${v}%;background:linear-gradient(90deg,${col}99,${col});box-shadow:0 0 10px ${col}80"></i></div><b class="vx-v" style="color:${col}">${v}</b></div>`}).join('')}</div>
  <div class="tiles sec" style="grid-template-columns:1.25fr 1fr">${S.age>=16?`<button class="glass tile" data-tab="shop" style="text-align:left;min-height:0"><div class="lbl">${tr('เงินสด','Cash')}</div><b>${baht(S.money)}</b><div class="mono" style="font-size:11px;color:${f&&f.net<0?'var(--red)':'var(--accT)'};margin-top:3px">${f?(f.net>=0?'▲ ':'▼ ')+baht(Math.abs(f.net))+tr(' ปีที่แล้ว',' last yr'):tr('มูลค่าสุทธิ ','Net worth ')+baht(nw)}</div></button>`:`<div class="glass tile"><div class="lbl">${tr('ฐานะครอบครัว','Family wealth')}</div><b style="color:var(--accT);font-size:17px">${dots(S.wealth)}</b><div class="mono" style="font-size:11px;color:var(--mute);margin-top:3px">${tx(WN[S.wealth])}</div></div>`}
   <div class="glass tile"><div class="lbl">${tr('ชื่อเสียง','Fame')}</div><b>${Math.round(S.fame)}</b><div class="bar" style="margin-top:6px"><i style="width:${cl(S.fame)}%;background:linear-gradient(90deg,var(--gold),var(--pink))"></i></div><div class="mono" style="font-size:10.5px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${fameTier(S.fame)}</div></div></div>
  <div class="sec"><div class="row" style="margin:14px 0 8px"><span class="lbl sp">${tr('โฟกัสปีนี้ · Focus','This year’s focus')}</span><span class="lbl" style="text-transform:none;letter-spacing:.02em">${tr('มีผลตอนสิ้นปี','applies at year end')}</span></div>
