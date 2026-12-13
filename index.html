@@ -2523,7 +2523,7 @@ function artScene(mode,s,LT){
 function artPortrait(s,crop){const o=artMe(s,{pose:'stand'});const vb=crop?'14 6 92 112':'4 0 112 152';
  return `<svg class="art" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="72" r="52" fill="color-mix(in srgb,var(--acc) 22%,transparent)"/>${chibi(o)}</svg>`}
 function sceneKey(mode,s){return [mode,isLight()?1:0,s?[s.club,s.phase,s.age<2?0:s.age<13?1:s.age<58?2:3,homeLv(s),s.wealth,bestCar(s),!!s.partner,(s.kids||[]).length,(s.sib||[]).length,s.own&&s.own.includes('v_jet'),s.pos].join('|'):''].join('#')}
-const SCIMG={pro:'scenes/pro.webp'};
+const SCIMG={};
 function sceneImg(mode,s){if(s&&s.phase==='manager')return null;return SCIMG[mode]||null}
 function paintScene(el,mode,s){if(!el)return;const im=sceneImg(mode,s),k=im?'img:'+im:sceneKey(mode,s);if(el.dataset.k===k)return;el.dataset.k=k;
  if(im){el.classList.add('img');el.innerHTML=`<img src="${im}" alt="" decoding="async">`;el.firstChild.onerror=()=>{el.classList.remove('img');el.dataset.k=sceneKey(mode,s);el.innerHTML=artScene(mode,s,isLight())}}
