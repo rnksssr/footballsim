@@ -189,7 +189,7 @@ body .pill{bottom:calc(86px + env(safe-area-inset-bottom))}
 <body>
 
 <style>
-#intro{padding:calc(14px + env(safe-area-inset-top)) 0 40px}
+#intro{padding:calc(14px + env(safe-area-inset-top) * 1.25) 0 40px}
 .topbar{display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;gap:8px;align-items:center}
 .logo i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;box-shadow:0 2px 10px #c8ff2e40}
@@ -221,7 +221,7 @@ body .pill{bottom:calc(86px + env(safe-area-inset-bottom))}
 <section id="intro" class="scr"><div class="wrap" id="introIn"></div></section>
 
 <style>
-#birth{padding:calc(14px + env(safe-area-inset-top)) 0 120px}
+#birth{padding:calc(14px + env(safe-area-inset-top) * 1.25) 0 120px}
 .idc{border-radius:26px;padding:1.5px;background:conic-gradient(from 200deg,#c8ff2e,#3de8ff,#b28cff,#ff7ab6,#c8ff2e);animation:rise .6s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes rise{from{transform:translateY(24px) scale(.98);opacity:0}}
 .idc>div{border-radius:25px;background:var(--cardG);padding:20px;position:relative;overflow:hidden}
@@ -248,7 +248,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono",monospace
 
 <style>
 #game{padding-bottom:110px}
-.hud{position:sticky;top:0;z-index:15;padding:calc(10px + env(safe-area-inset-top)) 0 10px;background:linear-gradient(var(--bg) 70%,transparent)}
+.hud{position:sticky;top:0;z-index:15;padding:calc(10px + env(safe-area-inset-top) * 1.25) 0 10px;background:linear-gradient(var(--bg) 70%,transparent)}
 .ring{position:relative;width:78px;height:78px;flex:none}
 .ring svg{width:78px;height:78px;transform:rotate(-90deg)}
 .ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
@@ -257,7 +257,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono",monospace
 .hname{font:700 21px/1.15 "Tektur","Outfit","Anuphan",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .ctl{display:flex;gap:8px;margin-top:10px}
 .gq-space{width:86px;flex:none;align-self:flex-start;height:40px}
-.gq{position:fixed;z-index:35;top:calc(10px + env(safe-area-inset-top));right:max(16px,calc((100vw - 560px)/2 + 16px));display:flex;gap:6px}
+.gq{position:fixed;z-index:35;top:calc(10px + env(safe-area-inset-top) * 1.25);right:max(16px,calc((100vw - 560px)/2 + 16px));display:flex;gap:6px}
 .gq button{width:40px;height:40px;min-height:0;padding:0;border-radius:13px;display:grid;place-items:center;position:relative;color:var(--ink);transition:transform .15s}
 .gq button:active{transform:scale(.92)}
 .gq .ico{width:19px;height:19px}
@@ -371,7 +371,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono",monospace
 </section>
 
 <style>
-#end{padding:calc(14px + env(safe-area-inset-top)) 0 60px}
+#end{padding:calc(14px + env(safe-area-inset-top) * 1.25) 0 60px}
 .obit{overflow:hidden;border-radius:26px}
 .obit canvas{border-radius:0}
 .ov{position:fixed;inset:0;background:var(--veil);z-index:40;display:flex;align-items:flex-end;justify-content:center;padding:10px;animation:fade .25s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -394,7 +394,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono",monospace
 .minr button{background:none;border:0;min-height:36px;padding:4px;color:var(--ink);font:inherit;text-decoration:underline}
 .pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:30;background:var(--acc);color:var(--onacc);border:0;border-radius:999px;padding:10px 20px;font-weight:700;box-shadow:0 8px 24px #0006;animation:pulse 1.6s infinite}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.05)}}
-.toasts{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:50;display:grid;gap:6px;justify-items:center;pointer-events:none}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top) * 1.25);z-index:50;display:grid;gap:6px;justify-items:center;pointer-events:none}
 .toasts div{background:var(--navbg);border:1px solid var(--ln);color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;padding:6px 14px;font:13px "Geist Mono",monospace;animation:tst 2.6s forwards;white-space:nowrap;box-shadow:var(--shadow)}
 @keyframes tst{0%{opacity:0;transform:translateY(-10px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
