@@ -89,13 +89,13 @@ canvas.px{image-rendering:pixelated;width:100%;display:block}
 input.hsw{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:2}button:disabled>input.hsw{display:none}
 .bdgL.lg{background:#fff;border-radius:22%;box-shadow:0 0 0 1px var(--ln)}.bdgL.lg img{inset:9%;width:82%;height:82%}
 .spb{min-height:0;width:24px;height:24px;padding:0;border-radius:8px;display:grid;place-items:center;font:700 15px/1 "Geist Mono",monospace;background:var(--trk);border:1px solid var(--ln);color:var(--ink)}
-.spb.on{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;border-color:transparent;box-shadow:0 2px 0 #7fae00}
+.spb.on{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;border-color:transparent;box-shadow:none}
 .ab .rec{font-style:normal;font-size:9.5px;color:var(--accT);margin-left:4px}
 .xpc{padding:14px 16px}
-.lvb{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;align-content:center;font-size:11px;line-height:1;background:linear-gradient(160deg,#e0ff74,#a6e000);color:#0a0f02;box-shadow:0 3px 0 #7fae00,0 10px 20px -10px #8fc400}
+.lvb{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;align-content:center;font-size:11px;line-height:1;background:linear-gradient(160deg,#e0ff74,#a6e000);color:#0a0f02;box-shadow:0 10px 20px -10px #8fc400}
 .lvb b{font-size:24px;line-height:1}
 .spc{text-align:center;min-width:44px}.spc b{display:block;font-size:24px;line-height:1;color:var(--accT)}.spc .lbl{font-size:9.5px}
-.spa{min-height:40px;border-radius:12px;font-size:14px;font-weight:700;background:linear-gradient(180deg,#e0ff74,#bff423 50%,#a8e10a);color:#0a0f02;border:0;box-shadow:0 3px 0 #7fae00}
+.spa{min-height:40px;border-radius:12px;font-size:14px;font-weight:700;background:linear-gradient(180deg,#e0ff74,#bff423 50%,#a8e10a);color:#0a0f02;border:0;box-shadow:none}
 .mk.xp{color:var(--cy);border-color:color-mix(in srgb,var(--cy) 40%,transparent)}
 .nav button .bdg{position:absolute;top:0;right:calc(50% - 26px);font:700 10px/1 "Geist Mono",monospace;font-style:normal;background:var(--red);color:#fff;border-radius:999px;padding:3px 5px;box-shadow:0 0 0 2px var(--bg)}
 .nav button{position:relative}
@@ -165,17 +165,17 @@ button:active:not(:disabled){transform:scale(.96)}
 .hname{background:linear-gradient(90deg,var(--ink) 60%,var(--accT));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ti .c.glass{background:linear-gradient(180deg,var(--card2),var(--card)) padding-box,var(--edge) border-box}
 /* ===== B: 3D buttons + raised nav bubble ===== */
-.pri,.acts .p,.item button.buy,.shopcats button.on,.speeds button.on,.fchips button.on{background:linear-gradient(180deg,#e0ff74,#bff423 50%,#a8e10a);color:#0a0f02;box-shadow:0 4px 0 #7fae00,0 12px 22px -10px #8fc400,inset 0 1px 0 #ffffffb0;border-color:transparent}
-.pri:active:not(:disabled),.item button.buy:active:not(:disabled),.acts .p:active{transform:translateY(3px);box-shadow:0 1px 0 #7fae00,inset 0 1px 0 #ffffffb0}
+.pri,.acts .p,.item button.buy,.shopcats button.on,.speeds button.on,.fchips button.on{background:linear-gradient(180deg,#e0ff74,#bff423 50%,#a8e10a);color:#0a0f02;box-shadow:0 12px 22px -10px #8fc400,inset 0 1px 0 #ffffffb0;border-color:transparent}
+.pri:active:not(:disabled),.item button.buy:active:not(:disabled),.acts .p:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #ffffffb0}
 .speeds{padding:5px;gap:4px}.speeds button{border-radius:11px}.speeds button.on{transform:translateY(-1px)}
 .fchips button.on{margin-bottom:4px}
 .nav{height:72px;border-radius:28px}
 .nav button .ico{width:42px;height:30px;padding:5px 10px;border-radius:12px;transition:transform .3s cubic-bezier(.3,.7,.4,1.6),background .2s,box-shadow .2s}
 .nav button.on{color:var(--ink);font-weight:700}
-.nav button.on .ico{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;box-shadow:0 3px 0 #7fae00,0 8px 18px -6px #8fc400,inset 0 1px 0 #ffffffb0;transform:translateY(-4px)}
+.nav button.on .ico{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;box-shadow:0 8px 18px -6px #8fc400,inset 0 1px 0 #ffffffb0;transform:translateY(-4px)}
 .nav button.on::after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accT);box-shadow:0 0 8px var(--acc)}
-.opt .n{box-shadow:0 3px 0 #7fae00}
-.item .ic{box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 45%,transparent),inset 0 1px 0 #ffffff40}
+.opt .n{box-shadow:none}
+.item .ic{box-shadow:inset 0 1px 0 #ffffff40}
 
 /* --- docked minimal nav --- */
 #nav.nav{left:0;right:0;transform:none;width:auto;bottom:0;height:auto;padding:8px max(8px,calc((100vw - 560px)/2 + 8px)) calc(6px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 -12px 32px -24px #0d161266}
@@ -184,6 +184,13 @@ button:active:not(:disabled){transform:scale(.96)}
 #nav.nav button.on::after{display:none}
 body #game{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 body .pill{bottom:calc(86px + env(safe-area-inset-bottom))}
+
+/* --- flat glossy buttons (no dark ledge) --- */
+body .pri,body .acts .p,body .item button.buy,body .shopcats button.on,body .speeds button.on,body .fchips button.on,body .pbtn button.buy,body .spa{box-shadow:0 8px 18px -10px #8fc400cc,inset 0 1px 0 #ffffffb0,inset 0 -1px 0 #00000014;border:0}
+body .pri:active:not(:disabled),body .item button.buy:active:not(:disabled),body .acts .p:active{transform:scale(.97);box-shadow:0 4px 10px -8px #8fc400cc,inset 0 1px 0 #ffffffb0}
+#nav.nav button.on .ico{box-shadow:0 6px 14px -6px #8fc400cc,inset 0 1px 0 #ffffffb0}
+.shopcats,.filters,.fchips{padding:6px 2px 12px;margin-left:-2px;margin-right:-2px}
+.speeds button.on{transform:none}
 </style>
 </head>
 <body>
