@@ -2239,7 +2239,7 @@ try{mq.addEventListener('change',()=>{applyTheme();rerender()})}catch(e){}
 
 /* ---------- ไอคอน ---------- */
 const IC={
- vib:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/>',home:'<path d="M4 10l8-6 8 6v10H4z"/>',log:'<path d="M5 6h14M5 12h14M5 18h9"/>',player:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',
+ wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2M7 6l9-3l1 3"/>',vib:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/>',home:'<path d="M4 10l8-6 8 6v10H4z"/>',log:'<path d="M5 6h14M5 12h14M5 18h9"/>',player:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',
  shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/>',more:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
  pause:'<path d="M8 5v14M16 5v14"/>',play:'<path d="M7 5l12 7-12 7z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  moon:'<path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
@@ -2330,7 +2330,7 @@ const SHOP=[
  {id:'f_found',cat:'fam',n:['ก่อตั้งมูลนิธิของตัวเอง','Start your own foundation'],p:50e6,hp:8,fa:8,so:5,own:1},
  {id:'f_donate',cat:'fam',n:['บริจาคเพื่อการกุศล 10%','Donate 10% to charity'],pf:.1,hp:5,fa:3,x:1}];
 const SHM={};SHOP.forEach(x=>SHM[x.id]=x);
-const SCATS=[['all',['สินทรัพย์ทั้งหมด','All assets'],'chart'],['fin',['การเงิน','Finance'],'chart'],['home',['ที่อยู่อาศัย','Homes'],'house'],['veh',['พาหนะ','Vehicles'],'car'],['fun',['ไลฟ์สไตล์','Lifestyle'],'star'],['gear',['เครื่องแต่งกาย','Boots & gear'],'boot'],['fam',['ครอบครัวและสังคม','Family & giving'],'heart']];
+const SCATS=[['all',['สินทรัพย์ทั้งหมด','All assets'],'wallet'],['fin',['การเงิน','Finance'],'chart'],['home',['ที่อยู่อาศัย','Homes'],'house'],['veh',['พาหนะ','Vehicles'],'car'],['fun',['ไลฟ์สไตล์','Lifestyle'],'star'],['gear',['เครื่องแต่งกาย','Boots & gear'],'boot'],['fam',['ครอบครัวและสังคม','Family & giving'],'heart']];
 const owned=id=>(S.own||[]).includes(id);
 const isAsset=x=>x.cat==='home'||x.cat==='veh'||x.asset;
 const priceOf=x=>x.pf?Math.round(S.money*x.pf):x.p;
