@@ -2131,7 +2131,7 @@ function matchEvents(e){const m=e.m,r=srng(m.sd||e.i*7919),ys=m.ys||S.yr,c=CLM[m
   evs.push({t:g.t,k:'goal',s:side,a:g.who,b:g.ast||null,pen,var:pen&&r()<.4})};
  ourGoals.forEach(g=>addG(g,usSide,onU,T.xi));theirGoals.forEach(g=>addG(g,thSide,T.xi,U.xi));
  // ใบเหลือง/แดง
- const cardsFor=(side,xi,isUs)=>{const n=pois(1.7),got={};for(let i=0;i<n;i++){let p=pickW(xi,x=>x.p==='G'?.15:x.p==='D'?1.6:x.p==='M'?1.4:.8,r);if(p.me&&(!mePlayed||r()<.6))continue;const t=p.me?rndMin(win[0],win[1]):rndMin(8,90);if(got[tx(p.n)]){if(r()<.25){evs.push({t:Math.max(t,got[tx(p.n)]+3),k:'y2',s:side,a:p})}continue}got[tx(p.n)]=t;evs.push({t,k:'y',s:side,a:p})}
+ const pr=l=>{let L=Math.exp(-l),k=0,q=1;do{k++;q*=r()}while(q>L);return k-1};const cardsFor=(side,xi,isUs)=>{const n=pr(1.7),got={};for(let i=0;i<n;i++){let p=pickW(xi,x=>x.p==='G'?.15:x.p==='D'?1.6:x.p==='M'?1.4:.8,r);if(p.me&&(!mePlayed||r()<.6))continue;const t=p.me?rndMin(win[0],win[1]):rndMin(8,90);if(got[tx(p.n)]){if(r()<.25){evs.push({t:Math.max(t,got[tx(p.n)]+3),k:'y2',s:side,a:p})}continue}got[tx(p.n)]=t;evs.push({t,k:'y',s:side,a:p})}
   if(r()<.045){const p=pickW(xi.filter(x=>!x.me),x=>x.p==='D'?2:1,r);if(p)evs.push({t:rndMin(20,90),k:'r',s:side,a:p})}};
  cardsFor(usSide,onU,1);cardsFor(thSide,T.xi,0);
  if(r()<.17){const side=r()<.5?usSide:thSide,xi=side===usSide?onU:T.xi;const p=pickW(xi,scW,r);if(p&&(!p.me||mePlayed)){const t=p.me?rndMin(win[0],win[1]):rndMin();evs.push({t,k:'var',s:side,a:p,why:Math.floor(r()*3)})}}
