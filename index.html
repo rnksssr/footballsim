@@ -98,6 +98,8 @@ canvas.px{image-rendering:pixelated;width:100%;display:block}
 .plbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--trk)}.plbox>div{display:grid;gap:3px}.plbox .lbl{font-size:9.5px}
 .agrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ast{padding:12px;display:grid;gap:2px;text-align:left}.ast .part,.ast .iart{margin:-4px -4px 10px;border-radius:12px;overflow:hidden;aspect-ratio:5/2}.ast.sm .part,.ast.sm .iart{aspect-ratio:16/10}.ast .part svg,.ast .iart svg{display:block;width:100%;height:100%}.ast b{font-size:14px}.ast .pd{font-size:12px}.asell{min-height:36px;border-radius:11px;font-size:13px}.ast.emp{color:var(--mute);font-size:13.5px;min-height:56px;width:100%}button.ast.sm,.ast.sm[data-sc]{cursor:pointer}
 .gwarn{padding:14px;border-color:color-mix(in srgb,var(--gold) 55%,transparent)!important}.gwarn p{font-size:13.5px;color:var(--mute);margin-top:4px;line-height:1.55}.gwi{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1200;font-weight:800;flex:none}
+.spn{font:700 11px/1 "Geist Mono",monospace;color:var(--accT);margin-left:4px;font-style:normal}
+.spbar{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:8px;margin:12px 0;padding:12px 12px 12px 16px;border-radius:18px;background:var(--card);box-shadow:0 12px 30px -10px #0d161259,0 0 0 1.5px var(--acc)}.spbar b{font-size:14.5px}.spl{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}.spbar button{min-height:42px;padding:0 16px;border-radius:13px;font:700 14px inherit;font-family:inherit;flex:none}.spno{background:var(--s1);border:1px solid var(--ln);color:var(--ink)}.spok{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;border:0}
 .bdgL.lg{background:#fff;border-radius:22%;box-shadow:0 0 0 1px var(--ln)}.bdgL.lg img{inset:9%;width:82%;height:82%}
 .spb{min-height:0;width:24px;height:24px;padding:0;border-radius:8px;display:grid;place-items:center;font:700 15px/1 "Geist Mono",monospace;background:var(--trk);border:1px solid var(--ln);color:var(--ink)}
 .spb.on{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;border-color:transparent;box-shadow:none}
@@ -1675,12 +1677,15 @@ EV.loanbuy={f(){const lb=S.lbuy;S.lbuy=null;if(!lb||S.phase!=='pro')return null;
 function xpCard(){if(S.age<9)return'';const lv=S.lv||1,x=S.xp||0,nd=xpNeed(lv),sp=S.spt||0,rec=sp?recAttr():null,an=S.pos==='GK'?ANG:AN;
  return `<div class="glass sec xpc"><div class="row"><div class="lvb tek">Lv<b>${lv}</b></div><div class="sp"><div class="row"><span class="lbl sp">EXP</span><span class="mono" style="font-size:12px;color:var(--mute)">${x} / ${nd}</span></div><div class="bar" style="height:8px;margin-top:6px"><i style="width:${Math.min(100,x/nd*100)}%;background:linear-gradient(90deg,var(--cy),var(--acc))"></i></div></div><div class="spc"><b class="tek">${sp}</b><span class="lbl">SP</span></div></div>
  <p style="font-size:12.5px;color:var(--mute);margin-top:10px">${tr('ลงสนามได้ EXP · ยิง แอสซิสต์ แมนออฟเดอะแมตช์ และเรตติ้งสูงได้เพิ่ม · ครบเลเวลได้ 1 Skill Point ไว้อัปสเตตัส ค่าที่ตรงกับตำแหน่งช่วยเพิ่ม OVR มากกว่า','Earn EXP every time you play: goals, assists, player of the match and high ratings earn more. Each level gives 1 skill point; attributes key to your position raise OVR the most.')}</p>
- <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">${sp?`<button class="spa" data-spa="1">${tr(`อัปตามคำแนะนำ (${sp})`,`Auto-assign (${sp})`)}</button>`:''}<button class="srow spt" data-spauto="1" style="border:0;min-height:40px;padding:4px 0;flex:1;justify-content:flex-end"><span style="font-size:13px;color:var(--mute)">${tr('อัปให้อัตโนมัติทุกครั้งที่เลเวลอัป','Auto-assign on level up')}</span><span class="tog ${S.autoSP?'on':''}"><i></i></span></button></div>
+ <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">${spLeft()>0?`<button class="spa" data-spa="1">${tr(`เลือกตามคำแนะนำ (${spLeft()})`,`Suggest picks (${spLeft()})`)}</button>`:''}<button class="srow spt" data-spauto="1" style="border:0;min-height:40px;padding:4px 0;flex:1;justify-content:flex-end"><span style="font-size:13px;color:var(--mute)">${tr('อัปให้อัตโนมัติทุกครั้งที่เลเวลอัป','Auto-assign on level up')}</span><span class="tog ${S.autoSP?'on':''}"><i></i></span></button></div>
  ${rec?`<div class="mono" style="font-size:11.5px;color:var(--accT);margin-top:6px">★ ${tr('ระบบแนะนำ','Suggested')}: ${tx(an[rec])} (+${spD(rec).toFixed(2)} OVR/SP)</div>`:''}</div>`}
 
 const xpNeed=l=>80+l*12;
 function spD(k){const w=PW[S.pos||'MF'],t=Object.values(w).reduce((a,b)=>a+b,0);return w[k]/t*.6}
 function recAttr(){const w=PW[S.pos||'MF'];return Object.keys(AN).filter(k=>attr(k)<99).sort((a,b)=>w[b]*(100-attr(b))-w[a]*(100-attr(a)))[0]}
+let spPend={};const spPN=()=>Object.values(spPend).reduce((a,b)=>a+b,0),spLeft=()=>(S.spt||0)-spPN();
+function spPlanAuto(){const snap=JSON.stringify({spt:S.spt,off:S.off,ovr:S.ovr,xb:S.xb,peak:S.peak,spU:S.spU});for(const k in spPend)for(let i=0;i<spPend[k];i++)spendSP(k);const before=Object.assign({},S.off);autoSpend();const plan={};for(const k in S.off){const d=(S.off[k]||0)-(before[k]||0);if(d>0)plan[k]=d}Object.assign(S,JSON.parse(snap));for(const k in plan)spPend[k]=(spPend[k]||0)+plan[k]}
+function spBar(){const n=spPN();if(!n)return'';const an=S.pos==='GK'?ANG:AN;return `<div class="spbar"><div class="sp"><b>${tr(`ใช้ ${n} SP`,`Spend ${n} SP`)}</b><div class="spl">${Object.entries(spPend).filter(x=>x[1]).map(([k,v])=>`${tx(an[k])} +${v}`).join(' · ')}</div></div><button class="spno" data-spno="1">${tr('ยกเลิก','Cancel')}</button><button class="spok" data-spok="1">${tr('ยืนยัน','Confirm')}</button></div>`}
 function spendSP(k){if(!(S.spt>0)||attr(k)>=99)return false;const d=spD(k);S.spt--;S.off[k]=(S.off[k]||0)+1;S.ovr=cl(S.ovr+d,1,99);S.xb=(S.xb||0)+d;S.peak=Math.max(S.peak,S.ovr);S.spU=S.spU||{};S.spU[k]=(S.spU[k]||0)+1;return true}
 function autoSpend(){let n=0;while(S.spt>0){const k=recAttr();if(!k||!spendSP(k))break;n++}return n}
 function luTake(){const x=S._lu;S._lu=null;return x||undefined}
@@ -3013,7 +3018,8 @@ function tabPlayer(){
   <div class="mono" style="position:relative;font-size:11.5px;color:var(--mute)">${stars} ${tr('ศักยภาพ','POTENTIAL')} · ${S.age} ${tr('ปี','YRS')} · ${S.pos?tx(POS[S.pos]).toUpperCase():''}</div></div>
  ${xpCard()}
  <div class="tiles t2 sec"><div class="glass" style="padding:10px;border-radius:20px;display:grid;place-items:center;color:var(--ink)">${radarSVG(keys.map(attr),keys.map(lab))}</div>
-  <div class="glass ab">${keys.map(k=>{const v=attr(k),can=S.spt>0&&v<99,rk=can&&k===rec;return `<div><div class="r"><span>${tx(an[k])}${rk?` <i class="rec">★ ${tr('แนะนำ','PICK')}</i>`:''}</span><span class="row" style="gap:6px"><b>${v}</b>${can?`<button class="spb${rk?' on':''}" data-up="${k}" aria-label="+1 ${tx(an[k])}">+</button>`:''}</span></div><div class="bar" style="height:4px;margin-top:3px"><i style="width:${v}%;background:${v>=80?'var(--acc)':v>=60?'var(--cy)':'var(--red)'}"></i></div></div>`}).join('')}</div></div>
+  <div class="glass ab">${keys.map(k=>{const pn=spPend[k]||0,v=attr(k),can=spLeft()>0&&v+pn<99,rk=can&&k===rec;return `<div><div class="r"><span>${tx(an[k])}${rk?` <i class="rec">★ ${tr('แนะนำ','PICK')}</i>`:''}</span><span class="row" style="gap:6px"><b>${v}${pn?`<i class="spn">+${pn}</i>`:''}</b>${can?`<button class="spb${rk?' on':''}" data-up="${k}" aria-label="+1 ${tx(an[k])}">+</button>`:''}</span></div><div class="bar" style="height:4px;margin-top:3px"><i style="width:${v}%;background:${v>=80?'var(--acc)':v>=60?'var(--cy)':'var(--red)'}"></i></div></div>`}).join('')}</div></div>
+ ${spBar()}
  ${favCard()}
  ${ph('manager')?'':agentCard()}
  <div class="tiles t4 sec">${[[tot.apps,['นัด','Apps']],[tot.g,['ประตู','Goals']],[tot.a,['แอสซิสต์','Assists']],[S.caps,['ทีมชาติ','Caps']]].map(([v,l])=>`<div class="glass tile" style="text-align:center"><b>${v}</b><div class="lbl">${tx(l)}</div></div>`).join('')}</div>
@@ -3120,11 +3126,13 @@ document.addEventListener('click',e=>{
  if(t.dataset.sp){S.speed=+t.dataset.sp;S.run=1;renderHud();save();return}
  if(t.dataset.f){S.focus=t.dataset.f;renderMain();save();return}
  if(t.dataset.tbl){tblOpen=!tblOpen;renderMain();return}
- if(t.dataset.up){if(spendSP(t.dataset.up)){flushD();const k=t.dataset.up,an=S.pos==='GK'?ANG:AN;toast([tr(`${tx(an[k])} +1 → ${attr(k)}`,`${tx(an[k])} +1 → ${attr(k)}`)])}renderNav();renderHud();renderMain();save();return}
- if(t.dataset.spa){const n=autoSpend();if(n)toast([tr(`อัปสเตตัส ${n} แต้มตามคำแนะนำ`,`Assigned ${n} point${n>1?'s':''}`)]);renderNav();renderHud();renderMain();save();return}
+ if(t.dataset.up){const k=t.dataset.up;if(spLeft()>0&&attr(k)+(spPend[k]||0)<99)spPend[k]=(spPend[k]||0)+1;renderMain();return}
+ if(t.dataset.spno){spPend={};renderMain();return}
+ if(t.dataset.spok){const an=S.pos==='GK'?ANG:AN,done=[];for(const k in spPend){let c=0;for(let i=0;i<spPend[k];i++)if(spendSP(k))c++;if(c)done.push(`${tx(an[k])} +${c} → ${attr(k)}`)}spPend={};flushD();if(done.length)toast([tr('อัปสเตตัสแล้ว: ','Upgraded: ')+done.join(' · ')]);renderNav();renderHud();renderMain();save();return}
+ if(t.dataset.spa){spPlanAuto();renderMain();return}
  if(t.dataset.agent){if(!cur){runEv('agentpick')}return}
  if(t.dataset.spauto){S.autoSP=!S.autoSP;if(S.autoSP)autoSpend();renderNav();renderHud();renderMain();save();return}
- if(t.dataset.tab){tab=t.dataset.tab;menuArm=false;renderNav();renderMain();scrTop();return}
+ if(t.dataset.tab){tab=t.dataset.tab;menuArm=false;spPend={};renderNav();renderMain();scrTop();return}
  if(t.dataset.lf){logFilter=t.dataset.lf;renderMain();return}
  if(t.dataset.sc){shopCat=t.dataset.sc;renderMain();return}
  if(t.dataset.buy){buy(t.dataset.buy);return}
