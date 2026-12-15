@@ -98,6 +98,18 @@ canvas.px{image-rendering:pixelated;width:100%;display:block}
 .plbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--trk)}.plbox>div{display:grid;gap:3px}.plbox .lbl{font-size:9.5px}
 .agrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ast{padding:12px;display:grid;gap:2px;text-align:left}.ast .part,.ast .iart{margin:-4px -4px 10px;border-radius:12px;overflow:hidden;aspect-ratio:5/2}.ast.sm .part,.ast.sm .iart{aspect-ratio:16/10}.ast .part svg,.ast .iart svg{display:block;width:100%;height:100%}.ast b{font-size:14px}.ast .pd{font-size:12px}.asell{min-height:36px;border-radius:11px;font-size:13px}.ast.emp{color:var(--mute);font-size:13.5px;min-height:56px;width:100%}button.ast.sm,.ast.sm[data-sc]{cursor:pointer}
 .gwarn{padding:14px;border-color:color-mix(in srgb,var(--gold) 55%,transparent)!important}.gwarn p{font-size:13.5px;color:var(--mute);margin-top:4px;line-height:1.55}.gwi{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1200;font-weight:800;flex:none}
+.gbn{font:700 10.5px/1 "Geist Mono",monospace;color:var(--gb);margin-left:5px;font-style:normal;display:inline-flex;align-items:center;gap:2px}.gbn svg{width:11px;height:11px}
+.ab .bar{display:flex}.ab .bar .gbar{background:var(--gb);opacity:.75;border-radius:0 4px 4px 0}
+:root{--gb:#4cc9ff}:root[data-theme=light]{--gb:#0a84c6}@media(prefers-color-scheme:light){:root[data-theme=auto]{--gb:#0a84c6}}
+.ogb{font:700 13px/1 "Geist Mono",monospace;color:var(--gb);font-style:normal;margin-left:6px;vertical-align:super;letter-spacing:0}
+.lout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lo{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px;border-radius:20px;min-width:0;color:var(--ink)}
+.lo .loi{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--gb) 16%,transparent);color:var(--gb)}.lo .loi svg{width:18px;height:18px}
+.lo .lot{display:grid;gap:2px;min-width:0}.lo .lol{font:10px "Geist Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.lo b{font-size:12.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lo .los{display:block;font:600 10.5px/1.3 "Geist Mono",monospace;color:var(--gb)}.lo.em .loi{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}.lo.em .los{color:var(--mute);font-weight:400}
+.item .gst{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 4px}.stc{display:inline-block;white-space:nowrap;font:700 10.5px/1 "Geist Mono",monospace;color:var(--gb);background:color-mix(in srgb,var(--gb) 13%,transparent);padding:4px 7px;border-radius:999px}.stc.mu{color:var(--mute);background:color-mix(in srgb,var(--mute) 12%,transparent)}.lo .los .stc{margin:3px 4px 0 0;padding:3px 6px}
+.item.eqon .iart{outline-color:var(--gb)}.item .eqd{background:color-mix(in srgb,var(--gb) 16%,transparent);color:var(--gb);border-color:transparent;font-weight:700}
 .spn{font:700 11px/1 "Geist Mono",monospace;color:var(--accT);margin-left:4px;font-style:normal}
 .spbar{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:8px;margin:12px 0;padding:12px 12px 12px 16px;border-radius:18px;background:var(--card);box-shadow:0 12px 30px -10px #0d161259,0 0 0 1.5px var(--acc)}.spbar b{font-size:14.5px}.spl{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}.spbar button{min-height:42px;padding:0 16px;border-radius:13px;font:700 14px inherit;font-family:inherit;flex:none}.spno{background:var(--s1);border:1px solid var(--ln);color:var(--ink)}.spok{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;border:0}
 .bdgL.lg{background:#fff;border-radius:22%;box-shadow:0 0 0 1px var(--ln)}.bdgL.lg img{inset:9%;width:82%;height:82%}
@@ -1962,19 +1974,19 @@ function fireMatches(){if(!ph('pro','manager')||!club()){S.fx=null;return}
  if(n){save();if(tab==='log'||tab==='home')renderMain()}}
 function pPart(f,c,gu,gt,pos){
  if((S.inj||0)>f.inj){f.out+=Math.round((S.inj-f.inj)*f.M0/10);f.inj=S.inj}
- let st='',mn=0,start=0;
+ let st='',mn=0,start=0;const eo=eOvr(),gb=gBon();
  if(f.out>0){f.out--;st='inj'}
- else{const d=S.ovr-REQ[c.t],base=S.role==='ตัวจริง'?31:S.role==='หมุนเวียน'?22:12,p=cl((base+d*1.8)/38,.04,.97,);
+ else{const d=eo-REQ[c.t],base=S.role==='ตัวจริง'?31:S.role==='หมุนเวียน'?22:12,p=cl((base+d*1.8)/38,.04,.97,);
   if(R()<p){start=R()<(S.role==='ตัวจริง'?.92:S.role==='หมุนเวียน'?.55:.22);mn=start?(R()<.78?90:ri(58,89)):ri(8,35)}else st='bench'}
  let g=0,a=0,rt=0;
- if(mn){const k=(S.ovr/80)**3,sg={FW:.32,MF:.12,DF:.045,GK:0}[pos]*k*mn/90,sa={FW:.15,MF:.2,DF:.07,GK:.01}[pos]*k*mn/90;
+ if(mn){const k=(eo/80)**3*(1+(gb.sho||0)*.03),sg={FW:.32,MF:.12,DF:.045,GK:0}[pos]*k*mn/90,sa={FW:.15,MF:.2,DF:.07,GK:.01}[pos]*k*(1+(gb.pas||0)*.03)*mn/90;
   for(let i=0;i<gu;i++){if(R()<Math.min(.7,sg))g++;else if(R()<Math.min(.55,sa))a++}
   const res=gu>gt?.35:gu<gt?-.35:0,def=pos==='GK'||pos==='DF'?(gt===0?.55:-gt*.15):0;
-  rt=+cl(6.3+res+g*.9+a*.5+def+(S.ovr-REQ[c.t])*.03+gauss()*.42-(mn<30?.25:0),4.5,10).toFixed(1);
+  rt=+cl(6.3+res+g*.9+a*.5+def+(eo-REQ[c.t])*.03+gauss()*.42-(mn<30?.25:0),4.5,10).toFixed(1);
   f.apps++;if(start)f.st++;f.g+=g;f.a+=a;f.rs+=rt;if(rt>=8.5)f.mom++}
  return{st,mn,start,g,a,rt}}
 function playMatch(){const m0=S.fx.list[S.fx.i];if(m0&&m0.cup){S.fx.i++;return euMatch(m0)}if(S.phase==='manager')return mgMatch();flushD();const f=S.fx,m=f.list[f.i++],c=club(),o=oppC(m.o,c.lg),pos=S.pos||'MF';
- const us=tStr(c)+(S.ovr-REQ[c.t])*.12,th=tStr(o);
+ const us=tStr(c)+(eOvr()-REQ[c.t])*.12,th=tStr(o);
  const gu=pois(xg(us,th,m.h)),gt=pois(xg(th,us,!m.h));
  const P=pPart(f,c,gu,gt,pos),st=P.st,mn=P.mn,start=P.start,g=P.g,a=P.a,rt=P.rt;
  let xp=0;if(mn){xp=Math.round((start?12:6)+g*15+a*10+(rt>=8.5?25:0)+Math.max(0,(rt-6.5)*6)+((pos==='GK'||pos==='DF')&&gt===0&&mn>=60?10:0));gainXP(xp)}
@@ -2320,19 +2332,21 @@ const SHOP=[
  {id:'l_jewel',cat:'fun',n:['เครื่องประดับเพชร','Diamond jewellery'],p:8e5,hp:3,fa:1,own:1,asset:1},
  {id:'l_watch',cat:'fun',n:['นาฬิกาหรู','Luxury watch'],p:2e6,hp:4,fa:1,own:1,asset:1},
  {id:'l_art',cat:'fun',n:['งานศิลปะสะสม','Art collection'],p:15e6,hp:4,fa:1,own:1,asset:1},
- {id:'g_vapor',cat:'gear',sub:'boot',n:['Nike Mercurial Vapor 16 Academy','Nike Mercurial Vapor 16 Academy'],p:3200,hp:2,own:1},
- {id:'g_merc',cat:'gear',sub:'boot',n:['Nike Mercurial Superfly 10 Elite','Nike Mercurial Superfly 10 Elite'],p:10500,hp:3,own:1},
- {id:'g_phantom',cat:'gear',sub:'boot',n:['Nike Phantom GX 2 Elite','Nike Phantom GX 2 Elite'],p:9900,hp:3,own:1},
- {id:'g_tiempo',cat:'gear',sub:'boot',n:['Nike Tiempo Legend 10 Elite','Nike Tiempo Legend 10 Elite'],p:8900,hp:3,own:1},
- {id:'g_pred',cat:'gear',sub:'boot',n:['adidas Predator Elite','adidas Predator Elite'],p:9500,hp:3,own:1},
- {id:'g_f50',cat:'gear',sub:'boot',n:['adidas F50 Elite','adidas F50 Elite'],p:9500,hp:3,own:1},
- {id:'g_copa',cat:'gear',sub:'boot',n:['adidas Copa Pure 2 Elite','adidas Copa Pure 2 Elite'],p:8500,hp:3,own:1},
- {id:'g_future',cat:'gear',sub:'boot',n:['PUMA Future 8 Ultimate','PUMA Future 8 Ultimate'],p:8900,hp:3,own:1},
- {id:'g_ultra',cat:'gear',sub:'boot',n:['PUMA Ultra 5 Ultimate','PUMA Ultra 5 Ultimate'],p:8900,hp:3,own:1},
- {id:'g_morelia',cat:'gear',sub:'boot',n:['Mizuno Morelia Neo IV β Japan','Mizuno Morelia Neo IV β Japan'],p:9800,hp:3,own:1},
- {id:'g_furon',cat:'gear',sub:'boot',n:['New Balance Furon v7+ Pro','New Balance Furon v7+ Pro'],p:7900,hp:3,own:1},
- {id:'g_gloves',cat:'gear',sub:'wear',n:['ถุงมือผู้รักษาประตู adidas Predator Pro','adidas Predator Pro goalkeeper gloves'],p:4500,hp:2,own:1},
- {id:'g_shin',cat:'gear',sub:'wear',n:['สนับแข้ง Nike Mercurial Lite','Nike Mercurial Lite shin guards'],p:1100,hp:1,own:1},
+ {id:'g_vapor',cat:'gear',sub:'boot',sl:'boot',st:{pac:1},n:['Nike Mercurial Vapor 16 Academy','Nike Mercurial Vapor 16 Academy'],p:3200,hp:2,own:1},
+ {id:'g_merc',cat:'gear',sub:'boot',sl:'boot',st:{pac:3,dri:1},n:['Nike Mercurial Superfly 10 Elite','Nike Mercurial Superfly 10 Elite'],p:10500,hp:3,own:1},
+ {id:'g_phantom',cat:'gear',sub:'boot',sl:'boot',st:{sho:2,dri:1},n:['Nike Phantom GX 2 Elite','Nike Phantom GX 2 Elite'],p:9900,hp:3,own:1},
+ {id:'g_tiempo',cat:'gear',sub:'boot',sl:'boot',st:{pas:2,def:1},n:['Nike Tiempo Legend 10 Elite','Nike Tiempo Legend 10 Elite'],p:8900,hp:3,own:1},
+ {id:'g_pred',cat:'gear',sub:'boot',sl:'boot',st:{sho:2,pas:1},n:['adidas Predator Elite','adidas Predator Elite'],p:9500,hp:3,own:1},
+ {id:'g_f50',cat:'gear',sub:'boot',sl:'boot',st:{pac:2,dri:1},n:['adidas F50 Elite','adidas F50 Elite'],p:9500,hp:3,own:1},
+ {id:'g_copa',cat:'gear',sub:'boot',sl:'boot',st:{dri:2,pas:1},n:['adidas Copa Pure 2 Elite','adidas Copa Pure 2 Elite'],p:8500,hp:3,own:1},
+ {id:'g_future',cat:'gear',sub:'boot',sl:'boot',st:{dri:1,pas:1,sho:1},n:['PUMA Future 8 Ultimate','PUMA Future 8 Ultimate'],p:8900,hp:3,own:1},
+ {id:'g_ultra',cat:'gear',sub:'boot',sl:'boot',st:{pac:2,sho:1},n:['PUMA Ultra 5 Ultimate','PUMA Ultra 5 Ultimate'],p:8900,hp:3,own:1},
+ {id:'g_morelia',cat:'gear',sub:'boot',sl:'boot',st:{pas:1,dri:1,phy:1},n:['Mizuno Morelia Neo IV β Japan','Mizuno Morelia Neo IV β Japan'],p:9800,hp:3,own:1},
+ {id:'g_furon',cat:'gear',sub:'boot',sl:'boot',st:{pac:1,sho:1,phy:1},n:['New Balance Furon v7+ Pro','New Balance Furon v7+ Pro'],p:7900,hp:3,own:1},
+ {id:'g_gloves',cat:'gear',sub:'wear',sl:'acc',gk:1,st:{sho:3,def:1},n:['ถุงมือผู้รักษาประตู adidas Predator Pro','adidas Predator Pro goalkeeper gloves'],p:4500,hp:2,own:1},
+ {id:'g_shin',cat:'gear',sub:'wear',sl:'acc',st:{def:1},n:['สนับแข้ง Nike Mercurial Lite','Nike Mercurial Lite shin guards'],p:1100,hp:1,own:1},
+ {id:'g_grip',cat:'gear',sub:'wear',sl:'acc',st:{dri:1,pac:1},n:['ถุงเท้ากันลื่น Trusox 3.0','Trusox 3.0 grip socks'],p:1600,hp:1,own:1},
+ {id:'g_comp',cat:'gear',sub:'wear',sl:'acc',st:{phy:2},n:['ชุดรัดกล้ามเนื้อ Nike Pro Elite','Nike Pro Elite compression set'],p:2400,hp:1,own:1},
  {id:'g_track',cat:'gear',sub:'wear',n:['ชุดวอร์ม adidas Tiro 24','adidas Tiro 24 tracksuit'],p:3600,hp:2,own:1},
  {id:'g_tech',cat:'gear',sub:'wear',n:['ชุด Nike Tech Fleece','Nike Tech Fleece set'],p:7500,hp:2,own:1},
  {id:'g_jersey',cat:'gear',sub:'wear',n:['เสื้อแข่งสโมสรรุ่นนักเตะ (Authentic)','Authentic club match shirt'],p:4500,hp:2,own:1},
@@ -2347,18 +2361,34 @@ const SHOP=[
 const SHM={};SHOP.forEach(x=>SHM[x.id]=x);
 const SCATS=[['all',['สินทรัพย์ทั้งหมด','All assets'],'wallet'],['fin',['การเงิน','Finance'],'chart'],['home',['ที่อยู่อาศัย','Homes'],'house'],['veh',['พาหนะ','Vehicles'],'car'],['fun',['ไลฟ์สไตล์','Lifestyle'],'star'],['gear',['เครื่องแต่งกาย','Boots & gear'],'boot'],['fam',['ครอบครัวและสังคม','Family & giving'],'heart']];
 const owned=id=>(S.own||[]).includes(id);
+/* ---------- อุปกรณ์สวมใส่ (โบนัสสเตตัส) ---------- */
+const EQSL=[['boot',['รองเท้า','Boots'],'boot'],['acc',['อุปกรณ์เสริม','Kit extra'],'shirt']];
+const gOk=x=>x&&x.st&&(!x.gk||S.pos==='GK');
+function eqItems(){const e=S.eq||{};return EQSL.map(([k])=>SHM[e[k]]).filter(x=>x&&owned(x.id))}
+function gBon(){const b={};if(!S||!S.pos||ph('manager','retired'))return b;eqItems().forEach(x=>{if(gOk(x))for(const k in x.st)b[k]=(b[k]||0)+x.st[k]});return b}
+function gOv(){const b=gBon();let v=0;for(const k in b)v+=b[k]*spD(k);return v}
+const eOvr=()=>S.ovr+gOv();
+function stCh(st){const an=S.pos==='GK'?ANG:AN;return Object.keys(st).map(k=>`<span class="stc">${tx(an[k])} +${st[k]}</span>`).join('')}
+function stTxt(st,sep){const an=S.pos==='GK'?ANG:AN;return Object.keys(st).map(k=>`${tx(an[k])} +${st[k]}`).join(sep||' · ')}
+function equip(id){const x=SHM[id];if(!x||!x.sl||!owned(id))return;S.eq=S.eq||{};S.eq[x.sl]=id;toast([tr(`สวมใส่ ${tx(x.n)} · ${stTxt(x.st)}`,`Equipped ${tx(x.n)} · ${stTxt(x.st)}`)]);save();renderMain()}
+function unequip(sl){if(S.eq)delete S.eq[sl];save();renderMain()}
+function eqAuto(s){s.eq=s.eq||{};EQSL.forEach(([k])=>{if(s.eq[k]&&(s.own||[]).includes(s.eq[k]))return;let best=null,bv=0;(s.own||[]).forEach(id=>{const x=SHM[id];if(x&&x.sl===k&&x.st&&(!x.gk||s.pos==='GK')){const v=Object.values(x.st).reduce((a,b)=>a+b,0);if(v>bv){bv=v;best=id}}});if(best)s.eq[k]=best;else delete s.eq[k]})}
+function loadout(){if(!S.pos||ph('manager','retired')||S.age<16)return'';const e=S.eq||{};
+ return `<div class="lout sec">${EQSL.map(([k,l,ic])=>{const x=SHM[e[k]],on=x&&owned(x.id),ok=on&&gOk(x);
+  return `<button class="glass lo${on?'':' em'}" data-tab="shop" data-sc="gear"><span class="loi">${ico(ic)}</span><span class="lot"><span class="lol">${tx(l)}</span><b>${on?esc(tx(x.n)):tr('ยังไม่ได้สวม','Nothing equipped')}</b><span class="los">${on?(ok?stCh(x.st):tr('ใช้ได้เฉพาะผู้รักษาประตู','Goalkeepers only')):tr('ซื้อในร้านเพื่อเพิ่มสเตตัส','Buy in the shop for a boost')}</span></span></button>`}).join('')}</div>`}
 const isAsset=x=>x.cat==='home'||x.cat==='veh'||x.asset;
 const priceOf=x=>x.pf?Math.round(S.money*x.pf):x.p;
 const netWorth=s=>(s.money||0)+portTot(s)+(s.own||[]).reduce((a,id)=>{const x=SHM[id];return a+(x&&isAsset(x)?x.p*.6:0)},0);
 const FAME=[[0,['คนธรรมดา','Unknown']],[10,['ดาวดังท้องถิ่น','Local talent']],[25,['เป็นที่รู้จักในประเทศ','Known nationally']],[45,['ดาวดังระดับประเทศ','National star']],[65,['ดาวดังระดับทวีป','Continental star']],[85,['ซูเปอร์สตาร์ระดับโลก','Global superstar']]];
 const fameTier=f=>{let r=FAME[0][1];for(const [m,n] of FAME)if(f>=m)r=n;return tx(r)};
 const followers=f=>{const n=Math.round(Math.pow(f,3)*120+f*40);return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n)};
-function migrate(s){if(!s.ws)s.ws=aHash(s.id||'x');if(!s.own)s.own=[];if(!s.gps){const S0=S;S=s;mkGps(s);S=S0}if(s.house&&!s.fired.mh){s.fired.mh=1;s.own.push(['h_studio','h_house','h_pool','h_mansion'][s.house-1])}if(s.car&&!s.fired.mc){s.fired.mc=1;s.own.push(['v_used','v_sedan','v_sport','v_super'][s.car-1])}if(s.fired&&s.fired.par&&!s.own.includes('f_parents'))s.own.push('f_parents');s.inv=s.inv||0;s.xy=s.xy||{};s.fin=s.fin||null;return s}
+function migrate(s){if(!s.ws)s.ws=aHash(s.id||'x');if(!s.own)s.own=[];if(!s.gps){const S0=S;S=s;mkGps(s);S=S0}if(s.house&&!s.fired.mh){s.fired.mh=1;s.own.push(['h_studio','h_house','h_pool','h_mansion'][s.house-1])}if(s.car&&!s.fired.mc){s.fired.mc=1;s.own.push(['v_used','v_sedan','v_sport','v_super'][s.car-1])}if(s.fired&&s.fired.par&&!s.own.includes('f_parents'))s.own.push('f_parents');s.inv=s.inv||0;s.xy=s.xy||{};s.fin=s.fin||null;if(!s.eq){s.eq={};eqAuto(s)}return s}
 const homeLv=s=>Math.max(0,...(s.own||[]).map(id=>SHM[id]&&SHM[id].lv||0));
 const bestCar=s=>{let b=-1;(s.own||[]).forEach(id=>{const x=SHM[id];if(x&&x.car!=null&&x.car>b)b=x.car});return b};
 function buy(id){flushD();const x=SHM[id];const p=priceOf(x);if(p<1||p>S.money)return;if(x.x&&S.xy[id]===S.yr)return;
  curCat='money';ch({mo:-p,hp:x.hp,fa:x.fa||0,so:x.so||0,h:x.h||0});
  if(x.x)S.xy[id]=S.yr;else S.own.push(id);
+ if(x.sl&&x.st){S.eq=S.eq||{};if(!S.eq[x.sl]||!owned(S.eq[x.sl]))S.eq[x.sl]=id}
  if(id==='f_give')S.fam+=p;
  const n=x.n,pp=p;L(()=>x.x?tr(`${tx(n)} (${baht(pp)})`,`${tx(n)} (${baht(pp)})`):tr(`ซื้อ${tx(n)} ราคา ${baht(pp)}`,`Bought: ${tx(n)} for ${baht(pp)}`),x.p>=3e7||x.cat==='fam'?'big good':'good');curCat='life';
  if(x.p>=1e8)confetti();save();renderAll()}
@@ -2833,6 +2863,8 @@ function shopArt(x){const id='sa'+(++artN),k=x.id,dk=!isLight();let bg,v='';
   case'gear':bg=sky(dk?'#0c1118':'#eef1f4',dk?'#1a2230':'#d7dde6')+glow(80,40,70,'#fff',dk?.12:.6);
    if(AC[k])v+=boot(AC[k][0],AC[k][1]);
    else if(k==='g_gloves')v+=shadow(80,88,40)+`<path d="M52 86V46q0-6 6-6t6 6v-14q0-6 6-6t6 6v-4q0-6 6-6t6 6v6q0-6 6-6t6 6v24l8-8q6-4 10 2l-12 22q-6 12-18 14H62q-10 0-10-8z" fill="#f2f2f2"/><rect x="52" y="78" width="44" height="12" rx="3" fill="#c8102e"/><path d="M64 46v18M76 32v32M88 30v34" stroke="#1d1d1d" stroke-opacity=".2"/>`;
+   else if(k==='g_grip')v+=shadow(80,88,36)+[54,92].map((xx,i)=>`<path d="M${xx} 16h16v46q0 6 6 8l14 4q6 2 6 8v4H${xx+2}q-8 0-8-8z" transform="rotate(${i?6:-6} 80 60)" fill="${grad('#f4f4f4','#cfd4da')}"/><g fill="#e2231a" transform="rotate(${i?6:-6} 80 60)">${[0,1,2,3].map(j=>`<circle cx="${xx+5+(j%2)*7}" cy="${58+Math.floor(j/2)*8}" r="2"/>`).join('')}</g>`).join('');
+   else if(k==='g_comp')v+=shirt('#15171c','#15171c',0,1)+`<path d="M50 30q30 14 60 0M52 50q28 12 56 0M54 68q26 10 52 0" stroke="#3a3f4a" stroke-width="1.4" fill="none"/><path d="M92 34l6-2" stroke="#fff" stroke-width="2"/>`;
    else if(k==='g_shin')v+=shadow(80,88,30)+`<path d="M60 18q20-8 40 0l-4 64q-16 6-32 0z" fill="${grad('#2b2b33','#0d0d12')}"/><path d="M66 30q14-6 28 0" stroke="#d7ff3a" stroke-width="4" fill="none"/><path d="M70 70l20-30" stroke="#d7ff3a" stroke-width="3"/>`;
    else if(k==='g_track')v+=shirt('#1a1a1a','#ffffff',0,1)+`<path d="M38 32l-6 50M122 32l6 50" stroke="#fff" stroke-width="2.4"/><path d="M80 22v62" stroke="#999" stroke-width="1.5"/>`;
    else if(k==='g_tech')v+=shirt('#5a6270','#3b414c',0,1)+`<path d="M60 18q20-14 40 0q-4 12-20 12t-20-12z" fill="#4a515c"/><path d="M80 30v54" stroke="#222" stroke-width="1.5"/>`;
@@ -3011,14 +3043,15 @@ function tabPlayer(){
  const n=cl(Math.round((S.pot-40)/11),1,5),stars=S.age>=9?'★'.repeat(n)+'☆'.repeat(5-n):'· · · · ·';
  const tot=S.seasons.reduce((a,s)=>({apps:a.apps+s.apps,g:a.g+s.g,a:a.a+s.a}),{apps:0,g:0,a:0});
  const abbr={pac:'PAC',sho:'SHO',pas:'PAS',dri:'DRI',def:'DEF',phy:'PHY'},abg={pac:'DIV',sho:'HAN',pas:'KIC',dri:'POS',def:'REF',phy:'PHY'};
- const lab=k=>S.pos==='GK'?abg[k]:abbr[k],rec=S.spt>0?recAttr():null;
+ const lab=k=>S.pos==='GK'?abg[k]:abbr[k],rec=S.spt>0?recAttr():null,gb=gBon(),gv=k=>Math.min(99,attr(k)+(gb[k]||0))-attr(k),go=gOv();
  return `<div class="row"><span class="lbl sp">${tr('โปรไฟล์นักเตะ','Player profile')}</span><span class="lbl" style="color:var(--accT)">● ${fameTier(S.fame)}</span></div>
- <div class="pc sec"><div class="row" style="align-items:flex-start;position:relative"><div class="sp"><div class="ovr">${Math.round(S.ovr)}</div><div class="tek" style="font-size:18px;margin-top:4px">${S.pos||'—'}</div><div class="row" style="gap:6px;margin-top:10px">${flag(ct)}${c?crest(c,22):''}</div></div><div id="pcv" class="pcv"></div></div>
+ <div class="pc sec"><div class="row" style="align-items:flex-start;position:relative"><div class="sp"><div class="ovr">${Math.round(S.ovr)}${go>=.05?`<i class="ogb">+${go.toFixed(1)}</i>`:''}</div><div class="tek" style="font-size:18px;margin-top:4px">${S.pos||'—'}</div><div class="row" style="gap:6px;margin-top:10px">${flag(ct)}${c?crest(c,22):''}</div></div><div id="pcv" class="pcv"></div></div>
   <div class="tek" style="position:relative;font-size:24px;margin-top:8px;text-transform:uppercase;letter-spacing:.03em">${esc(fullName())}</div>
   <div class="mono" style="position:relative;font-size:11.5px;color:var(--mute)">${stars} ${tr('ศักยภาพ','POTENTIAL')} · ${S.age} ${tr('ปี','YRS')} · ${S.pos?tx(POS[S.pos]).toUpperCase():''}</div></div>
  ${xpCard()}
- <div class="tiles t2 sec"><div class="glass" style="padding:10px;border-radius:20px;display:grid;place-items:center;color:var(--ink)">${radarSVG(keys.map(attr),keys.map(lab))}</div>
-  <div class="glass ab">${keys.map(k=>{const pn=spPend[k]||0,v=attr(k),can=spLeft()>0&&v+pn<99,rk=can&&k===rec;return `<div><div class="r"><span>${tx(an[k])}${rk?` <i class="rec">★ ${tr('แนะนำ','PICK')}</i>`:''}</span><span class="row" style="gap:6px"><b>${v}${pn?`<i class="spn">+${pn}</i>`:''}</b>${can?`<button class="spb${rk?' on':''}" data-up="${k}" aria-label="+1 ${tx(an[k])}">+</button>`:''}</span></div><div class="bar" style="height:4px;margin-top:3px"><i style="width:${v}%;background:${v>=80?'var(--acc)':v>=60?'var(--cy)':'var(--red)'}"></i></div></div>`}).join('')}</div></div>
+ <div class="tiles t2 sec"><div class="glass" style="padding:10px;border-radius:20px;display:grid;place-items:center;color:var(--ink)">${radarSVG(keys.map(k=>attr(k)+gv(k)),keys.map(lab))}</div>
+  <div class="glass ab">${keys.map(k=>{const pn=spPend[k]||0,v=attr(k),g=gv(k),can=spLeft()>0&&v+pn<99,rk=can&&k===rec;return `<div><div class="r"><span>${tx(an[k])}${rk?` <i class="rec">★ ${tr('แนะนำ','PICK')}</i>`:''}</span><span class="row" style="gap:6px"><b>${v+g}${g?`<i class="gbn">${ico('boot')}+${g}</i>`:''}${pn?`<i class="spn">+${pn}</i>`:''}</b>${can?`<button class="spb${rk?' on':''}" data-up="${k}" aria-label="+1 ${tx(an[k])}">+</button>`:''}</span></div><div class="bar" style="height:4px;margin-top:3px"><i style="width:${v}%;background:${v>=80?'var(--acc)':v>=60?'var(--cy)':'var(--red)'}"></i>${g?`<i class="gbar" style="width:${g}%"></i>`:''}</div></div>`}).join('')}</div></div>
+ ${loadout()}
  ${spBar()}
  ${favCard()}
  ${ph('manager')?'':agentCard()}
@@ -3048,10 +3081,10 @@ function tabShop(){
   <div class="glass sec" style="padding:16px"><b>${tr('รายรับรายจ่ายปีที่แล้ว','Last year’s money')}</b>${f?`<div class="kv" style="margin-top:10px">${f.wage?L2(tr('ค่าเหนื่อยสุทธิ','Net wages'),f.wage):''}${f.job?L2(tr('รายได้จากงาน','Job income'),f.job):''}${f.inv?L2(tr('ผลตอบแทนลงทุนและดอกเบี้ย','Investments & interest'),f.inv,f.inv<0):''}${L2(tr('ค่าครองชีพ','Living costs'),f.living,1)}${f.up?L2(tr('ค่าบำรุงทรัพย์สิน','Asset upkeep'),f.up,1):''}${f.life?L2(tr('ไลฟ์สไตล์','Lifestyle'),f.life,1):''}${f.ag?L2(tr('ค่าคอมมิชชันเอเยนต์','Agent commission'),f.ag,1):''}<div style="color:var(--ink);font-weight:700">${tr('สุทธิ','Net')}</div><div style="color:${f.net<0?'var(--red)':'var(--accT)'}">${f.net<0?'−':'+'}${baht(Math.abs(f.net))}</div></div>`:`<p style="color:var(--mute);font-size:14px;margin-top:6px">${tr('จะแสดงหลังจบปีแรกที่มีรายได้','Shows after your first earning year')}</p>`}</div>`}
  const items=SHOP.filter(x=>x.cat===shopCat);
  const mine=(S.own||[]).map(id=>SHM[id]).filter(x=>x&&x.cat===shopCat);
- return head+cats+(mine.length?`<div class="lbl" style="margin:4px 0 8px">${tr('ของที่มีอยู่','You own')} · ${mine.length}</div>`:'')+`<div class="items">${items.map(x=>{const p=priceOf(x),own=owned(x.id),done=x.x&&S.xy[x.id]===S.yr,okReq=!x.req||x.req();const fx=[x.hp?`+${x.hp} ${tr('สุข','HAP')}`:'',x.fa?`+${x.fa} ${tr('ชื่อเสียง','FAME')}`:'',x.so?`+${x.so} ${tr('สัมพันธ์','REL')}`:'',x.h?`${x.h>0?'+':''}${x.h} ${tr('สุขภาพ','HP')}`:''].filter(Boolean).join(' · ');
+ return head+cats+(mine.length?`<div class="lbl" style="margin:4px 0 8px">${tr('ของที่มีอยู่','You own')} · ${mine.length}</div>`:'')+`<div class="items">${items.map(x=>{const p=priceOf(x),own=owned(x.id),done=x.x&&S.xy[x.id]===S.yr,okReq=!x.req||x.req();const sx=x.st?`<div class="gst">${stCh(x.st)}${x.gk&&S.pos!=='GK'?`<span class="stc mu">${tr('เฉพาะ GK','GK only')}</span>`:''}</div>`:'',eqd=x.sl&&S.eq&&S.eq[x.sl]===x.id;const fx=[x.hp?`+${x.hp} ${tr('สุข','HAP')}`:'',x.fa?`+${x.fa} ${tr('ชื่อเสียง','FAME')}`:'',x.so?`+${x.so} ${tr('สัมพันธ์','REL')}`:'',x.h?`${x.h>0?'+':''}${x.h} ${tr('สุขภาพ','HP')}`:''].filter(Boolean).join(' · ');
   const ic=x.cat==='gear'?(x.sub==='boot'?'boot':'shirt'):x.cat==='home'?'house':x.cat==='veh'?(x.id==='v_jet'?'plane':x.id==='v_yacht'?'boat':'car'):x.cat==='fam'?'heart':'bag';
-  let b;if(own)b=isAsset(x)?`<button data-sell="${x.id}">${tr('ขาย','Sell')} ${baht(x.p*.6)}</button>`:`<button disabled>${tr('มีแล้ว','Owned')}</button>`;else if(done)b=`<button disabled>${tr('ทำแล้วปีนี้','Done this year')}</button>`;else if(!okReq)b=`<button disabled>${tr('ไม่สามารถทำได้','Unavailable')}</button>`;else b=`<button class="buy" data-buy="${x.id}" ${p>S.money||p<1?'disabled':''}>${p>S.money?tr('เงินไม่พอ','Not enough'):tr('ซื้อ','Buy')}</button>`;
-  return `<div class="glass item ${own?'own':''}"><div class="iart">${shopArt(x)}</div><b>${tx(x.n)}</b><div class="pr">${baht(p)}</div><div class="fx">${fx}${isAsset(x)?' · '+tr('ค่าบำรุง/ปี ','upkeep ')+baht(x.p*(x.up||(x.cat==='veh'?.05:.01))):''}</div>${b}</div>`}).join('')}</div>`}
+  let b;if(own&&x.sl&&x.st)b=eqd?`<button class="eqd" data-uneq="${x.sl}">✓ ${tr('กำลังสวมใส่','Equipped')}</button>`:`<button class="buy" data-eq="${x.id}">${tr('สวมใส่','Equip')}</button>`;else if(own)b=isAsset(x)?`<button data-sell="${x.id}">${tr('ขาย','Sell')} ${baht(x.p*.6)}</button>`:`<button disabled>${tr('มีแล้ว','Owned')}</button>`;else if(done)b=`<button disabled>${tr('ทำแล้วปีนี้','Done this year')}</button>`;else if(!okReq)b=`<button disabled>${tr('ไม่สามารถทำได้','Unavailable')}</button>`;else b=`<button class="buy" data-buy="${x.id}" ${p>S.money||p<1?'disabled':''}>${p>S.money?tr('เงินไม่พอ','Not enough'):tr('ซื้อ','Buy')}</button>`;
+  return `<div class="glass item ${own?'own':''}${eqd?' eqon':''}"><div class="iart">${shopArt(x)}</div><b>${tx(x.n)}</b><div class="pr">${baht(p)}</div>${sx}<div class="fx">${fx}${isAsset(x)?' · '+tr('ค่าบำรุง/ปี ','upkeep ')+baht(x.p*(x.up||(x.cat==='veh'?.05:.01))):''}</div>${b}</div>`}).join('')}</div>`}
 
 /* ---------- แท็บ: เพิ่มเติม ---------- */
 function tabMore(){
@@ -3132,9 +3165,11 @@ document.addEventListener('click',e=>{
  if(t.dataset.spa){spPlanAuto();renderMain();return}
  if(t.dataset.agent){if(!cur){runEv('agentpick')}return}
  if(t.dataset.spauto){S.autoSP=!S.autoSP;if(S.autoSP)autoSpend();renderNav();renderHud();renderMain();save();return}
- if(t.dataset.tab){tab=t.dataset.tab;menuArm=false;spPend={};renderNav();renderMain();scrTop();return}
+ if(t.dataset.tab){if(t.dataset.sc)shopCat=t.dataset.sc;tab=t.dataset.tab;menuArm=false;spPend={};renderNav();renderMain();scrTop();return}
  if(t.dataset.lf){logFilter=t.dataset.lf;renderMain();return}
- if(t.dataset.sc){shopCat=t.dataset.sc;renderMain();return}
+ if(t.dataset.eq){equip(t.dataset.eq);return}
+ if(t.dataset.uneq){unequip(t.dataset.uneq);return}
+ if(t.dataset.sc&&!t.dataset.tab){shopCat=t.dataset.sc;renderMain();return}
  if(t.dataset.buy){buy(t.dataset.buy);return}
  if(t.dataset.sell){sell(t.dataset.sell);return}
  if(t.dataset.inv!=null){invest(+t.dataset.inv);return}
