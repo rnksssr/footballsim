@@ -227,6 +227,34 @@ body .pri:active:not(:disabled),body .item button.buy:active:not(:disabled),body
 :root[data-theme=light] .ring{filter:drop-shadow(0 4px 10px #4f9e0026)}
 @media(prefers-color-scheme:light){:root[data-theme=auto] .ring{filter:drop-shadow(0 4px 10px #4f9e0026)}}
 </style>
+<style id="tap-fx">
+:root{--fx:#c8ff2e;--fx2:#3de8ff}:root[data-theme=light]{--fx:#4f9e00;--fx2:#0a84c6}@media(prefers-color-scheme:light){:root[data-theme=auto]{--fx:#4f9e00;--fx2:#0a84c6}}
+button,[data-mi]{transition:transform .22s cubic-bezier(.2,.9,.3,1.25),filter .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled){filter:brightness(1.07) saturate(1.08)}
+[data-mi]:active{transform:scale(.985)}
+#fxl{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;contain:strict}
+#fxl *{pointer-events:none}
+.fxb{position:fixed;overflow:hidden;animation:fxbF .62s ease-out forwards}
+.fxb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--fx),0 0 18px -2px color-mix(in srgb,var(--fx) 60%,transparent);opacity:.9}
+.fxr{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,color-mix(in srgb,var(--fx) 42%,transparent) 0,color-mix(in srgb,var(--fx) 18%,transparent) 45%,transparent 70%);animation:fxrA .6s cubic-bezier(.2,.7,.3,1) forwards}
+.fxs{position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(100deg,transparent,color-mix(in srgb,#fff 38%,transparent),transparent);animation:fxsA .55s ease-out forwards}
+@keyframes fxbF{0%{opacity:1}55%{opacity:.85}100%{opacity:0}}
+@keyframes fxrA{to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes fxsA{to{left:110%}}
+.fxp{position:fixed;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);animation:fxpA .7s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes fxpA{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.fxo{position:fixed;border-radius:50%;border:2px solid var(--c);transform:translate(-50%,-50%) scale(.3);animation:fxoA .6s ease-out forwards}
+@keyframes fxoA{to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+.fxi{position:fixed;border-radius:50%;border:2px solid var(--c);transform:translate(-50%,-50%) scale(1.5);opacity:0;animation:fxiA .45s ease-in forwards}
+@keyframes fxiA{30%{opacity:.8}to{transform:translate(-50%,-50%) scale(.2);opacity:0}}
+#nav button.on svg{animation:navPop .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes navPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.spn,.gbn{animation:chipIn .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes chipIn{from{transform:scale(.5);opacity:0}}
+#toasts>div{position:relative;overflow:hidden}
+#toasts>div::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-40%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);animation:fxsA .9s .15s ease-out forwards}
+@media(prefers-reduced-motion:reduce){#fxl{display:none}}
+</style>
 </head>
 <body>
 
@@ -3252,6 +3280,29 @@ try{
   done(FB);
  }
 }catch(e){console.warn('Firebase',e);let n=0;try{n=+sessionStorage.getItem('fls_rl')||0}catch(x){}if(n<2){try{sessionStorage.setItem('fls_rl',n+1)}catch(x){}setTimeout(()=>{if(document.getElementById('intro')&&!document.getElementById('intro').classList.contains('hid'))location.reload()},navigator.onLine?2500:4000)}done({disabled:true,reason:'load'})}
+</script>
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const L=document.createElement('div');L.id='fxl';L.setAttribute('aria-hidden','true');document.body.appendChild(L);
+ document.addEventListener('touchstart',()=>{},{passive:true});
+ const kill=(e,ms)=>setTimeout(()=>e.remove(),ms);
+ const tgt=e=>{const b=e.target.closest&&e.target.closest('button,[data-mi]');return b&&!b.disabled&&b.offsetWidth?b:null};
+ let lastP=0;
+ document.addEventListener('pointerdown',e=>{const b=tgt(e);if(!b)return;lastP=Date.now();
+  const r=b.getBoundingClientRect(),cs=getComputedStyle(b),w=document.createElement('div');w.className='fxb';
+  Object.assign(w.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:cs.borderRadius});
+  const d=Math.hypot(r.width,r.height)*2.1,c=document.createElement('i');c.className='fxr';Object.assign(c.style,{left:(e.clientX-r.left)+'px',top:(e.clientY-r.top)+'px',width:d+'px',height:d+'px'});
+  w.appendChild(c);if(r.width>60){const sh=document.createElement('i');sh.className='fxs';w.appendChild(sh)}
+  if(L.childElementCount>40)L.firstChild.remove();L.appendChild(w);kill(w,700)},{passive:true,capture:true});
+ const GOOD='.buy,[data-buy],[data-eq],.spok,[data-up],[data-spa],.pri,.acts .p,#bStart,#bNext';
+ const BAD='[data-sell],[data-uneq],.spno,[data-pf],[data-fire]';
+ document.addEventListener('click',e=>{const b=tgt(e);if(!b)return;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  if(b.matches(GOOD)){const n=b.matches('[data-up]')?7:12;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='fxp';const a=i/n*6.283+Math.random()*.4,dd=(b.matches('[data-up]')?26:Math.max(40,r.width*.45))*(.7+Math.random()*.5);
+    p.style.cssText=`left:${x}px;top:${y}px;--c:${i%3?'var(--fx)':'var(--fx2)'};--x:${Math.cos(a)*dd}px;--y:${Math.sin(a)*dd*.75}px`;L.appendChild(p);kill(p,760)}
+   const o=document.createElement('i');o.className='fxo';const s=Math.max(r.width,r.height);o.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px;--c:var(--fx)`;L.appendChild(o);kill(o,650)}
+  else if(b.matches(BAD)){const o=document.createElement('i');o.className='fxi';const s=Math.max(r.width,r.height);o.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px;--c:var(--mute)`;L.appendChild(o);kill(o,500)}
+ },{capture:true});
+})();
 </script>
 </body>
 </html>
