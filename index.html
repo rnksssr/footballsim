@@ -3115,8 +3115,9 @@ function tabMore(){
 function renderMain(){const m=$('#gMain'),hs={};m.querySelectorAll('.shopcats,.fchips,.filters,.focus,.hscroll').forEach((e,i)=>{hs[e.className+i]=e.scrollLeft});m.innerHTML=({home:tabHome,log:tabLog,player:()=>(S.phase==='manager'?mgTab():'')+tabPlayer()+(S.phase==='pro'?squadCard():''),shop:tabShop,more:tabMore}[tab]||tabHome)();if(tab==='player'&&$('#pcv'))$('#pcv').innerHTML=artPortrait(S);if(tab==='home')paintScene($('#scene'),sceneMode(),S);m.querySelectorAll('.shopcats,.fchips,.filters,.focus,.hscroll').forEach((e,i)=>{const v=hs[e.className+i];if(v)e.scrollLeft=v})}
 function renderAll(){if(!S||S.dead)return;renderHud();renderNav();renderMain()}
 function rerender(){renderGQ();const vis=id=>!$('#'+id).classList.contains('hid');if(vis('intro'))renderIntro();if(vis('birth')&&S)renderBirth();if(vis('game')&&S){renderAll();if(cur&&!cur.shop)openDec(cur,1)}if(vis('end')&&S)showEnd()}
+const TSCR={};
 function scrTop(){document.querySelectorAll('.scr').forEach(e=>e.scrollTop=0)}
-function show(id){['intro','birth','game','end'].forEach(x=>$('#'+x).classList.toggle('hid',x!==id));scrTop()}
+function show(id){for(const k in TSCR)delete TSCR[k];['intro','birth','game','end'].forEach(x=>$('#'+x).classList.toggle('hid',x!==id));scrTop()}
 
 /* ---------- ตัดสินใจ ---------- */
 function openDec(d,keep){cur=d;if(!keep)cur.cat=catOf(S.pend);$('#pill').classList.add('hid');
@@ -3165,7 +3166,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.spa){spPlanAuto();renderMain();return}
  if(t.dataset.agent){if(!cur){runEv('agentpick')}return}
  if(t.dataset.spauto){S.autoSP=!S.autoSP;if(S.autoSP)autoSpend();renderNav();renderHud();renderMain();save();return}
- if(t.dataset.tab){if(t.dataset.sc)shopCat=t.dataset.sc;tab=t.dataset.tab;menuArm=false;spPend={};renderNav();renderMain();scrTop();return}
+ if(t.dataset.tab){const g=$('#game'),tk=()=>tab==='shop'?'shop:'+shopCat:tab;TSCR[tk()]=g.scrollTop;if(t.dataset.sc)shopCat=t.dataset.sc;tab=t.dataset.tab;menuArm=false;spPend={};renderNav();renderMain();g.scrollTop=TSCR[tk()]||0;requestAnimationFrame(()=>{g.scrollTop=TSCR[tk()]||0});return}
  if(t.dataset.lf){logFilter=t.dataset.lf;renderMain();return}
  if(t.dataset.eq){equip(t.dataset.eq);return}
  if(t.dataset.uneq){unequip(t.dataset.uneq);return}
