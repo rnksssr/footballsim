@@ -239,6 +239,10 @@ button:active:not(:disabled){filter:brightness(1.07) saturate(1.08)}
 .fxp{position:fixed;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);animation:fxpA .7s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes fxpA{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 #nav button.on svg{animation:navPop .42s cubic-bezier(.3,1.6,.5,1)}
+#nav .nvs{--sw:#fff;--sg:#c8ff2e;position:absolute;inset:0;padding:inherit;display:grid;justify-items:center;align-content:center;gap:inherit;color:var(--sw);pointer-events:none;filter:drop-shadow(0 0 2px var(--sg)) drop-shadow(0 0 6px var(--sg));-webkit-mask:linear-gradient(115deg,transparent 38%,#000 47%,#000 53%,transparent 62%) 100% 0/320% 100% no-repeat;mask:linear-gradient(115deg,transparent 38%,#000 47%,#000 53%,transparent 62%) 100% 0/320% 100% no-repeat;animation:nvsA .78s cubic-bezier(.45,.05,.35,1) both}
+#nav.nav button.on .nvs svg{background:none;box-shadow:none;color:#fff;animation:none;filter:drop-shadow(0 0 1.5px #fff)}
+:root[data-theme=light] #nav .nvs{--sw:#8fdc00;--sg:#9be80066}@media(prefers-color-scheme:light){:root[data-theme=auto] #nav .nvs{--sw:#8fdc00;--sg:#9be80066}}
+@keyframes nvsA{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes navPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 .spn,.gbn{animation:chipIn .3s cubic-bezier(.3,1.6,.5,1)}
 @keyframes chipIn{from{transform:scale(.5);opacity:0}}
@@ -3163,8 +3167,12 @@ const TSCR={};
 /* แตะเมนูล่างซ้ำ: เลื่อนขึ้นบนสุดแบบนุ่ม ๆ แตะจอระหว่างทางเพื่อหยุดได้ */
 let glideId=0,topAn=null;
 function glideStop(){if(glideId){cancelAnimationFrame(glideId);glideId=0}}
-function glideTop(btn){glideStop();const g=$('#game'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,ic=btn&&btn.querySelector('svg');
- if(ic&&ic.animate&&!calm)ic.animate([{transform:'none'},{transform:'translateY(-5px) scale(1.08)',offset:.35},{transform:'translateY(1px) scale(.97)',offset:.7},{transform:'none'}],{duration:480,easing:'ease-out'});
+/* แสงวิ่งเฉียงซ้ายไปขวาผ่านเฉพาะเส้นไอคอนกับตัวอักษร */
+function navSweep(b){b.querySelectorAll('.nvs').forEach(e=>e.remove());const o=document.createElement('span');o.className='nvs';o.setAttribute('aria-hidden','true');
+ b.childNodes.forEach(n=>{if(n.nodeType===3||n.nodeName.toLowerCase()==='svg')o.append(n.cloneNode(true))});b.append(o);
+ const end=()=>o.remove();o.addEventListener('animationend',end);setTimeout(end,1100)}
+function glideTop(btn){glideStop();const g=$('#game'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(btn&&!calm)navSweep(btn);
  let from=g.scrollTop;
  if(from<2){const m=$('#gMain');if(!calm&&m.animate){if(topAn)topAn.cancel();topAn=m.animate([{transform:'none',easing:'cubic-bezier(.2,.7,.3,1)'},{transform:'translateY(9px)',offset:.3,easing:'ease-in-out'},{transform:'translateY(-3px)',offset:.62,easing:'ease-in-out'},{transform:'translateY(1px)',offset:.83,easing:'ease-in-out'},{transform:'none'}],{duration:440})}return}
  g.style.overflowY='hidden';void g.offsetHeight;g.style.overflowY=''; /* หยุดแรงเหวี่ยงเดิมของ iOS */
