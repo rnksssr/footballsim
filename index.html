@@ -3161,11 +3161,12 @@ function renderAll(){if(!S||S.dead)return;renderHud();renderNav();renderMain()}
 function rerender(){renderGQ();const vis=id=>!$('#'+id).classList.contains('hid');if(vis('intro'))renderIntro();if(vis('birth')&&S)renderBirth();if(vis('game')&&S){renderAll();if(cur&&!cur.shop)openDec(cur,1)}if(vis('end')&&S)showEnd()}
 const TSCR={};
 /* แตะเมนูล่างซ้ำ: เลื่อนขึ้นบนสุดแบบนุ่ม ๆ แตะจอระหว่างทางเพื่อหยุดได้ */
-let glideId=0;
+let glideId=0,topAn=null;
 function glideStop(){if(glideId){cancelAnimationFrame(glideId);glideId=0}}
 function glideTop(btn){glideStop();const g=$('#game'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,ic=btn&&btn.querySelector('svg');
  if(ic&&ic.animate&&!calm)ic.animate([{transform:'none'},{transform:'translateY(-5px) scale(1.08)',offset:.35},{transform:'translateY(1px) scale(.97)',offset:.7},{transform:'none'}],{duration:480,easing:'ease-out'});
- let from=g.scrollTop;if(from<2)return;
+ let from=g.scrollTop;
+ if(from<2){const m=$('#gMain');if(!calm&&m.animate){if(topAn)topAn.cancel();topAn=m.animate([{transform:'none',easing:'cubic-bezier(.2,.7,.3,1)'},{transform:'translateY(9px)',offset:.3,easing:'ease-in-out'},{transform:'translateY(-3px)',offset:.62,easing:'ease-in-out'},{transform:'translateY(1px)',offset:.83,easing:'ease-in-out'},{transform:'none'}],{duration:440})}return}
  g.style.overflowY='hidden';void g.offsetHeight;g.style.overflowY=''; /* หยุดแรงเหวี่ยงเดิมของ iOS */
  if(calm){g.scrollTop=0;return}
  const far=g.clientHeight*3;if(from>far)from=far;g.scrollTop=from;
