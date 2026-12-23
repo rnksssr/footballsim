@@ -3169,11 +3169,10 @@ function glideTop(btn){glideStop();const g=$('#game'),calm=matchMedia('(prefers-
  g.style.overflowY='hidden';void g.offsetHeight;g.style.overflowY=''; /* หยุดแรงเหวี่ยงเดิมของ iOS */
  if(calm){g.scrollTop=0;return}
  const far=g.clientHeight*3;if(from>far)from=far;g.scrollTop=from;
- const ms=Math.min(760,380+from*.16),t0=performance.now(),ease=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2,big=from>160;
+ const ms=Math.min(760,380+from*.16),t0=performance.now(),ease=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
  const step=now=>{const x=Math.min(1,Math.max(0,(now-t0)/ms));g.scrollTop=from*(1-ease(x));
   if(x<1){glideId=requestAnimationFrame(step);return}
-  glideId=0;g.scrollTop=0;if(tab==='log'&&logN>40){logN=40;renderMain()}const m=$('#gMain');
-  if(big&&m.animate)m.animate([{transform:'none'},{transform:'translateY(7px)',offset:.35},{transform:'translateY(-2px)',offset:.72},{transform:'none'}],{duration:380,easing:'ease-out'})};
+  glideId=0;g.scrollTop=0;if(tab==='log'&&logN>40){logN=40;renderMain()}};
  glideId=requestAnimationFrame(step)}
 ['touchstart','wheel'].forEach(k=>$('#game').addEventListener(k,e=>{if(!e.target.closest('#nav'))glideStop()},{passive:true}));
 function scrTop(){document.querySelectorAll('.scr').forEach(e=>e.scrollTop=0)}
