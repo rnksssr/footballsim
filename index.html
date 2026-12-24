@@ -250,6 +250,34 @@ button:active:not(:disabled){filter:brightness(1.07) saturate(1.08)}
 #toasts>div::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-40%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);animation:fxsA .9s .15s ease-out forwards}
 @media(prefers-reduced-motion:reduce){#fxl{display:none}}
 </style>
+<style id="sim-css">
+#sim{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(8px + env(safe-area-inset-top)*1.25) max(12px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.smw{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.smh{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}.smh .sp{flex:1;min-width:0}
+#sim button{border:1px solid var(--ln);background:var(--s1);color:var(--ink);border-radius:13px;min-height:42px;padding:0 12px;font:600 13px/1 Outfit,"Noto Sans Thai",sans-serif;white-space:nowrap}
+#sim button:disabled{opacity:.4}#sim button.on{background:var(--acc);color:var(--onacc);border-color:transparent}
+#smX{width:42px;padding:0!important}
+.sms{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.smt{display:grid;justify-items:center;gap:5px;text-align:center;min-width:0}.smt b{font-size:14px;line-height:1.25;overflow-wrap:anywhere}.smt i{width:34px;height:4px;border-radius:4px;box-shadow:0 0 0 1px var(--ln)}
+.smc{text-align:center;display:grid;gap:6px;justify-items:center}#smS{display:flex;align-items:center;gap:9px;font:700 38px/1 Tektur,Outfit,sans-serif;font-variant-numeric:tabular-nums}#smS em{font-style:normal;color:var(--mute);font-size:24px}
+#smK{font:600 13px/1 "Geist Mono",monospace;color:var(--accT);min-width:58px;padding:6px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--s1)}
+.smp{position:relative;width:100%;aspect-ratio:113/78;border-radius:16px;overflow:hidden;background:#1c4a28;box-shadow:0 0 0 1px var(--ln)}.smp.ver{aspect-ratio:76/115;max-height:66vh;margin:0 auto;width:auto;max-width:100%;height:min(66vh,calc((100vw - 24px)*115/76))}
+.smp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#smB{position:absolute;inset:0;display:grid;place-items:end center;padding:10px;pointer-events:none}
+.bn{background:#05080ce6;color:#fff;padding:8px 16px;border-radius:14px;text-align:center;display:grid;gap:2px;max-width:94%;animation:bnIn .32s cubic-bezier(.2,.9,.3,1.2)}.bn b{font:700 19px/1.2 Tektur,Outfit,"Noto Sans Thai",sans-serif}.bn span{font-size:13px;line-height:1.35;color:#d5ded9}
+.bn.g b{font-size:22px;color:#c8ff2e}.bn.v b{color:#3de8ff}.bn.me{box-shadow:0 0 0 2px #c8ff2e,0 0 34px #c8ff2e80}
+.bn .cd,#smF .cd{display:inline-block;width:11px;height:15px;border-radius:2px;margin-right:3px;vertical-align:-2px}.bn .cd.y,#smF .cd.y{background:#ffd23d}.bn .cd.r,#smF .cd.r{background:#ff3b52}
+@keyframes bnIn{from{opacity:0;transform:scale(.8)}}
+.smb{display:flex;flex-wrap:wrap;gap:7px}.smb .ib{width:44px;padding:0!important;display:grid;place-items:center;font-size:18px!important}.smb .ico{width:19px;height:19px}.smb [data-smsp]{flex:0 0 44px;padding:0!important}#smR{margin-left:auto}#smN{flex:1.5 1 46%}#smE{flex:1 1 30%}#sim #smE.go{background:var(--acc);color:var(--onacc);border-color:transparent}.sms+*{min-width:0}
+.smi{display:grid;gap:14px}#smSt{display:grid;gap:9px}
+.str{display:grid;grid-template-columns:1fr auto 1fr;font-size:13px;gap:4px}.str b{font-variant-numeric:tabular-nums}.str span{color:var(--mute)}.str b:last-of-type{text-align:right}.str i{grid-column:1/-1;display:flex;gap:2px;height:5px;border-radius:5px;overflow:hidden;background:var(--trk);box-shadow:0 0 0 1px var(--ln)}.str s{display:block;transition:width .4s}
+#smF{display:grid;gap:2px}.fl{display:grid;grid-template-columns:52px 5px 30px 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px;line-height:1.35}.fl u{text-decoration:none;font:600 12.5px/1 "Geist Mono",monospace;color:var(--mute)}.fl>i{height:22px;border-radius:4px;box-shadow:0 0 0 1px var(--ln)}.fl em{font-style:normal;text-align:center}.fl small{display:block;color:var(--mute);font-size:12.5px}.fl.dim{color:var(--mute);font-size:13px;padding:6px 0}.fl.gl{font-weight:600}.fl .meN{color:var(--accT)}
+.sma{display:grid;gap:8px;font-size:13px;color:var(--mute)}.sg{display:flex;gap:7px}.sg button{flex:1}
+.setsim{padding:14px 0;border-top:1px solid var(--ln)}.setsim .sg{margin-top:9px}.setsim .sg button{border:1px solid var(--ln);background:var(--s1);color:var(--ink);border-radius:13px;min-height:42px;font-size:13px}.setsim .sg button.on{background:var(--acc);color:var(--onacc);font-weight:700;border-color:transparent}
+.mk.v2{background:var(--acc);color:var(--onacc);border-color:transparent;min-height:0;gap:5px;font-weight:700}
+@media(orientation:landscape) and (max-height:560px){.smw{max-width:none;grid-template-columns:minmax(0,1.55fr) minmax(230px,1fr);align-items:start}.smh{grid-column:1/-1}.smp{grid-column:1;grid-row:2/5;max-height:calc(100vh - 80px);aspect-ratio:auto;height:calc(100vh - 80px)}.smp.ver{width:100%;height:calc(100vh - 80px)}.sms,.smb,.smi{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.bn{animation:none}}
+</style>
 </head>
 <body>
 
@@ -469,6 +497,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-family:"Geist Mono",monospace
 <section id="end" class="scr hid"><div class="wrap" id="endIn"></div></section>
 <div id="ov" class="ov hid"><div class="sheet" id="md"></div></div>
 <button id="pill" class="pill hid"></button>
+<div id="sim" class="hid" role="dialog" aria-modal="true"></div>
 <div class="toasts" id="toasts"></div>
 <div class="conf" id="conf"></div>
 <div class="gq" id="gq"></div>
@@ -1864,6 +1893,194 @@ function mgCard(full){const g=S.mg;if(!g)return'';const c=club(),f=c&&S.fx&&S.fx
   if(g.hist.length)h+=`<div class="lbl" style="margin:14px 0 4px">${tr('ประวัติการคุมทีม','Managerial record')}</div>`+g.hist.slice().reverse().map(x=>{const cc=x.nat?null:(CLM[x.c]||oppC(x.c,x.lg)),cnt=x.nat?C.find(k=>k.n===x.nat):null;
    return `<div class="row" style="gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:13px"><span class="mono" style="width:40px;color:var(--mute)">${x.y}</span>${cnt?flag(cnt):crest(cc,18)}<span class="sp">${esc(x.nat?cn(x.nat):x.c)}${x.why==='sacked'?` <small style="color:#ff4d6d">${tr('ถูกปลด','sacked')}</small>`:x.why==='left'?` <small style="color:var(--mute)">${tr('ย้ายออก','left')}</small>`:x.why==='mid'?` <small style="color:var(--mute)">${tr('รับช่วงกลางฤดูกาล','took over mid-season')}</small>`:''}</span><span class="mono" style="color:var(--mute);font-size:12px">${x.nat?'':(x.p?'#'+x.p+'/'+x.n+' · ':'')+x.w+'-'+x.d+'-'+x.l}</span>${x.won.length?`<span>🏆${x.won.length>1?'×'+x.won.length:''}</span>`:''}</div>`}).join('')}
  return h+'</div>'}
+/* ---------- จำลองแมตช์ 2D (เรดาร์) ----------
+   ผลการแข่งขันตัดสินไว้แล้วในเกม ตัวจำลองเดินเรื่องให้ตรงกับเหตุการณ์จริงของนัดนั้น (สกอร์ คนยิง ใบ เปลี่ยนตัว)
+   ใช้ตัวสุ่มที่ผูกกับรหัสนัด เปิดดูซ้ำหรือเปลี่ยนภาษาจึงเห็นเกมเดิม */
+const SIM_DT=1/60,SIM_RATE=1.5,SIM_MIN=2.25; /* วินาทีจำลองต่อวินาทีจริง, วินาทีจำลองต่อ 1 นาทีในเกม */
+let SIM=null;
+const simH=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),simC=(v,a,b)=>v<a?a:v>b?b:v;
+function simBuild(e){const m=e.m,d=matchEvents(e),r=srng(((m.sd||e.i*7919)^0x5f3759df)>>>0||1),home=m.h?d.U:d.T,away=m.h?d.T:d.U;
+ const SL={G:[[5,34]],D:[[19,26],[19,42],[24,10],[24,58]],M:[[40,34],[46,18],[46,50]],F:[[70,34],[66,12],[66,56]]},NO={G:[1],D:[4,5,3,2],M:[6,8,10],F:[9,11,7]};
+ const mk=(xi,s)=>{const o=[];for(const p of['G','D','M','F']){const l=xi.filter(x=>x.p===p).sort((a,b)=>(b.me||0)-(a.me||0));l.forEach((x,i)=>{const b=SL[p][i]||[45+i*2,20+i*9];o.push({ref:x,s,p,no:NO[p][i]||12+i,bx:b[0],by:b[1],x:0,y:0,vx:0,vy:0,ph:r()*6.28,ph2:r()*6.28,on:1,me:x.me?1:0})})}return o};
+ const M={e,m,d,r,P:[...mk(home,0),...mk(away,1)],ev:d.evs.map(v=>({...v,T:v.t+(v.st||0),sd:v.s==='h'?0:1,hf:v.t<=45?1:2})),q:0,half:1,ck:0,sc:[0,0],feed:[],
+  ball:{x:52.5,y:34,own:null,fl:null},att:null,wait:0,after:null,done:false,poss:[1,1],sh:[0,0],ot:[0,0],co:[0,0],banner:null,trail:[],t:0,last:null,setp:null,press:0};
+ const av=s=>{const l=M.P.filter(p=>p.s===s);return l.reduce((a,p)=>a+(p.ref.o||72),0)/(l.length||1)};M.df=simC((av(0)-av(1))/14+.12+(M.m.us!==M.m.th?((M.m.h?1:-1)*Math.sign(M.m.us-M.m.th)*.12):0),-1,1);
+ const ex=h=>Math.max(0,...M.ev.filter(v=>v.hf===h).map(v=>v.T-(h===1?45:90)));M.end=[45+Math.max(ex(1),1)+r()*1.5,90+Math.max(ex(2),2)+r()*2.5];
+ M.subN=[12,12];simLine(M,true);simKick(M,0,1.2);return M}
+const simDir=(M,s)=>(s===0)===(M.half===1)?1:-1;
+const simAx=(M,s,x)=>simDir(M,s)>0?x:105-x,simAy=(M,s,y)=>simDir(M,s)>0?y:68-y;
+const simOn=(M,s)=>M.P.filter(p=>p.on&&p.s===s);
+function simLine(M,tp){M.P.forEach(p=>{if(!p.on)return;const ax=Math.min(p.bx*.62+2,50.5);p.kx=simAx(M,p.s,ax);p.ky=simAy(M,p.s,p.by);if(tp){p.x=p.kx;p.y=p.ky;p.vx=p.vy=0}})}
+function simHold(M,p,t){const b=M.ball;b.fl=null;b.own=p;p.hold=t;M.last=p}
+function simPause(M,t,setp,after){M.wait=t;M.setp=setp||null;M.after=after}
+function simKick(M,s,t){const b=M.ball;b.own=null;b.fl=null;b.x=52.5;b.y=34;M.att=null;simLine(M);const l=simOn(M,s),k=l.find(p=>p.p==='F')||l[l.length-1];
+ simPause(M,t,'kick',()=>{k.x=52.5-simDir(M,s)*.6;k.y=34;simHold(M,k,.25);k.back=1});k.kx=52.5-simDir(M,s)*.8;k.ky=34}
+function simFly(M,x,y,sp,kind,to,done){const b=M.ball,d=Math.hypot(x-b.x,y-b.y);b.fl={x0:b.x,y0:b.y,x1:x,y1:y,t:0,T:Math.max(d/sp,.12),kind,to,done,h:kind==='long'||kind==='cross'?Math.min(d/40,1):0};b.own=null}
+function simNear(M,s,x,y,f){let q=null,bd=1e9;for(const p of M.P)if(p.on&&p.s===s&&(!f||f(p))){const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;q=p}}return q}
+function simFind(M,ref){return ref?M.P.find(p=>p.ref===ref&&p.on):null}
+function simSay(M,ev,x){M.feed.unshift({ck:M.ck,half:M.half,ev,x,s:ev?ev.sd:x.s});M.dirty=1}
+function simBan(M,k,ev,t){M.banner={k,ev,t:t||2.6,n:(M.banN=(M.banN||0)+1)};M.dirty=1}
+/* ส่งบอล */
+function simPass(M,p,q,lead){const D=simDir(M,p.s),d=simH(p,q),long=d>30,sp=long?21:15.5+d*.12,T=d/sp;
+ simFly(M,simC(q.x+q.vx*T*.8+D*(lead||0),1.5,103.5),simC(q.y+q.vy*T*.8,1.5,66.5),sp,long?'long':'pass',q,()=>simHold(M,q,.35+M.r()*.75))}
+function simBest(M,p,fw){const D=simDir(M,p.s),op=simOn(M,1-p.s);let bs=-1e9,bq=null;for(const q of M.P){if(!q.on||q===p||q.s!==p.s)continue;const d=simH(p,q);if(d<5||d>42)continue;let near=99;for(const o of op){const k=simH(o,q);if(k<near)near=k}
+  const adv=(q.x-p.x)*D;let v=adv*(fw?.16:.05)+Math.min(near,9)*.45-Math.abs(d-15)*.11+M.r()*3.6-(q.p==='G'?(fw?9:3.5):0)-(d>30?1.6:0);if(p.p==='G'&&q.p==='D')v+=2;if(v>bs){bs=v;bq=q}}
+ return bq||simNear(M,p.s,p.x,p.y,q=>q!==p)}
+function simSteal(M,p){const D=simDir(M,p.s),q=simBest(M,p,true),mx=(p.x+q.x)/2,my=(p.y+q.y)/2,o=simNear(M,1-p.s,mx,my,x=>x.p!=='G')||simNear(M,1-p.s,mx,my);
+ const d=simH(p,o);simFly(M,o.x+o.vx*.3,o.y+o.vy*.3,17,'pass',o,()=>simHold(M,o,.3+M.r()*.5))}
+/* ยิง */
+function simShot(M,p,res,ev,cb){const D=simDir(M,p.s),gx=D>0?105:0,gk=simOn(M,1-p.s).find(x=>x.p==='G');M.sh[p.s]++;if(res!=='miss')M.ot[p.s]++;M.dirty=1;
+ const yy=res==='miss'?34+(M.r()<.5?-1:1)*(4.8+M.r()*4):34+(M.r()<.5?-1:1)*(res==='goal'?1.6+M.r()*1.6:M.r()*2.6);
+ if(gk){gk.dive=res==='goal'?34+(34-yy)*.25:yy;gk.divT=1.1}
+ if(res==='goal')simFly(M,gx+D*1.7,yy,27,'shot',null,()=>cb());
+ else if(res==='save')simFly(M,gx-D*1.6,yy,25,'shot',null,()=>{simSay(M,null,{k:'save',s:p.s,p:p.ref,g:gk&&gk.ref});if(gk&&M.r()<.55)simHold(M,gk,1.3);else simCorner(M,p.s,yy>34?68:0)});
+ else simFly(M,gx+D*3,yy,26,'shot',null,()=>{simSay(M,null,{k:'miss',s:p.s,p:p.ref});simGK(M,1-p.s,.9)})}
+function simGK(M,s,t){const g=simOn(M,s).find(x=>x.p==='G')||simOn(M,s)[0];M.ball.own=null;M.ball.fl=null;simPause(M,t,null,()=>{const D=simDir(M,s);M.ball.x=D>0?5.5:99.5;M.ball.y=34;g.x=M.ball.x-D*.5;g.y=34;simHold(M,g,.6)})}
+function simCorner(M,s,y){M.co[s]++;M.dirty=1;const D=simDir(M,s),x=D>0?104.3:.7,b=M.ball,k=simNear(M,s,x,y,p=>p.p==='M'||p.p==='F')||simNear(M,s,x,y);b.own=null;b.fl=null;b.x=x;b.y=y?67.3:.7;k.kx=x;k.ky=b.y;M.ck_=k;
+ simPause(M,1.9,'corner',()=>{const o=M.r()<.7,q=simNear(M,o?1-s:s,x-D*8,34+(M.r()-.5)*8,p=>p.p!=='G'&&p!==k);simFly(M,x-D*(6+M.r()*5),34+(M.r()-.5)*9,19,'cross',q,()=>{if(o)simClear(M,q);else{simHold(M,q,.1);simShot(M,q,M.r()<.4?'save':'miss')}})})}
+function simClear(M,q){simHold(M,q,.1);const o=simBest(M,q,true);simPass(M,q,o)}
+function simPt(M,s,t,after){const o=simNear(M,s,M.ball.x,M.ball.y,p=>p.p!=='G')||simOn(M,s)[0];M.ball.own=null;M.ball.fl=null;const x=M.ball.x=simC(M.ball.x,3,102),y=M.ball.y=simC(M.ball.y,3,65);o.kx=x;o.ky=y;M.ck_=o;simPause(M,t,'free',()=>{o.x=x;o.y=y;simHold(M,o,.4);after&&after()})}
+/* ประตูและ VAR */
+function simGoal(M,ev,sc){const og=ev.k==='og',no=ev.k==='var';M.ball.own=null;M.cel=no?null:{s:ev.sd,p:og?null:sc,x:simAx(M,ev.sd,98),y:M.ball.y>34?63:5};
+ if(no){simBan(M,'goal?',ev,1.5);simPause(M,1.5,'cel',()=>{simBan(M,'varchk',ev,2);simPause(M,2,'cel',()=>{simSay(M,ev);simBan(M,'nogoal',ev,2.4);M.att=null;simPause(M,1.6,null,()=>simGK(M,1-ev.sd,.4))})});return}
+ M.sc[ev.sd]++;M.flash=1;simSay(M,ev);simBan(M,'goal',ev,3.4);M.att=null;simPause(M,3.6,'cel',()=>{M.cel=null;simKick(M,1-ev.sd,2.2)})}
+/* จังหวะที่กำหนดไว้ */
+function simStart(M,ev){const g=ev.k==='goal'||ev.k==='og'||ev.k==='var';
+ if(ev.k==='sub'||ev.k==='subout'){const inn=ev.k==='sub'?ev.a:ev.b,out=ev.k==='sub'?ev.b:ev.a,p=simFind(M,out);if(p){const was=M.ball.own===p;p.ref=inn;p.me=inn.me?1:0;p.no=++M.subN[p.s];if(!was){p.x=52.5+(M.r()-.5)*4;p.y=67.6;p.vx=p.vy=0}}simSay(M,ev);simBan(M,'sub',ev,2.6);M.q++;return}
+ M.att={ev,s:g?ev.sd:1-ev.sd,k:g?'goal':'card',a:simFind(M,ev.a),b:simFind(M,ev.b),t:0,n:0};M.q++}
+function simCard(M,A){const ev=A.ev,p=A.a;simSay(M,ev);simBan(M,ev.k,ev,2.8);M.att=null;const s=1-ev.sd;simPt(M,s,2.4,()=>{});if((ev.k==='r'||ev.k==='y2')&&p){p.on=0;if(p.p==='G'){const q=simOn(M,p.s).find(x=>x.p==='F')||simOn(M,p.s)[0];if(q){q.p='G';q.bx=5;q.by=34}}}}
+function simPen(M,A){const ev=A.ev,s=A.s,D=simDir(M,s),b=M.ball,k=A.a||simNear(M,s,b.x,b.y);const go=()=>{b.own=null;b.fl=null;b.x=D>0?94:11;b.y=34;k.kx=b.x-D*3;k.ky=34;M.ck_=k;simBan(M,'pen',ev,2.4);simPause(M,2.9,'pen',()=>{k.x=b.x-D*.6;k.y=34;M.last=k;simShot(M,k,'goal',ev,()=>simGoal(M,ev,k))})};
+ b.own=null;b.fl=null;A.pen=1;if(ev.var){simBan(M,'varchk',ev,2);simPause(M,2,'free',go)}else go()}
+function simScript(M,p){const A=M.att,ev=A.ev,D=simDir(M,A.s),ax=simAx(M,A.s,p.x),r=M.r;A.n++;
+ if(p.s!==A.s){const o=simNear(M,A.s,p.x,p.y,x=>x.p!=='G')||simNear(M,A.s,p.x,p.y);simFly(M,o.x+o.vx*.3,o.y+o.vy*.3,17,'pass',o,()=>simHold(M,o,.3));return}
+ if(A.k==='card'){if(simH(p,A.a||p)<3||A.t>9){simCard(M,A);return}if(r()<.35&&A.t<6)simPass(M,p,simBest(M,p));else p.hold=.35;return}
+ const late=A.t>11;
+ if(ev.pen){if(ax>87&&Math.abs(p.y-34)<19||late&&ax>70||A.t>16){simPen(M,A);return}if(ax>68||r()<.4){p.hold=.5;p.run=1;return}simPass(M,p,simBest(M,p,true),4);return}
+ if(ev.k==='og'){const q=A.a;if(q&&(ax>76||late)){q.kx=0;simFly(M,simAx(M,A.s,97.5),34+(r()-.5)*7,20,'cross',q,()=>{M.last=q;M.sh[A.s]=M.sh[A.s];simFly(M,D>0?106.6:-1.6,34+(r()-.5)*5,17,'shot',null,()=>simGoal(M,ev,null))});return}if(!q){simGoal(M,ev,null);return}if(ax>60){p.hold=.5;p.run=1;return}simPass(M,p,simBest(M,p,true),4);return}
+ const a=A.a,b=A.b;if(!a){simShot(M,p,'goal',ev,()=>simGoal(M,ev,p));return}
+ if(p===a){if(A.fin||ax>86||(late&&ax>70)||A.t>17){simShot(M,a,'goal',ev,()=>simGoal(M,ev,a));return}
+  if(b&&!A.asd){simPass(M,a,b,2);return}p.hold=.4;p.run=1;return}
+ if(b&&p===b){if(ax>58||late){A.asd=1;A.fin=1;const tx1=simC(Math.max(simAx(M,A.s,a.x)+7,87),84,96),ty=34+(a.y-34)*.35+(r()-.5)*5,X=simAx(M,A.s,tx1),sd=Math.hypot(a.x-X,a.y-ty),wd=Math.abs(p.y-34)>17;a.kx=X;a.ky=ty;a.goTo=1;const d=Math.hypot(p.x-X,p.y-ty);simFly(M,X,ty,Math.min(d/Math.max(sd/8.6,.5),20),wd?'cross':'pass',a,()=>{a.goTo=0;simHold(M,a,.16+r()*.2)});return}
+  if(r()<.55){p.hold=.55;p.run=1;return}simPass(M,p,simBest(M,p,true),3);return}
+ const go=b||a;if(ax>42&&A.n>1||A.n>5||late){simPass(M,p,go,ax>75?0:5);return}simPass(M,p,simBest(M,p,true),4)}
+function simDecide(M,p){if(M.att){simScript(M,p);return}const D=simDir(M,p.s),ax=simAx(M,p.s,p.x),r=M.r,adv=p.s===0?M.df:-M.df;if(p.back){p.back=0;const q=simNear(M,p.s,p.x-D*13,34,x=>x!==p&&x.p!=='G');simPass(M,p,q);return}
+ const v=r(),wide=Math.abs(p.y-34);
+ if(ax>79&&wide<17&&v<.5){simShot(M,p,r()<.42?'save':'miss');return}
+ if(ax>68&&ax<=79&&wide<13&&v<.13){simShot(M,p,r()<.35?'save':'miss');return}
+ if(ax>82&&wide>17&&v<.55){if(r()<.35){simCorner(M,p.s,p.y>34?68:0);return}const q=simNear(M,r()<.68?1-p.s:p.s,simAx(M,p.s,95),34,x=>x.p!=='G'&&x!==p);simFly(M,simAx(M,p.s,94+r()*4),34+(r()-.5)*10,19,'cross',q,()=>{if(q.s!==p.s)simClear(M,q);else{simHold(M,q,.1);simShot(M,q,r()<.4?'save':'miss')}});return}
+ if(v<simC(.1+.13*ax/105-adv*.07,.04,.3)&&p.p!=='G'){simSteal(M,p);return}
+ if(v>.76&&p.p!=='G'){p.hold=.5+r()*.8;p.run=1;return}
+ simPass(M,p,simBest(M,p,r()<.4),r()*3)}
+function simMove(M,dt){const b=M.ball,ps=b.own?b.own.s:b.fl&&b.fl.to?b.fl.to.s:M.last?M.last.s:0,A=M.att,W=M.wait>0?M.setp:null,bx0=b.fl?b.fl.x1:b.x,by0=b.fl?b.fl.y1:b.y;
+ const free=!W;let c1=null,c2=null;if(free&&!(b.fl&&b.fl.kind==='shot')){const ds=simOn(M,1-ps).filter(p=>p.p!=='G').sort((u,v)=>Math.hypot(u.x-b.x,u.y-b.y)-Math.hypot(v.x-b.x,v.y-b.y));c1=ds[0];c2=ds[1]}
+ for(const p of M.P){if(!p.on)continue;const D=simDir(M,p.s),bax=simAx(M,p.s,b.x),bay=simAy(M,p.s,b.y),at=p.s===ps;let tx,ty,vm=5.4;
+  const nx=Math.sin(M.t*.42+p.ph)*2.1,ny=Math.sin(M.t*.35+p.ph2)*2.4;
+  if(W==='kick'){tx=p.kx;ty=p.ky;vm=8.5}
+  else{let ax,ay;
+   if(p.p==='G'){ax=simC(3+(bax-20)*.12,2.2,14);ay=34+simC((bay-34)*.16,-4,4)}
+   else if(at){ax=p.bx+(bax-48)*.62+nx+(p.p==='F'?3:0);ay=34+(p.by-34)*1.04+(bay-34)*.16+ny;ax=simC(ax,14,99)}
+   else{ax=p.bx*.86+(bax-52)*.55+nx*.7;ay=34+(p.by-34)*.7+(bay-34)*.4+ny*.7;ax=simC(ax,p.p==='D'?7:11,p.p==='F'?66:78)}
+   tx=simAx(M,p.s,ax);ty=simAy(M,p.s,simC(ay,2,66));
+   if(W==='corner'||W==='pen'||W==='free'){if(p===M.ck_){tx=p.kx;ty=p.ky;vm=8.5}
+    else if(W==='pen'&&p.p!=='G'){const L=b.x>52?85:20;tx=b.x>52?Math.min(tx,L-1-Math.abs(nx)):Math.max(tx,L+1+Math.abs(nx));vm=7}
+    else if(W==='pen'&&b.x>52===(D<0)){tx=b.x>52?104.4:.6;ty=34;vm=7}
+    else if(W==='corner'&&p.p!=='G'&&(at?p.p!=='D'||p.no>3:p.p!=='F'||p.no===9)){const gx=b.x>52?105:0,sg=gx?-1:1;tx=gx+sg*(5+((p.no*37)%9));ty=34+(((p.no*53+p.s*17)%17)-8);vm=7}}
+   if(W==='cel'&&M.cel){const c=M.cel;if(p.s===c.s&&p.p!=='G'){const l=c.p||null;if(p===l){tx=c.x;ty=c.y;vm=7.4}else if(l&&simH(p,l)<55){tx=c.x-simDir(M,c.s)*(1.5+(p.no%4)*1.3);ty=c.y+((p.no%5)-2)*1.5;vm=7}}else vm=3}
+  }
+  if(free){
+   if(b.own===p){const g=simAx(M,p.s,104);const ax=simAx(M,p.s,p.x),run=p.run||A;tx=p.x+D*8;ty=p.y+(34-p.y)*(ax>74?.5:.06)+Math.sin(M.t+p.ph)*2;vm=p.p==='G'?1.6:run?6.6:4;let o=simNear(M,1-p.s,p.x+D*2,p.y);if(o&&simH(o,p)<4.5&&(o.x-p.x)*D>0)ty+=(p.y>=o.y?1:-1)*6}
+   else if(b.fl&&b.fl.to===p){tx=b.fl.x1;ty=b.fl.y1;vm=8.4}
+   else if(p.goTo){tx=p.kx;ty=p.ky;vm=8.8}
+   else if(p===c1){tx=b.x-simDir(M,ps)*-1.4;ty=b.y;vm=A&&A.k==='goal'?5.2:6.9}
+   else if(p===c2){tx=b.x+simDir(M,ps)*6;ty=b.y+(34-b.y)*.25;vm=6}
+   if(p.divT>0&&p.p==='G'){p.divT-=dt;tx=D>0?1.4:103.6;ty=p.dive;vm=7.5}
+   if(A&&A.k==='goal'&&!p.goTo&&b.own!==p&&!(b.fl&&b.fl.to===p)){const cx=simAx(M,A.s,b.x);if(p===A.a&&A.ev.k!=='og'){tx=simAx(M,A.s,simC(cx+(A.b?15:9),40,90));ty=34+(p.y>34?1:-1)*(A.b?7:9);vm=7.8}else if(p===A.b){tx=simAx(M,A.s,simC(cx+9,38,86));vm=7.4}else if(p===A.a){tx=simAx(M,A.s,98);ty=34+(p.by>34?3:-3);vm=7}}
+   if(A&&A.k==='card'&&p===A.a&&b.own&&b.own.s!==p.s){tx=b.x;ty=b.y;vm=8.6}}
+  const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy)||1e-6,sp=Math.min(d>16&&vm<6.4?6.4:vm,d*1.7),k=Math.min(1,dt*4.2);p.vx+=(dx/d*sp-p.vx)*k;p.vy+=(dy/d*sp-p.vy)*k}
+ for(let i=0;i<M.P.length;i++){const p=M.P[i];if(!p.on)continue;for(let j=i+1;j<M.P.length;j++){const q=M.P[j];if(!q.on)continue;const dx=p.x-q.x,dy=p.y-q.y;if(dx>2.6||dx<-2.6||dy>2.6||dy<-2.6)continue;const d=Math.hypot(dx,dy)||.01;if(d<2.6){const f=(2.6-d)*3.2*dt/d;p.x+=dx*f;p.y+=dy*f;q.x-=dx*f;q.y-=dy*f}}
+  p.x=simC(p.x+p.vx*dt,-1,106);p.y=simC(p.y+p.vy*dt,-1,69)}}
+function simStep(M,dt){if(M.done)return;M.t+=dt;const b=M.ball;if(M.banner&&(M.banner.t-=dt)<=0){M.banner=null;M.dirty=1}if(M.flash>0)M.flash-=dt*.7;
+ const nx=M.ev[M.q],pend=M.att?M.att.ev:nx&&nx.hf===M.half?nx:null;
+ const stop=M.setp==='ht';if(!stop){let c=M.ck+dt/SIM_MIN;const cap=pend?pend.T-.03:M.end[M.half-1];M.ck=Math.max(M.ck,Math.min(c,cap))}
+ simMove(M,dt);
+ if(M.wait>0){M.wait-=dt;if(M.wait<=0){M.wait=0;M.setp=null;const f=M.after;M.after=null;f&&f()}return}
+ if(!M.att&&nx&&nx.hf===M.half&&M.ck>=nx.T-(nx.k==='sub'||nx.k==='subout'?.6:1.7)){simStart(M,nx);if(M.att)M.att.c0=M.ck}
+ if(M.att){M.att.t+=dt;if(M.att.t>26){const A=M.att;if(A.k==='card')simCard(M,A);else simGoal(M,A.ev,A.a);return}}
+ if(!M.att&&!pend&&M.ck>=M.end[M.half-1]-.01&&!(b.fl&&b.fl.kind==='shot')){if(M.half===1){simBan(M,'ht',null,2.8);M.feed.unshift({ht:1,sc:M.sc.slice()});b.own=null;b.fl=null;simPause(M,2.8,'ht',()=>{M.half=2;M.ck=45;simLine(M,true);M.dirty=1;simKick(M,1,1)});M.dirty=1}
+  else{M.done=true;M.sc=[M.m.h?M.m.us:M.m.th,M.m.h?M.m.th:M.m.us];M.feed.unshift({ft:1,sc:M.sc.slice()});simBan(M,'ft',null,9e9);M.dirty=1}return}
+ if(b.fl){const f=b.fl;f.t+=dt;const k=Math.min(1,f.t/f.T);b.x=f.x0+(f.x1-f.x0)*k;b.y=f.y0+(f.y1-f.y0)*k;if(f.to)M.poss[f.to.s]+=dt;if(k>=1){b.fl=null;f.done()}}
+ else if(b.own){const p=b.own;M.poss[p.s]+=dt;const v=Math.hypot(p.vx,p.vy),D=simDir(M,p.s),ux=v>.6?p.vx/v:D,uy=v>.6?p.vy/v:0,k=Math.min(1,dt*14);b.x+=(p.x+ux*1.15-b.x)*k;b.y+=(p.y+uy*1.15-b.y)*k;p.hold-=dt;if(p.hold<=0){p.run=0;simDecide(M,p)}}
+ else simHold(M,simNear(M,0,b.x,b.y),.3)}
+/* ---------- หน้าจอ ---------- */
+const simRGB=h=>{const m=(h||'#888').replace('#','');return m.length===3?m.split('').map(c=>parseInt(c+c,16)):[0,2,4].map(i=>parseInt(m.slice(i,i+2),16))},simDist=(a,b)=>{const x=simRGB(a),y=simRGB(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
+function simKit(h,a){const G='#2c6b3a',ok=c=>simDist(c,G)>75,pick=(l,no)=>l.find(c=>c&&ok(c)&&(!no||simDist(c,no)>135));const H=pick([h.c1,h.c2,'#e23b3b']),A=pick([a.c1,a.c2,'#bfe0ff','#e23b3b','#ffd23d'],H);return[H,A]}
+const simPref=(k,d)=>{try{return localStorage.getItem('fls_sim_'+k)||d}catch(e){return d}},simSetP=(k,v)=>{try{localStorage.setItem('fls_sim_'+k,v)}catch(e){}};
+const LIVEM={off:['ปิด','Off'],eu:['ถ้วยยุโรป','European ties'],all:['ทุกนัด','Every match']};
+function simWant(e){const v=simPref('auto','off');return v==='all'||v==='eu'&&!!e.m.cup}
+function openSim(e,live){if(SIM)closeSim();let M;try{M=simBuild(e)}catch(err){console.error(err);toast([tr('นัดนี้ไม่มีข้อมูลพอจะจำลอง','Not enough data to simulate this match')]);return}
+ const m=e.m,c=M.d.c,o=M.d.o,H=m.h?c:o,A=m.h?o:c;SIM={M,H,A,kit:simKit(H,A),e,live,sp:+simPref('sp','1')||1,play:true,ver:simPref('ver','0')==='1',acc:0,last:performance.now(),was:S&&S.run,uiT:0};
+ if(S&&S.run){S.run=0;renderHud()}
+ const el=$('#sim');el.innerHTML=`<div class="smw"><div class="smh"><span class="sp">${m.cup?esc(cupTag(m)):`${tr('นัดที่','Matchday')} ${m.n||''} · ${esc(lgn(m.lg))}`}</span><button id="smX" aria-label="${tr('ปิด','Close')}">✕</button></div>
+ <div class="sms"><div class="smt">${crest(H,34)}<b>${esc(H.n)}</b><i style="background:${SIM.kit[0]}"></i></div><div class="smc"><div id="smS"></div><span id="smK"></span></div><div class="smt r">${crest(A,34)}<b>${esc(A.n)}</b><i style="background:${SIM.kit[1]}"></i></div></div>
+ <div class="smp${SIM.ver?' ver':''}" id="smP"><canvas id="smV" role="img" aria-label="${tr('สนามจำลอง 2 มิติ','2D match radar')}"></canvas><div id="smB" aria-live="polite"></div></div>
+ <div class="smb"><button id="smPl" class="ib"></button>${[1,2,4].map(v=>`<button data-smsp="${v}">${v}×</button>`).join('')}<button id="smR" class="ib" aria-label="${tr('หมุนสนาม','Rotate pitch')}">⟲</button><button id="smN">${tr('จังหวะสำคัญ ›','Next highlight ›')}</button><button id="smE">${tr('จบเกม','Full time')}</button></div>
+ <div class="smi"><div id="smSt"></div><div id="smF"></div><div class="sma"><span>${tr('เปิดดูอัตโนมัติเมื่อถึงวันแข่ง','Open automatically on matchday')}</span><div class="sg">${Object.keys(LIVEM).map(k=>`<button data-smau="${k}">${tx(LIVEM[k])}</button>`).join('')}</div></div></div></div>`;
+ el.classList.remove('hid');simSize();simUI(true);requestAnimationFrame(simFrame)}
+function closeSim(){if(!SIM)return;const w=SIM.was;SIM=null;const el=$('#sim');el.classList.add('hid');el.innerHTML='';if(S&&w&&!S.dead){S.run=1;renderHud()}if(S)renderMain()}
+function simSize(){if(!SIM)return;const v=$('#smV'),p=$('#smP');p.classList.toggle('ver',SIM.ver);const w=p.clientWidth,h=p.clientHeight,d=Math.min(devicePixelRatio||1,3);if(!w||!h)return;v.width=Math.round(w*d);v.height=Math.round(h*d);const pad=SIM.ver?[5,4]:[4,5],L=SIM.ver?h:w,W=SIM.ver?w:h;SIM.k=Math.min(L/(105+pad[0]*2),W/(68+pad[1]*2));SIM.w=w;SIM.h=h;SIM.d=d;
+ const bg=document.createElement('canvas');bg.width=v.width;bg.height=v.height;const g=bg.getContext('2d');g.scale(d,d);simPitch(g);SIM.bg=bg;simDraw()}
+const simXY=(x,y)=>{const k=SIM.k;return SIM.ver?[SIM.w/2+(y-34)*k,SIM.h/2-(x-52.5)*k]:[SIM.w/2+(x-52.5)*k,SIM.h/2+(y-34)*k]};
+function simPitch(g){const k=SIM.k,R=(x,y,w,h)=>{const a=simXY(x,y),b=simXY(x+w,y+h);return[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1])]};
+ g.fillStyle='#1c4a28';g.fillRect(0,0,SIM.w,SIM.h);for(let i=0;i<14;i++){g.fillStyle=i%2?'#23582f':'#286336';g.fillRect(...R(i*7.5,0,7.5,68))}
+ const v=g.createRadialGradient(SIM.w/2,SIM.h/2,Math.min(SIM.w,SIM.h)*.3,SIM.w/2,SIM.h/2,Math.max(SIM.w,SIM.h)*.62);v.addColorStop(0,'#0000');v.addColorStop(1,'#00000059');g.fillStyle=v;g.fillRect(0,0,SIM.w,SIM.h);
+ g.strokeStyle='#ffffffe0';g.lineWidth=Math.max(1.3,k*.36);g.lineJoin='round';const bx=(...a)=>g.strokeRect(...R(...a)),arc=(x,y,r,a0,a1)=>{g.beginPath();for(let i=0;i<=40;i++){const t=a0+(a1-a0)*i/40,q=simXY(x+Math.cos(t)*r,y+Math.sin(t)*r);i?g.lineTo(...q):g.moveTo(...q)}g.stroke()},dot=(x,y)=>{g.fillStyle='#fff';g.beginPath();g.arc(...simXY(x,y),Math.max(1.4,k*.42),0,7);g.fill()};
+ bx(0,0,105,68);bx(0,13.84,16.5,40.32);bx(88.5,13.84,16.5,40.32);bx(0,24.84,5.5,18.32);bx(99.5,24.84,5.5,18.32);g.beginPath();g.moveTo(...simXY(52.5,0));g.lineTo(...simXY(52.5,68));g.stroke();arc(52.5,34,9.15,0,6.2832);const q=Math.acos(5.5/9.15);arc(11,34,9.15,-q,q);arc(94,34,9.15,Math.PI-q,Math.PI+q);dot(52.5,34);dot(11,34);dot(94,34);
+ [[0,0,0,1.571],[0,68,-1.571,0],[105,0,1.571,3.1416],[105,68,3.1416,4.712]].forEach(a=>arc(a[0],a[1],1.4,a[2],a[3]));
+ g.fillStyle='#ffffff30';g.fillRect(...R(-2.4,30.34,2.4,7.32));g.fillRect(...R(105,30.34,2.4,7.32));bx(-2.4,30.34,2.4,7.32);bx(105,30.34,2.4,7.32)}
+function simDraw(){const g=$('#smV').getContext('2d'),M=SIM.M,d=SIM.d,k=SIM.k,b=M.ball;g.setTransform(1,0,0,1,0,0);g.drawImage(SIM.bg,0,0);g.setTransform(d,0,0,d,0,0);
+ const R=simC(k*2.05,6.2,11);
+ const tr_=SIM.trail||(SIM.trail=[]);if(b.fl){for(let i=1;i<tr_.length;i++){const a=simXY(...tr_[i-1]),c=simXY(...tr_[i]);g.strokeStyle=`rgba(255,255,255,${i/tr_.length*.55})`;g.lineWidth=Math.max(1.4,k*.5);g.beginPath();g.moveTo(...a);g.lineTo(...c);g.stroke()}}
+ const no=p=>{const[x,y]=simXY(p.x,p.y),gk=p.p==='G',col=gk?(p.s?'#ff9f1c':'#ffd23d'):SIM.kit[p.s];
+  g.fillStyle='#00000055';g.beginPath();g.ellipse(x+1,y+2,R,R*.92,0,0,7);g.fill();
+  if(p.me){const w=1+.12*Math.sin(performance.now()/260);g.strokeStyle='#c8ff2e';g.lineWidth=2.4;g.shadowColor='#c8ff2e';g.shadowBlur=9;g.beginPath();g.arc(x,y,(R+3.6)*w,0,7);g.stroke();g.shadowBlur=0}
+  else if(b.own===p){g.strokeStyle='#ffffffcc';g.lineWidth=1.6;g.beginPath();g.arc(x,y,R+2.4,0,7);g.stroke()}
+  g.fillStyle=col;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle=lum(col)>150?'#00000059':'#ffffff8c';g.lineWidth=1.1;g.stroke();
+  g.fillStyle=lum(col)>150?'#0b0f0c':'#fff';g.font=`700 ${Math.round(R*1.12)}px "Geist Mono",ui-monospace,monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(p.no,x,y+.6)};
+ const L=M.P.filter(p=>p.on);L.filter(p=>!p.me).forEach(no);const me=L.find(p=>p.me);if(me)no(me);
+ const tag=(p,cl)=>{const[x,y]=simXY(p.x,p.y),n=simShort(p.ref);g.font='600 10.5px Outfit,"Noto Sans Thai",sans-serif';const w=g.measureText(n).width+10,X=simC(x-w/2,2,SIM.w-w-2),up=y>R+24,Y=up?y-R-20:y+R+6;g.fillStyle=cl?'#c8ff2e':'#000000b3';g.beginPath();g.roundRect?g.roundRect(X,Y,w,15,7):g.rect(X,Y,w,15);g.fill();g.fillStyle=cl?'#0a0f02':'#fff';g.textAlign='center';g.fillText(n,X+w/2,Y+8)};
+ if(b.own&&!b.own.me)tag(b.own);if(me)tag(me,1);
+ const h=b.fl?Math.sin(Math.min(1,b.fl.t/b.fl.T)*Math.PI)*b.fl.h:0,[x,y]=simXY(b.x,b.y),br=Math.max(3.1,k*.85)*(1+h*.55);g.fillStyle='#0000006b';g.beginPath();g.arc(x+1+h*5,y+1.6+h*9,br*.95,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x,y-h*5,br,0,7);g.fill();g.strokeStyle='#111';g.lineWidth=.9;g.stroke();
+ if(M.flash>0){g.fillStyle=`rgba(200,255,46,${Math.max(0,M.flash)*.28})`;g.fillRect(0,0,SIM.w,SIM.h)}}
+const simShort=p=>{const n=tx(p.n).trim(),a=n.split(/\s+/);return a.length>1?a[a.length-1]:n};
+const simMin=(ck,h)=>{const e=h===1?45:90;return ck>=e?`${e}+${Math.floor(ck-e)+1}'`:`${Math.floor(ck)+1}'`};
+function simBanHTML(){const b=SIM.M.banner;if(!b)return'';const v=b.ev,sc=SIM.M.sc,n=p=>esc(tx(p.n)),W=(k,a,s,c)=>`<div class="bn ${c||''}" data-n="${b.n}"><b>${a}</b>${s?`<span>${s}</span>`:''}</div>`;
+ switch(b.k){case'goal':return W(0,v.k==='og'?tr('เข้าประตูตัวเอง!','OWN GOAL!'):tr('ประตู!','GOAL!'),n(v.a)+(v.b&&v.k==='goal'?` · ${tr('แอสซิสต์','assist')} ${n(v.b)}`:''),'g'+(v.a.me||v.b&&v.b.me?' me':''));case'goal?':return W(0,tr('ประตู!','GOAL!'),n(v.a),'g');case'varchk':return W(0,'VAR',tr('กำลังตรวจสอบ…','Checking…'),'v');case'nogoal':return W(0,tr('ริบประตู','NO GOAL'),tx([['ล้ำหน้า','Offside'],['แฮนด์บอล','Handball'],['ฟาวล์ก่อนยิง','Foul in the build-up']][v.why||0]),'v');
+  case'pen':return W(0,tr('จุดโทษ!','PENALTY!'),n(v.a),'v');case'y':return W(0,'<i class="cd y"></i>',n(v.a));case'r':return W(0,'<i class="cd r"></i> '+tr('ใบแดง','Red card'),n(v.a));case'y2':return W(0,'<i class="cd y"></i><i class="cd r"></i>',n(v.a));case'sub':case'subout':{const i=v.k==='sub'?v.a:v.b,o=v.k==='sub'?v.b:v.a;return W(0,tr('เปลี่ยนตัว','Substitution'),`▲ ${n(i)} &nbsp; ▼ ${n(o)}`)}
+  case'ht':return W(0,tr('พักครึ่ง','HALF-TIME'),`${sc[0]} – ${sc[1]}`);case'ft':{const g=SIM.e.m.ag;return W(0,tr('จบเกม','FULL-TIME'),`${sc[0]} – ${sc[1]}${g?` · ${tr('รวม','agg')} ${g[0]}-${g[1]}${g[2]?(g[2]==='pw'?tr(' ชนะจุดโทษ',' won pens'):tr(' แพ้จุดโทษ',' lost pens')):''}`:''}`)}}return''}
+function simFeed(f){if(f.ht)return`<div class="htd"><span>${tr('ครึ่งแรก','Half-time')} ${f.sc[0]}–${f.sc[1]}</span></div>`;if(f.ft)return`<div class="htd"><span>${tr('จบเกม','Full-time')} ${f.sc[0]}–${f.sc[1]}</span></div>`;const v=f.ev;let ic='',a='',s='',mn=v?(v.st?`${v.t}+${v.st}'`:`${v.t}'`):simMin(f.ck,f.half);
+ if(!v){ic=f.x.k==='save'?'🧤':'<span class="dm">○</span>';a=f.x.k==='save'?tr(`${esc(tx(f.x.p.n))} ยิง ผู้รักษาประตูเซฟไว้ได้`,`${esc(tx(f.x.p.n))} shoots, saved`):tr(`${esc(tx(f.x.p.n))} ยิงหลุดกรอบ`,`${esc(tx(f.x.p.n))} shoots wide`);return`<div class="fl dim"><u>${mn}</u><i style="background:${SIM.kit[f.s]}"></i><em>${ic}</em><span>${a}</span></div>`}
+ switch(v.k){case'goal':ic='⚽';a=nmP(v.a)+(v.pen?` (${tr('จุดโทษ','pen')})`:'');s=v.b?tr('แอสซิสต์: ','Assist: ')+esc(tx(v.b.n)):'';break;case'og':ic='⚽';a=nmP(v.a)+` (${tr('ทำเข้าประตูตัวเอง','own goal')})`;break;case'y':ic='<i class="cd y"></i>';a=nmP(v.a);break;case'y2':ic='<i class="cd y"></i><i class="cd r"></i>';a=nmP(v.a);break;case'r':ic='<i class="cd r"></i>';a=nmP(v.a);break;case'var':ic='<span class="vx-r">VAR</span>';a=tr('ริบประตู: ','Goal ruled out: ')+nmP(v.a);break;case'sub':ic='⇅';a=nmP(v.a);s=tr('ออก: ','Off: ')+esc(tx(v.b.n));break;case'subout':ic='⇅';a=nmP(v.b);s=tr('ออก: ','Off: ')+esc(tx(v.a.n))}
+ return`<div class="fl ${v.k==='goal'||v.k==='og'?'gl':''}"><u>${mn}</u><i style="background:${SIM.kit[f.s]}"></i><em>${ic}</em><span>${a}${s?`<small>${s}</small>`:''}</span></div>`}
+function simUI(all){const M=SIM.M,set=(q,h)=>{const e=$(q);if(e&&e._h!==h){e._h=h;e.innerHTML=h}};set('#smS',`<b>${M.sc[0]}</b><em>–</em><b>${M.sc[1]}</b>`);set('#smK',M.done?tr('จบเกม','FT'):M.setp==='ht'?tr('พักครึ่ง','HT'):simMin(M.ck,M.half));
+ const T=M.poss[0]+M.poss[1],p=Math.round(M.poss[0]/T*100),row=(l,a,b,u='')=>`<div class="str"><b>${a}${u}</b><span>${l}</span><b>${b}${u}</b><i>${a+b?`<s style="width:${a/(a+b)*100}%;background:${SIM.kit[0]}"></s><s style="flex:1;background:${SIM.kit[1]}"></s>`:''}</i></div>`;
+ set('#smSt',row(tr('ครองบอล','Possession'),p,100-p,'%')+row(tr('โอกาสยิง','Shots'),...M.sh)+row(tr('ยิงเข้ากรอบ','On target'),...M.ot)+row(tr('เตะมุม','Corners'),...M.co));
+ if(all||M.dirty){M.dirty=0;set('#smB',simBanHTML());set('#smF',M.feed.map(simFeed).join('')||`<p class="mxe">${tr('รอเหตุการณ์แรกของเกม','Waiting for the first incident')}</p>`)}
+ if(all||SIM.wasDone!==M.done){SIM.wasDone=M.done;$('#smPl').innerHTML=M.done?ico('refresh'):ico(SIM.play?'pause':'play');$('#smPl').setAttribute('aria-label',M.done?tr('ดูอีกครั้ง','Replay'):SIM.play?tr('หยุด','Pause'):tr('เล่น','Play'));document.querySelectorAll('[data-smsp]').forEach(b=>b.classList.toggle('on',+b.dataset.smsp===SIM.sp));const au=simPref('auto','off');document.querySelectorAll('[data-smau]').forEach(b=>b.classList.toggle('on',b.dataset.smau===au));$('#smN').disabled=M.done;const E=$('#smE');E.textContent=M.done?tr('กลับเข้าเกม','Back to game'):tr('จบเกม','Full time');E.classList.toggle('go',M.done)}}
+function simFrame(now){if(!SIM)return;const dt=Math.min((now-SIM.last)/1000,.05);SIM.last=now;const M=SIM.M;
+ if(SIM.play&&!M.done){SIM.acc+=dt*SIM_RATE*SIM.sp;while(SIM.acc>=SIM_DT){SIM.acc-=SIM_DT;simStep(M,SIM_DT)}
+  if(M.ball.fl){(SIM.trail=SIM.trail||[]).push([M.ball.x,M.ball.y]);if(SIM.trail.length>12)SIM.trail.shift()}else SIM.trail=[];simDraw()}
+ else if(!M.done||M.flash>0)simDraw();
+ if(M.dirty||now-SIM.uiT>250){SIM.uiT=now;simUI()}
+ requestAnimationFrame(simFrame)}
+function simSkip(end){const M=SIM.M;let n=0;const key=()=>M.att&&M.att.k==='goal'&&!M.att.seen;while(M.att&&!end&&n<9e3&&!M.done){const a=M.att;simStep(M,SIM_DT);n++;if(M.att!==a)break}
+ while(!M.done&&n<6e4&&(end||!key())){simStep(M,SIM_DT);n++}if(M.att)M.att.seen=1;SIM.trail=[];if(!end&&!M.done)SIM.play=true;simDraw();simUI(true)}
+addEventListener('resize',()=>{if(SIM)simSize()});
+document.addEventListener('keydown',e=>{if(SIM&&e.key==='Escape')closeSim()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.sim&&S){const en=S.log.find(x=>x.i===+t.dataset.sim);if(en&&en.m)openSim(en);return}
+ if(t.dataset.simau){simSetP('auto',t.dataset.simau);renderMain();return}
+ if(!SIM)return;if(t.dataset.smsp){SIM.sp=+t.dataset.smsp;simSetP('sp',SIM.sp);SIM.play=true;simUI(true);return}if(t.dataset.smau){simSetP('auto',t.dataset.smau);simUI(true);return}
+ switch(t.id){case'smX':closeSim();break;case'smPl':if(SIM.M.done){SIM.M=simBuild(SIM.e);SIM.play=true;SIM.trail=[]}else SIM.play=!SIM.play;simUI(true);break;case'smN':simSkip(false);break;case'smE':SIM.M.done?closeSim():simSkip(true);break;case'smR':SIM.ver=!SIM.ver;simSetP('ver',SIM.ver?'1':'0');simSize();break}});
 function mgTab(){const g=S.mg;if(!g)return'';return mgCard(1)+agentCard()+(club()?squadCard(1):'')+`<div class="lbl" style="margin:22px 0 -4px">${tr('สมัยเป็นนักเตะ','Playing career')}</div>`}
 FOC.manager=[['tactics',['วิเคราะห์แท็กติก','Tactical study'],['แท็กติก↑','Tactics↑']],['people',['ดูแลนักเตะ','Man-management'],['การคุมทีม↑','Man-management↑']],['youth',['พัฒนาเยาวชน','Youth development'],['ปั้นดาวรุ่ง↑','Youth↑']],['badge',['เรียนไลเซนส์โค้ช','Coaching badges'],['ไลเซนส์ขั้นถัดไป · มีค่าเรียน','Next licence · fees'],()=>S.mg&&S.mg.lic<4,['มีโปรไลเซนส์แล้ว','Already hold the Pro Licence']],['media',['ออกสื่อ','Media work'],['ชื่อเสียง↑','Fame↑']],['family',['เวลากับครอบครัว','Family time'],['ความสัมพันธ์↑ ความสุข↑','Relations↑ Happiness↑']]];
 
@@ -1993,9 +2210,9 @@ function mkFix(){const c=club();if(!c||!ph('pro','manager')){S.fx=null;return}
  const old=S.fx&&S.fx.y===S.yr?S.fx:null;
  S.fx={y:S.yr,c:c.n,lg:c.lg,M0,off:M0-M,md:0,list,i:0,apps:old?old.apps:0,st:old?old.st:0,g:old?old.g:0,a:old?old.a:0,rs:old?old.rs:0,mom:old?old.mom:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,inj:S.inj||0,out:old?old.out:0};tbInit(S.fx,c);euSetup(S.fx,c)}
 function fireMatches(){if(!ph('pro','manager')||!club()){S.fx=null;return}
- if(!S.fx||S.fx.y!==S.yr||S.fx.c!==S.club)mkFix();if(!S.fx)return;let n=0;
- while(!cur&&S.fx&&S.fx.i<S.fx.list.length&&S.fx.list[S.fx.i].at<=S.prog&&n<150){playMatch();n++}
- if(n){save();if(tab==='log'||tab==='home')renderMain()}}
+ if(!S.fx||S.fx.y!==S.yr||S.fx.c!==S.club)mkFix();if(!S.fx)return;let n=0,sim=null;
+ while(!cur&&S.fx&&S.fx.i<S.fx.list.length&&S.fx.list[S.fx.i].at<=S.prog&&n<150&&!sim){const l0=S.lseq;playMatch();n++;if(S.run&&S.lseq!==l0){const en=S.log.find(x=>x.i>(l0||0)&&x.m);if(en&&simWant(en)){sim=en;break}}}
+ if(n){save();if(tab==='log'||tab==='home')renderMain()}if(sim)openSim(sim,1)}
 function pPart(f,c,gu,gt,pos){
  if((S.inj||0)>f.inj){f.out+=Math.round((S.inj-f.inj)*f.M0/10);f.inj=S.inj}
  let st='',mn=0,start=0;const eo=eOvr(),gb=gBon();
@@ -2029,7 +2246,7 @@ function matchItem(e){const m=e.m,c=CLM[m.c]||oppC(m.c,m.lg),o=oppC(m.o,m.lg),H=
   const rcol=m.r>=8?'#3fb950':m.r>=7?'var(--accT)':m.r>=6?'var(--mute)':'#ff4d6d';chips+=`<span class="mk rt" style="color:${rcol};border-color:color-mix(in srgb,${rcol} 45%,transparent)">★ ${m.r.toFixed(1)}</span>`;if(m.r>=8.5)chips+=`<span class="mk gd">${tr('แมนออฟเดอะแมตช์','Player of the match')}</span>`;if(m.x)chips+=`<span class="mk xp">+${m.x} EXP</span>`;if(m.lu)chips+=`<span class="mk lvu">⬆ Lv ${m.lu.lv} · +${m.lu.up} SP</span>`}
  else chips+=`<span class="mk dim">${m.st==='inj'?tr('บาดเจ็บ ไม่ได้ลงสนาม','Injured, did not play'):tr('ไม่ได้ลงสนาม','Unused')}</span>`;
  const op=OPENM.has(e.i);return `<div class="ti mt ${/big/.test(e.k)?'big':''}" data-mi="${e.i}"><span class="a">${e.a}</span><span class="d" style="background:${rc};box-shadow:0 0 8px ${rc}"></span><div class="glass c mc ${m.mn||m.mg?'':'off'}"><div class="tag row"><span class="sp" style="color:var(--accT)">${m.cup?esc(cupTag(m)):`${tr('นัดที่','MATCHDAY')} ${m.n} · ${esc(lgn(m.lg))}`} · ${m.fin?tr('สนามกลาง','NEUTRAL'):m.h?tr('เหย้า','HOME'):tr('เยือน','AWAY')}${m.ag?` · ${tr('รวม','AGG')} ${m.ag[0]}-${m.ag[1]}${m.ag[2]?(m.ag[2]==='pw'?tr(' (ชนะจุดโทษ)',' (won pens)'):tr(' (แพ้จุดโทษ)',' (lost pens)')):''}`:''}</span><span class="rs" style="background:${rc}">${rl}</span></div>
- <div class="sb">${row(H,hs,as)}${row(A,as,hs)}</div><div class="mks">${chips}<span class="mk more">${op?tr('ซ่อน ▲','Hide ▲'):tr('รายละเอียด ▼','Details ▼')}</span></div>${op?matchDetail(e):''}</div></div>`}
+ <div class="sb">${row(H,hs,as)}${row(A,as,hs)}</div><div class="mks">${chips}<button class="mk v2" data-sim="${e.i}">▶ ${tr('ดูแมตช์ 2D','Watch in 2D')}</button><span class="mk more">${op?tr('ซ่อน ▲','Hide ▲'):tr('รายละเอียด ▼','Details ▼')}</span></div>${op?matchDetail(e):''}</div></div>`}
 function seasonTable(f,c,vr=0){const lg=c.lg,M=f.M0,teams=lgTeams(lg).filter(n=>n!==c.n).map(n=>oppC(n,lg)),all=teams.concat([c]);
  const pts=teams.map(t=>{let p=0;const fm=vr?gauss()*vr:0;for(let i=0;i<M;i++){let o=all[Math.floor(R()*all.length)];if(o===t)o=c;const h=i%2,a=pois(xg(tStr(t)+fm,tStr(o),h)),b=pois(xg(tStr(o),tStr(t)+fm,!h));p+=a>b?3:a===b?1:0}return p});
  const ours=Math.round(f.pts*M/Math.max(1,f.i));return 1+pts.filter(p=>p>ours).length}
@@ -2149,6 +2366,11 @@ const isReal=cn=>!!RSQ[cn];
 const OPENM=new Set();
 function pickW(arr,w,r){const tot=arr.reduce((a,x)=>a+w(x),0);let v=r()*tot;for(const x of arr){v-=w(x);if(v<=0)return x}return arr[arr.length-1]}
 function xiOf(sq,mePos){const by=p=>sq.filter(x=>x.p===p).sort((a,b)=>b.o-a.o);const need={G:1,D:4,M:3,F:3};if(mePos)need[mePos]--;const xi=[],bench=[];for(const p in need){const l=by(p);xi.push(...l.slice(0,need[p]));bench.push(...l.slice(need[p]))}bench.sort((a,b)=>b.o-a.o);return{xi,bench:bench.slice(0,7)}}
+/* คนที่ถูกเปลี่ยนออกหรือโดนไล่ออกแล้ว จะไม่ยิง แอสซิสต์ หรือโดนใบหลังจากนั้นอีก */
+function evFix(evs,x){const off=new Set(),has=p=>p&&!p.me&&off.has(p),sub=(p,side,no)=>{const l=(side===x.us?x.U:x.T).filter(q=>!q.me&&q!==no&&!off.has(q)&&q.p!=='G');return l.find(q=>q.p===p.p)||l[0]||p};
+ for(let i=0;i<evs.length;i++){const v=evs[i],opp=v.s==='h'?'a':'h';if(v.k==='sub'){off.add(v.b);continue}if(v.k==='subout')continue;
+  if(has(v.a)){if(/^(y|y2|r)$/.test(v.k)){evs.splice(i--,1);continue}v.a=sub(v.a,v.k==='og'?opp:v.s,v.b)}if(has(v.b))v.b=sub(v.b,v.s,v.a);
+  if(v.k==='r'||v.k==='y2')off.add(v.a)}}
 function matchEvents(e){const m=e.m,r=srng(m.sd||e.i*7919),ys=m.ys||S.yr,c=CLM[m.c]||oppC(m.c,m.lg),o=oppC(m.o,m.lg);
  const ME={n:fullName(),me:1,p:PL[S.pos||'MF']||'M'},mePlayed=m.mn>0,started=m.mn>=58,win=mePlayed?(started?[1,m.mn]:[91-m.mn,90]):null;
  const U=xiOf(squadOf(m.c,m.lg,ys).filter(x=>tx(x.n)!==tx(ME.n)),started?ME.p:null),T=xiOf(squadOf(m.o,m.olg||m.lg,ys),null);
@@ -2178,7 +2400,8 @@ function matchEvents(e){const m=e.m,r=srng(m.sd||e.i*7919),ys=m.ys||S.yr,c=CLM[m
  if(r()<.17){const side=r()<.5?usSide:thSide,xi=side===usSide?onU:T.xi;const p=pickW(xi,scW,r);if(p&&(!p.me||mePlayed)){const t=p.me?rndMin(win[0],win[1]):rndMin();evs.push({t,k:'var',s:side,a:p,why:Math.floor(r()*3)})}}
  evs.forEach(ev=>{ev.st=ev.t===45||ev.t===90?(r()<.5?1+Math.floor(r()*4):0):0});
  evs.sort((a,b)=>a.t-b.t||(a.st||0)-(b.st||0));
- return{evs,ht:[evs.filter(x=>x.t<=45&&x.s==='h'&&(x.k==='goal'||x.k==='og')).length,evs.filter(x=>x.t<=45&&x.s==='a'&&(x.k==='goal'||x.k==='og')).length],c,o}}
+ evFix(evs,{U:U.xi,T:T.xi,us:usSide,ME});
+ return{U:U.xi,T:T.xi,evs,ht:[evs.filter(x=>x.t<=45&&x.s==='h'&&(x.k==='goal'||x.k==='og')).length,evs.filter(x=>x.t<=45&&x.s==='a'&&(x.k==='goal'||x.k==='og')).length],c,o}}
 function nmP(p){return p.me?`<b class="meN">${esc(tx(p.n))}</b>`:`<b>${esc(tx(p.n))}</b>`}
 function matchDetail(e){const m=e.m;let d;try{d=matchEvents(e)}catch(err){return `<div class="mx"><p class="mxe">${tr('ไม่มีข้อมูลรายละเอียดของนัดนี้','No details for this match')}</p></div>`}
  const WHY=[['ล้ำหน้า','offside'],['แฮนด์บอล','handball'],['ฟาวล์ก่อนยิง','foul in the build-up']];
@@ -2978,7 +3201,7 @@ function startGame(s){S=migrate(s);S.run=0;tab='home';cur=null;if(S.dead){showEn
 function haptic(){}function hapScan(){}
 function playSlot(n){let s=slotData(n);if(!s){const lb=readLocal(LKEY(n));if(lb)s=lb}if(!s){acctMsg=['ยังโหลดเซฟช่องนี้ไม่เสร็จ ลองแตะอีกครั้ง','This slot hasn’t loaded yet, tap again'];renderAcct();if(FBu())fetchSlots();return}slot=n;try{startGame(s)}catch(err){console.error(err);const lb=readLocal(LKEY(n));if(lb&&lb!==s){try{startGame(lb);return}catch(e2){}}S=null;show('intro');acctMsg=['เปิดเซฟไม่สำเร็จ ('+(err&&err.message||err)+') ลองอีกครั้ง','Couldn’t open this save ('+(err&&err.message||err)+'), try again'];renderAcct()}}
 function resumePend(){if(S&&S.pend&&EV[S.pend]){const r=EV[S.pend].f();if(r&&r.dec)openDec(r);else S.pend=null}}
-function goHome(){if(S){save();cloudSave(true)}cur=null;S=null;['#ov','#pill'].forEach(x=>$(x).classList.add('hid'));show('intro');renderIntro();if(FBu())refreshSlots()}
+function goHome(){closeSim();if(S){save();cloudSave(true)}cur=null;S=null;['#ov','#pill'].forEach(x=>$(x).classList.add('hid'));show('intro');renderIntro();if(FBu())refreshSlots()}
 function renderAcct(){
  const real=$('#acct');if(!real)return;const box={set innerHTML(h){if(real._h!==h||real.innerHTML===''){real._h=h;real.innerHTML=h}}};const fb=window.FB;const em=$('#iEm')?$('#iEm').value:'';
  const gs=readLocal('fls1');
@@ -3128,6 +3351,7 @@ function tabMore(){
  <div class="glass sec" style="padding:2px 16px">
   <button class="srow" id="mLang"><span class="si">${ico('globe')}</span><span class="sp">${tr('ภาษา','Language')}</span><span class="chip mono" style="font-size:12px">${EN()?'TH / <b style="color:var(--accT)">EN</b>':'<b style="color:var(--accT)">TH</b> / EN'}</span></button>
   <button class="srow" id="mAuto"><span class="si">${ico('bolt')}</span><span class="sp">${tr('ตัดสินใจอัตโนมัติ','Auto-decide')}</span><span class="tog ${S.auto?'on':''}"><i></i></span></button>
+  <div class="setsim"><b style="font-size:15px">${tr('เปิดแมตช์ 2D อัตโนมัติเมื่อถึงวันแข่ง','Open 2D match automatically on matchday')}</b><div class="sg">${Object.keys(LIVEM).map(k=>`<button data-simau="${k}" class="${simPref('auto','off')===k?'on':''}">${tx(LIVEM[k])}</button>`).join('')}</div></div>
   ${slot?`<button class="srow" id="mSync"><span class="si">${ico('cloud')}</span><span class="sp">${tr('บันทึกขึ้นคลาวด์ตอนนี้','Save to cloud now')}<div class="mono" style="font-size:11px;color:var(--mute)">${esc(tx(syncMsg)||tr('ช่องที่ '+slot,'Slot '+slot))}</div></span>›</button>`:''}
   <button class="srow" id="mHome"><span class="si">${ico('home')}</span><span class="sp">${tr('กลับหน้าหลัก','Back to home screen')}</span>›</button>
   <button class="srow" id="mNew" style="color:var(--red)"><span class="si">${ico('refresh')}</span><span class="sp">${menuArm?tr('แตะอีกครั้งเพื่อยืนยันเริ่มชีวิตใหม่','Tap again to confirm a new life'):tr('เริ่มชีวิตใหม่','Start a new life')}</span></button></div>
@@ -3283,7 +3507,7 @@ function loop(now){
  const dt=Math.min(now-lastT,250);lastT=now;let live=false;
  try{
  if(S&&!S.dead&&!$('#game').classList.contains('hid')){
-  if(S.run&&!cur){live=true;S.prog+=dt*S.speed/yearMs();fireDue();if(!cur)fireMatches();if(!cur&&S.prog>=1)endYear();if(S&&!S.dead&&now-lastHead>90){lastHead=now;updHead()}}
+  if(S.run&&!cur&&!SIM){live=true;S.prog+=dt*S.speed/yearMs();fireDue();if(!cur)fireMatches();if(!cur&&!SIM&&S.prog>=1)endYear();if(S&&!S.dead&&now-lastHead>90){lastHead=now;updHead()}}
   if(now-lastDraw>600){lastDraw=now;paintScene($('#scene'),sceneMode(),S)}
  }else if(!$('#intro').classList.contains('hid')&&now-lastDraw>600){lastDraw=now;paintScene($('#iscene'),'pro',null)}
  loopErr=0;
