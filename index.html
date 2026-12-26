@@ -72,14 +72,29 @@ canvas.px{image-rendering:pixelated;width:100%;display:block}
 <style id="ui-fx">
 .mk.lvu,.dc.lvu{background:linear-gradient(180deg,#e0ff74,#b8f01a);color:#0a0f02;border-color:transparent;font-weight:700}
 .tbl{padding:14px 14px 12px}
-.trw{display:grid;grid-template-columns:4px 20px 18px minmax(0,1fr) 26px 34px 30px;align-items:center;gap:7px;padding:6px 2px;font-size:13.5px;border-top:1px solid var(--ln)}
-.trw.th{border-top:0;font:10px "Geist Mono",monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.trw{display:grid;grid-template-columns:4px 20px 18px minmax(0,1fr) 24px 42px 30px;align-items:center;gap:7px;padding:6px 2px;font-size:13.5px;border-top:1px solid var(--ln)}
+.trw.th>*{white-space:nowrap}.trw.th{border-top:0;font:11.5px "Geist Mono",monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 .trw>span:nth-child(n+5),.trw>b{text-align:right}.trw .ps{color:var(--mute);font-size:12px;text-align:center}
 .trw .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.trw b{font-weight:700}
 .trw.me{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 22%,transparent),transparent);border-radius:8px;font-weight:700}
 .trw .zp{width:4px;height:18px;border-radius:2px}
 .tgap{text-align:center;color:var(--mute);font-size:12px;line-height:1;padding:2px 0}
-.hon{gap:8px;padding:5px 0;font-size:13px;border-top:1px solid var(--ln)}.hon .mono{width:52px;color:var(--mute);font-size:11.5px}
+.hon2{padding:16px 14px 14px}
+.hnd{display:flex;align-items:center;gap:10px;min-height:36px;margin-bottom:12px}.hnd>b{flex:1;font-size:17px;line-height:1.3}
+.hng{display:flex;padding:3px;border-radius:12px;background:var(--trk)}.hng button{min-height:32px;padding:0 11px;border-radius:9px;font-size:12.5px;color:var(--mute);white-space:nowrap}.hng button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.hnp{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 11px;border:1px solid var(--ln);border-radius:15px;background:var(--s1)}.hnp b{flex:1;min-width:0;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hnpb{display:flex}
+.hnp .hnc{width:20px;height:20px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hnp select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}.hnp:focus-within{outline:2px solid var(--accT);outline-offset:2px}
+.hnh{position:relative;display:flex;align-items:center;gap:15px;margin-top:10px;padding:17px 15px;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(115deg,color-mix(in srgb,var(--hc) 78%,#000),color-mix(in srgb,var(--hc) 42%,#05080c))}
+.hnpl{flex:none;width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:1;box-shadow:0 6px 16px #0005}.hnt{min-width:0;display:grid;gap:3px;z-index:1;justify-items:start}.hnt>.mono{font-size:12.5px;color:#ffffffc4}.hnt>b{font-size:21px;line-height:1.2;overflow-wrap:anywhere}.hnt>span:not(.mono){font-size:13px;color:#ffffffd9}
+.hnw{position:absolute;right:-12px;bottom:-16px;width:118px;height:118px;fill:none;stroke:#ffd76a;stroke-width:1.1;opacity:.24}
+.hnme{font-style:normal;font-size:11.5px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;background:var(--acc);color:var(--onacc);white-space:nowrap;flex:none}.hnt .hnme{margin-top:4px}
+.hnl{margin-top:6px}.hnr{display:flex;align-items:center;gap:11px;min-height:44px;border-top:1px solid var(--ln)}.hnr:first-child{border-top:0}.hnr .mono{width:58px;flex:none;font-size:12.5px;color:var(--mute)}.hnr b{flex:1;min-width:0;font-size:15px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hnr.me b{font-weight:700}
+.hnm,.tblx{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:13px;background:var(--trk);color:var(--ink);font-size:13.5px;font-weight:600}
+.hnx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--ln);font-size:13px;color:var(--mute)}.hnx>span:first-child{flex:0 0 100%}.hnk{display:inline-flex;align-items:center;gap:6px;min-width:0}.hnk b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}.hnk i{font-style:normal;max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hns+.hns{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}.hnsy{display:flex;gap:9px;align-items:baseline;font-size:13px;color:var(--mute);margin-bottom:9px}.hnsy .mono{color:var(--ink);font-weight:600;font-size:14px}
+.hn2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}.hnv{border-radius:15px;padding:11px 11px 7px;background:color-mix(in srgb,var(--vc) 11%,transparent)}.hnv.up{--vc:#16b84e;--vt:#4fdc80}.hnv.dn{--vc:#ff4d6d;--vt:#ff7d95}:root[data-theme=light] .hnv.up{--vt:#0b7431}:root[data-theme=light] .hnv.dn{--vt:#b81438}@media(prefers-color-scheme:light){:root[data-theme=auto] .hnv.up{--vt:#0b7431}:root[data-theme=auto] .hnv.dn{--vt:#b81438}}
+.hnvh{font-size:13px;font-weight:700;color:var(--vt);margin-bottom:3px}.hnvr{display:flex;align-items:center;gap:8px;min-height:40px}.hnvr b{min-width:0;font-size:13.5px;font-weight:500;line-height:1.25;overflow-wrap:anywhere}.hnvr.me b{font-weight:700}
+:root:not([data-theme=light]) :is(.trw,.hnr,.hnvr,.hnk) .crest img{filter:drop-shadow(0 0 .7px #ffffffd0)}@media(prefers-color-scheme:light){:root[data-theme=auto] :is(.trw,.hnr,.hnvr,.hnk) .crest img{filter:none}}
 .eur{padding:12px 14px}
 .bdgL svg{border-radius:10px}
 .agi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--acc) 16%,transparent)}.agb{min-height:36px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--ink);font:600 13px inherit;font-family:inherit}.agbar{height:6px;border-radius:6px;background:var(--trk);margin-top:12px;overflow:hidden}.agbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--acc),var(--gold))}.agp{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink);line-height:1.6}
@@ -110,7 +125,7 @@ canvas.px{image-rendering:pixelated;width:100%;display:block}
 .lo .los{display:block;font:600 10.5px/1.3 "Geist Mono",monospace;color:var(--gb)}.lo.em .loi{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}.lo.em .los{color:var(--mute);font-weight:400}
 .item .gst{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 4px}.stc{display:inline-block;white-space:nowrap;font:700 10.5px/1 "Geist Mono",monospace;color:var(--gb);background:color-mix(in srgb,var(--gb) 13%,transparent);padding:4px 7px;border-radius:999px}.stc.mu{color:var(--mute);background:color-mix(in srgb,var(--mute) 12%,transparent)}.lo .los .stc{margin:3px 4px 0 0;padding:3px 6px}
 .item.eqon .iart{outline-color:var(--gb)}.item .eqd{background:color-mix(in srgb,var(--gb) 16%,transparent);color:var(--gb);border-color:transparent;font-weight:700}
-.mvu,.mvd{font-style:normal;font-size:10px;margin-right:5px;color:#16b84e}.mvd{color:var(--red)}.pmv{display:flex;gap:12px;font-size:13px;line-height:1.5;padding:7px 0;border-top:1px solid var(--ln)}.pmv>.mono{color:var(--mute);font-size:12px;flex:none;padding-top:2px}.pmv i{margin:0 6px 0 0}
+.mvu,.mvd{font-style:normal;font-size:10px;margin-right:5px;color:#16b84e}.mvd{color:var(--red)}
 .spn{font:700 11px/1 "Geist Mono",monospace;color:var(--accT);margin-left:4px;font-style:normal}
 .spbar{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:8px;margin:12px 0;padding:12px 12px 12px 16px;border-radius:18px;background:var(--card);box-shadow:0 12px 30px -10px #0d161259,0 0 0 1.5px var(--acc)}.spbar b{font-size:14.5px}.spl{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}.spbar button{min-height:42px;padding:0 16px;border-radius:13px;font:700 14px inherit;font-family:inherit;flex:none}.spno{background:var(--s1);border:1px solid var(--ln);color:var(--ink)}.spok{background:linear-gradient(180deg,#e0ff74,#b0ea0e);color:#0a0f02;border:0}
 .bdgL.lg{background:#fff;border-radius:22%;box-shadow:0 0 0 1px var(--ln)}.bdgL.lg img{inset:9%;width:82%;height:82%}
@@ -1654,13 +1669,15 @@ function lgBase(){if(PYR[0].a in LGB)return;CLUBS.forEach(c=>{c.lg0=c.lg;c.t0=c.
 function lgApply(){lgBase();const mv=(S&&S.lgm)||{};LGM={};PYR.forEach(p=>{const all=[...LGB[p.a],...LGB[p.b]],up=all.filter(n=>(mv[n]||LG0[n])===p.a);LGM[p.a]=up;LGM[p.b]=all.filter(n=>!up.includes(n))});
  CLUBS.forEach(c=>{c.lg=mv[c.n]||c.lg0;c.t=c.t0;if(c.lg!==c.lg0&&PYR.some(p=>p.a===c.lg))c.t=Math.max(c.t0,lgMinT(c.lg))})}
 /* อันดับจบฤดูกาลของลีกที่ผู้เล่นไม่ได้อยู่ */
-function lgOrder(l){const sc={};lgTeams(l).forEach(n=>sc[n]=tStr(oppC(n,l))+gauss()*6.5);return Object.keys(sc).sort((a,b)=>sc[b]-sc[a])}
+/* ยุคสมัยของสโมสร: แต่ละทีมมีช่วงขาขึ้นขาลงต่างกัน แชมป์จึงไม่ซ้ำทีมเดิมตลอด */
+const lgForm=n=>5*Math.sin((S.yr+aHash(n+wsd())%97)/(4+aHash(n)%5));
+function lgOrder(l){const sc={},T=lgTeams(l),hi=T.map(n=>tStr(oppC(n,l))).sort((a,b)=>b-a)[2]||60;T.forEach(n=>{const t=tStr(oppC(n,l));sc[n]=(t>hi?hi+(t-hi)*.45:t)+lgForm(n)*(LGFIL.has(l)?.3:1)+gauss()*5.5});return Object.keys(sc).sort((a,b)=>sc[b]-sc[a])}
 function lgTie(l,a,b,lb,edge=0){return R()<cl(.5+(tStr(oppC(a,l))-tStr(oppC(b,lb||l)))/70+edge,.12,.88)?a:b}
 function lgPlayoff(o,p,g=p.po){const l=o.filter(n=>!resv(n)).slice(g[0]-1,g[1]);let x=l.slice();while(x.length>1){const y=[];while(x.length>1)y.push(lgTie(p.b,x.shift(),x.pop(),0,.05));if(x.length)y.unshift(x[0]);x=y}return x[0]}
 /* จบฤดูกาล: ใช้ตารางจริงของลีกที่ผู้เล่นอยู่ ลีกอื่นจำลองผล */
-function lgSeasonEnd(){const own=S.lord;S.lord=null;if(S.yr<W0)return;lgBase();S.lgm=S.lgm||{};const y=S.yr,c=club();let mine=null;if(!LGM)lgApply();
+function lgSeasonEnd(){const own=S.lord;S.lord=null;if(S.yr<W0)return;lgBase();S.lgm=S.lgm||{};const y=S.yr,c=club();let mine=null;if(!LGM)lgApply();S.lgC=S.lgC||{};const LC=S.lgC[y]=[];Object.keys(S.lgC).map(Number).sort((a,b)=>b-a).slice(20).forEach(k=>delete S.lgC[k]);
  const fix=(o,l)=>{const T=lgTeams(l),x=o.filter(n=>T.includes(n)),m=T.filter(n=>!x.includes(n));x.splice(x.length>>1,0,...m);return x};
- PYR.forEach(p=>{const oa=own&&own.lg===p.a?fix(own.o,p.a):lgOrder(p.a),ob=own&&own.lg===p.b?fix(own.o,p.b):lgOrder(p.b),el=ob.filter(n=>!resv(n)),up=el.slice(0,p.up),dn=oa.slice(-pyDn(p)),ps=[];
+ PYR.forEach(p=>{const oa=own&&own.lg===p.a?fix(own.o,p.a):lgOrder(p.a),pi=PYR.indexOf(p),ob=own&&own.lg===p.b?fix(own.o,p.b):lgOrder(p.b),el=ob.filter(n=>!resv(n)),hc=pi<MAJ&&(LC[pi]=oa[0]),up=el.slice(0,p.up),dn=oa.slice(-pyDn(p)),ps=[];
   if(p.po)up.push(lgPlayoff(ob,p));
   (p.rp||[]).forEach(([k,g])=>{const last=oa[oa.length-k],ch=lgPlayoff(ob,p,g),w=lgTie(p.a,last,ch,p.b,.08);ps.push({last,ch,w});if(w===ch){up.push(ch);dn.unshift(last)}});
   if(c&&(c.lg===p.a||c.lg===p.b))mine={p,up,dn,ps,cup:up.includes(c.n),cdn:dn.includes(c.n),pos:(c.lg===p.a?oa:ob).indexOf(c.n)+1,el:el.indexOf(c.n)+1};
@@ -1737,6 +1754,7 @@ function euMatch(m){flushD();const f=S.fx,c=club(),o=CLM[m.o]||oppC(m.o,m.olg),e
 function euSeasonEnd(c,lp,won){const f=S.fx,y=S.yr;S.euW=S.euW||{};const W={};
  const usedW=new Set(f&&f.eu?[c.n]:[]);['UCL','UEL','UECL'].forEach(k=>{if(f&&f.eu&&f.eu.k===k&&f.eu.won)W[k]=c.n;else{const o=euPick(k,{home:''},'f',usedW);if(o){W[k]=o.n;usedW.add(o.n)}}});S.euW[y]=W;
  S.chH=S.chH||[];if(f&&f.tb){const ch=tbSort(f.tb)[0];S.chH.push({y,lg:c.lg,ch})}if(S.chH.length>60)S.chH.shift();
+ cupEnd(c,won);
  if(!EUQ[c.lg])return;S.euqM=S.euqM||{};
  let k=euSlot(c.lg,lp,c.n+'n'+y);const cupW=won&&won.some(x=>CUPN[c.home]&&x[1]===CUPN[c.home][1]);
  if(f&&f.eu&&f.eu.won){if(f.eu.k==='UEL')k='UCL';else if(f.eu.k==='UECL'&&k!=='UCL')k='UEL'}
@@ -1756,13 +1774,44 @@ function tableCard(){const c=club(),f=S.fx;if(!c||!f||f.y!==S.yr||f.c!==c.n||!f.
  let prev=-1;const rows=idx.map(i=>{const t=ord[i],r=f.tb[t],z=zone(i+1),gap=prev>=0&&i-prev>1?'<div class="tgap">···</div>':'';prev=i;const cc=CLM[t]||oppC(t,c.lg);
   return `${gap}<div class="trw ${t===c.n?'me':''}"><span class="zp" style="${z?`background:${ZC[z]}`:''}"></span><span class="ps mono">${i+1}</span>${crest(cc,18)}<span class="nm">${mvd(t)}${esc(t)}</span><span class="mono">${r[6]}</span><span class="mono">${r[4]-r[5]>0?'+':''}${r[4]-r[5]}</span><b class="mono">${r[0]}</b></div>`}).join('');
  const lg_=q?[['UCL',tr('แชมเปียนส์ลีก','Champions League')],['UEL',tr('ยูโรปาลีก','Europa League')],['UECL',tr('คอนเฟอเรนซ์ลีก','Conference League')]]:[];if(PY){if(PY.a===c.lg){if(PY.rp)lg_.push(['RPO',tr('เพลย์ออฟหนีตกชั้น','Relegation play-off')]);lg_.push(['REL',tr('ตกชั้น','Relegation')])}else lg_.push(['UP',tr('เลื่อนชั้น','Promotion')],['PO',tr('เพลย์ออฟเลื่อนชั้น','Promotion play-off')])}
- const ch=(S.chH||[]).filter(x=>x.lg===c.lg).slice(-5).reverse(),ew=S.euW||{},ys=Object.keys(ew).map(Number).sort((a,b)=>b-a).slice(0,5);
  return `<div class="glass sec tbl"><div class="row" style="gap:10px;margin-bottom:8px">${lgBadge(c.lg,30)}<div class="sp"><b>${esc(lgn(c.lg))}</b><div class="mono" style="font-size:11px;color:var(--mute)">${S.yr}/${String(S.yr+1).slice(2)} · ${tr('นัดที่','MD')} ${md}/${f.M0}</div></div><span class="chip mono" style="font-size:11px">#${me+1}</span></div>
  <div class="trw th"><span class="zp"></span><span class="ps">#</span><span style="width:18px"></span><span class="nm">${tr('ทีม','Team')}</span><span>${tr('นัด','P')}</span><span>${tr('ได้เสีย','GD')}</span><b>${tr('แต้ม','Pts')}</b></div>${rows}
- <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11px;color:var(--mute)">${lg_.map(([z,l])=>`<span class="row" style="gap:4px"><i style="width:8px;height:8px;border-radius:2px;background:${ZC[z]}"></i>${l}</span>`).join('')}</div>
- <button class="chip" data-tbl="1" style="margin-top:10px;font-size:12px">${tblOpen?tr('ย่อตาราง ▲','Collapse ▲'):tr('ดูตารางเต็ม ▼','Full table ▼')}</button>
- ${tblOpen&&PY&&(S.lgH||[]).some(x=>x.a===PY.a)?`<div class="lbl" style="margin:14px 0 6px">${tr('เลื่อนชั้นและตกชั้น','Promotion and relegation')}</div>${S.lgH.filter(x=>x.a===PY.a).slice(0,4).map(x=>`<div class="pmv"><span class="mono">${x.y}/${String(x.y+1).slice(2)}</span><div><div><i class="mvu">▲</i>${x.up.map(esc).join(', ')||'–'}</div><div><i class="mvd">▼</i>${x.dn.map(esc).join(', ')}</div></div></div>`).join('')}`:''}
- ${tblOpen&&(ch.length||ys.length)?`<div class="lbl" style="margin:14px 0 6px">${tr('ทำเนียบแชมป์','Roll of honour')}</div>${ch.map(x=>`<div class="row hon"><span class="mono">${x.y}/${String(x.y+1).slice(2)}</span>${lgBadge(x.lg,18)}${crest(CLM[x.ch]||oppC(x.ch,x.lg),16)}<span class="sp">${esc(x.ch)}</span></div>`).join('')}${ys.map(y=>ew[y].UCL?`<div class="row hon"><span class="mono">${y}/${String(y+1).slice(2)}</span>${euBadge('UCL',18)}${crest(CLM[ew[y].UCL],16)}<span class="sp">${esc(ew[y].UCL)}</span></div>`:'').join('')}`:''}</div>`}
+ <div class="row" style="flex-wrap:wrap;gap:6px 13px;margin-top:10px;font-size:12px;color:var(--mute)">${lg_.map(([z,l])=>`<span class="row" style="gap:5px"><i style="width:8px;height:8px;border-radius:2px;background:${ZC[z]}"></i>${l}</span>`).join('')}</div>
+ <button class="tblx" data-tbl="1">${tblOpen?tr('ย่อตาราง','Collapse table'):tr(`ดูตารางเต็ม ${n} ทีม`,`Full table, ${n} teams`)}</button></div>`}
+/* ---------- ทำเนียบแชมป์ ----------
+   การ์ดแยกใต้ตารางคะแนน เลือกรายการจาก drop-down แชมป์ล่าสุดเด่นด้านบน ปีก่อน ๆ เรียงลงมา */
+let honK='',honL='',honU=false,honV='c',honAll=false;
+const ysn=y=>`${y}/${String(y+1).slice(2)}`,MAJ=5; /* PYR 5 คู่แรก = 5 ลีกใหญ่ */
+const clubAt=y=>{const s=S.seasons.find(x=>x.y===y);if(s)return s.c;const h=S.mg&&S.mg.hist.find(x=>x.y===y);return h?h.c:null};
+function honRows(k){const o={},t=k.slice(0,2),v=k.slice(2);
+ if(t==='l:'){const i=PYR.findIndex(p=>p.a===v);if(i>=0&&i<MAJ)for(const y in S.lgC||{})if(S.lgC[y][i])o[y]=S.lgC[y][i];(S.chH||[]).forEach(x=>{if(x.lg===v)o[x.y]=x.ch})}
+ else if(t==='e:')for(const y in S.euW||{}){if(S.euW[y][v])o[y]=S.euW[y][v]}
+ else{(S.cupH||[]).forEach(x=>{if(x.h===v)o[x.y]=x.ch});const cn_=CUPN[v];if(cn_)S.tro.forEach(x=>{if(o[x.y]||!Array.isArray(x.n)||!x.n[1].startsWith(cn_[1]))return;const c=clubAt(x.y);if(c&&CLM[c]&&CLM[c].home===v)o[x.y]=c})}
+ return Object.keys(o).map(Number).sort((a,b)=>b-a).map(y=>({y,ch:o[y]}))}
+function honList(c){const g=[[tr('ในประเทศ','Domestic'),['l:'+c.lg,...(pyrOf(c.lg)&&pyrOf(c.lg).b===c.lg&&PYR.indexOf(pyrOf(c.lg))<MAJ?['l:'+pyrOf(c.lg).a]:[]),'c:'+c.home]],[tr('ถ้วยยุโรป','European cups'),['e:UCL','e:UEL','e:UECL']],[tr('ลีกใหญ่อื่น','Other major leagues'),PYR.slice(0,MAJ).map(p=>'l:'+p.a)]],seen=new Set();
+ return g.map(([n,ks])=>[n,ks.filter(k=>!seen.has(k)&&(seen.add(k),honRows(k).length))]).filter(x=>x[1].length)}
+const honName=k=>{const v=k.slice(2);return k[0]==='l'?lgn(v):k[0]==='e'?tx(EUC[v].n):tx(CUPN[v]||['ถ้วยในประเทศ','Domestic cup'])};
+const honCol=k=>{const v=k.slice(2);return k[0]==='l'?(LGCOL[v]||['#2f6f4f'])[0]:k[0]==='e'?EUC[v].c1:'#b3202c'};
+const honBdg=(k,z)=>{const v=k.slice(2);return k[0]==='l'?lgBadge(v,z):k[0]==='e'?euBadge(v,z):lgBadgeSVG('CUP','#b3202c','#ffffff',(CUPN[v]||[0,'Domestic cup'])[1],z)};
+function honCard(){const c=club();if(!c||!ph('pro','manager'))return'';const g=honList(c),PY=pyrOf(c.lg),mv=PY?(S.lgH||[]).filter(x=>x.a===PY.a):[];if(!g.length&&!mv.length)return'';
+ const ks=g.flatMap(x=>x[1]);if(honL!==c.lg||!ks.includes(honK)){honL=c.lg;honU=false}if(!honU)honK=ks[0]||'';let v=honV;if(!mv.length)v='c';else if(!ks.length)v='m';
+ const cc=(n,lg)=>CLM[n]||oppC(n,lg||c.lg);let body='';
+ if(v==='c'){const l=honRows(honK),lg=honK[0]==='l'?honK.slice(2):c.lg,a=l[0],n=l.filter(x=>x.ch===a.ch).length;let st=1;while(l[st]&&l[st].ch===a.ch&&l[st].y===l[st-1].y-1)st++;
+  const first=l[l.length-1].y,sub=st>1?tr(`แชมป์ ${st} ปีติดต่อกัน`,`${st} titles in a row`):n>1?tr(`แชมป์ครั้งที่ ${n} ตั้งแต่ปี ${first}`,`Title no. ${n} since ${first}`):l.length>2?tr(`แชมป์ครั้งแรกตั้งแต่ปี ${first}`,`First title since ${first}`):tr('แชมป์ล่าสุด','Reigning champions');
+  const mine=x=>clubAt(x.y)===x.ch,tag=x=>mine(x)?`<em class="hnme">${tr('ทีมคุณ','Your club')}</em>`:'',rest=l.slice(1),vis=honAll?rest:rest.slice(0,4);
+  const ct={};l.forEach(x=>ct[x.ch]=(ct[x.ch]||0)+1);const top=Object.keys(ct).filter(k=>ct[k]>1).sort((a,b)=>ct[b]-ct[a]||l.findIndex(x=>x.ch===a)-l.findIndex(x=>x.ch===b)).slice(0,3);
+  body=`<label class="hnp"><span class="hnpb">${honBdg(honK,26)}</span><b>${esc(honName(honK))}</b><svg class="hnc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="honSel" aria-label="${tr('เลือกรายการแข่งขัน','Choose a competition')}">${g.map(([n,k])=>`<optgroup label="${n}">${k.map(x=>`<option value="${x}"${x===honK?' selected':''}>${esc(honName(x))}</option>`).join('')}</optgroup>`).join('')}</select></label>
+  <div class="hnh${mine(a)?' me':''}" style="--hc:${honCol(honK)}"><span class="hnpl">${crest(cc(a.ch,lg),46)}</span><div class="hnt"><span class="mono">${ysn(a.y)}</span><b>${esc(a.ch)}</b><span>${sub}</span>${tag(a)}</div>${ico('trophy','hnw')}</div>
+  ${vis.length?`<div class="hnl">${vis.map(x=>`<div class="hnr${mine(x)?' me':''}"><span class="mono">${ysn(x.y)}</span>${crest(cc(x.ch,lg),24)}<b>${esc(x.ch)}</b>${tag(x)}</div>`).join('')}</div>`:''}
+  ${rest.length>4?`<button class="hnm" data-hall="1">${honAll?tr('แสดงน้อยลง','Show fewer'):tr(`ดูย้อนหลังอีก ${rest.length-4} ฤดูกาล`,`Show ${rest.length-4} more seasons`)}</button>`:''}
+  ${l.length>3&&top.length?`<div class="hnx"><span>${tr('แชมป์มากสุด','Most titles')}</span>${top.map(k=>`<span class="hnk">${crest(cc(k,lg),20)}<b>${ct[k]}</b><i>${esc(k)}</i></span>`).join('')}</div>`:''}`}
+ else{const col=(l,up)=>`<div class="hnv ${up?'up':'dn'}"><div class="hnvh">${up?tr('▲ เลื่อนชั้น','▲ Promoted'):tr('▼ ตกชั้น','▼ Relegated')}</div>${l.length?l.map(n=>`<div class="hnvr${n===c.n?' me':''}">${crest(cc(n,PY.b),24)}<b>${esc(n)}</b></div>`).join(''):`<div class="hnvr">–</div>`}</div>`,vis=mv.slice(0,honAll?6:1);
+  body=vis.map(x=>`<div class="hns"><div class="hnsy"><span class="mono">${ysn(x.y)}</span><span>${esc(lgn(PY.a))}</span></div><div class="hn2">${col(x.up,1)}${col(x.dn,0)}</div></div>`).join('')+(mv.length>1?`<button class="hnm" data-hall="1">${honAll?tr('แสดงน้อยลง','Show fewer'):tr(`ดูย้อนหลังอีก ${mv.length-1} ฤดูกาล`,`Show ${mv.length-1} more seasons`)}</button>`:'')}
+ return `<div class="glass sec hon2"><div class="hnd"><b>${v==='c'?tr('ทำเนียบแชมป์','Roll of honour'):tr('เลื่อนชั้นและตกชั้น','Movement')}</b>${ks.length&&mv.length?`<div class="hng">${[['c',tr('แชมป์','Champions')],['m',tr('ขึ้น–ลงชั้น','Up / down')]].map(([k,t])=>`<button data-hv="${k}" class="${v===k?'on':''}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>`:''}</div>${body}</div>`}
+/* แชมป์บอลถ้วยในประเทศ: ถ้าทีมเราไม่ได้แชมป์ ให้ทีมอื่นในลีกสูงสุดได้ไปตามความแข็งแกร่ง */
+function cupEnd(c,won){const nm=(CUPN[c.home]||['','Domestic cup'])[1],P=pyrOf(c.lg),lg=P?P.a:c.lg;let ch=c.n;
+ if(!(won||[]).some(x=>x[1]===nm)){const l=lgTeams(lg).filter(n=>n!==c.n);if(!l.length)return;ch=wpick(l,n=>Math.exp((tStr(oppC(n,lg))-60)/7))}
+ S.cupH=[...(S.cupH||[]).filter(x=>!(x.y===S.yr&&x.h===c.home)),{y:S.yr,h:c.home,ch}].slice(-40)}
 function euroCard(){const c=club(),f=S.fx;if(!c||!f||f.y!==S.yr||f.c!==c.n||!f.eu)return'';const e=f.eu,E=EUC[e.k];let body='';
  if(e.st==='lp')body=`${tr('รอบลีกเฟส','League phase')} · ${e.lp.n}/${e.N} ${tr('นัด','games')} · <b>${e.lp.p}</b> ${tr('คะแนน','pts')} (${e.lp.w}-${e.lp.d}-${e.lp.l})`;
  else if(e.won)body=`🏆 ${tr('แชมป์!','Champions!')}`;
@@ -3474,7 +3523,7 @@ function tabHome(){
   <div class="glass tile"><div class="lbl">${tr('ชื่อเสียง','Fame')}</div><b>${Math.round(S.fame)}</b><div class="bar" style="margin-top:6px"><i style="width:${cl(S.fame)}%;background:linear-gradient(90deg,var(--gold),var(--pink))"></i></div><div class="mono" style="font-size:10.5px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${fameTier(S.fame)}</div></div></div>
  <div class="sec"><div class="row" style="margin:14px 0 8px"><span class="lbl sp">${tr('โฟกัสปีนี้ · Focus','This year’s focus')}</span><span class="lbl" style="text-transform:none;letter-spacing:.02em">${tr('มีผลตอนสิ้นปี','applies at year end')}</span></div>
  ${list?`<div class="fchips">${list.map(fc=>{const ok=!fc[3]||fc[3]();return `<button data-f="${fc[0]}" class="${S.focus===fc[0]?'on':''}" ${ok?'':'disabled'}>${tx(fc[1])}<small>${ok?tx(fc[2]):tx(fc[4])}</small></button>`}).join('')}</div>`:`<div class="glass" style="padding:14px;color:var(--mute);font-size:14px">${tr('ยังเป็นทารก พ่อแม่กำลังเลี้ยงดูอยู่ ตั้งแต่ 6 ขวบจะเลือกโฟกัสของปีได้ ช่วงนี้เร่งความเร็ว 8× ก็ได้','Still a baby. From age six you can choose a yearly focus; feel free to speed up to 8× for now.')}</div>`}</div>
- ${euroCard()}${tableCard()}
+ ${euroCard()}${tableCard()}${honCard()}
  <div class="row" style="margin:18px 0 8px"><span class="lbl sp">${tr('ล่าสุด','Latest')}</span><button class="chip" data-tab="log" style="font-size:12px">${tr('ดูทั้งหมด','See all')} ›</button></div>
  <div class="tl">${recent.map(logItem).join('')}</div>`;
 }
@@ -3645,7 +3694,7 @@ function showEnd(){
 
 /* ---------- การคลิก ---------- */
 function setLang(l){lang=l;try{localStorage.setItem('fls_lang',l)}catch(e){}document.documentElement.lang=l;rerender()}
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='favSel'&&S){S.fav=e.target.value||null;const fc=CLM[S.fav];if(fc)toast([tr(`ทีมในดวงใจ: ${fc.n}`,`Favourite club: ${fc.n}`)]);save();renderMain()}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='honSel'&&S){honK=e.target.value;honU=true;honAll=false;renderMain();return}if(e.target&&e.target.id==='favSel'&&S){S.fav=e.target.value||null;const fc=CLM[S.fav];if(fc)toast([tr(`ทีมในดวงใจ: ${fc.n}`,`Favourite club: ${fc.n}`)]);save();renderMain()}});
 document.addEventListener('click',e=>{
  const mi=e.target.closest('[data-mi]');if(mi&&!e.target.closest('button')&&S){const id=+mi.dataset.mi,en=S.log.find(x=>x.i===id);if(en&&en.m){OPENM.has(id)?OPENM.delete(id):OPENM.add(id);mi.outerHTML=matchItem(en)}return}
  const t=e.target.closest('button');if(!t)return;
@@ -3653,6 +3702,8 @@ document.addEventListener('click',e=>{
  if(t.dataset.psell){portSell(t.dataset.psell,+t.dataset.pf);return}
  if(t.dataset.sp){S.speed=+t.dataset.sp;S.run=1;renderHud();save();return}
  if(t.dataset.f){S.focus=t.dataset.f;renderMain();save();return}
+ if(t.dataset.hv){honV=t.dataset.hv;honAll=false;renderMain();return}
+ if(t.dataset.hall){honAll=!honAll;renderMain();return}
  if(t.dataset.tbl){tblOpen=!tblOpen;renderMain();return}
  if(t.dataset.up){const k=t.dataset.up;if(spLeft()>0&&attr(k)+(spPend[k]||0)<99)spPend[k]=(spPend[k]||0)+1;renderMain();return}
  if(t.dataset.spno){spPend={};renderMain();return}
