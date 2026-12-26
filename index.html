@@ -798,7 +798,7 @@ C2RAW.split('\n').forEach(line=>{const [iso,n,e,reg,w,le,gdp,cul,str,rel,sk,pool
 
 const REGN={'สกอตแลนด์':'EU','ตุรกี':'EU','ซาอุดีอาระเบีย':'AS','เบลเยียม':'EU'};C.forEach(c=>REGN[c.n]=c.reg);
 const LGC={'พรีเมียร์ลีก':'อังกฤษ','ลาลีกา':'สเปน','บุนเดสลีกา':'เยอรมนี','เซเรียอา':'อิตาลี','ลีกเอิง':'ฝรั่งเศส','ลีกาโปรตุกัล':'โปรตุเกส','เอเรดิวิซี':'เนเธอร์แลนด์','สกอตติชพรีเมียร์ชิป':'สกอตแลนด์','ซือเปร์ลีก':'ตุรกี','ซาอุดีโปรลีก':'ซาอุดีอาระเบีย','โปรลีกเบลเยียม':'เบลเยียม','บราซิล เซเรียอา':'บราซิล','ลีกาโปรเฟซิอองนัล':'อาร์เจนตินา','เอ็มแอลเอส':'สหรัฐอเมริกา','อียิปต์พรีเมียร์ลีก':'อียิปต์'};
-const LGE={'ไทยลีก':'Thai League 1','อีเอฟแอล แชมเปียนชิป':'EFL Championship','พรีเมียร์ลีก':'Premier League','ลาลีกา':'La Liga','เซกุนดา ดิบิซิออน':'Segunda División','ลีกเอิง':'Ligue 1','ลีกเดอ':'Ligue 2','บุนเดสลีกา':'Bundesliga','2. บุนเดสลีกา':'2. Bundesliga','เซเรียอา':'Serie A','เซเรียบี':'Serie B','บราซิล เซเรียอา':'Brasileirão Série A','ลีกาโปรเฟซิอองนัล':'Liga Profesional','ลีกาโปรตุกัล':'Primeira Liga','ลีกาโปรตุกัล 2':'Liga Portugal 2','เอเรดิวิซี':'Eredivisie','เอเรสเตอดีวิซี':'Eerste Divisie','เอ็นพีเอฟแอล':'NPFL','ลีกเซเนกัล':'Senegal Ligue 1','กานาพรีเมียร์ลีก':'Ghana Premier League','ลีกมาลี':'Malian Première Division','อียิปต์พรีเมียร์ลีก':'Egyptian Premier League','โบตอลาโปร':'Botola Pro','เจลีก':'J1 League','เคลีก 1':'K League 1','ลีกาเอ็มเอ็กซ์':'Liga MX','เอ็มแอลเอส':'MLS','ลีกาเบเตเพลย์':'Liga BetPlay','ซูเปอร์ลีกอินโดนีเซีย':'Indonesian Super League','วีลีก':'V.League 1','อินเดียนซูเปอร์ลีก':'Indian Super League','สกอตติชพรีเมียร์ชิป':'Scottish Premiership','ซือเปร์ลีก':'Süper Lig','ซาอุดีโปรลีก':'Saudi Pro League','โปรลีกเบลเยียม':'Belgian Pro League'};
+const LGE={'ไทยลีก 2':'Thai League 2','เจลีก 2':'J2 League','เคลีก 2':'K League 2','บราซิล เซเรียบี':'Brasileirão Série B','ปริเมรา นาซิอองนัล':'Primera Nacional','ลีก 1 ตุรกี':'TFF 1. Lig','ซาอุดีเฟิสต์ดิวิชัน':'Saudi First Division','ชาเลนเจอร์โปรลีก':'Challenger Pro League','สกอตติชแชมเปียนชิป':'Scottish Championship','แชมเปียนชิปอินโดนีเซีย':'Indonesian Championship','วีลีก 2':'V.League 2','อียิปต์ ดิวิชัน 2':'Egyptian Second Division A','โบตอลา 2':'Botola Pro 2','ปริเมรา เบ โคลอมเบีย':'Categoría Primera B','ไทยลีก':'Thai League 1','อีเอฟแอล แชมเปียนชิป':'EFL Championship','พรีเมียร์ลีก':'Premier League','ลาลีกา':'La Liga','เซกุนดา ดิบิซิออน':'Segunda División','ลีกเอิง':'Ligue 1','ลีกเดอ':'Ligue 2','บุนเดสลีกา':'Bundesliga','2. บุนเดสลีกา':'2. Bundesliga','เซเรียอา':'Serie A','เซเรียบี':'Serie B','บราซิล เซเรียอา':'Brasileirão Série A','ลีกาโปรเฟซิอองนัล':'Liga Profesional','ลีกาโปรตุกัล':'Primeira Liga','ลีกาโปรตุกัล 2':'Liga Portugal 2','เอเรดิวิซี':'Eredivisie','เอเรสเตอดีวิซี':'Eerste Divisie','เอ็นพีเอฟแอล':'NPFL','ลีกเซเนกัล':'Senegal Ligue 1','กานาพรีเมียร์ลีก':'Ghana Premier League','ลีกมาลี':'Malian Première Division','อียิปต์พรีเมียร์ลีก':'Egyptian Premier League','โบตอลาโปร':'Botola Pro','เจลีก':'J1 League','เคลีก 1':'K League 1','ลีกาเอ็มเอ็กซ์':'Liga MX','เอ็มแอลเอส':'MLS','ลีกาเบเตเพลย์':'Liga BetPlay','ซูเปอร์ลีกอินโดนีเซีย':'Indonesian Super League','วีลีก':'V.League 1','อินเดียนซูเปอร์ลีก':'Indian Super League','สกอตติชพรีเมียร์ชิป':'Scottish Premiership','ซือเปร์ลีก':'Süper Lig','ซาอุดีโปรลีก':'Saudi Pro League','โปรลีกเบลเยียม':'Belgian Pro League'};
 const lgn=l=>EN()?(LGE[l]||l):l;
 const CUPN={'อังกฤษ':['เอฟเอ คัพ','FA Cup'],'สเปน':['โกปา เดล เรย์','Copa del Rey'],'เยอรมนี':['เดเอฟเบ โพคาล','DFB-Pokal'],'อิตาลี':['โกปปา อิตาเลีย','Coppa Italia'],'ฝรั่งเศส':['กูป เดอ ฟร็องส์','Coupe de France'],'โปรตุเกส':['ตาซา เด โปรตุกัล','Taça de Portugal'],'เนเธอร์แลนด์':['เคเอ็นวีบี คัพ','KNVB Cup'],'ไทย':['ช้าง เอฟเอ คัพ','Thai FA Cup']};
 const CCL={EU:['ยูฟ่า แชมเปียนส์ลีก','UEFA Champions League'],AS:['เอเอฟซี แชมเปียนส์ลีก เอลีท','AFC Champions League Elite'],AF:['คาฟ แชมเปียนส์ลีก','CAF Champions League'],SA:['โกปา ลิเบร์ตาโดเรส','Copa Libertadores'],NA:['คอนคาแคฟ แชมเปียนส์คัพ','CONCACAF Champions Cup']};
@@ -1628,10 +1628,27 @@ const FOC={
 FOC.semi=FOC.youth;
 /* ---------- ตารางคะแนนสด ---------- */
 /* ---------- เลื่อนชั้น / ตกชั้น ----------
-   up = ขึ้นตรง, po = อันดับที่ได้เล่นเพลย์ออฟ, rp = 1 คืออันดับ 3 จากท้ายของลีกบนต้องเตะเพลย์ออฟหนีตกชั้น
+   up = ขึ้นตรง (และลงตรง), po = ช่วงอันดับที่เตะเพลย์ออฟชิงโควตาสุดท้าย (มีทีมลงเพิ่มอีก 1)
+   rp = [[อันดับจากท้ายของลีกบน, ช่วงอันดับลีกล่าง]] คู่เพลย์ออฟระหว่างลีก
    แต่ละเซฟเก็บเฉพาะทีมที่ย้ายจากลีกตั้งต้นไว้ใน S.lgm */
-const PYR=[{a:'พรีเมียร์ลีก',b:'อีเอฟแอล แชมเปียนชิป',up:2,po:[3,6]},{a:'ลาลีกา',b:'เซกุนดา ดิบิซิออน',up:2,po:[3,6]},{a:'เซเรียอา',b:'เซเรียบี',up:2,po:[3,8]},{a:'บุนเดสลีกา',b:'2. บุนเดสลีกา',up:2,po:[3,3],rp:1},{a:'ลีกเอิง',b:'ลีกเดอ',up:2,po:[3,5],rp:1},{a:'ลีกาโปรตุกัล',b:'ลีกาโปรตุกัล 2',up:2,po:[3,3],rp:1},{a:'เอเรดิวิซี',b:'เอเรสเตอดีวิซี',up:2,po:[3,8],rp:1}];
-const pyrOf=lg=>PYR.find(p=>p.a===lg||p.b===lg),resv=n=>/ B$|^Jong /.test(n); /* ทีมสำรองเลื่อนชั้นไม่ได้ */
+const PYR=[{a:'พรีเมียร์ลีก',b:'อีเอฟแอล แชมเปียนชิป',up:2,po:[3,6]},{a:'ลาลีกา',b:'เซกุนดา ดิบิซิออน',up:2,po:[3,6]},{a:'เซเรียอา',b:'เซเรียบี',up:2,po:[3,8]},{a:'บุนเดสลีกา',b:'2. บุนเดสลีกา',up:2,rp:[[3,[3,3]]]},{a:'ลีกเอิง',b:'ลีกเดอ',up:2,rp:[[3,[3,5]]]},{a:'ลีกาโปรตุกัล',b:'ลีกาโปรตุกัล 2',up:2,rp:[[3,[3,3]]]},{a:'เอเรดิวิซี',b:'เอเรสเตอดีวิซี',up:2,rp:[[3,[3,8]]]},
+ {a:'ไทยลีก',b:'ไทยลีก 2',up:2,po:[3,6]},
+ {a:'เจลีก',b:'เจลีก 2',up:2,po:[3,6]},
+ {a:'เคลีก 1',b:'เคลีก 2',up:1,rp:[[2,[2,2]],[3,[3,5]]]},
+ {a:'บราซิล เซเรียอา',b:'บราซิล เซเรียบี',up:4},
+ {a:'ลีกาโปรเฟซิอองนัล',b:'ปริเมรา นาซิอองนัล',up:1,po:[2,8]},
+ {a:'ซือเปร์ลีก',b:'ลีก 1 ตุรกี',up:2,po:[3,7]},
+ {a:'ซาอุดีโปรลีก',b:'ซาอุดีเฟิสต์ดิวิชัน',up:2,po:[3,6]},
+ {a:'โปรลีกเบลเยียม',b:'ชาเลนเจอร์โปรลีก',up:2,rp:[[3,[3,6]]]},
+ {a:'สกอตติชพรีเมียร์ชิป',b:'สกอตติชแชมเปียนชิป',up:1,rp:[[2,[2,4]]]},
+ {a:'ซูเปอร์ลีกอินโดนีเซีย',b:'แชมเปียนชิปอินโดนีเซีย',up:2,po:[3,4]},
+ {a:'วีลีก',b:'วีลีก 2',up:1,rp:[[2,[2,2]]]},
+ {a:'อียิปต์พรีเมียร์ลีก',b:'อียิปต์ ดิวิชัน 2',up:3},
+ {a:'โบตอลาโปร',b:'โบตอลา 2',up:2,rp:[[3,[3,3]],[4,[4,4]]]},
+ {a:'ลีกาเบเตเพลย์',b:'ปริเมรา เบ โคลอมเบีย',up:2}];
+const LGH2={'ไทยลีก 2':'ไทย','เจลีก 2':'ญี่ปุ่น','เคลีก 2':'เกาหลีใต้','บราซิล เซเรียบี':'บราซิล','ปริเมรา นาซิอองนัล':'อาร์เจนตินา','ลีก 1 ตุรกี':'ตุรกี','ซาอุดีเฟิสต์ดิวิชัน':'ซาอุดีอาระเบีย','ชาเลนเจอร์โปรลีก':'เบลเยียม','สกอตติชแชมเปียนชิป':'สกอตแลนด์','แชมเปียนชิปอินโดนีเซีย':'อินโดนีเซีย','วีลีก 2':'เวียดนาม','อียิปต์ ดิวิชัน 2':'อียิปต์','โบตอลา 2':'โมร็อกโก','ปริเมรา เบ โคลอมเบีย':'โคลอมเบีย'};
+const LGFIL=new Set(PYR.filter(p=>LGH2[p.b]).map(p=>p.a));const pyDn=p=>p.up+(p.po?1:0);
+const pyrOf=lg=>PYR.find(p=>p.a===lg||p.b===lg),resv=n=>/ B$|^Jong |^Club NXT$|^RSCA Futures$| Youth$/.test(n); /* ทีมสำรองเลื่อนชั้นไม่ได้ */
 const LG0={},LGB={};let LGM=null; /* LG0: ทีม -> ลีกตั้งต้น, LGB: ลีก -> ทีมตั้งต้น, LGM: สมาชิกลีกของเซฟนี้ */
 function lgBase(){if(PYR[0].a in LGB)return;CLUBS.forEach(c=>{c.lg0=c.lg;c.t0=c.t});PYR.forEach(p=>[p.a,p.b].forEach(l=>{LGB[l]=lgTeams(l).slice();LGB[l].forEach(n=>LG0[n]=l)}))}
 function lgApply(){lgBase();const mv=(S&&S.lgm)||{};LGM={};PYR.forEach(p=>{const all=[...LGB[p.a],...LGB[p.b]],up=all.filter(n=>(mv[n]||LG0[n])===p.a);LGM[p.a]=up;LGM[p.b]=all.filter(n=>!up.includes(n))});
@@ -1639,12 +1656,14 @@ function lgApply(){lgBase();const mv=(S&&S.lgm)||{};LGM={};PYR.forEach(p=>{const
 /* อันดับจบฤดูกาลของลีกที่ผู้เล่นไม่ได้อยู่ */
 function lgOrder(l){const sc={};lgTeams(l).forEach(n=>sc[n]=tStr(oppC(n,l))+gauss()*6.5);return Object.keys(sc).sort((a,b)=>sc[b]-sc[a])}
 function lgTie(l,a,b,lb,edge=0){return R()<cl(.5+(tStr(oppC(a,l))-tStr(oppC(b,lb||l)))/70+edge,.12,.88)?a:b}
-function lgPlayoff(o,p){const l=o.filter(n=>!resv(n)).slice(p.po[0]-1,p.po[1]);let x=l.slice();while(x.length>1){const y=[];while(x.length>1)y.push(lgTie(p.b,x.shift(),x.pop(),0,.05));if(x.length)y.unshift(x[0]);x=y}return x[0]}
+function lgPlayoff(o,p,g=p.po){const l=o.filter(n=>!resv(n)).slice(g[0]-1,g[1]);let x=l.slice();while(x.length>1){const y=[];while(x.length>1)y.push(lgTie(p.b,x.shift(),x.pop(),0,.05));if(x.length)y.unshift(x[0]);x=y}return x[0]}
 /* จบฤดูกาล: ใช้ตารางจริงของลีกที่ผู้เล่นอยู่ ลีกอื่นจำลองผล */
-function lgSeasonEnd(){const own=S.lord;S.lord=null;if(S.yr<W0)return;lgBase();S.lgm=S.lgm||{};const y=S.yr,c=club();let mine=null;
- PYR.forEach(p=>{const oa=own&&own.lg===p.a?own.o:lgOrder(p.a),ob=(own&&own.lg===p.b?own.o:lgOrder(p.b)),el=ob.filter(n=>!resv(n)),up=el.slice(0,p.up),po=lgPlayoff(ob,p);let dn=oa.slice(-(p.rp?2:3)),pr=null;
-  if(p.rp){const last=oa[oa.length-3];pr=lgTie(p.a,last,po,p.b,.08);if(pr===po){up.push(po);dn=[last,...dn]}}else up.push(po);
-  if(c&&(c.lg===p.a||c.lg===p.b))mine={p,up,dn,po,pr,last:p.rp?oa[oa.length-3]:null,cup:up.includes(c.n),cdn:dn.includes(c.n),pos:(c.lg===p.a?oa:ob).indexOf(c.n)+1,el:el.indexOf(c.n)+1};
+function lgSeasonEnd(){const own=S.lord;S.lord=null;if(S.yr<W0)return;lgBase();S.lgm=S.lgm||{};const y=S.yr,c=club();let mine=null;if(!LGM)lgApply();
+ const fix=(o,l)=>{const T=lgTeams(l),x=o.filter(n=>T.includes(n)),m=T.filter(n=>!x.includes(n));x.splice(x.length>>1,0,...m);return x};
+ PYR.forEach(p=>{const oa=own&&own.lg===p.a?fix(own.o,p.a):lgOrder(p.a),ob=own&&own.lg===p.b?fix(own.o,p.b):lgOrder(p.b),el=ob.filter(n=>!resv(n)),up=el.slice(0,p.up),dn=oa.slice(-pyDn(p)),ps=[];
+  if(p.po)up.push(lgPlayoff(ob,p));
+  (p.rp||[]).forEach(([k,g])=>{const last=oa[oa.length-k],ch=lgPlayoff(ob,p,g),w=lgTie(p.a,last,ch,p.b,.08);ps.push({last,ch,w});if(w===ch){up.push(ch);dn.unshift(last)}});
+  if(c&&(c.lg===p.a||c.lg===p.b))mine={p,up,dn,ps,cup:up.includes(c.n),cdn:dn.includes(c.n),pos:(c.lg===p.a?oa:ob).indexOf(c.n)+1,el:el.indexOf(c.n)+1};
   up.forEach(n=>{if(LG0[n]===p.a)delete S.lgm[n];else S.lgm[n]=p.a});dn.forEach(n=>{if(LG0[n]===p.b)delete S.lgm[n];else S.lgm[n]=p.b})});
  lgApply();
  if(!mine||S.dead)return;const{p,up,dn}=mine;S.lgH=[{y,a:p.a,b:p.b,up,dn},...(S.lgH||[])].slice(0,6);
@@ -1653,17 +1672,19 @@ function lgSeasonEnd(){const own=S.lord;S.lord=null;if(S.yr<W0)return;lgBase();S
  const n=c.n,viaPo=mine.cup&&mine.el>p.up;
  if(mine.cup){const w=Math.round(S.wage*(m0?1.2:1.25)/1000)*1000;S.wage=w;ch({hp:12,fa:4,so:3});if(m0&&S.mg){S.mg.rep=cl(S.mg.rep+6);S.mg.conf=cl(S.mg.conf+18)}L(()=>viaPo?tr(`ชนะเพลย์ออฟ! ${n} เลื่อนชั้นขึ้นสู่${p.a} ค่าเหนื่อยขึ้นตามเงื่อนไขสัญญาเป็น ${baht(w)}/สัปดาห์`,`Play-off winners! ${n} are promoted to the ${lgn_en(p.a)}, and your contract rises to ${baht(w)}/wk`):tr(`${n} เลื่อนชั้นขึ้นสู่${p.a}! แฟนบอลลงมาฉลองเต็มสนาม ค่าเหนื่อยขึ้นเป็น ${baht(w)}/สัปดาห์`,`${n} are promoted to the ${lgn_en(p.a)}! Fans flood the pitch, and your wage rises to ${baht(w)}/wk`),'big good');confetti()}
  else if(mine.cdn){const w=Math.round(S.wage*.75/1000)*1000;S.wage=w;ch({hp:-12,fa:-3});L(()=>tr(`${n} ตกชั้นไปเล่น${p.b} ห้องแต่งตัวเงียบสนิท ค่าเหนื่อยลดตามเงื่อนไขสัญญาเหลือ ${baht(w)}/สัปดาห์`,`${n} are relegated to the ${lgn_en(p.b)}. The dressing room is silent, and a contract clause cuts your wage to ${baht(w)}/wk`),'big bad')}
- else if(p.rp&&mine.last===n&&mine.pr===n){ch({hp:5});L(()=>tr(`${n} ชนะเพลย์ออฟหนีตกชั้น รอดอยู่ใน${p.a}ต่อแบบหวุดหวิด`,`${n} win the relegation play-off and stay in the ${lgn_en(p.a)} by the skin of their teeth`),'good')}
- else if(c.lg===p.b&&mine.el>=p.po[0]&&mine.el<=p.po[1]){ch({hp:-6});L(()=>tr(`${n} พลาดท่าในเพลย์ออฟ อดเลื่อนชั้นไปอย่างน่าเสียดาย`,`${n} fall in the play-offs and miss out on promotion`),'bad')}
+ else if(mine.ps.some(x=>x.last===n&&x.w===n)){ch({hp:5});L(()=>tr(`${n} ชนะเพลย์ออฟหนีตกชั้น รอดอยู่ใน${p.a}ต่อแบบหวุดหวิด`,`${n} win the relegation play-off and stay in the ${lgn_en(p.a)} by the skin of their teeth`),'good')}
+ else if(c.lg===p.b&&!resv(n)&&lgPoR(p).some(g=>mine.el>=g[0]&&mine.el<=g[1])){ch({hp:-6});L(()=>tr(`${n} พลาดท่าในเพลย์ออฟ อดเลื่อนชั้นไปอย่างน่าเสียดาย`,`${n} fall in the play-offs and miss out on promotion`),'bad')}
  curCat='life'}
-function lgZone(lg,p,n){const P=pyrOf(lg);if(!P)return'';if(P.a===lg)return P.rp?(p>n-2?'REL':p===n-2?'RPO':''):(p>n-3?'REL':'');return p<=P.up?'UP':p>=P.po[0]&&p<=P.po[1]?'PO':''}
+const lgPoR=p=>[...(p.po?[p.po]:[]),...(p.rp||[]).map(x=>x[1])];
+function lgZone(lg,p,n,ord){const P=pyrOf(lg);if(!P)return'';if(P.a===lg)return p>n-pyDn(P)?'REL':(P.rp||[]).some(([k])=>p===n-k+1)?'RPO':'';
+ if(ord){if(resv(ord[p-1]))return'';p=ord.slice(0,p).filter(x=>!resv(x)).length}return p<=P.up?'UP':lgPoR(P).some(g=>p>=g[0]&&p<=g[1])?'PO':''}
 function tbInit(f,c){const ts=lgTeams(c.lg);f.tb={};ts.forEach(n=>f.tb[n]=[0,0,0,0,0,0,0]);if(!f.tb[c.n])f.tb[c.n]=[0,0,0,0,0,0,0];for(let i=0;i<(f.off||0);i++)tbRound(f,c,null)}
 function tbAdd(r,a,b){r[6]++;r[4]+=a;r[5]+=b;if(a>b){r[0]+=3;r[1]++}else if(a===b){r[0]++;r[2]++}else r[3]++}
-function tbRound(f,c,res){if(!f.tb)return;const lg=c.lg,ns=Object.keys(f.tb);let rest=ns.slice();
+function tbRound(f,c,res,M){if(!f.tb)return;const lg=c.lg,ns=Object.keys(f.tb);let rest=M?ns.filter(n=>f.tb[n][6]<M):ns.slice();
  if(res){const[o,gu,gt]=res;rest=rest.filter(n=>n!==c.n&&n!==o);tbAdd(f.tb[c.n],gu,gt);if(f.tb[o])tbAdd(f.tb[o],gt,gu)}
- rest.sort(()=>R()-.5);for(let i=0;i+1<rest.length;i+=2){const a=oppC(rest[i],lg),b=oppC(rest[i+1],lg),h=R()<.5,x=pois(xg(tStr(a),tStr(b),h)),y=pois(xg(tStr(b),tStr(a),!h));tbAdd(f.tb[rest[i]],x,y);tbAdd(f.tb[rest[i+1]],y,x)}}
+ rest.sort(()=>R()-.5);if(rest.length%2&&rest.length>1){let k=0;rest.forEach((n,i)=>{if(f.tb[n][6]>f.tb[rest[k]][6])k=i});rest.splice(k,1)}for(let i=0;i+1<rest.length;i+=2){const a=oppC(rest[i],lg),b=oppC(rest[i+1],lg),h=R()<.5,x=pois(xg(tStr(a),tStr(b),h)),y=pois(xg(tStr(b),tStr(a),!h));tbAdd(f.tb[rest[i]],x,y);tbAdd(f.tb[rest[i+1]],y,x)}}
 function tbSort(tb){return Object.keys(tb).sort((a,b)=>{const A=tb[a],B=tb[b];return B[0]-A[0]||(B[4]-B[5])-(A[4]-A[5])||B[4]-A[4]||a.localeCompare(b)})}
-function tbFinish(f,c){if(!f.tb)return;const M=f.M0;let k=0;while(k++<80&&Object.values(f.tb).some(r=>r[6]<M))tbRound(f,c,null)}
+function tbFinish(f,c){if(!f.tb)return;const M=f.M0;let k=0;while(k++<120&&Object.values(f.tb).filter(r=>r[6]<M).length>1)tbRound(f,c,null,M)}
 /* ---------- ถ้วยยุโรป ---------- */
 const EUC={UCL:{n:['ยูฟ่า แชมเปียนส์ลีก','UEFA Champions League'],s:'UCL',c1:'#0b1f5c',c2:'#c9d6ff',lp:8,fd:[0,0,.15,.25,.35,.25],pots:[5,4,3,2]},UEL:{n:['ยูฟ่า ยูโรปาลีก','UEFA Europa League'],s:'UEL',c1:'#ff6a00',c2:'#1a1a1a',lp:8,fd:[0,.1,.3,.4,.2,0],pots:[4,3,3,2]},UECL:{n:['ยูฟ่า คอนเฟอเรนซ์ลีก','UEFA Conference League'],s:'UECL',c1:'#13a538',c2:'#0b1d10',lp:6,fd:[0,.3,.45,.25,0,0],pots:[3,2,2,1]}};
 const EUQ={'พรีเมียร์ลีก':[[4,'UCL'],[5,'UEL'],[6,'UECL']],'ลาลีกา':[[4,'UCL'],[5,'UEL'],[6,'UECL']],'บุนเดสลีกา':[[4,'UCL'],[5,'UEL'],[6,'UECL']],'เซเรียอา':[[4,'UCL'],[5,'UEL'],[6,'UECL']],
@@ -1723,14 +1744,14 @@ function euSeasonEnd(c,lp,won){const f=S.fx,y=S.yr;S.euW=S.euW||{};const W={};
  S.euqM[c.n]=k?{comp:k,y:y+1}:{comp:null,y:y+1};
  if(k){const kk=k;curCat='career';L(()=>tr(`${c.n} ได้สิทธิ์ไปเล่น${tx(EUC[kk].n)}ฤดูกาลหน้า`,`${c.n} qualify for next season’s ${tx(EUC[kk].n)}`),'good');curCat='life'}}
 function lgShort(lg){const e=LGE[lg]||lg;return e.split(/[\s.]+/).filter(w=>/[A-Za-z0-9]/.test(w)).map(w=>/^\d/.test(w)?w:w[0]).join('').slice(0,3).toUpperCase()}
-const LGCOL={'พรีเมียร์ลีก':['#3d195b','#00ff85'],'ลาลีกา':['#ff4b44','#ffffff'],'บุนเดสลีกา':['#d20515','#ffffff'],'เซเรียอา':['#0d3b8a','#5ac8fa'],'ลีกเอิง':['#091c3e','#dae025'],'ลีกาโปรตุกัล':['#002d62','#00a3e0'],'เอเรดิวิซี':['#ff6200','#ffffff'],'โปรลีกเบลเยียม':['#111111','#e30613'],'ซือเปร์ลีก':['#d7141a','#ffffff'],'สกอตติชพรีเมียร์ชิป':['#112f5f','#ffffff'],'ไทยลีก':['#1e3a8a','#facc15']};
+const LGCOL={'พรีเมียร์ลีก':['#3d195b','#00ff85'],'ลาลีกา':['#ff4b44','#ffffff'],'บุนเดสลีกา':['#d20515','#ffffff'],'เซเรียอา':['#0d3b8a','#5ac8fa'],'ลีกเอิง':['#091c3e','#dae025'],'ลีกาโปรตุกัล':['#002d62','#00a3e0'],'เอเรดิวิซี':['#ff6200','#ffffff'],'โปรลีกเบลเยียม':['#111111','#e30613'],'ซือเปร์ลีก':['#d7141a','#ffffff'],'สกอตติชพรีเมียร์ชิป':['#112f5f','#ffffff'],'ไทยลีก':['#1e3a8a','#facc15'],'ไทยลีก 2':['#0f766e','#facc15'],'เจลีก':['#b80f2e','#ffffff'],'เจลีก 2':['#0a7d3b','#ffffff'],'เคลีก 1':['#12275c','#e6c15a'],'เคลีก 2':['#7a1f3d','#ffffff'],'บราซิล เซเรียอา':['#00843d','#ffdf00'],'บราซิล เซเรียบี':['#1f3c88','#ffdf00'],'ลีกาโปรเฟซิอองนัล':['#3b82c4','#ffffff'],'ปริเมรา นาซิอองนัล':['#1f4e79','#f4c542'],'ลีก 1 ตุรกี':['#8c1016','#ffffff'],'ซาอุดีโปรลีก':['#00573d','#ffffff'],'ซาอุดีเฟิสต์ดิวิชัน':['#334155','#7ee2b8'],'ชาเลนเจอร์โปรลีก':['#3b0a10','#ffcf33'],'สกอตติชแชมเปียนชิป':['#5b2a86','#ffffff']};
 function lgBadgeSVG(txt,c1,c2,nm,sz){const fs=txt.length>3?9.5:txt.length>2?11.5:14;return `<span class="crest bdgL${LWEB.has(slug(nm))||typeof LOGO[slug(nm)]==="number"?" lg":""}" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 40 40"><rect x="1.5" y="1.5" width="37" height="37" rx="10" fill="${c1}" stroke="rgba(0,0,0,.25)"/><path d="M1.5 30h37v-2h-37z" fill="${c2}" opacity=".9"/><text x="20" y="24" text-anchor="middle" font-family="Tektur,Outfit,sans-serif" font-weight="700" font-size="${fs}" fill="${c2}">${esc(txt)}</text></svg>${logoImg(nm)}</span>`}
 function lgBadge(lg,sz=26){const cc=LGCOL[lg]||['#2b3442','#c8ff2e'];return lgBadgeSVG(lgShort(lg),cc[0],cc[1],'league '+(LGE[lg]||lg),sz)}
 function euBadge(k,sz=26){const E=EUC[k];return lgBadgeSVG(E.s,E.c1,E.c2,E.n[1],sz)}
 function cupTag(m){return `${tx(EUC[m.cup].n)} · ${tx(STG[m.stg])}${m.leg?tr(` นัดที่ ${m.leg}`,` · leg ${m.leg}`):''}`}
 let tblOpen=false;
 function tableCard(){const c=club(),f=S.fx;if(!c||!f||f.y!==S.yr||f.c!==c.n||!f.tb)return'';const ord=tbSort(f.tb),n=ord.length,me=ord.indexOf(c.n),q=EUQ[c.lg],md=f.off+(f.md||0);
- const zone=p=>{if(q){for(const x of q)if(p<=x[0])return x[1]}return lgZone(c.lg,p,n)};const PY=pyrOf(c.lg);const LH=PY&&(S.lgH||[]).find(x=>x.y===S.yr-1&&x.a===PY.a),mvd=t=>LH?LH.up.includes(t)?`<i class="mvu" title="${tr('เพิ่งเลื่อนชั้น','Newly promoted')}">▲</i>`:LH.dn.includes(t)?`<i class="mvd" title="${tr('เพิ่งตกชั้น','Newly relegated')}">▼</i>`:'':'';const ZC={UP:'#16b84e',PO:'#3d7bff',RPO:'#ffb020',UCL:'#3d7bff',UEL:'#ff8a00',UECL:'#16b84e',REL:'#ff4d6d'};
+ const zone=p=>{if(q){for(const x of q)if(p<=x[0])return x[1]}return lgZone(c.lg,p,n,ord)};const PY=pyrOf(c.lg);const LH=PY&&(S.lgH||[]).find(x=>x.y===S.yr-1&&x.a===PY.a),mvd=t=>LH?LH.up.includes(t)?`<i class="mvu" title="${tr('เพิ่งเลื่อนชั้น','Newly promoted')}">▲</i>`:LH.dn.includes(t)?`<i class="mvd" title="${tr('เพิ่งตกชั้น','Newly relegated')}">▼</i>`:'':'';const ZC={UP:'#16b84e',PO:'#3d7bff',RPO:'#ffb020',UCL:'#3d7bff',UEL:'#ff8a00',UECL:'#16b84e',REL:'#ff4d6d'};
  let idx=ord.map((_,i)=>i);if(!tblOpen){const keep=new Set([0,1,2,3,me-1,me,me+1,n-1].filter(i=>i>=0&&i<n));idx=idx.filter(i=>keep.has(i))}
  let prev=-1;const rows=idx.map(i=>{const t=ord[i],r=f.tb[t],z=zone(i+1),gap=prev>=0&&i-prev>1?'<div class="tgap">···</div>':'';prev=i;const cc=CLM[t]||oppC(t,c.lg);
   return `${gap}<div class="trw ${t===c.n?'me':''}"><span class="zp" style="${z?`background:${ZC[z]}`:''}"></span><span class="ps mono">${i+1}</span>${crest(cc,18)}<span class="nm">${mvd(t)}${esc(t)}</span><span class="mono">${r[6]}</span><span class="mono">${r[4]-r[5]>0?'+':''}${r[4]-r[5]}</span><b class="mono">${r[0]}</b></div>`}).join('');
@@ -2245,6 +2266,20 @@ function develop(m){
 }
 /* ---------- ลีกจริง: จำนวนทีม/นัด และรายชื่อทีม (อ้างอิงฤดูกาล 2025/26) ---------- */
 const LGR={
+'ไทยลีก 2':[18,34,'Bangkok FC;Chainat Hornbill;Chanthaburi;Chiangmai United;Kasetsart;Khon Kaen United;Mahasarakham;Nakhon Pathom United;Nakhon Si United;Nongbua Pitchaya;Pattani;Pattaya United;Phrae United;Police Tero;Rasisalai United;Sisaket United;Songkhla;Trat'],
+'เจลีก 2':[20,38,'Blaublitz Akita;Ehime FC;Fujieda MYFC;Hokkaido Consadole Sapporo;FC Imabari;Iwaki FC;JEF United Chiba;Júbilo Iwata;Kataller Toyama;Mito HollyHock;Montedio Yamagata;Oita Trinita;RB Omiya Ardija;Renofa Yamaguchi;Roasso Kumamoto;Sagan Tosu;Tokushima Vortis;V-Varen Nagasaki;Vegalta Sendai;Ventforet Kofu'],
+'เคลีก 2':[14,39,'Ansan Greeners;Bucheon FC 1995;Busan IPark;Cheonan City;Chungbuk Cheongju;Chungnam Asan;Gimpo FC;Gyeongnam FC;Hwaseong FC;Incheon United;Jeonnam Dragons;Seongnam FC;Seoul E-Land;Suwon Samsung Bluewings'],
+'บราซิล เซเรียบี':[20,38,'Amazonas;América Mineiro;Athletic (MG);Athletico Paranaense;Atlético Goianiense;Avaí;Botafogo-SP;Chapecoense;Coritiba;CRB;Criciúma;Cuiabá;Ferroviária;Goiás;Novorizontino;Operário Ferroviário;Paysandu;Remo;Vila Nova;Volta Redonda'],
+'ปริเมรา นาซิอองนัล':[36,34,'Agropecuario Argentino;All Boys;Almagro;Almirante Brown;Alvarado;Arsenal de Sarandí;Atlanta;Central Norte;Chacarita Juniors;Chaco For Ever;Colegiales;Colón;Defensores de Belgrano;Defensores Unidos;Deportivo Madryn;Deportivo Maipú;Deportivo Morón;Estudiantes de Buenos Aires;Estudiantes de Río Cuarto;Ferro Carril Oeste;Gimnasia de Jujuy;Gimnasia de Mendoza;Gimnasia y Tiro;Güemes;Los Andes;Mitre;Nueva Chicago;Patronato;Quilmes;Racing de Córdoba;San Martín de Tucumán;San Miguel;San Telmo;Talleres de Remedios de Escalada;Temperley;Tristán Suárez'],
+'ลีก 1 ตุรกี':[20,38,'Adana Demirspor;Amedspor;Bandırmaspor;Bodrum;Boluspor;Çorum;Erzurumspor;Esenler Erokspor;Hatayspor;Iğdır;İstanbulspor;Keçiörengücü;Manisa;Pendikspor;Sakaryaspor;Sarıyer;Serikspor;Sivasspor;Ümraniyespor;Vanspor'],
+'ซาอุดีเฟิสต์ดิวิชัน':[18,34,'Abha;Al-Adalah;Al-Anwar;Al-Arabi;Al-Batin;Al-Bukiryah;Al-Diriyah;Al-Faisaly;Al-Jabalain;Al-Jandal;Al-Jubail;Al-Orobah;Al-Raed;Al-Tai;Al-Ula;Al-Wehda;Al-Zulfi;Jeddah'],
+'ชาเลนเจอร์โปรลีก':[17,32,'Beveren;Kortrijk;Beerschot;RFC Liège;Lommel;Patro Eisden Maasmechelen;Eupen;Lokeren;Jong KAA Gent;Lierse;Seraing;Francs Borains;RSCA Futures;Jong Genk;Club NXT;Olympic Charleroi;RWDM Brussels'],
+'สกอตติชแชมเปียนชิป':[10,36,'Airdrieonians;Arbroath;Ayr United;Dunfermline Athletic;Greenock Morton;Partick Thistle;Queen\'s Park;Raith Rovers;Ross County;St Johnstone'],
+'แชมเปียนชิปอินโดนีเซีย':[20,38,'Adhyaksa Banten;Barito Putera;Bekasi City;Deltras;Garudayaksa;Kendal Tornado;Persekat;Persela;Persiba;Persikad;Persiku;Persipal;Persipura;Persiraja;PSIS;PSMS;PSPS;PSS;Sriwijaya;Sumsel United'],
+'วีลีก 2':[12,22,'Trường Tươi Đồng Nai;Bắc Ninh;Ho Chi Minh City FC;Quy Nhơn United;Xuân Thiện Phú Thọ;PVF-CAND B;Đại học Văn Hiến;Khatoco Khánh Hòa;Quảng Ninh;Đồng Tháp;Long An;Ho Chi Minh City Youth'],
+'อียิปต์ ดิวิชัน 2':[18,34,'Abou Qir Fertilizers;Aswan;Asyut Petroleum;Baladiyat El Mahalla;El Dakhleya;Dayrout;El Entag El Harby;La Viena;Maleyat Kafr El Zayat;El Mansoura;FC Masar;Proxy;El Qanah;Raya Ghazl Kafr El Dawar;El Sekka El Hadid;Tanta;Telecom Egypt;Tersana'],
+'โบตอลา 2':[16,30,'Moghreb Tétouan;Wydad Témara;Amal Tiznit;JS Massira;Chabab Atlas Khénifra;JS Soualem;Stade Marocain;Wydad Fès;USM Oujda;Mouloudia Oujda;Chabab Ben Guerir;SCC Mohammédia;KAC Kénitra;US Boujaad;Raja Beni Mellal;Racing Casablanca'],
+'ปริเมรา เบ โคลอมเบีย':[16,30,'Atlético FC;Barranquilla FC;Boca Juniors de Cali;Bogotá FC;Deportes Quindío;Envigado;Independiente Yumbo;Inter de Palmira;Leones;Orsomarso;Patriotas;Real Cartagena;Real Cundinamarca;Real Santander;Tigres;Unión Magdalena'],
 'พรีเมียร์ลีก':[20,38,'Arsenal;Aston Villa;Bournemouth;Brentford;Brighton & Hove Albion;Burnley;Chelsea;Crystal Palace;Everton;Fulham;Leeds United;Liverpool;Manchester City;Manchester United;Newcastle United;Nottingham Forest;Sunderland;Tottenham Hotspur;West Ham United;Wolverhampton Wanderers;Leicester City;Southampton;Ipswich Town'],
 'ลาลีกา':[20,38,'Alavés;Athletic Club;Atlético Madrid;Barcelona;Celta Vigo;Elche;Espanyol;Getafe;Girona;Levante;Mallorca;Osasuna;Rayo Vallecano;Real Betis;Real Madrid;Real Oviedo;Real Sociedad;Sevilla;Valencia;Villarreal;Las Palmas;Leganés;Real Valladolid'],
 'เซเรียอา':[20,38,'Atalanta;Bologna;Cagliari;Como;Cremonese;Fiorentina;Genoa;Hellas Verona;Inter;Juventus;Lazio;Lecce;AC Milan;Napoli;Parma;Pisa;Roma;Sassuolo;Torino;Udinese;Empoli;Venezia'],
@@ -2272,19 +2307,20 @@ const LGR={
 'ลีกเซเนกัล':[14,26,'Génération Foot;ASC Jaraaf;Teungueth FC;AS Pikine;Casa Sports;US Gorée;Guédiawaye FC;Dakar Sacré-Cœur;AS Douanes;Linguère;HLM Dakar;Stade de Mbour;Jamono Fatick;Wallydaan'],
 'กานาพรีเมียร์ลีก':[18,34,'Asante Kotoko;Hearts of Oak;Medeama;Aduana FC;Bechem United;Berekum Chelsea;Dreams FC;Heart of Lions;Karela United;Nations FC;Samartex;Vision FC;Young Apostles;Basake Holy Stars;Bibiani Gold Stars;Hohoe United;Eleven Wonders;Swedru All Blacks'],
 'ลีกมาลี':[16,30,'Djoliba AC;Stade Malien;Real Bamako;AS Bakaridjan;Onze Créateurs;USFAS Bamako;CO Bamako;AS Police;Black Stars;AS Korofina;LC Bamako;Afrique Football Élite;Binga FC;Yeelen Olympique;Nianan FC;Duguwolofila'],
-'โบตอลาโปร':[16,30,'Wydad Casablanca;Raja Casablanca;AS FAR;RS Berkane;FUS Rabat;Maghreb Fès;Hassania Agadir;Ittihad Tanger;Difaâ El Jadida;OC Safi;CODM Meknès;Union Touarga;Renaissance Zemamra;KAC Kénitra;Kawkab Marrakech;Olympique Dcheira'],
+'โบตอลาโปร':[16,30,'Wydad Casablanca;Raja Casablanca;AS FAR;RS Berkane;FUS Rabat;Maghreb Fès;Hassania Agadir;Ittihad Tanger;Difaâ El Jadida;OC Safi;CODM Meknès;Union Touarga;Renaissance Zemamra;Kawkab Marrakech;Olympique Dcheira;Union Yacoub El Mansour'],
 'เจลีก':[20,38,'Kashima Antlers;Urawa Red Diamonds;Kawasaki Frontale;Yokohama F. Marinos;Vissel Kobe;Sanfrecce Hiroshima;Gamba Osaka;Cerezo Osaka;FC Tokyo;Kashiwa Reysol;Machida Zelvia;Nagoya Grampus;Avispa Fukuoka;Albirex Niigata;Shonan Bellmare;Tokyo Verdy;Kyoto Sanga;Shimizu S-Pulse;Fagiano Okayama;Yokohama FC'],
 'เคลีก 1':[12,38,'Ulsan HD;Jeonbuk Hyundai Motors;FC Seoul;Pohang Steelers;Gangwon FC;Gimcheon Sangmu;Daejeon Hana Citizen;Gwangju FC;Jeju SK;Suwon FC;Daegu FC;FC Anyang'],
 'ลีกาเอ็มเอ็กซ์':[18,34,'Club America;Monterrey;Tigres UANL;Guadalajara;Cruz Azul;Toluca;Pumas UNAM;Santos Laguna;Pachuca;León;Atlas;Necaxa;Puebla;Querétaro;Mazatlán;FC Juárez;Tijuana;Atlético San Luis'],
-'ลีกาเบเตเพลย์':[20,38,'Atlético Nacional;Millonarios;América de Cali;Junior;Independiente Santa Fe;Deportivo Cali;Independiente Medellín;Once Caldas;Deportes Tolima;Atlético Bucaramanga;Deportivo Pasto;Envigado;Alianza FC;Águilas Doradas;Fortaleza CEIF;Boyacá Chicó;Llaneros;Cúcuta Deportivo;Deportivo Pereira;Internacional de Bogotá'],
+'ลีกาเบเตเพลย์':[20,38,'Atlético Nacional;Millonarios;América de Cali;Junior;Independiente Santa Fe;Deportivo Cali;Independiente Medellín;Once Caldas;Deportes Tolima;Atlético Bucaramanga;Deportivo Pasto;Jaguares de Córdoba;Alianza FC;Águilas Doradas;Fortaleza CEIF;Boyacá Chicó;Llaneros;Cúcuta Deportivo;Deportivo Pereira;Internacional de Bogotá'],
 'ซูเปอร์ลีกอินโดนีเซีย':[18,34,'Persib Bandung;Persija Jakarta;Bali United;Arema;Persebaya Surabaya;PSM Makassar;Borneo FC;Dewa United;Madura United;Persik Kediri;Persis Solo;PSIM Yogyakarta;PSBS Biak;Bhayangkara FC;Malut United;Persita Tangerang;Semen Padang;Persijap Jepara'],
 'วีลีก':[14,26,'Hà Nội FC;Công An Hà Nội;Hoàng Anh Gia Lai;Thép Xanh Nam Định;Thể Công Viettel;Becamex Hồ Chí Minh;Hải Phòng;SHB Đà Nẵng;Sông Lam Nghệ An;Đông Á Thanh Hóa;Hồng Lĩnh Hà Tĩnh;Công An TP.HCM;PVF-CAND;Ninh Bình'],
 'อินเดียนซูเปอร์ลีก':[13,24,'Mohun Bagan Super Giant;East Bengal;Bengaluru FC;Mumbai City;Kerala Blasters;FC Goa;Jamshedpur FC;NorthEast United;Odisha FC;Chennaiyin FC;Punjab FC;Inter Kashi;Mohammedan SC']};
 const LGT={};
 function lgTeams(lg){if(LGM&&LGM[lg])return LGM[lg];if(LGT[lg])return LGT[lg];const r=LGR[lg],own=CLUBS.filter(c=>c.lg===lg).map(c=>c.n);if(!r)return LGT[lg]=own;const out=own.slice();for(const n of r[2].split(';')){if(out.length>=r[0])break;if(out.includes(n))continue;if(CLM[n]&&CLM[n].lg!==lg)continue;out.push(n)}return LGT[lg]=out}
-const LGMT={};const lgMinT=lg=>LGMT[lg]||(LGMT[lg]=Math.min(...CLUBS.filter(c=>(c.lg0||c.lg)===lg).map(c=>c.t0||c.t),5));
+const LGMT={};const lgMinT=lg=>{if(LGMT[lg])return LGMT[lg];const l=CLUBS.filter(c=>(c.lg0||c.lg)===lg).map(c=>c.t0||c.t),P=l.length?null:PYR.find(p=>p.b===lg);return LGMT[lg]=P?Math.max(.4,lgMinT(P.a)-1.2):Math.min(...l,5)};
 const oppC=(n,lg)=>CLM[n]||{n,lg,t:lgMinT(lg),c1:hcol(n,0),c2:hcol(n,1)};
-const tStr=c=>50+c.t*8+(aHash(c.n)%9-4);
+/* ลีกที่ทีมดังกับทีมเล็กถูกตั้งระดับเท่ากัน: ลดพลังทีมเล็กลง ทีมยักษ์จึงไม่ตกชั้นง่าย ๆ */
+const tStr=c=>50+c.t*8+(aHash(c.n)%9-4)-(CLM[c.n]?0:LGFIL.has(c.lg)?8:LGH2[c.lg]?6:0);
 const xg=(a,b,h)=>Math.max(.2,1.3*Math.exp((a-b)/40)+(h?.18:-.06));
 function pois(l){let k=0,p=1;const L=Math.exp(-l);do{k++;p*=R()}while(p>L&&k<12);return k-1}
 function mkFix(){const c=club();if(!c||!ph('pro','manager')){S.fx=null;return}
@@ -2438,7 +2474,7 @@ function world(y){y=Math.max(W0,y);const key=wsd()+':'+y;if(WCACHE[key])return W
  for(const c of names){const cc=CLM[c]||{t:3,home:''};fillSquad(w[c],cc.home,needOf(t0(c)),y,r,pool)}
  const ks=Object.keys(WCACHE);if(ks.length>40)delete WCACHE[ks[0]];return WCACHE[key]=w}
 const GSQ={};
-function genSquad(cn,lg,y){y=Math.max(W0,y);lg=LG0[cn]||lg;const c=oppC(cn,lg),need=needOf(CLM[cn]?t0(cn):c.t),home=c.home||LGC[lg]||'';let g=GSQ[cn+':'+wsd()];
+function genSquad(cn,lg,y){y=Math.max(W0,y);lg=LG0[cn]||lg;const c=oppC(cn,lg),need=needOf(CLM[cn]?t0(cn):c.t),home=c.home||LGC[lg]||LGH2[lg]||'';let g=GSQ[cn+':'+wsd()];
  if(!g||g.y>y){const r=srng(aHash(cn)^wsd());g={y:W0,sq:fillSquad([],home,need,W0,r,null)};}
  while(g.y<y){const r=srng((aHash(cn)*31+g.y)^wsd());const ny=g.y+1;const sq=[];g.sq.forEach(p0=>{const pl=Object.assign({},p0);ageStep(pl,ny,r);if(retires(pl,ny,r))return;if(pl.o<need-9&&r()<.5)return;if(pl.o>need+9&&r()<.3)return;sq.push(pl)});g={y:ny,sq:fillSquad(sq,home,need,ny,r,null)}}
  GSQ[cn+':'+wsd()]=g;return g.sq}
