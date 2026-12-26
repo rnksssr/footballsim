@@ -1,5 +1,6 @@
 /* ไอคอนนุ่ม 3 มิติ 48×48 */
-const C=require('./clay.js');const g=(s,f='ci')=>`<g filter="url(#${f})">${s}</g>`;
+const fs=require('fs');const src=fs.readFileSync('/tmp/ui/gen/clay.js','utf8').replace('module.exports=','module.exports=');
+const C=require('/tmp/ui/gen/clay.js');const g=(s,f='ci')=>`<g filter="url(#${f})">${s}</g>`;
 const col=(k,c)=>C.I[k].replace(/currentColor/g,c);
 const L=(d,c='#fff',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const I=Object.assign({},C.I,{
@@ -56,6 +57,8 @@ rest:g('<path d="M8 19h27v13q0 11-13.500 11T8 32z" fill="#8FC8FF"/>')+g('<path d
 key:g('<circle cx="15" cy="17" r="9" fill="none" stroke="#FFC22E" stroke-width="7"/><path d="M22 23l19 19M33 34l5-5M38 39l5-5" stroke="#FFC22E" stroke-width="6.500" stroke-linecap="round" fill="none"/>'),
 seed:g('<path d="M9 30h30l-3 13q-.5 2-3 2H15q-2.500 0-3-2z" fill="#F2A25C" stroke="#F2A25C" stroke-width="2" stroke-linejoin="round"/>')+g('<rect x="6" y="26" width="36" height="8" rx="4" fill="#FFBE85"/>')+g('<path d="M24 26V15M24 18Q12 19 11 8q12-1 13 10zM24 16q11 0 13-11-12 0-13 11z" fill="#5FD9A6" stroke="#5FD9A6" stroke-width="2.500" stroke-linejoin="round"/>'),
 tactic:g('<rect x="4" y="7" width="40" height="34" rx="8" fill="#4CCB8F"/>')+L('M24 8v32M12 17l5 5M17 17l-5 5','#fff',2.8)+'<circle cx="34" cy="30" r="3.600" fill="none" stroke="#FFD766" stroke-width="3"/>'+L('M18 30q8 5 11-4M29 26l3-6','#fff',2.4),
+hpulse:g('<path d="M24 43S4 31.500 4 17.500A11 11 0 0 1 24 11.500a11 11 0 0 1 20 6C44 31.500 24 43 24 43z" fill="#4FD39C"/>')+L('M10.500 24.500h7l3.200-8 5.300 14 3.600-6h8','#fff',3.500),
+friends:g('<path d="M22 44q0-13 12.500-13T46 44z" fill="#FFB3C4"/><circle cx="34" cy="21.500" r="8" fill="#E9A97E"/>')+g('<path d="M2 45q0-15 14.500-15T31 45z" fill="#FF7E98"/><circle cx="16.500" cy="18.500" r="10" fill="#F7CBA6"/>')+g('<path transform="translate(28 1) scale(.3)" d="M24 42S5 31 5 17.500A10.500 10.500 0 0 1 24 12a10.500 10.500 0 0 1 19 5.500C43 31 24 42 24 42z" fill="#FF5F7E"/>'),
 save:g('<rect x="6" y="6" width="36" height="36" rx="9" fill="#5AADFF"/>')+g('<rect x="14" y="6.500" width="20" height="13" rx="3" fill="#EDE7FF"/>')+g('<rect x="12" y="25" width="24" height="17" rx="4" fill="#fff"/>')+'<rect x="26" y="9" width="4.500" height="8" rx="2" fill="#7A5AF8"/>'
 });
 delete I.cloud2;
