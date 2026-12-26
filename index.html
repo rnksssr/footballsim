@@ -1614,7 +1614,7 @@ function planYear(){
  p.sort((a,b)=>a.at-b.at);S.plan=p;S.fx=null;if(ph('pro','manager'))mkFix();
 }
 function runEv(id){const e=EV[id];if(!e||!e.f)return;flushD();if(e.r&&e.c&&!e.c())return;if(e.once)S.fired[id]=1;if(e.r){S.evl=S.evl||{};S.evl[id]=S.age}curCat=catOf(id);const r=e.f();curCat='life';if(EVART[id]&&!S.dead)S.moment={k:EVART[id],yr:S.yr};if(r&&r.dec){S.pend=id;openDec(r)}else save();renderAll()}
-function fireDue(){while(!cur&&S.plan.length&&S.plan[0].at<=S.prog){runEv(S.plan.shift().id)}}
+
 
 /* ---------- จบปี ---------- */
 const FOC={
@@ -2209,10 +2209,6 @@ function mkFix(){const c=club();if(!c||!ph('pro','manager')){S.fx=null;return}
  list=list.slice(0,M).map((m,i)=>Object.assign(m,{at:+(from+.03+(i+.5)*((.95-from)/M)).toFixed(4)}));
  const old=S.fx&&S.fx.y===S.yr?S.fx:null;
  S.fx={y:S.yr,c:c.n,lg:c.lg,M0,off:M0-M,md:0,list,i:0,apps:old?old.apps:0,st:old?old.st:0,g:old?old.g:0,a:old?old.a:0,rs:old?old.rs:0,mom:old?old.mom:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,inj:S.inj||0,out:old?old.out:0};tbInit(S.fx,c);euSetup(S.fx,c)}
-function fireMatches(){if(!ph('pro','manager')||!club()){S.fx=null;return}
- if(!S.fx||S.fx.y!==S.yr||S.fx.c!==S.club)mkFix();if(!S.fx)return;let n=0,sim=null;
- while(!cur&&S.fx&&S.fx.i<S.fx.list.length&&S.fx.list[S.fx.i].at<=S.prog&&n<150&&!sim){const l0=S.lseq;playMatch();n++;if(S.run&&S.lseq!==l0){const en=S.log.find(x=>x.i>(l0||0)&&x.m);if(en&&simWant(en)){sim=en;break}}}
- if(n){save();if(tab==='log'||tab==='home')renderMain()}if(sim)openSim(sim,1)}
 function pPart(f,c,gu,gt,pos){
  if((S.inj||0)>f.inj){f.out+=Math.round((S.inj-f.inj)*f.M0/10);f.inj=S.inj}
  let st='',mn=0,start=0;const eo=eOvr(),gb=gBon();
@@ -2632,6 +2628,89 @@ const netWorth=s=>(s.money||0)+portTot(s)+(s.own||[]).reduce((a,id)=>{const x=SH
 const FAME=[[0,['คนธรรมดา','Unknown']],[10,['ดาวดังท้องถิ่น','Local talent']],[25,['เป็นที่รู้จักในประเทศ','Known nationally']],[45,['ดาวดังระดับประเทศ','National star']],[65,['ดาวดังระดับทวีป','Continental star']],[85,['ซูเปอร์สตาร์ระดับโลก','Global superstar']]];
 const fameTier=f=>{let r=FAME[0][1];for(const [m,n] of FAME)if(f>=m)r=n;return tx(r)};
 const followers=f=>{const n=Math.round(Math.pow(f,3)*120+f*40);return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n)};
+/* ---------- เหตุการณ์ระหว่างฤดูกาล ----------
+   แทรกระหว่างนัดเมื่อแข่งติดกันนานเกินไป เลือกตามฟอร์ม ผลงาน และชีวิตจริงของตัวละครในตอนนั้น */
+let SNC=null;
+function snCtx(){const c=club(),l=[],o={c,l,ap:[],w:0,lo:0,sc:0,dry:0,be:0,cs:0,out:0,rk:0,n:0,eu:0,nx:null};if(!c)return o;
+ for(const e of S.log){if(e.a!==S.age||l.length>=8)break;if(e.m&&e.m.c===c.n)l.push(e.m)}
+ const run=(a,f)=>{let k=0;for(const x of a){if(!f(x))break;k++}return k};
+ o.ap=l.filter(m=>m.mn>0);o.w=run(l,m=>m.us>m.th);o.lo=run(l,m=>m.us<m.th);o.cs=run(l,m=>m.th===0);o.sc=run(o.ap,m=>m.g>0);o.dry=run(o.ap,m=>!m.g);o.be=run(l,m=>m.st==='bench');
+ const f=S.fx;if(f){o.out=f.out||0;if(f.tb&&f.md>=6){const t=tbSort(f.tb);o.rk=t.indexOf(c.n)+1;o.n=t.length}const x=f.list[f.i];if(x){o.nx=x;o.eu=x.cup?1:0}}return o}
+const SNL=[];
+/* cat, id, เงื่อนไข, ข้อความ, ผล, ชนิด, {w น้ำหนัก, cd ปีที่เว้น} */
+function snAdd(cat,id,c,t,fx,k,o={}){id='sn_'+id;CATOF[id]=cat;SNL.push(id);EV[id]={sn:1,c,w:o.w||1,cd:o.cd??4,f(){const x=typeof t==='function'?t(SNC=snCtx()):pick(t);if(!x)return null;if(fx)ch(fx);L(x,k||'');return null}}}
+function snAsk(cat,id,c,f,o={}){id='sn_'+id;CATOF[id]=cat;SNL.push(id);EV[id]={sn:1,q:1,c,w:o.w||1,cd:o.cd??5,f}}
+const pP=()=>ph('pro'),fit=x=>pP()&&!x.out,LV=5;
+/* ตามฟอร์มและสถานการณ์ในทีม */
+snAdd('career','win',x=>x.w>=3,x=>pick([[`ชนะ ${x.w} นัดติด บรรยากาศในห้องแต่งตัวคึกคัก มีคนเปิดเพลงดังลั่นหลังซ้อมทุกวัน`,`${x.w} wins in a row, and the dressing room blasts music after every session`],[`ทีมชนะ ${x.w} นัดติด สโมสรจัดบาร์บีคิวให้นักเตะกับครอบครัวที่สนามซ้อม`,`After ${x.w} straight wins the club put on a barbecue for players and families`]]),{hp:2,so:1},'good',{w:LV,cd:1});
+snAdd('career','lose',x=>x.lo>=3,x=>pick([[`แพ้ ${x.lo} นัดติด ทีมปิดห้องแต่งตัวคุยกันเองเกือบชั่วโมง ไม่มีใครโทษใคร`,`${x.lo} defeats in a row led to an hour-long players-only meeting, with no finger-pointing`],[`แพ้ ${x.lo} นัดติด แฟนบอลมายืนรอหน้าสนามซ้อมเพื่อขอคำอธิบาย`,`After ${x.lo} straight defeats, fans waited outside the training ground for answers`]]),{hp:-2},'bad',{w:LV,cd:1});
+snAdd('career','hot',x=>fit(x)&&x.sc>=3,x=>[`ยิงได้ ${x.sc} นัดติดต่อกัน หนังสือพิมพ์กีฬาเอารูปขึ้นหน้าหนึ่ง`,`Scored in ${x.sc} games running and made the front page of the sports papers`],{hp:3,fa:1},'good',{w:LV,cd:1});
+snAdd('career','dry',x=>fit(x)&&S.pos==='FW'&&x.dry>=5,x=>pick([[`ยิงไม่ได้มา ${x.dry} นัด อยู่ซ้อมยิงคนเดียวจนไฟสนามดับ`,`${x.dry} games without a goal; you stayed out shooting until the floodlights went off`],[`ปืนฝืด ${x.dry} นัด โค้ชกองหน้าเปิดคลิปประตูเก่า ๆ ให้ดูเพื่อเรียกความมั่นใจ`,`Goalless for ${x.dry} games, so the striker coach played you clips of your old goals`]]),{hp:-1},'',{w:LV,cd:1});
+snAdd('career','bench',x=>fit(x)&&x.be>=3,x=>[`นั่งสำรอง ${x.be} นัดติด ขอเข้าไปคุยกับผู้จัดการทีมว่าต้องปรับอะไร`,`Benched ${x.be} games in a row, you asked the manager what you need to improve`],{hp:-2,sm:1},'',{w:LV,cd:1});
+snAdd('career','clean',x=>fit(x)&&(S.pos==='GK'||S.pos==='DF')&&x.cs>=3,x=>[`ไม่เสียประตู ${x.cs} นัดติด แนวรับไปฉลองกันด้วยหมูกระทะ`,`${x.cs} clean sheets in a row; the back line celebrated with a barbecue dinner`],{hp:3,so:1},'good',{w:LV,cd:1});
+snAdd('career','motm',x=>fit(x)&&x.ap[0]&&x.ap[0].r>=8.5,x=>pick([[`เอาถ้วยแมนออฟเดอะแมตช์จากเกมพบ ${x.ap[0].o} ไปวางบนชั้นในห้องนั่งเล่น`,`Put the player-of-the-match trophy from the ${x.ap[0].o} game on the living-room shelf`],[`คลิปฟอร์มเกมพบ ${x.ap[0].o} ถูกแชร์ต่อกันทั้งสัปดาห์`,`Clips of your display against ${x.ap[0].o} were shared all week`]]),{hp:2,fa:1},'good',{w:3,cd:1});
+snAdd('career','poor',x=>fit(x)&&x.ap[0]&&x.ap[0].r<5.7,x=>[`นั่งดูเทปเกมพบ ${x.ap[0].o} กับทีมวิเคราะห์ จดจุดที่พลาดไว้เต็มหน้ากระดาษ`,`Went through the ${x.ap[0].o} tape with the analysts and filled a page with mistakes`],{sm:2,hp:-1},'',{w:3,cd:1});
+snAdd('injury','rehab',x=>pP()&&x.out>0,x=>pick([['ช่วงพักรักษาตัว ลงสระเดินในน้ำทุกเช้ากับนักกายภาพ','While injured, you walked laps in the pool every morning with the physio'],['ดูเพื่อนร่วมทีมแข่งจากอัฒจันทร์ ใจอยากลงไปช่วยเต็มที','Watched the team from the stands, itching to be out there'],['เริ่มกลับมาวิ่งเบา ๆ รอบสนามซ้อมเป็นครั้งแรกตั้งแต่เจ็บ','Jogged around the training pitch for the first time since the injury']]),{h:2,hp:-1},'',{w:LV,cd:1});
+snAdd('career','top',x=>x.rk===1,x=>[`${x.c.n} ขึ้นนำจ่าฝูง ผู้จัดการทีมสั่งห้ามพูดคำว่าแชมป์ในห้องแต่งตัว`,`${x.c.n} are top of the table, and the word “title” is banned in the dressing room`],{hp:2},'good',{w:4,cd:2});
+snAdd('career','drop',x=>x.n>=10&&x.rk>x.n-3,x=>[`${x.c.n} จมโซนท้ายตาราง เจ้าหน้าที่สโมสรหลายคนกังวลเรื่องงานของตัวเอง`,`${x.c.n} are stuck near the bottom, and club staff are worried about their jobs`],{hp:-2,so:1},'bad',{w:4,cd:2});
+snAdd('career','euaway',x=>x.eu&&x.nx&&!x.nx.h,x=>[`บินไปเยือน ${x.nx.o} ในเกมยุโรป แฟนบอลทีมเยือนตามไปเต็มลำ`,`Flew out to face ${x.nx.o} in Europe with a plane full of travelling fans`],{hp:2},'',{w:4,cd:1});
+snAdd('career','euhome',x=>x.eu&&x.nx&&x.nx.h,x=>[`คืนก่อนเกมยุโรปพบ ${x.nx.o} ถนนรอบสนามเต็มไปด้วยธงและเสียงเพลงเชียร์`,`The night before ${x.nx.o} came to town, the streets were full of flags and songs`],{hp:2},'',{w:4,cd:2});
+/* ชีวิตนักเตะทั่วไป */
+snAdd('career','prank',x=>fit(x),()=>{const n=tmN();return pick([[`${tx(n)} เพื่อนร่วมทีมแอบผูกเชือกรองเท้าเข้าด้วยกัน ล้มหน้าคว่ำกลางห้องแต่งตัว`,`Teammate ${tx(n)} tied your laces together and you fell flat in the dressing room`],[`แพ้พนันเตะคานกับ ${tx(n)} ต้องล้างรถให้ทั้งสัปดาห์`,`Lost a crossbar challenge to ${tx(n)} and had to wash his car all week`]])},{hp:2,so:1});
+snAdd('career','bday',pP,()=>{const n=tmN();return[`ฉลองวันเกิด ${tx(n)} เพื่อนร่วมทีม ร้องเพลงกันลั่นร้านอาหาร`,`Celebrated teammate ${tx(n)}’s birthday, singing loud enough to fill the restaurant`]},{so:2,hp:1});
+snAdd('career','letter',pP,[['ได้จดหมายลายมือจากเด็กแปดขวบ วาดรูปคุณกำลังยิงประตูมาด้วย','A handwritten letter arrived from an eight-year-old, with a drawing of you scoring'],['แฟนบอลวัย 80 ที่ตามเชียร์ทีมมาทั้งชีวิต ฝากผ้าพันคอถักมือมาให้','An 80-year-old lifelong fan sent you a hand-knitted scarf']],{hp:3});
+snAdd('career','school',pP,[['ไปเยี่ยมโรงเรียนประถมใกล้สนาม โดนเด็ก ๆ รุมเลี้ยงบอลผ่านหมด','Visited a primary school near the ground and got nutmegged by half the class']],{hp:2,so:2});
+snAdd('career','flight',pP,[['เครื่องบินทีมดีเลย์สี่ชั่วโมงหลังเกมเยือน กลับถึงบ้านตีสาม','The team flight was delayed four hours after an away game; home at 3 a.m.'],['รถบัสทีมติดหิมะระหว่างทาง ทุกคนลงมาช่วยกันเข็น','The team bus got stuck in snow and everyone climbed out to push']],{h:-1,hp:-1});
+snAdd('career','diet',pP,[['นักโภชนาการสโมสรปรับเมนูให้ใหม่ ต้องบอกลาของทอดชั่วคราว','The club nutritionist changed your menu: goodbye fried food, for now'],['ลองตื่นมาทำอาหารเช้าเองตามสูตรสโมสร รสชาติพอไหว','Started cooking the club’s breakfast recipes yourself; not bad at all']],{h:2,hp:-1});
+snAdd('career','boots',x=>fit(x)&&S.eq&&S.eq.boot&&SHM[S.eq.boot]&&owned(S.eq.boot),()=>{const n=SHM[S.eq.boot].n;return[`ใส่ ${n[0]} จนพื้นเริ่มสึก แต่ยังไม่ยอมเปลี่ยนคู่เพราะถือเคล็ด`,`Your ${n[1]} are wearing thin, but you are too superstitious to change them`]},{hp:1});
+snAdd('career','weather',fit,[['ซ้อมกลางฝนหนักจนมองไม่เห็นลูกบอล โค้ชหัวเราะแล้วสั่งซ้อมต่อ','Trained in rain so heavy you couldn’t see the ball; the coach laughed and carried on'],['ลมหนาวพัดแรงทั้งสัปดาห์ ใส่ถุงมือซ้อมเป็นครั้งแรก','An icy wind all week had you training in gloves for the first time']],{h:-1,hp:1});
+snAdd('career','podcast',()=>pP()&&S.fame>=20,[['ไปออกพอดแคสต์ฟุตบอล เล่าเรื่องสมัยเด็กจนพิธีกรน้ำตาซึม','Went on a football podcast and your childhood stories moved the host to tears']],{fa:1,hp:1});
+snAdd('career','extra',fit,[['อยู่ต่อหลังซ้อมเพื่อฝึกลูกนิ่ง ผู้ช่วยโค้ชจดไว้ในสมุด','Stayed behind to practise set pieces; the assistant coach made a note of it'],['แข่งดวลจุดโทษกับผู้รักษาประตูหลังซ้อม คนแพ้เลี้ยงกาแฟ','A penalty contest with the keeper after training; the loser bought coffee']],{pa:1,sm:1});
+snAdd('career','youngfan',()=>pP()&&S.fame>=15,[['ไปซื้อของที่ซูเปอร์ฯ ใช้เวลาหนึ่งชั่วโมงเพราะแวะถ่ายรูปกับแฟนบอลตลอดทาง','A supermarket trip took an hour because of all the photos with fans'],['ร้านตัดผมประจำแขวนเสื้อแข่งของคุณไว้ข้างกระจก','Your barber hung your shirt next to the mirror']],{hp:2,fa:1});
+/* ชีวิตนอกสนาม ใช้ได้ทั้งนักเตะและผู้จัดการทีม */
+snAdd('family','call',()=>parAl(),()=>{const p=parN();return pick([[`${p[0]}โทรมาหลังเกม ถามแค่ว่ากินข้าวหรือยัง`,`${p[1]} rang after the match just to ask if you had eaten`],[`${p[0]}ส่งกับข้าวแช่แข็งมาให้เต็มกล่อง กินได้ทั้งสัปดาห์`,`${p[1]} sent a box of frozen home cooking, enough for the week`],[`${p[0]}มาดูเกมที่สนาม ใส่เสื้อเบอร์คุณแล้วคุยอวดคนข้าง ๆ ทั้งเกม`,`${p[1]} came to the game in your shirt and boasted to everyone nearby`]])},{hp:2,so:1},'',{w:1.6,cd:2});
+snAdd('family','date',()=>!!S.partner,()=>{const n=tx(S.partner.n);return pick([[`วันหยุดเดียวของสัปดาห์ ใช้ไปกับการดูหนังอยู่บ้านกับ ${n}`,`Spent your only day off at home watching films with ${n}`],[`${n} แอบมาดูเกมโดยไม่บอก มายืนรอที่ประตูนักเตะหลังจบเกม`,`${n} turned up at the game unannounced and waited by the players’ entrance`],[`ลืมวันสำคัญของ ${n} เพราะตารางแข่งแน่น ต้องรีบซื้อดอกไม้ไปขอโทษ`,`Forgot ${n}’s special day in the packed schedule and rushed out for apology flowers`]])},{hp:2,so:1},'',{w:1.6,cd:2});
+snAdd('family','kids',()=>S.kids.some(k=>k.a>=2&&k.a<=14),()=>{const k=pick(S.kids.filter(k=>k.a>=2&&k.a<=14)),n=tx(k.n);return pick([[`${n} มานั่งดูเกมที่สนาม แล้วหลับไปตั้งแต่ครึ่งแรก`,`${n} came to the match and was asleep before half-time`],[`${n} วาดรูปคุณใส่ชุดทีมไปส่งครู`,`${n} drew you in your team kit for a school project`],[`เล่นบอลกับ ${n} ในสวนหลังบ้าน แกล้งแพ้ไป 10–0`,`Played football with ${n} in the garden and let them win 10–0`]])},{hp:3,so:1},'',{w:2,cd:2});
+snAdd('family','sib',()=>sibAd().length>0,()=>{const n=tx(pick(sibAd()).n);return pick([[`${n} มาพักด้วยสุดสัปดาห์นี้ นั่งคุยเรื่องเก่ากันถึงดึก`,`${n} stayed for the weekend and you talked about old times until late`],[`${n} โทรมาขอตั๋วเข้าชมให้เพื่อนอีกหกใบ`,`${n} called to ask for six more tickets for friends`]])},{so:2,hp:1},'',{cd:3});
+snAdd('life','bf',()=>!!S.bf,()=>{const n=tx(S.bf);return pick([[`${n} เพื่อนตั้งแต่เด็กนั่งรถมาไกลเพื่อมาดูคุณแข่ง`,`${n}, your childhood friend, travelled a long way to watch your match`],[`คุยวิดีโอคอลกับ ${n} เขายังล้อเรื่องที่คุณเคยเตะบอลขึ้นหลังคา`,`On a video call, ${n} still teased you about kicking the ball onto the roof`]])},{so:2,hp:2},'',{cd:3});
+snAdd('life','xmas',()=>S.prog>.38&&S.prog<.54,[['ช่วงปลายปีแข่งถี่ ได้ฉลองปีใหม่แค่คืนเดียวแล้วต้องรีบเข้านอน','Matches come thick and fast at year’s end; one quick New Year toast, then an early night'],['สโมสรจัดงานเลี้ยงปลายปี จับของขวัญได้ถุงเท้าลายการ์ตูน','At the club’s year-end party you drew a pair of cartoon socks in the gift swap']],{hp:2,so:1},'',{w:3,cd:3});
+snAdd('life','late',()=>1,[['เล่นเกมกับเพื่อนจนดึก เช้ามาซ้อมแบบตาแทบปิด','Stayed up gaming with friends and could barely keep your eyes open the next morning'],['ฟังพอดแคสต์จนหลับ ได้นอนเต็มอิ่มครั้งแรกในรอบเดือน','Dozed off to a podcast and got your first full night’s sleep in a month']],{hp:1});
+snAdd('life','phone',()=>1,[['ทำมือถือตกแตกหลังเกม ติดต่อใครไม่ได้ทั้งวัน กลับรู้สึกสบายใจ','Smashed your phone after a match; a day offline felt oddly peaceful'],['ลืมกุญแจบ้าน ต้องนั่งรอช่างหน้าประตูเป็นชั่วโมง','Locked out of the house and waited an hour on the doorstep']],{hp:-1});
+snAdd('life','cook',()=>1,[['ลองทำเมนูใหม่ในวันหยุด รสชาติดีจนถ่ายรูปส่งไปอวดทั้งกลุ่ม','Tried a new recipe on your day off and proudly sent photos to the group chat'],['เจอร้านก๋วยเตี๋ยวเล็ก ๆ ใกล้บ้าน กลายเป็นร้านประจำหลังวันแข่ง','Found a tiny noodle shop near home that became your post-match ritual']],{hp:2});
+snAdd('life','book',()=>1,[['อ่านหนังสือจบเล่มแรกของปีบนรถบัสทีม','Finished your first book of the year on the team bus'],['เริ่มเรียนภาษาจากแอประหว่างเดินทางไปแข่ง','Started learning a language on an app during away trips']],{sm:2});
+snAdd('life','cold',()=>1,[['เป็นหวัดหลังเดินทางไปแข่งหลายเมือง แพทย์ทีมให้พักสองวัน','Caught a cold after a string of away trips; the doctor ordered two days’ rest']],{h:-2},'bad',{cd:3});
+snAdd('life','neigh',()=>1,[['เพื่อนบ้านเอาขนมมาให้พร้อมคำแนะนำแผนการเล่นยาวเหยียด','A neighbour brought cakes, along with lengthy tactical advice'],['ช่วยเพื่อนบ้านตามหาแมวหายทั้งคืนก่อนวันซ้อม','Spent the evening helping a neighbour find a lost cat']],{so:2,hp:1});
+/* ผู้จัดการทีม */
+const pM=()=>ph('manager')&&!!S.mg;
+snAdd('career','mgnight',pM,[['นั่งดูเทปคู่แข่งจนตีสอง เจอช่องว่างหลังแบ็กขวา','Watched opposition tapes until 2 a.m. and found the gap behind their right-back'],['วางแม่เหล็กบนกระดานแผนใหม่ทั้งหมด ผู้ช่วยส่ายหน้าแล้วหัวเราะ','Rearranged every magnet on the tactics board while your assistant shook his head and laughed']],{sm:1,h:-1},'',{w:1.6,cd:2});
+snAdd('career','mgkid',pM,()=>{const n=tx(tmN());return[`ดึง ${n} จากทีมเยาวชนขึ้นมาซ้อมกับชุดใหญ่ แววตาเขาเป็นประกาย`,`Called ${n} up from the youth team to train with the seniors, and his eyes lit up`]},{hp:2,so:1},'good',{w:1.6,cd:3});
+snAdd('career','mgfan',pM,[['แฟนบอลที่ร้านกาแฟขอเสนอแผน 3–4–3 เขียนบนกระดาษเช็ดปากให้','A fan at the café sketched you a 3–4–3 on a napkin'],['ลุงขายหนังสือพิมพ์หน้าสนามซ้อมทักทายทุกเช้า พร้อมคะแนนนักเตะของเขาเอง','The newspaper seller outside the training ground greets you daily with his own player ratings']],{hp:1,so:1},'',{cd:3});
+snAdd('career','mgchair',x=>pM()&&x.lo<3,[['กินข้าวเที่ยงกับประธานสโมสร คุยเรื่องแผนระยะยาวของทีม','Lunch with the chairman to talk through the club’s long-term plans']],{so:1},'',{cd:3});
+snAdd('career','mgtalk',pM,()=>{const n=tx(tmN());return[`${n} มาระบายเรื่องที่บ้านในห้องทำงาน คุณปิดสมุดแผนแล้วนั่งฟังจนจบ`,`${n} came to your office with problems at home; you closed the tactics book and listened`]},{so:2},'',{w:1.4,cd:3});
+/* ต้องตัดสินใจ */
+snAsk('career','q_out',x=>fit(x)&&S.age<=33,()=>{const n=tx(tmN());return D(tr('ชวนออกไปเที่ยวกลางสัปดาห์','A midweek night out'),tr('เพื่อนร่วมทีมชวนออกไปเที่ยว แต่อีกสองวันมีแข่ง','Teammates want a night out, but there is a match in two days'),[O(tr('ไปด้วย','Go along'),tr('ความสุข+ สัมพันธ์+ สุขภาพ-','Happiness+ Relations+ Health-'),()=>{ch({hp:4,so:2,h:-3});L(()=>tr('ออกไปเที่ยวกับเพื่อนร่วมทีมกลางสัปดาห์ สนุกจนลืมดูเวลา','Went out with teammates midweek and lost track of time'))}),O(tr('ขอตัวกลับไปนอน','Head home to sleep'),tr('สุขภาพ+','Health+'),()=>{ch({h:2,hp:-1});L(()=>tr('ปฏิเสธคำชวนเที่ยว เข้านอนตั้งแต่สี่ทุ่ม','Turned down the night out and was in bed by ten'))})])});
+snAsk('injury','q_sore',x=>fit(x)&&S.health<85,()=>D(tr('ตึงต้นขาก่อนวันแข่ง','A tight hamstring'),tr('รู้สึกตึงต้นขาหลังหลังซ้อม จะบอกแพทย์ทีมไหม','Your hamstring feels tight after training. Do you tell the team doctor?'),[O(tr('บอกแพทย์ พักสองนัด','Tell the doctor, miss two games'),tr('สุขภาพ+','Health+'),()=>{if(S.fx)S.fx.out=(S.fx.out||0)+2;ch({h:4});L(()=>tr('แจ้งแพทย์เรื่องอาการตึงต้นขา ได้พักสองนัดเพื่อความชัวร์','Reported a tight hamstring and rested for two games to be safe'))}),O(tr('ฝืนเล่นต่อ','Play through it'),tr('เสี่ยงเจ็บหนักขึ้น','Could get worse'),()=>{if(R()<.35){if(S.fx)S.fx.out=(S.fx.out||0)+5;ch({h:-6,hp:-3});L(()=>tr('ฝืนเล่นจนกล้ามเนื้อต้นขาฉีก ต้องพักราวห้านัด','Played on until the hamstring tore, ruling you out for about five games'),'bad')}else{ch({hp:2});L(()=>tr('ฝืนเล่นทั้งที่ตึงต้นขา โชคดีอาการหายไปเอง','Played through the tightness and luckily it eased off'))}})]));
+snAsk('career','q_row',x=>fit(x),()=>{const a=tx(tmN()),b=tx(tmN());return D(tr('ทะเลาะกันในสนามซ้อม','A training-ground row'),tr(`${a} กับ ${b} ผลักกันกลางสนามซ้อม ทุกคนยืนมอง`,`${a} and ${b} are shoving each other in training while everyone watches`),[O(tr('เข้าไปแยก','Step in'),tr('สัมพันธ์+ เสี่ยงโดนลูกหลง','Relations+, might catch an elbow'),()=>{const hit=R()<.25;ch(hit?{so:4,h:-2}:{so:4});L(()=>hit?tr('เข้าไปห้ามเพื่อนทะเลาะกัน โดนศอกจนคิ้วแตก แต่ทุกคนนับถือ','Broke up a training-ground fight and took an elbow to the eyebrow, but earned respect'):tr('เข้าไปห้ามเพื่อนทะเลาะกัน เย็นนั้นทั้งคู่มาขอบคุณ','Broke up a training-ground fight; both came to thank you that evening'),'good')}),O(tr('ปล่อยให้โค้ชจัดการ','Leave it to the coach'),'',()=>{ch({so:-1});L(()=>tr('ยืนดูเพื่อนทะเลาะกันจนโค้ชเข้ามาแยก','Stood by until the coach pulled two teammates apart'))})])});
+snAsk('career','q_ticket',()=>pP(),()=>D(tr('เด็กน้อยหน้าสนามซ้อม','A young fan at the gates'),tr('เด็กคนหนึ่งยืนตากฝนรอขอลายเซ็น แต่คุณกำลังสายสำหรับนัดกับแพทย์ทีม','A child is waiting in the rain for an autograph, but you are late for the team doctor'),[O(tr('จอดรถลงไปหา','Stop and get out'),tr('ชื่อเสียง+ ความสุข+','Fame+ Happiness+'),()=>{ch({fa:2,hp:3});L(()=>tr('ลงไปเซ็นเสื้อให้เด็กที่ยืนตากฝนรอ พ่อเด็กถ่ายคลิปไว้จนกลายเป็นข่าว','Signed a shirt for a child waiting in the rain; the father’s clip made the news'),'good')}),O(tr('โบกมือแล้วขับผ่าน','Wave and drive on'),'',()=>{ch({h:1,hp:-1});L(()=>tr('โบกมือให้เด็กที่ยืนรอหน้าสนามซ้อม แล้วรีบไปพบแพทย์ทีม','Waved to the child at the gates and hurried to the team doctor'))})]));
+snAsk('career','q_mglate',pM,()=>{const n=tx(tmN());return D(tr('ตัวหลักมาซ้อมสาย','A star turns up late'),tr(`${n} มาซ้อมสายเป็นครั้งที่สามของเดือน`,`${n} is late for training for the third time this month`),[O(tr('ปรับเงินตามกฎ','Fine him by the book'),tr('บอร์ดพอใจ','The board approves'),()=>{S.mg.conf=cl(S.mg.conf+1.5);S.mg.mor=cl(S.mg.mor-.4,-5,5);L(()=>tr('ปรับเงินนักเตะตัวหลักที่มาซ้อมสายตามกฎของทีม','Fined a key player for turning up late, as the rules say'))}),O(tr('เรียกคุยเป็นการส่วนตัว','Have a quiet word'),tr('ขวัญกำลังใจ+','Morale+'),()=>{S.mg.mor=cl(S.mg.mor+.6,-5,5);ch({so:1});L(()=>tr('เรียกนักเตะที่มาซ้อมสายไปคุย จึงรู้ว่าลูกเขาป่วย','Had a quiet word with a late player and learned that his child was ill'))})])});
+snAsk('career','q_mgrest',x=>pM()&&!!x.nx,()=>D(tr('ตารางแข่งแน่น','A packed schedule'),tr('ทีมล้าจากการแข่งถี่ สัปดาห์นี้จะซ้อมแบบไหน','The squad is tired from a run of games. How do you train this week?'),[O(tr('ให้พักหนึ่งวันเต็ม','Give them a full day off'),tr('ขวัญกำลังใจ+','Morale+'),()=>{S.mg.mor=cl(S.mg.mor+.6,-5,5);L(()=>tr('ให้นักเตะหยุดหนึ่งวันเต็ม หลายคนพาครอบครัวไปเที่ยว','Gave the squad a full day off, and many took their families out'))}),O(tr('ซ้อมแท็กติกเข้ม','Drill the tactics hard'),tr('บอร์ดพอใจ ขวัญกำลังใจ-','Board approves, morale-'),()=>{S.mg.conf=cl(S.mg.conf+1.5);S.mg.mor=cl(S.mg.mor-.4,-5,5);L(()=>tr('ซ้อมแท็กติกเข้มทั้งสัปดาห์ นักเตะบ่นแต่เล่นเป็นระบบขึ้น','A week of hard tactical drills; the players grumbled but looked sharper'))})]));
+/* นับนัดที่แข่งติดกันโดยไม่มีเรื่องอื่น แล้วแทรกเหตุการณ์ (สุ่มทุก 5–8 นัด) */
+function snDue(){const f=S.fx;if(!f||f.i>=f.list.length)return false;let n=0;for(const e of S.log){if(!e.m||e.a!==S.age)break;n++}if(!n)return false;if(!f.gp)f.gp=ri(5,8);if(n<f.gp)return false;const p=S.plan[0];return!(p&&n<f.gp+2&&p.at-S.prog<.045)}
+function snFire(){const f=S.fx;f.gp=ri(5,8);const x=snCtx(),ev=S.evl=S.evl||{},last=S.snL||[];
+ const l=SNL.filter(k=>{const e=EV[k];if(e.q&&(f.nq||S.prog<.1))return false;if(ev[k]!=null&&S.age-ev[k]<e.cd)return false;return!last.includes(k)&&e.c(x)});if(!l.length)return;
+ const id=wpick(l,k=>EV[k].w);ev[id]=S.age;S.snL=[id,...last].slice(0,3);if(EV[id].q)f.nq=1;runEv(id)}
+/* เดินเวลาตามลำดับจริง: เหตุการณ์และนัดแข่งเกิดตามวันของมัน แม้จะกดข้ามไปทั้งปี */
+function advance(to=S.prog,quick=0){let n=0,sim=null,g=0;
+ while(!cur&&!SIM&&!S.dead&&g++<400){
+  if(ph('pro','manager')&&club()){if(!S.fx||S.fx.y!==S.yr||S.fx.c!==S.club)mkFix()}else S.fx=null;
+  const p=S.plan[0],m=S.fx&&S.fx.list[S.fx.i],pa=p?p.at:9,ma=m?m.at:9,at=Math.min(pa,ma);if(at>to)break;
+  S.prog=Math.min(to,Math.max(at,0));
+  if(pa<=ma){runEv(S.plan.shift().id);continue}
+  if(snDue()){const i0=S.lseq;snFire();if(cur)break;if(S.lseq!==i0)continue}
+  const l0=S.lseq;playMatch();n++;
+  if(S.run&&!quick&&S.lseq!==l0){const en=S.log.find(x=>x.i>(l0||0)&&x.m);if(en&&simWant(en)){sim=en;break}}}
+ if(!cur&&!sim&&!S.dead)S.prog=Math.max(S.prog,to);
+ if(n){save();if(tab==='log'||tab==='home')renderMain()}if(sim)openSim(sim,1)}
 function migrate(s){if(!s.ws)s.ws=aHash(s.id||'x');if(!s.own)s.own=[];if(!s.gps){const S0=S;S=s;mkGps(s);S=S0}if(s.house&&!s.fired.mh){s.fired.mh=1;s.own.push(['h_studio','h_house','h_pool','h_mansion'][s.house-1])}if(s.car&&!s.fired.mc){s.fired.mc=1;s.own.push(['v_used','v_sedan','v_sport','v_super'][s.car-1])}if(s.fired&&s.fired.par&&!s.own.includes('f_parents'))s.own.push('f_parents');s.inv=s.inv||0;s.xy=s.xy||{};s.fin=s.fin||null;if(!s.eq){s.eq={};eqAuto(s)}return s}
 const homeLv=s=>Math.max(0,...(s.own||[]).map(id=>SHM[id]&&SHM[id].lv||0));
 const bestCar=s=>{let b=-1;(s.own||[]).forEach(id=>{const x=SHM[id];if(x&&x.car!=null&&x.car>b)b=x.car});return b};
@@ -3496,7 +3575,7 @@ document.addEventListener('click',e=>{
   case'bRn':S.first=pick(cty().m);$('#iName').value=fullName();break;
   case'bStart':if(!S.first)S.first='Player';migrate(S);curCat='life';L(()=>birthText(),'big');planYear();tab='home';show('game');renderAll();save();break;
   case'bPause':S.run=S.run?0:1;renderHud();break;
-  case'bNext':if(cur)break;S.prog=1;fireDue();if(!cur)fireMatches();if(!cur)endYear();break;
+  case'bNext':if(cur)break;advance(1,1);if(!cur&&!S.dead)endYear();break;
   case'bMin':$('#ov').classList.add('hid');$('#pill').textContent=tr('กลับไปตัดสินใจ: ','Back to decision: ')+cur.title;$('#pill').classList.remove('hid');break;
   case'pill':$('#ov').classList.remove('hid');$('#pill').classList.add('hid');break;
   case'bAuto':S.auto=1;autoPick();break;
@@ -3507,7 +3586,7 @@ function loop(now){
  const dt=Math.min(now-lastT,250);lastT=now;let live=false;
  try{
  if(S&&!S.dead&&!$('#game').classList.contains('hid')){
-  if(S.run&&!cur&&!SIM){live=true;S.prog+=dt*S.speed/yearMs();fireDue();if(!cur)fireMatches();if(!cur&&!SIM&&S.prog>=1)endYear();if(S&&!S.dead&&now-lastHead>90){lastHead=now;updHead()}}
+  if(S.run&&!cur&&!SIM){live=true;advance(S.prog+dt*S.speed/yearMs());if(!cur&&!SIM&&!S.dead&&S.prog>=1)endYear();if(S&&!S.dead&&now-lastHead>90){lastHead=now;updHead()}}
   if(now-lastDraw>600){lastDraw=now;paintScene($('#scene'),sceneMode(),S)}
  }else if(!$('#intro').classList.contains('hid')&&now-lastDraw>600){lastDraw=now;paintScene($('#iscene'),'pro',null)}
  loopErr=0;
