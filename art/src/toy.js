@@ -6,9 +6,11 @@ function tyCap(x1,y1,x2,y2,r1,r2){if(r2==null)r2=r1;const a=Math.atan2(y2-y1,x2-
  return `M${P(x1,y1,r1,a+b)}A${r1} ${r1} 0 1 1 ${P(x1,y1,r1,a-b)}L${P(x2,y2,r2,a-b)}A${r2} ${r2} 0 1 1 ${P(x2,y2,r2,a+b)}Z`}
 const tyCir=(x,y,r)=>`M${x-r} ${y}A${r} ${r} 0 1 1 ${x+r} ${y}A${r} ${r} 0 1 1 ${x-r} ${y}Z`;
 const tyEl=(x,y,a,b)=>`M${x-a} ${y}A${a} ${b} 0 1 1 ${x+a} ${y}A${a} ${b} 0 1 1 ${x-a} ${y}Z`;
-const TY_IN='M-900-900H900V900H-900Z';
+const TY_IN='M-170-340H170V130H-170Z',TY_FAR=400;
 /* ปั้นหนึ่งชิ้น: สีพื้น + เงาในขอบล่างขวา + แสงในขอบบนซ้าย */
-function tyPart(g,d,fill,o){const K=g._k,b=o&&o.b,sg=b?3.2:1.7,p=new Path2D(d),inv=new Path2D(TY_IN+d),F=4000,sh=(ox,oy,c)=>{g.save();g.clip(p);g.shadowColor=c;g.shadowBlur=sg*2*K*g._s;g.shadowOffsetX=ox*K*g._s+F;g.shadowOffsetY=oy*K*g._s;g.translate(-F/(K*g._s),0);g.fillStyle='#000';g.fill(inv,'evenodd');g.restore()};
+function tyPart(g,d,fill,o){const Z=g._k*g._s,b=o&&o.b,sg=b?3.2:1.7,p=new Path2D(d),inv=new Path2D(TY_IN+d);
+ /* เงาในขอบ: วาดกรอบเจาะรูไว้นอกจอ แล้วให้ตกมาแค่เงา ระยะเลื่อนต้องคิดเป็นหน่วยเดียวกับตัวละคร ไม่งั้นจอความละเอียดสูงจะเห็นกรอบดำ */
+ const sh=(ox,oy,c)=>{g.save();g.clip(p);g.shadowColor=c;g.shadowBlur=sg*2*Z;g.shadowOffsetX=(ox+TY_FAR)*Z;g.shadowOffsetY=oy*Z;g.translate(-TY_FAR,0);g.fillStyle='#000';g.fill(inv,'evenodd');g.restore()};
  g.fillStyle=fill;g.fill(p);
  sh(b?-3:-1.5,b?-5:-2.6,`rgba(42,20,102,${o&&o.d!=null?o.d:b?.42:.4})`);
  sh(b?3:1.5,b?5:2.6,o&&o.h||`rgba(255,255,255,${b?.7:.68})`)}
