@@ -13,7 +13,7 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 
 **ควรหาก่อน (38 ทีม):** ทีมที่ผู้เล่นย้ายไปอยู่ได้และตราจะไปอยู่บนเสื้อ: Newell's Old Boys, AS FAR, Kashima Antlers, Urawa Red Diamonds, Kawasaki Frontale, Yokohama F. Marinos, Vissel Kobe, Ulsan HD, Jeonbuk Hyundai Motors, FC Seoul, Pohang Steelers, Club América, Monterrey, Tigres UANL, Guadalajara, Cruz Azul, LA Galaxy, Seattle Sounders, Columbus Crew, New York City FC, LAFC, Atlético Nacional, Millonarios, América de Cali, Junior, Persib Bandung, Persija Jakarta, Bali United, Arema, Hà Nội FC, Công An Hà Nội, Hoàng Anh Gia Lai, Thép Xanh Nam Định, Mohun Bagan Super Giant, East Bengal, Bengaluru FC, Mumbai City, Kerala Blasters
 
-**โลโก้ผู้ผลิตชุด** อยู่ใน `logos/brands/` เป็นเงาสีดำพื้นใส เกมย้อมสีให้เข้ากับเสื้อเอง มีแล้ว 12 แบรนด์: adidas, nike, puma, hummel, joma, macron, new-balance, umbro, kappa, mizuno, castore, jako
+**โลโก้ผู้ผลิตชุด** อยู่ใน `logos/brands/` เป็นเงาสีดำพื้นใส เกมย้อมสีให้เข้ากับเสื้อเอง มีแล้ว 16 แบรนด์: adidas, nike, puma, hummel, joma, macron, new-balance, umbro, kappa, mizuno, castore, jako, ea7, eye-sport, kelme, warrix
 
 ### พรีเมียร์ลีก (Premier League) · 20/20
 

@@ -605,7 +605,7 @@ const CLUBS=[],CLM={};
 const HC=['#c8102e','#1d4f9c','#0b7a3e','#f2c230','#1a1a1a','#ffffff','#6a1b9a','#e86a10','#0a9396','#7a263a'];
 const hcol=(n,i)=>{let h=7;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;const a=HC[h%10],b=HC[(h>>4)%10];return i?(b===a?HC[(h%10+3)%10]:b):a};
 function addClub(s,home){const [n,lg,t,c1,c2]=s.split('|');if(CLM[n])return;const o={n,lg,t:+t,c1:c1||hcol(n,0),c2:c2||hcol(n,1),home:home||LGC[lg]||''};CLUBS.push(o);CLM[n]=o}
-GL.split('\n').forEach(s=>addClub(s));C.forEach(c=>c.cl.forEach(s=>addClub(s,c.n)));
+GL.split('\n').forEach(s=>addClub(s));C.forEach(c=>c.cl.forEach(s=>addClub(s,c.n)));['Espanyol|ลาลีกา|1','Cagliari|เซเรียอา|1'].forEach(s=>addClub(s));
 const REQ=[0,50,61,68,75,81],BASEW=[0,25e3,180e3,700e3,2.2e6,5.5e6],TH={5:82,4:77,3:72,2:65,1:58};
 const ACADS=['Barcelona','Ajax','Benfica','Sporting CP','Real Madrid','Bayern München','Manchester City'];
 const WN=[[],['ยากจนมาก','Very poor'],['ยากจน','Poor'],['ปานกลาง','Middle class'],['ร่ำรวย','Wealthy'],['มหาเศรษฐี','Super rich']];
@@ -2530,10 +2530,10 @@ function portPL(s,k){const p=portOf(s),c=portCost(s);if(k){const v=p[k]||0,b=c[k
 function invest(frac){if(frac>0){const v=Math.round(S.money*frac);if(v<1)return;S.money-=v;S.inv+=v;toast([tr(`ลงทุน ${baht(v)}`,`Invested ${baht(v)}`)])}else{S.money+=S.inv;toast([tr(`ถอน ${baht(S.inv)}`,`Withdrew ${baht(S.inv)}`)]);S.inv=0}save();renderAll()}
 
 const UIK=["heart","smile","book","users","star","bolt","bed","mic","coin","trophy","house","car","gift","wallet","chart","boot","globe","cloud","pitch","bank","home","log","player","shop","more","sun","moon","bagm","shirt","glove","brief","medal","flag","band","leaf","ring","baby","grad","plane","bagt","camera","paper","hands","whistle","clip","cal","mail","lock","cloudy","trash","userp","warn","ask","chat","sound","robot","dice","crown","shield","fire","game","flower","ball","goal","cardy","cardr","swap","up","down","gym","tv","phone","palm","cake","brain","magnet","rest","key","seed","tactic","hpulse","friends","save"],SPR={"is_pitch":[340,150],"is_grass":[340,150],"is_floor":[340,150],"is_stage":[340,150],"is_sand":[340,150],"goal":[150,104],"tree":[84,100],"tree2":[76,100],"bush":[90,40],"flagc":[60,84],"cones":[86,40],"ball":[56,58],"crib":[150,112],"blocks":[84,64],"teddy":[70,76],"board":[220,136],"desk":[116,64],"arch":[250,232],"wcake":[96,128],"bcake":[100,92],"balloons":[110,150],"gifts":[104,70],"hbed":[220,118],"drip":[64,150],"table":[260,84],"wall":[290,190],"cup":[120,132],"cupg":[120,132],"podium":[230,76],"jet":[248,164],"carb":[208,146],"home1":[184,129],"towns":[184,129],"manse":[208,146],"case":[60,84],"mics":[190,84],"tvcam":[92,132],"tboard":[130,146],"chair":[130,112],"flowers":[70,72],"bench":[160,62],"ped":[252,70],"plinth":[150,84],"cloud":[120,86],"sunL":[110,110],"moonL":[100,100],"coinL":[84,84],"starL":[96,94],"bagL":[140,134],"heartL":[72,70],"notes":[70,60],"bubble":[80,66]};
-const BWEB=new Set(["adidas","castore","hummel","jako","joma","kappa","macron","mizuno","new-balance","nike","puma","umbro"]);
+const BWEB=new Set(["adidas","castore","ea7","eye-sport","hummel","jako","joma","kappa","kelme","macron","mizuno","new-balance","nike","puma","umbro","warrix"]);
 /* ---------- ชุดเหย้าของสโมสร ----------
    ชื่อ|สีเสื้อ|สีรอง|ลาย|กางเกง|ถุงเท้า|ผู้ผลิต   (สีเป็นรหัสฐานสิบหกแบบย่อได้ ลาย - คือเสื้อสีพื้น)
-   ลาย: s ริ้วตั้ง  h ริ้วนอน  v ครึ่งซ้ายขวา  l แขนคนละสี  c แถบกลาง  C แถบกลางกว้าง  b แถบคาดอก  x แถบเฉียง  d ตัดเฉียง  k กากบาท  q ตาราง
+   ลาย: s ริ้วตั้ง  h ริ้วนอน  v ครึ่งซ้ายขวา  w ครึ่งซ้ายขวาแขนสลับสี  l แขนคนละสี  c แถบกลาง  C แถบกลางกว้าง  b แถบคาดอก  x แถบเฉียง  d ตัดเฉียง  k กากบาท  q ตาราง
    ผู้ผลิตของ 5 ลีกใหญ่เทียบกับรายชื่อฤดูกาล 2026/27 แล้ว ช่องว่างคือยังไม่มีข้อมูล */
 const KITT=`Manchester City|6cabdd|fff|-|fff|6cabdd|P
 Liverpool|c8102e|fff|-|c8102e|c8102e|A
@@ -2622,10 +2622,10 @@ Atalanta|1e71b8|1a1a1a|s|1a1a1a|1a1a1a|B
 Fiorentina|482e92|fff|-|482e92|482e92|J
 Bologna|a21c26|1a2f48|s|fff|1a2f48|M
 Torino|881f19|fff|-|fff|881f19|J
-Genoa|ad1919|011e41|v|011e41|011e41|K
+Genoa|ad1919|011e41|w|011e41|011e41|K
 Udinese|fff|1a1a1a|s|1a1a1a|fff|M
 Parma|fff|1a1a1a|k|1a1a1a|fff|P
-Cagliari|b01028|002350|v|002350|002350|Y
+Cagliari|b01028|002350|w|002350|002350|Y
 Como|1b4f9c|fff|-|1b4f9c|1b4f9c|A
 Cremonese|d2001c|9a9da0|s|9a9da0|9a9da0|
 Hellas Verona|002f6c|ffe74a|-|002f6c|002f6c|
@@ -2931,7 +2931,7 @@ function tyPart(g,d,fill,o){const Z=g._k*g._s,b=o&&o.b,sg=b?3.2:1.7,p=new Path2D
 function tyPat(g,k,c2){const R=(x,y,w,h)=>g.fillRect(x,y,w,h),Q=(...a)=>{g.beginPath();a.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()};g.fillStyle=c2;
  if(k==='s')for(const x of [-41,-26,-11,4,19,34])R(x,-134,7.5,76);
  else if(k==='h')for(let y=-122;y<-60;y+=17)R(-42,y,84,8.5);
- else if(k==='v')R(0,-134,42,76);
+ else if(k==='v'||k==='w')R(0,-134,42,76);
  else if(k==='c')R(-9,-134,18,76);
  else if(k==='C')R(-17,-134,34,76);
  else if(k==='b')R(-42,-88,84,11);
@@ -3008,7 +3008,7 @@ function tyHead(g,o){const s=o.skin,hr=o.hair,hs=o.hs,bk=hs===4;
  if(o.mous)tyPart(g,'M0-141q-10-5-17 3 9 5 17 1 8 4 17-1-7-8-17-3z',hr==='#d4d4d4'?'#f3f1f8':hr,{h:TYH});
  if(o.band){tyPart(g,'M-44-176q44-14 88 0v11q-44-14-88 0z','#fff',{d:.25});tyPart(g,'M-14-184h9v-9h10v9h9v10h-9v9h-10v-9h-9z','#FF6F8E')}
  if(o.hp){g.strokeStyle='#12935F';g.lineWidth=6;g.beginPath();g.arc(0,-160,46,Math.PI*1.08,Math.PI*1.92);g.stroke();tyPart(g,tyEl(-46,-152,8,13)+tyEl(46,-152,8,13),'#12935F')}}
-function tyBody(g,o){const s=o.skin,c1=o.c1,c2=o.c2,arm=o.arm||'wave',dr=o.dress||'kit',long=dr==='suit'||dr==='casual'||dr==='coat'||dr==='track',slv=long?c1:s,kit=dr==='kit',pk=o.pt,sl=S=>!kit?c1:pk==='l'?c2:pk==='v'&&S>0||pk==='d'&&S>0?c2:c1,cuf=S=>{const q=sl(S);return pk==='l'||q===c2?c1:c2},lc=long?(o.sh||'#3b4a78'):s;
+function tyBody(g,o){const s=o.skin,c1=o.c1,c2=o.c2,arm=o.arm||'wave',dr=o.dress||'kit',long=dr==='suit'||dr==='casual'||dr==='coat'||dr==='track',slv=long?c1:s,kit=dr==='kit',pk=o.pt,sl=S=>!kit?c1:pk==='l'?c2:(pk==='v'||pk==='d')&&S>0||pk==='w'&&S<0?c2:c1,cuf=S=>{const q=sl(S);return pk==='l'||q===c2?c1:c2},lc=long?(o.sh||'#3b4a78'):s;
  if(o.shadow!==0){g.fillStyle='rgba(10,60,40,.22)';g.beginPath();g.ellipse(0,0,50,8,0,0,7);g.fill()}
  if(dr==='baby'){
   tyPart(g,tyCap(-20,-14,-44,-10,12,13)+tyCap(20,-14,44,-10,12,13),c1);tyPart(g,tyEl(-48,-12,9,12)+tyEl(48,-12,9,12),'#fff',{d:.25});
@@ -3064,7 +3064,7 @@ const tyKit=(c1,c2)=>{const sf=kSf;c1=sf(c1||'#02905C');c2=sf(c2||'#ffffff');con
 /* ---------- ตราสำรองของทีมที่ยังไม่มีไฟล์โลโก้ ----------
    ออกแบบเอง 4 ทรง เลือกจากชื่อทีม ใช้สีและลายเดียวกับเสื้อ มีไฟล์จริงเมื่อไหร่ใช้ไฟล์จริงแทน (รูปทรงตัดขอบและแสงอยู่ใน #bdD) */
 const BSH=['M20 1.600C25.500 4.800 31.500 6 37.300 6V21C37.300 32.300 30.300 39.300 20 43.400 9.700 39.300 2.700 32.300 2.700 21V6C8.500 6 14.500 4.800 20 1.600Z','M20 3.300A19.200 19.200 0 0 1 20 41.700 19.200 19.200 0 0 1 20 3.300Z','M6 2.600H34Q37.400 2.600 37.400 6V21.500C37.400 32 30.500 39.300 20 43.400 9.500 39.300 2.600 32 2.600 21.500V6Q2.600 2.600 6 2.600Z','M20 1.700Q21.200 1.700 22.300 2.300L35.200 9.700Q37.500 11 37.500 13.600V31.400Q37.500 34 35.200 35.300L22.300 42.700Q20 44 17.700 42.700L4.800 35.300Q2.500 34 2.500 31.400V13.600Q2.500 11 4.800 9.700L17.700 2.300Q18.800 1.700 20 1.700Z'];
-const BPT=(()=>{const R=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}z`;let q='';for(let i=0;i<6;i++)for(let j=0;j<6;j++)if((i+j)%2)q+=R(i*7,j*7.5,7,7.5);return{s:[2.6,12.1,21.6,31.1].map(x=>R(x,0,4.8,45)).join(''),h:[3,13,23,33].map(y=>R(0,y,40,5)).join(''),v:R(20,0,20,45),c:R(14,0,12,45),C:R(10,0,20,45),b:R(0,17,40,11),x:'M-2 6L8-4 42 34 34 44Z',d:'M0 45L40 0V45Z',k:R(16,0,8,45)+R(0,18,40,8),q,l:R(0,0,7,45)+R(33,0,7,45)}})();
+const BPT=(()=>{const R=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}z`;let q='';for(let i=0;i<6;i++)for(let j=0;j<6;j++)if((i+j)%2)q+=R(i*7,j*7.5,7,7.5);return{s:[2.6,12.1,21.6,31.1].map(x=>R(x,0,4.8,45)).join(''),h:[3,13,23,33].map(y=>R(0,y,40,5)).join(''),v:R(20,0,20,45),w:R(20,0,20,45),c:R(14,0,12,45),C:R(10,0,20,45),b:R(0,17,40,11),x:'M-2 6L8-4 42 34 34 44Z',d:'M0 45L40 0V45Z',k:R(16,0,8,45)+R(0,18,40,8),q,l:R(0,0,7,45)+R(33,0,7,45)}})();
 const BDG={};
 function bdgOf(c){let b=BDG[c.n];if(b&&b.s===c.c1+c.c2)return b;const i=aHash(c.n)%4,t=inits(c.n),K=KIT[c.n]||{},c1=kSf(c.c1),c2=kSf(c.c2||'#ffffff'),L=lum(c1)>165;return BDG[c.n]={s:c.c1+c.c2,i,d:BSH[i],t,c1,c2,p:K.pt||0,rim:Math.abs(lum(c1)-lum(c2))<40?(L?'#1A3F2C':'#ffffff'):c2,tc:L?(lum(c2)<120?c2:'#1A3F2C'):'#ffffff',f:t.length>2?12.2:t.length>1?15.5:19,y:i%2?22.5:20.5}}
 const BDDEF=`<svg id="bdD" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${BSH.map((d,i)=>`<clipPath id="bd${i}"><path d="${d}"/></clipPath>`).join('')}<linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#001a0e" stop-opacity=".26"/></linearGradient></defs></svg>`;
