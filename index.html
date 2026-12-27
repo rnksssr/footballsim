@@ -2883,6 +2883,14 @@ function renderIntro(){const nc=Math.floor(new Set(CLUBS.map(c=>c.n).concat(...O
  <div class="ttl"><h1>Football Life</h1><p>${tr('จากลูกบอลพลาสติกในซอยแคบ สู่สนามใหญ่ใต้แสงไฟ ใช้ชีวิตนักเตะหนึ่งคนตั้งแต่เกิดจนวันสุดท้าย','From a plastic ball in a narrow alley to a floodlit stadium. Live one footballer’s whole life.')}</p>
  <div class="tags" style="justify-content:center;margin-top:14px">${tag(tr(`${C.length} ประเทศ`,`${C.length} countries`),'sk','globe')}${tag(tr(`${nc}+ สโมสร`,`${nc}+ clubs`),'mt','pitch')}${tag(tr(`${ne}+ เหตุการณ์`,`${ne}+ events`),'pk','cal')}</div></div>
  <div id="acct" style="margin-top:22px"></div>`;renderAcct();toys($('#introIn'))}
+/* เซฟที่เล่นแบบไม่ล็อกอิน: ย้ายขึ้นช่องว่างบนคลาวด์ ลบของในเครื่องต่อเมื่อคลาวด์มีเซฟนั้นแล้วจริง */
+let devBusy=false;
+async function devUp(){const g=readLocal('fls1');if(!g||!FBu()||devBusy)return;if(!slotsOk){acctMsg=['ยังเชื่อมต่อคลาวด์ไม่ได้ ลองใหม่อีกครั้ง','Can’t reach the cloud yet. Try again'];renderAcct();return}
+ const n=[1,2,3].find(i=>!slotData(i));if(!n){acctMsg=['ช่องเซฟเต็มทั้ง 3 ช่อง ลบช่องที่ไม่ใช้ก่อน แล้วค่อยย้าย','All 3 slots are full. Delete one you don’t need first'];renderAcct();return}
+ devBusy=true;acctMsg='';renderAcct();const lim=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj({code:'timeout'}),ms))]);
+ try{await lim(window.FB.save(n,g,nameOf(g)),15000);const x=await lim(window.FB.list(),10000);if(!x||!x[n])throw{code:'timeout'};slots=x;localStorage.setItem(LKEY(n),JSON.stringify(g));localStorage.removeItem('fls1');acctMsg=[`ย้ายขึ้นคลาวด์แล้ว อยู่ในช่องที่ ${n}`,`Moved to the cloud, slot ${n}`]}
+ catch(e){acctMsg=['ย้ายขึ้นคลาวด์ไม่สำเร็จ เซฟในเครื่องยังอยู่ครบ ลองใหม่อีกครั้ง','Couldn’t move to the cloud. Your device save is untouched. Try again']}
+ devBusy=false;renderAcct()}
 function renderAcct(){const real=$('#acct');if(!real)return;const box={set innerHTML(h){if(real._h!==h||real.innerHTML===''){real._h=h;real.innerHTML=h;toys(real)}}},fb=window.FB,em=$('#iEm')?$('#iEm').value:'',gs=readLocal('fls1'),wrap=h=>`<div style="display:grid;gap:12px">${h}</div>`,msg=t=>`<p class="amsg">${t}</p>`;
  const sv=(s,btns,top)=>{const c=s.club&&CLM[s.club];return `<div class="pf slot"><div class="tp">${avt(lkMe(s,{mood:undefined}),64)}<div class="sp">${top?`<span class="d">${top}</span>`:''}<h3>${esc(nameOf(s))}</h3><div class="d">${s.dead?tr('จบชีวิตแล้ว','Life ended'):tr(`อายุ ${s.age} ปี (${s.yr})`,`Age ${s.age} (${s.yr})`)}<br>${esc(s.dead?(C[s.ci]?cn(C[s.ci].n):''):s.club||tx(PN[s.phase])||'')}</div></div>${c?crest(c,38):C[s.ci]?flag(C[s.ci]):''}</div><div class="ac">${btns}</div></div>`};
  const cont=gs&&!gs.dead?sv(gs,`<button class="btn pri" id="bCont">${ico('play','f')}${tr('เล่นต่อ','Continue')}</button>`,tr('เซฟในเครื่องนี้','Saved on this device')):'';
@@ -2899,7 +2907,7 @@ function renderAcct(){const real=$('#acct');if(!real)return;const box={set inner
  const unv=!u.emailVerified&&(u.providerData||[]).some(p=>p.providerId==='password');
  box.innerHTML=wrap(`<div class="row" style="gap:10px;padding:0 4px"><div class="sp" style="line-height:1.3"><span class="f13 sub">${tr('เข้าสู่ระบบแล้ว','Signed in')}</span><br><b style="overflow-wrap:anywhere">${esc(u.displayName||u.email||tr('ผู้เล่น','Player'))}</b></div><button class="btn sm" id="bOut" style="width:auto">${tr('ออกจากระบบ','Sign out')}</button></div>
  ${unv?`<div class="pf s"><div class="row" style="gap:12px;align-items:flex-start">${ic('mail',40)}<p class="note sp">${tr(`ยังไม่ได้ยืนยันอีเมล เราส่งลิงก์ยืนยันไปที่ ${esc(u.email)} แล้ว (ดูในโฟลเดอร์สแปมด้วย) ยืนยันแล้วล็อกอินด้วยอีเมลและรหัสผ่านได้เลย`,`Email not verified yet. We sent a link to ${esc(u.email)} (check spam too). Once verified, sign in with your email and password.`)}</p></div><button id="bVerify" class="btn in sm" style="margin-top:12px">${tr('ส่งอีเมลยืนยันอีกครั้ง','Resend verification email')}</button></div>`:''}
- ${[1,2,3].map(card).join('')}${acctMsg?msg(esc(tx(acctMsg))):''}${msg(tr('เกมบันทึกขึ้นคลาวด์อัตโนมัติ เล่นต่อจากเครื่องไหนก็ได้','Saves sync to the cloud automatically, so you can continue on any device'))}`)}
+ ${gs?sv(gs,`<button class="btn pri" id="bUp" ${devBusy||!slotsOk?'disabled':''}>${ic('cloudy',24)}${devBusy?tr('กำลังย้าย…','Moving…'):tr('ย้ายขึ้นคลาวด์','Move to the cloud')}</button>`,tr('อยู่ในเครื่องนี้เท่านั้น','Only on this device')):''}${[1,2,3].map(card).join('')}${acctMsg?msg(esc(tx(acctMsg))):''}${msg(tr('เกมบันทึกขึ้นคลาวด์อัตโนมัติ เล่นต่อจากเครื่องไหนก็ได้','Saves sync to the cloud automatically, so you can continue on any device'))}`)}
 /* ---------- ใบแจ้งเกิด ---------- */
 function renderBirth(){const c=cty(),th=C[0];
  const cmp=(l,a,b)=>`<tr><td>${l}</td><td class="n">${a}</td><td class="n"><b>${b}</b></td></tr>`;
@@ -3041,7 +3049,7 @@ function tabMore(){const ct=cty(),le=Math.round(ct.le),nx=ico('next'),row=(k,t,r
  return `<h1 class="T1">${tr('เพิ่มเติม','More')}</h1><div class="th3">${[['auto',tr('อัตโนมัติ','Auto'),imgP('sunL','width:46px;margin-right:1px')+imgP('moonL','width:42px')],['light',tr('สว่าง','Light'),imgP('sunL','width:74px')],['dark',tr('มืด','Dark'),imgP('moonL','width:62px')]].map(([k,l,a],i)=>`<button data-th="${k}" class="t${i} ${theme===k?'on':''}" aria-pressed="${theme===k}"><span>${a}</span><em>${l}</em></button>`).join('')}</div>
  <div class="pf m20" style="padding:4px 18px">${row('globe',tr('ภาษา','Language'),`<span class="v">${EN()?'English':'ไทย'}${nx}</span>`,'mLang')}${row('bolt',tr('ตัดสินใจอัตโนมัติ','Auto-decide'),`<span class="tog ${S.auto?'on':''}"><i></i></span>`,'mAuto')}
  <div class="sr2"><div class="row" style="gap:14px">${ic('pitch',40)}<span class="sp" style="line-height:1.3">${tr('เปิดแมตช์ 2D เมื่อถึงวันแข่ง','Open the 2D match on matchday')}</span></div><div class="seg">${Object.keys(LIVEM).map(k=>`<button data-simau="${k}" class="${simPref('auto','off')===k?'on':''}">${tx(LIVEM[k])}</button>`).join('')}</div></div>
- ${slot?row('cloudy',tr('บันทึกขึ้นคลาวด์ตอนนี้','Save to cloud now'),nx,'mSync',esc(tx(syncMsg)||tr('ช่องที่ '+slot,'Slot '+slot))):''}${row('home',tr('กลับหน้าเริ่มเกม','Back to start screen'),nx,'mHome')}</div>
+ ${slot?row('cloudy',tr('บันทึกขึ้นคลาวด์ตอนนี้','Save to cloud now'),nx,'mSync',esc(tx(syncMsg)||tr('ช่องที่ '+slot,'Slot '+slot))):row('cloudy',tr('ย้ายเซฟขึ้นคลาวด์','Move save to the cloud'),nx,'bHome2',tr('ตอนนี้อยู่ในเครื่องนี้เท่านั้น ลบแอปแล้วจะหาย','Only on this device now, lost if you delete the app'))}${row('home',tr('กลับหน้าเริ่มเกม','Back to start screen'),nx,'mHome')}</div>
  ${H2(tr('ครอบครัว','Family'))}<div class="pf fml">${fm.map(([n,o,t,al])=>`<div class="${al?'':'gone'}"><span class="h">${hdt(o,76)}</span><b>${n}</b><span class="sub f12">${t}</span></div>`).join('')}</div>
  <div class="pf m14" style="padding:6px 18px">${kvs([[tr('ฐานะเดิม','Background'),tx(WN[S.wealth])],[tr('งาน','Job'),S.job?esc(tx(S.job.n)):S.postN?esc(tx(S.postN)):S.phase==='pro'?tx(PN.pro):tr('ยังไม่มี','None yet')]])}</div>
  ${H2(tr('ลูกปัดชีวิต','Life beads'),sm2(tr(`ปีที่ ${S.age} คาดเฉลี่ย ${le} ปี`,`Year ${S.age} of about ${le}`)))}<div class="pf"><div class="bead">${Array.from({length:nb},(_,i)=>{const m=S.map[i],k=i===S.age?'cur':m?bk(m):'';return `<i class="${k?'k':''}${i===S.age?' cur':''}${i===le?' le':''}"${k?` style="--a:${BD[k][0]};--b:${BD[k][1]}"`:''}></i>`}).join('')}</div><div class="lgd" style="padding:16px 0 0">${[['low',tr('สุขน้อย','Low')],['mid',tr('พอไปได้','Fair')],['hi',tr('มีความสุข','Happy')],['top',tr('สุขมาก','Great')],['cur',tr('ปีนี้','This year')]].map(([k,l])=>`<span><i style="background:${BD[k][1]}"></i>${l}</span>`).join('')}</div></div>
@@ -3357,6 +3365,7 @@ document.addEventListener('click',e=>{
   case'hLang':setLang(EN()?'th':'en');break;
   case'bNew':slot=0;roll();renderBirth();show('birth');break;
   case'bCont':slot=0;{const s=load();if(s)startGame(s)}break;
+  case'bUp':devUp();break;
   case'bEmail':showEmail=true;renderAcct();break;
   case'bGuest':guestWarn=true;renderAcct();break;
   case'bGuestNo':guestWarn=false;renderAcct();break;
