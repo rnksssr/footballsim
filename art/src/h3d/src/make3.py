@@ -1,9 +1,10 @@
-from make2 import *; import hair as HR
+from make2 import *; import hair as HR, hair2 as H2
 REC=[]; _st=HR.strand
 def _rec(root,dirs,ln,w,n,seg,face,taper=1.): REC.append((np.asarray(root),np.asarray(dirs)[:,:seg],np.asarray(ln),np.asarray(w),n,seg,np.asarray(face))); return _st(root,dirs,ln,w,n,seg,face,taper)
 HR.strand=_rec
 SKIN=dict(m20=dict(tone='#b98766',stub=.5),m15=dict(tone='#b98766',stub=.12),m9=dict(tone='#bd8c6c',stub=0,clean=.45,blush=1.),m1=dict(tone='#c39374',stub=0,clean=.7),m65=dict(tone='#b58464',stub=.42,clean=-.35),f28=dict(tone='#bb8a69',stub=0,clean=.5,lip=1.6),f9=dict(tone='#bd8c6c',stub=0,clean=.5,lip=1.15),f65=dict(tone='#b98867',stub=0,clean=-.1,lip=1.3))
-HS=dict(m20=(1,2,3,'b'),m15=(1,2,3),m9=(1,2,3),m1=(5,3),m65=(1,3,6,'m'),f28=(4,),f9=(4,),f65=(4,))
+NEW=(7,9,10,11,12,13,14,15,16); BRD=('bm','bg','bf')
+HS=dict(m20=(1,2,3)+NEW+BRD,m15=(1,2,3)+NEW+BRD,m9=(1,2,3),m1=(5,3),m65=(1,2,3,6)+NEW+BRD,f28=(4,),f9=(4,),f65=(4,))
 def teeth(B,v,h):
     """ฟันบนทีละซี่ เรียงตามแนวโค้งของฟันในหุ่นฐาน พร้อมเหงือก"""
     u=np.unique(B.F[B.G=='helper-upper-teeth']); p=v[u]; a=np.arctan2(p[:,0],p[:,2]-p[:,2].min()+.05); zf=p[:,2].max()-.022*h.k; hw=abs(p[:,0]).max(); y0,y1=p[:,1].min(),p[:,1].max(); q=p[(abs(p[:,0])>.9*hw)]; dp=zf-q[:,2].max(); k=hw/.36; my=h.mouth[1]; ed=lambda x: my+h.k*np.minimum(-.060+1.9*(x/h.k)**2,.10)
@@ -127,7 +128,18 @@ class Ex:
         for st in HS[b]:
             if which and str(st) not in which: continue
             rng=np.random.default_rng(5); REC.clear(); nk=.55
-            if b=='m9' and st!=2 or b=='m1' and st==3 or b=='m15' and st==3: HR.long(h,(v,bt,Nr),head,rng,n=4200,seg=6,L0={('m9',1):.62,('m9',3):.86,('m1',3):.50,('m15',3):.92}[(b,st)],w=.0135 if b!='m1' else .010,part=.0 if st==1 else .30,clear=.05,vol=.9,radial=1. if st==1 or b=='m1' else .62,dens0=.8)
+            body=(v,bt,Nr); lp_=s.m['lips'][uu]
+            if st==7: H2.buzz(h,head,rng)
+            elif st==9: H2.slick(h,body,head,rng); nk=.75
+            elif st==10: H2.hawk(h,head,rng)
+            elif st==11: H2.afro(h,head,rng)
+            elif st==12: HR.long(h,body,head,rng,n=4500,seg=9,L0=1.72,w=.0175,vol=1.15,part=.03,dens0=.9,clear=.04,frame=1)
+            elif st==13: H2.bun(h,body,head,rng); nk=.8
+            elif st==14: H2.dread(h,body,head,rng); nk=.35
+            elif st==15: H2.rows(h,body,head,rng); nk=.6
+            elif st==16: HR.long(h,body,head,rng,n=4300,seg=6,L0=.90,w=.0135,part=.30,clear=.05,vol=.95,radial=.62,dens0=.8)
+            elif st in BRD: H2.beard(h,head,rng,st[1],lp_)
+            elif b=='m9' and st!=2 or b=='m1' and st==3 or b=='m15' and st==3: HR.long(h,(v,bt,Nr),head,rng,n=4200,seg=6,L0={('m9',1):.62,('m9',3):.86,('m1',3):.50,('m15',3):.92}[(b,st)],w=.0135 if b!='m1' else .010,part=.0 if st==1 else .30,clear=.05,vol=.9,radial=1. if st==1 or b=='m1' else .62,dens0=.8)
             elif b=='m65' and st==3: HR.long(h,(v,bt,Nr),head,rng,n=3800,seg=6,L0=.80,w=.0125,part=.42,clear=.03,vol=.45,dens0=.85)
             elif st==1 and b=='m65': crop(h,SF,head,rng,n=3400,ns=5200,w=.0095,top=.62,lift=.7,front=0,full=1,slen=.8,back=.3)
             elif st==1: crop(h,SF,head,rng,n=3600,ns=5200,w=.0100,front=0)
@@ -143,6 +155,7 @@ class Ex:
             K=Pack(b=b,S=SCL); K.h['h']=s.strands(K,REC[:],s.oc,nk); K.save(f'h_{b}_{st}')
     def tex(s,src,huv,t2,F,FT):
         h=s.h; v,Nr,m=s.v,s.Nr,s.m; b=s.c.b; so=SKIN[b]; S=1024; o=np.argsort(np.hypot(v[src][t2].mean(1)[:,0],v[src][t2].mean(1)[:,2]-h.c[2])); K4=('lips','lid','ear','nail'); at=lambda O:dict(lips=O[:,6],lid=O[:,7],ear=O[:,8],nail=O[:,9]); val=np.concatenate([v[src],Nr[src]]+[m[a][src][:,None] for a in K4],1); O,Mk=skin.raster(huv,t2[o],val,S,S); O=skin.dilate(O,Mk).reshape(-1,10); C=skin.paint(O[:,:3],O[:,3:6],at(O),h,**{**so,'stub':0,'hairmask':False}); Image.fromarray((C.reshape(S,S,3)*255).round().astype(np.uint8)).save(f'{OUT}t_{b}.webp',quality=84,method=6); M=skin.hmask(O[:,:3],at(O),h,so['stub'],b); Image.fromarray((M.reshape(S,S,3)*255).round().astype(np.uint8)).resize((768,768),Image.LANCZOS).save(f'{OUT}k_{b}.webp',quality=80,method=6)
+        if b in('m20','m15','m65'): q=M[:,2:3]*np.stack(H2.beardm(h,O[:,:3],O[:,6]),1); Image.fromarray((q.reshape(S,S,3)*255).round().astype(np.uint8)).resize((640,640),Image.LANCZOS).save(f'{OUT}s_{b}.webp',quality=82,method=6)
 def outfit(x,name,L,floor=.45):
     x.occ(L,floor); K=Pack(b=x.c.b,S=SCL); K.h['m']=[putmesh(K,e) for e in L]
     if x.c.b=='m20': flow({e['name']:e for e in L})

@@ -29,8 +29,10 @@ function natKit(ct){const k=NKIT[ct.e],n=ct.fl||['#FF7E98','#fff'],sat=q=>{const
 /* นามสกุลที่สกรีนหลังเสื้อ */
 const kitNm=s=>{const l=tx(s.last)||tx(s.first)||'';return String(l).trim().toUpperCase()};
 function lkMe(s,x){if(!s)return Object.assign({skin:TSK[2],hair:THR[0],hs:1,arm:'wave',num:10,cr:'*'},tyKit('#02905C','#FFE08F'),{sh:'#ffffff',so:'#FFC93F'},x);
- const a=s.age,h=aHash(s.id),old=a>=58,c=s.club&&CLM[s.club],o={skin:TSK[s.skin]||TSK[2],fc:h,hair:old?'#CBDED2':s.hair,hs:a<2?5:old&&h%2?6:[1,2,3][h%3],arm:'wave'};
+ const a=s.age,h=aHash(s.id),old=a>=58,c=s.club&&CLM[s.club],L=a>=13&&s.lk||{},nat=old?'#CBDED2':s.hair,o={skin:TSK[s.skin]||TSK[2],fc:h,hair:L.hc||nat,hs:L.hs||(a<2?5:old&&h%2?6:[1,2,3][h%3]),arm:'wave'};
  if(old){o.old=1;if(h%3===0)o.mous=1}
+ /* ลุคที่เลือกจากร้านตัดผม: ย้อมผมแล้วคิ้วกับหนวดยังเป็นสีธรรมชาติ */
+ if(L.hc)o.br=o.bc=nat;if(L.bc)o.bc=L.bc;if(L.bt!=null&&a>=16){o.bt=L.bt;o.bl=L.bl||3;delete o.mous}
  if(a<3)Object.assign(o,{dress:'baby',c1:TKC[(h>>3)%5]},a<2?{pac:1}:{hs:[1,2,3][h%3]});
  else if(s.phase==='pro'&&c&&!s.dead)Object.assign(o,kitOf(c),{num:artNum(s),nm:kitNm(s)});
  else if(s.phase==='manager'&&!s.dead)Object.assign(o,{dress:'suit',c1:'#1B4630',c2:c?c.c1:'#FF7E98',sh:'#143A27',boot:'#0D2E1E',lap:'#205E40'});
@@ -100,7 +102,7 @@ const sgK=e=>e.dataset.sg+'|'+e.clientWidth+'x'+e.clientHeight+(f3S===3?'t':'');
 /* ตัวการ์ตูนสำรอง */
 function stgToy(e,D){const c=e.querySelector('.sgc'),d=tyK(),w=e.clientWidth*d,h=e.clientHeight*d;c.width=w;c.height=h;const g=c.getContext('2d');g._k=1;const v=D.v||[0,1.12],q=h/((v[1]-v[0])*214),fy=h+v[0]*214*q;[...D.p].sort((a,b)=>(a.z||0)-(b.z||0)).forEach(p=>toyDraw(g,Object.assign({},p.o,{arm:{wave:'wave',up:'up',hold:'up'}[p.a]||'hip',mood:p.m,stat:p.st?'#F4C95D':0}),w/2+(p.x||0)*11.5*q,fy-(p.y||0)*11.5*q,q));c.classList.add('on');e.classList.add('ok')}
 function sgPaint(e){if(!e.clientWidth){/* ยังไม่แสดง รอเฟรมถัดไป */if(!e._w){e._w=1;requestAnimationFrame(()=>{e._w=0;if(e.clientWidth)sgPaint(e)})}return}const k=sgK(e);if(e._k===k)return;let D;try{D=JSON.parse(e.dataset.sg)}catch(x){return}
- if(f3S===3){e._k=k;stgToy(e,D);return}if(!F3)return;e._k=k;
+ if(f3S===3){e._k=k;stgToy(e,D);return}if(!F3)return;if(D.live&&SAL&&!e.closest('#brb'))return;e._k=k;
  if(D.live){const h=e.querySelector('.glh'),r=h.shadowRoot||h.attachShadow({mode:'open'});LVE.box=e;LVE.show(r.host._h||(r.host._h=glBox(r)),D,e.dataset.sg.length+aHash(e.dataset.sg)+'|'+D.live).then(()=>{e.classList.add('ok')}).catch(x=>{console.error(x);e._k=''});return}
  const d=Math.min(2.5,tyK()),w=Math.round(e.clientWidth*d),h=Math.round(e.clientHeight*d),c=e.querySelector('.sgc'),hit=TYC.get(k),put=m=>{c.width=w;c.height=h;c.getContext('2d').drawImage(m,0,0);c.classList.add('on');e.classList.add('ok')};if(hit&&hit.width){put(tyMake(k));return}
  const m=document.createElement('canvas');m.width=w;m.height=h;F3.still(m,Object.assign({off:1},D),()=>e.isConnected&&sgK(e)===k).then(r=>{if(!r)return;TYC.set(k,m);tyPx+=w*h;if(e.isConnected&&sgK(e)===k)put(m)}).catch(x=>{console.error(x);if(e._k===k)e._k=''})}

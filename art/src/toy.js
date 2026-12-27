@@ -133,6 +133,6 @@ function tyBody(g,o){const s=o.skin,c1=o.c1,c2=o.c2,arm=o.arm||'wave',dr=o.dress
  else armD(1,arm!=='hip');
  if(o.bouq){[[40,-150],[54,-158],[66,-148]].forEach((q,i)=>tyPart(g,tyCir(q[0],q[1],8),['#FF8FA8','#FFC93F','#7FD3A8'][i]))}}
 /* วาดเต็มตัวลงบริบท โดยจุดเท้าอยู่ที่ (x,y) */
-function toyDraw(g,o,x,y,sc){g.save();g.translate(x,y);g.scale(sc,sc);g._s=sc;const baby=o.dress==='baby',ks=o.age==='kid'?.74:o.age==='teen'?.9:1;g.scale(ks,ks);g._s=sc*ks;
+function toyDraw(g,o,x,y,sc){g.save();g.translate(x,y);g.scale(sc,sc);g._s=sc;if(o.hs>6)o=Object.assign({},o,{hs:{8:1,7:1,10:1,9:3,12:3,13:3,16:3}[o.hs]||2});if(o.bt!=null)o=Object.assign({},o,{beard:o.bt>1&&o.bl>2,mous:o.bt===1&&o.bl>2});const baby=o.dress==='baby',ks=o.age==='kid'?.74:o.age==='teen'?.9:1;g.scale(ks,ks);g._s=sc*ks;
  if(o.stat){o=Object.assign({},o,{skin:o.stat,c1:o.stat,c2:'#fff6d8',sh:o.stat,so:o.stat,boot:o.stat,hair:o.stat,cr:0,mk:0,pt:0})}
  tyBody(g,o);g.save();const hk=baby?.84:o.age==='kid'?1.04:.9;g.translate(0,baby?66:o.age==='kid'?8:-12);g.scale(hk,hk);g._s=sc*ks*hk;tyHead(g,o);g.restore();g.restore()}
