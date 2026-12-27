@@ -3021,7 +3021,7 @@ function tyBody(g,o){const s=o.skin,c1=o.c1,c2=o.c2,arm=o.arm||'wave',dr=o.dress
     g.font=`600 ${String(o.num).length>1?31:35}px "FLS Digits",Mitr,sans-serif`;g.fillText(o.num,0,-73.5)}}
   else{if(!o.stat){g.fillStyle=s;g.beginPath();g.moveTo(-13,-128);g.lineTo(0,-109.500);g.lineTo(13,-128);g.closePath();g.fill()}
    g.strokeStyle=o.stat?c2:cuf(0);g.lineWidth=4.6;g.beginPath();g.moveTo(-15,-126);g.quadraticCurveTo(-9,-117,0,-109);g.quadraticCurveTo(9,-117,15,-126);g.stroke();
-   if(!o.stat){if(o.cr)tyCrest(g,o,CRX*15,-96.500,16.500);if(o.mk)tyMk(g,o,-CRX*(o.pt==='C'?9.5:15),o.pt==='x'?-95:-97.500,9.600)}}}
+   if(!o.stat){if(o.cr)tyCrest(g,o,CRX*(o.pt==='C'?15:19),-98,16.500);if(o.mk)tyMk(g,o,-CRX*(o.pt==='C'?9.5:o.pt==='x'?15:19),o.pt==='x'?-95:-98.500,9.600)}}}
  if(arm==='hold'){H(-1).forEach((d,i)=>tyPart(g,d,i||long?c1:s));H(1).forEach((d,i)=>tyPart(g,d,i||long?c1:s))}
  else armD(1,arm!=='hip');
  if(o.bouq){[[40,-150],[54,-158],[66,-148]].forEach((q,i)=>tyPart(g,tyCir(q[0],q[1],8),['#FF8FA8','#FFC93F','#7FD3A8'][i]))}}
@@ -3107,9 +3107,9 @@ let lostN=[];
 function f3Lost(){const n=Date.now();lostN=lostN.filter(t=>n-t<9e4);lostN.push(n);if(lostN.length>3)return f3Fail();f3S=1;const go=()=>{if(document.hidden){document.addEventListener('visibilitychange',go,{once:true});return}F3.reset();LVE=new F3.Live;f3S=2;document.querySelectorAll('.stg').forEach(e=>{e._k='';if(e.querySelector('.glh'))e.classList.remove('ok')});avP.clear();toys()};setTimeout(go,250)}
 function f3Load(){if(f3S)return;f3S=1;
  try{const c=document.createElement('canvas');if(!c.getContext('webgl2'))throw 0}catch(e){f3Fail();return}
- import('./art/h/stage.js?v=a1d105').then(async m=>{const f=await import('./art/h/fig.js?v=3b647f');Object.assign(f.cfg,{look:look3,crest:async n=>{const c=n&&(CLM[n]||oppC(n,''));return c?(await crCan({cr:n,c1:'#ffffff',c2:'#ffffff'})).crc:0},lost:f3Lost,pause:()=>!$('#ov').classList.contains('hid')||!$('#sim').classList.contains('hid')||!LVE||!LVE.el||!LVE.el.offsetWidth});F3=m;f3S=2;LVE=new m.Live;toys();setTimeout(f3Warm,9000)}).catch(e=>{console.error(e);f3Fail()})}
+ import('./art/h/stage.js?v=d143ac').then(async m=>{const f=await import('./art/h/fig.js?v=33c42b');Object.assign(f.cfg,{look:look3,crest:async n=>{const c=n&&(CLM[n]||oppC(n,''));return c?(await crCan({cr:n,c1:'#ffffff',c2:'#ffffff'})).crc:0},lost:f3Lost,pause:()=>!$('#ov').classList.contains('hid')||!$('#sim').classList.contains('hid')||!LVE||!LVE.el||!LVE.el.offsetWidth});F3=m;f3S=2;LVE=new m.Live;toys();setTimeout(f3Warm,9000)}).catch(e=>{console.error(e);f3Fail()})}
 /* ว่างแล้วค่อยโหลดชุดที่น่าจะเจอต่อไปมาเก็บไว้ หน้าต่างเหตุการณ์จะได้ขึ้นทันที */
-async function f3Warm(){if(f3S!==2||navigator.connection&&navigator.connection.saveData)return;const w=[lkNp(1,SUT('#205E40','#FFC93F')),lkNp(2,CAS('#5FD9A6')),lkNp(3,{...CAS('#FF8FA8'),hs:4,lash:1}),lkNp(2,{dress:'track',c1:'#2FA872'})],f=await import('./art/h/fig.js?v=3b647f');for(const o of w)for(const n of f.filesOf(o)){if(document.hidden)return;try{await fetch(f.url(n+'.bin'))}catch(e){return}}}
+async function f3Warm(){if(f3S!==2||navigator.connection&&navigator.connection.saveData)return;const w=[lkNp(1,SUT('#205E40','#FFC93F')),lkNp(2,CAS('#5FD9A6')),lkNp(3,{...CAS('#FF8FA8'),hs:4,lash:1}),lkNp(2,{dress:'track',c1:'#2FA872'})],f=await import('./art/h/fig.js?v=33c42b');for(const o of w)for(const n of f.filesOf(o)){if(document.hidden)return;try{await fetch(f.url(n+'.bin'))}catch(e){return}}}
 /* ---------- รูปโปรไฟล์ ---------- */
 const avK=c=>[c.dataset.ty,c.dataset.av,c.dataset.sc,f3S===3?'t':''].join('|');
 const avP=new Map;
@@ -3173,7 +3173,7 @@ function momSc(k,s,x){const c=s.club&&CLM[s.club],me=q=>lkMe(s,q),h=aHash(s.id),
  case'wedding':return one('garden',[P(me(suit),-2.7,14,'sure','joy'),P({...W,dress:'gown',c1:'#ffffff',c2:'#ffffff',veil:1},2.8,-14,'easy','joy')],[['arch',0,0,-7,1.08]],{v:[.10,1.24],w:15,...x});
  case'baby':return one('nursery',[P(me(kid?{num:0}:cas),-2.4,16,'easy','joy'),P({skin:TSK[s.skin],fc:h,hair:THR[h%5],hs:5,dress:'baby',c1:'#FFC9D6'},3.9,-16,'sit','cheer',{z:1.4,y:kid?4.3:6.9,s:1.12,nt:1})],[['stand',3.9,0,1.2,kid?.6:.96],['balloons',-8.5,0,-6,.95]],{lo:kid?.16:.27,v:kid?[.12,1.24]:[.22,1.20],w:kid?12:13.5,...x});
  case'hospital':return one('ward',[P(me({num:0}),-2.9,16,'easy','sad'),P(lkNp(h>>1,{dress:'coat',c1:'#ffffff',c2:'#5AADFF',sh:'#8FB4E8',hs:h%2?4:3,lash:h%2,glass:1}),3.0,-16,'easy','')],0,{w:14,...x});
- case'signing':return one('press',[P(me(),-3.1,12,'sure','joy',{z:-1}),P(lkNp(h>>2,{...SUT('#1B4630','#FFC93F'),glass:h%2}),3.1,-12,'sure','easy',{z:-1})],[['mics',0,0,4.2,1],['crest',0,17.2,-6,1]],{cr:s.club,v:[.28,1.30],w:15.5,...x});
+ case'signing':return one('press',[P(me(),-3.1,12,'sure','joy',{z:-1}),P(lkNp(h>>2,{...SUT('#1B4630','#FFC93F'),old:1,hs:[3,1,6][h%3],hair:['#6e6a66','#4a3d34','#8d8985'][(h>>4)%3]}),3.1,-12,'sure','easy',{z:-1,s:1.05})],[['mics',0,0,4.2,1],['crest',0,17.2,-6,1]],{cr:s.club,v:[.28,1.30],w:15.5,...x});
  case'trophy':return one('stadium',[P(me(),0,0,'hold','joy')],[['cup',0,0,0,kid?.72:.95],['confetti']],{v:kid?[.10,1.62]:[.22,1.50],...x});
  case'school':return one('school',[P(me(),0,-8,'wave','cheer')],0,x);
  case'graduation':return one('garden',[P(me(kid?{grad:1,num:0}:{grad:1,...suit}),0,-8,'wave','joy')],[['confetti']],{v:kid?[.12,1.30]:[.25,1.28],...x});

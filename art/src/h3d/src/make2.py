@@ -1,7 +1,7 @@
 """ส่งออกตัวละครเป็นไฟล์ย่อย : ตัว ผม ชุด บีบอัดให้เล็กสำหรับมือถือ"""
 from wear2 import *; import gzip,struct
 NB=len(RB); OUT='/home/claude/h3d/cast/'
-MOR=dict(blink={'eye-left-closure':1.0,'eye-right-closure':1.0},smile={'mouth-corner-puller':1.0,'eye-left-slit':.18,'eye-right-slit':.18},brow={'eyebrows-left-up':1.,'eyebrows-right-up':1.},sad={'mouth-depression':.55,'mouth-elevation':.25,'eyebrows-left-inner-up':1.,'eyebrows-right-inner-up':1.,'eye-left-slit':.25,'eye-right-slit':.25})
+MOR=dict(blink={'eye-left-closure':1.0,'eye-right-closure':1.0},smile={'mouth-retraction':1.0,'mouth-corner-puller':.22,'eye-left-slit':.16,'eye-right-slit':.16},grin={'mouth-upward-retraction':.92,'mouth-retraction':.95,'mouth-parling':.10,'eye-left-slit':.26,'eye-right-slit':.26,'eyebrows-left-extern-up':.12,'eyebrows-right-extern-up':.12},brow={'eyebrows-left-up':1.,'eyebrows-right-up':1.},sad={'mouth-depression':.55,'mouth-elevation':.25,'eyebrows-left-inner-up':1.,'eyebrows-right-inner-up':1.,'eye-left-slit':.25,'eye-right-slit':.25})
 # ---------- บีบอัด ----------
 class Pack:
     def __init__(s,**h): s.b=bytearray(); s.h=h

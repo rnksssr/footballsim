@@ -4,6 +4,21 @@ def _rec(root,dirs,ln,w,n,seg,face,taper=1.): REC.append((np.asarray(root),np.as
 HR.strand=_rec
 SKIN=dict(m20=dict(tone='#b98766',stub=.5),m15=dict(tone='#b98766',stub=.12),m9=dict(tone='#bd8c6c',stub=0,clean=.45,blush=1.),m1=dict(tone='#c39374',stub=0,clean=.7),m65=dict(tone='#b58464',stub=.42,clean=-.35),f28=dict(tone='#bb8a69',stub=0,clean=.5,lip=1.6),f9=dict(tone='#bd8c6c',stub=0,clean=.5,lip=1.15),f65=dict(tone='#b98867',stub=0,clean=-.1,lip=1.3))
 HS=dict(m20=(1,2,3,'b'),m15=(1,2,3),m9=(1,2,3),m1=(5,3),m65=(1,3,6,'m'),f28=(4,),f9=(4,),f65=(4,))
+def teeth(B,v,h):
+    """ฟันบนทีละซี่ เรียงตามแนวโค้งของฟันในหุ่นฐาน พร้อมเหงือก"""
+    u=np.unique(B.F[B.G=='helper-upper-teeth']); p=v[u]; a=np.arctan2(p[:,0],p[:,2]-p[:,2].min()+.05); zf=p[:,2].max()-.022*h.k; hw=abs(p[:,0]).max(); y0,y1=p[:,1].min(),p[:,1].max(); q=p[(abs(p[:,0])>.9*hw)]; dp=zf-q[:,2].max(); k=hw/.36; my=h.mouth[1]; ed=lambda x: my+h.k*np.minimum(-.060+1.9*(x/h.k)**2,.10)
+    c=lambda t: np.stack([(hw+.004)*np.sin(t),0*t,zf+.004-dp*1.05*(1-np.cos(t))],-1); tt=np.linspace(0,1.55,400); s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(c(tt),axis=0),axis=1))]; at=lambda x: np.sign(x)*np.interp(abs(x),s,tt)
+    P=[];N=[];T=[];A=[];U=[];n=0; W_=np.array([.086,.068,.074,.066,.066,.095])*k; H_=np.array([.108,.098,.108,.092,.088,.080])*k; X=np.r_[0,np.cumsum(W_)]; g=np.linspace(-1,1,7); m=7
+    def put(x,y,o,ao,au):
+        nonlocal n
+        t=at(x.ravel()); q=c(t); nn=nz(np.stack([np.sin(t)/(hw+.004),0*t,np.cos(t)/(dp*1.05)],-1)*[1,0,1]); V=q+nn*o.ravel()[:,None]; V[:,1]=y.ravel(); _,tr=sheet(V.reshape(*x.shape,3)); nv=normals(V,tr)
+        if (nv*nn).sum()<0: tr=tr[:,::-1]; nv=-nv
+        P.append(V);N.append(nz(nv+.35*nn));T.append(tr+n);A.append(ao.ravel());U.append(au.ravel()); n+=len(V)
+    for sg in(1,-1):
+        for i in range(6):
+            G,Q=np.meshgrid(g,g); yb=ed(X[i]+W_[i]/2)+(0 if i!=1 else .007)*k; r=1-.05*np.clip(-Q,0,1)**6; x=sg*(X[i]+W_[i]*(.5+.499*G*(1-.05*(Q>0)*Q)*r)); y=yb+H_[i]*(.5+.5*Q)+.010*k*np.clip(abs(G)-.55,0,1)**2*4*(Q<-.5); o=.020*k*(1-abs(G)**5)*(1-.6*abs(Q)**6)-.012*k; f=1-.62*(X[i]/X[-1])**1.2; put(x,y,o,f*(.80+.20*(1-abs(G)**6))*(.86+.14*(Q<.3)),np.ones_like(G))
+    G,Q=np.meshgrid(np.linspace(-1,1,33),np.linspace(0,1,4)); y=ed(abs(G)*X[-1])+(.086+.14*Q)*k; put(G*X[-1],y,-.012*k+.022*k*np.sin(Q*2.2),.55*(1-.6*abs(G)**1.5),np.zeros_like(G))
+    return[np.concatenate(z) for z in(P,N,T,A,U)]
 class Ex:
     def __init__(s,c):
         s.c=c; r=s.r=c.r; B=s.B=c.B; s.ks=list(c.rec); s.base=s.ks[0]; R=c.rec[s.base]; s.R,s.T=R['R'],R['T']; s.mk=s.ks[1:]; s.H=c.H; s.v=c.v; s.Nr=normals(c.v,c.bt); s.m=masks(B); s.h=skin.Head(Rig(c.v0),s.m['lips'],c.v)
@@ -56,7 +71,7 @@ class Ex:
         for q in np.where(bad)[0]:
             for j in range(3):
                 if huv[t[q,j],0]<.5: ex.append(t[q,j]); t2[q,j]=len(P)+len(ex)-1
-        ex=np.array(ex,int); src=np.concatenate([uu,uu[ex]]); huv=np.concatenate([huv,huv[ex]+[1,0]]); DV={k:expr(B,x) for k,x in MOR.items()}; hide=np.clip(fn[src]*.28,0,.075)[:,None]; W=RW[src]; hp=Vp[src]-Np[src]*hide; L,N=tob(W,s.R,s.T,hp,Np[src]); mor={}
+        ex=np.array(ex,int); src=np.concatenate([uu,uu[ex]]); huv=np.concatenate([huv,huv[ex]+[1,0]]); DV={k:expr(B,{**x,'mouth-corner-puller':-.24} if k=='grin' and BASEF.get(b,{}).get('mouth-corner-puller',0)>.25 else x) for k,x in MOR.items()}; hide=np.clip(fn[src]*.28,0,.075)[:,None]; W=RW[src]; hp=Vp[src]-Np[src]*hide; L,N=tob(W,s.R,s.T,hp,Np[src]); mor={}
         for k,d in DV.items(): mor[k]=(d[src],(normals(v+d,bt)-Nr)[src])
         he=dict(name='head',L=L,N=N,P=hp,PN=Np[src],t=t2,uv=huv*[.5,1],W=W,mor=mor); E.append(he)
         gh=s.gh; Hs=lambda x: x@gh[0].T+gh[1]; HI=RI['head']; one=lambda n: np.eye(NB)[np.full(n,HI)]
@@ -77,7 +92,9 @@ class Ex:
         ls=dict(ln=.6 if b[0]=='m' else .95,w=.0034 if b[0]=='m' else .0042); l0=lashes(B,v,h,np.random.default_rng(5),**ls); ml={}
         for k in MOR: q=lashes(B,v+DV[k],h,np.random.default_rng(5),**ls); ml[k]=((q[0]-l0[0]) if len(q[0])==len(l0[0]) else l0[0]*0,l0[0]*0)
         la=dict(name='lash',L=l0[0],N=normals(l0[0],l0[1]),t=l0[1],W=one(len(l0[0])),ao=np.ones(len(l0[0])),mor=ml)
-        K.h['m']=[putmesh(K,e) for e in E+Y+[la]]
+        tz=[]
+        if b!='m1': L,N,t,ao,au=teeth(B,v,h); tz=[dict(name='teeth',L=L,N=N,t=t,W=one(len(L)),ao=ao,aux=au)]
+        K.h['m']=[putmesh(K,e) for e in E+Y+[la]+tz]
         # คิ้ว
         s.SF=surf(h,(v,bt,Nr)); bu=np.unique(F); bu=bu[(v[bu][:,2]>h.eL[2]-.5)&(abs(v[bu][:,1]-h.y)<.8)]; kt=cKDTree(v[bu]); BR=dict(m20=dict(n=330,thick=.62,w=.0021,ln=.10,dy=-.034,arch=.8),m15=dict(n=300,thick=.58,w=.0021,ln=.10,dy=-.034,arch=.8),m9=dict(n=230,thick=.50,w=.0018,ln=.085,dy=-.01,arch=.9),m1=dict(n=120,thick=.42,w=.0014,ln=.06,dy=-.0,arch=.9),m65=dict(n=320,thick=.75,w=.0022,ln=.12,dy=-.03,arch=.8),f28=dict(n=260,thick=.40,w=.0019,ln=.085,dy=.0,arch=1.05),f9=dict(n=220,thick=.42,w=.0017,ln=.08,dy=.0,arch=.95),f65=dict(n=220,thick=.42,w=.0019,ln=.085,dy=.0,arch=1.))[b]
         REC.clear(); brows(h,s.SF,np.random.default_rng(5),**BR); S=REC[:]; root=np.concatenate([x[0] for x in S]); d_,ii=kt.query(root,k=5); w=1/(d_+1e-3); w/=w.sum(1,keepdims=True); K.h['brow']=s.strands(K,S,None,.05,{k:(DV[k][bu][ii]*w[:,:,None]).sum(1) for k in MOR})

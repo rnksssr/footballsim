@@ -128,7 +128,7 @@ function tyBody(g,o){const s=o.skin,c1=o.c1,c2=o.c2,arm=o.arm||'wave',dr=o.dress
     g.font=`600 ${String(o.num).length>1?31:35}px "FLS Digits",Mitr,sans-serif`;g.fillText(o.num,0,-73.5)}}
   else{if(!o.stat){g.fillStyle=s;g.beginPath();g.moveTo(-13,-128);g.lineTo(0,-109.500);g.lineTo(13,-128);g.closePath();g.fill()}
    g.strokeStyle=o.stat?c2:cuf(0);g.lineWidth=4.6;g.beginPath();g.moveTo(-15,-126);g.quadraticCurveTo(-9,-117,0,-109);g.quadraticCurveTo(9,-117,15,-126);g.stroke();
-   if(!o.stat){if(o.cr)tyCrest(g,o,CRX*15,-96.500,16.500);if(o.mk)tyMk(g,o,-CRX*(o.pt==='C'?9.5:15),o.pt==='x'?-95:-97.500,9.600)}}}
+   if(!o.stat){if(o.cr)tyCrest(g,o,CRX*(o.pt==='C'?15:19),-98,16.500);if(o.mk)tyMk(g,o,-CRX*(o.pt==='C'?9.5:o.pt==='x'?15:19),o.pt==='x'?-95:-98.500,9.600)}}}
  if(arm==='hold'){H(-1).forEach((d,i)=>tyPart(g,d,i||long?c1:s));H(1).forEach((d,i)=>tyPart(g,d,i||long?c1:s))}
  else armD(1,arm!=='hip');
  if(o.bouq){[[40,-150],[54,-158],[66,-148]].forEach((q,i)=>tyPart(g,tyCir(q[0],q[1],8),['#FF8FA8','#FFC93F','#7FD3A8'][i]))}}

@@ -141,7 +141,7 @@ function momSc(k,s,x){const c=s.club&&CLM[s.club],me=q=>lkMe(s,q),h=aHash(s.id),
  case'wedding':return one('garden',[P(me(suit),-2.7,14,'sure','joy'),P({...W,dress:'gown',c1:'#ffffff',c2:'#ffffff',veil:1},2.8,-14,'easy','joy')],[['arch',0,0,-7,1.08]],{v:[.10,1.24],w:15,...x});
  case'baby':return one('nursery',[P(me(kid?{num:0}:cas),-2.4,16,'easy','joy'),P({skin:TSK[s.skin],fc:h,hair:THR[h%5],hs:5,dress:'baby',c1:'#FFC9D6'},3.9,-16,'sit','cheer',{z:1.4,y:kid?4.3:6.9,s:1.12,nt:1})],[['stand',3.9,0,1.2,kid?.6:.96],['balloons',-8.5,0,-6,.95]],{lo:kid?.16:.27,v:kid?[.12,1.24]:[.22,1.20],w:kid?12:13.5,...x});
  case'hospital':return one('ward',[P(me({num:0}),-2.9,16,'easy','sad'),P(lkNp(h>>1,{dress:'coat',c1:'#ffffff',c2:'#5AADFF',sh:'#8FB4E8',hs:h%2?4:3,lash:h%2,glass:1}),3.0,-16,'easy','')],0,{w:14,...x});
- case'signing':return one('press',[P(me(),-3.1,12,'sure','joy',{z:-1}),P(lkNp(h>>2,{...SUT('#1B4630','#FFC93F'),glass:h%2}),3.1,-12,'sure','easy',{z:-1})],[['mics',0,0,4.2,1],['crest',0,17.2,-6,1]],{cr:s.club,v:[.28,1.30],w:15.5,...x});
+ case'signing':return one('press',[P(me(),-3.1,12,'sure','joy',{z:-1}),P(lkNp(h>>2,{...SUT('#1B4630','#FFC93F'),old:1,hs:[3,1,6][h%3],hair:['#6e6a66','#4a3d34','#8d8985'][(h>>4)%3]}),3.1,-12,'sure','easy',{z:-1,s:1.05})],[['mics',0,0,4.2,1],['crest',0,17.2,-6,1]],{cr:s.club,v:[.28,1.30],w:15.5,...x});
  case'trophy':return one('stadium',[P(me(),0,0,'hold','joy')],[['cup',0,0,0,kid?.72:.95],['confetti']],{v:kid?[.10,1.62]:[.22,1.50],...x});
  case'school':return one('school',[P(me(),0,-8,'wave','cheer')],0,x);
  case'graduation':return one('garden',[P(me(kid?{grad:1,num:0}:{grad:1,...suit}),0,-8,'wave','joy')],[['confetti']],{v:kid?[.12,1.30]:[.25,1.28],...x});
