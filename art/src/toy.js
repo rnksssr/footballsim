@@ -34,8 +34,10 @@ function tyPat(g,k,c2){const R=(x,y,w,h)=>g.fillRect(x,y,w,h),Q=(...a)=>{g.begin
 const CRS={};
 function crSrc(k){if(k[0]==='~'){const c=C.find(x=>x.e===k.slice(1));return c?'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="150" height="100" viewBox="0 0 30 20" preserveAspectRatio="none">${FLG[c.e]||c.fl.map((x,i)=>`<rect x="${i*30/c.fl.length}" width="${30/c.fl.length+.1}" height="20" fill="${x}"/>`).join('')}</svg>`):''}
  if(k[0]==='#')return `logos/brands/${k.slice(1)}.png`;const s=slug(k);return LWEB.has(s)?`logos/webp/${s}.webp`:typeof LOGO[s]==='number'?`logos/${s}.${LEXT[LOGO[s]]}`:''}
+/* ตัดขอบใสรอบตราออก ตราทรงผอมจะได้ขนาดพอ ๆ กับตราทรงอื่นบนอกเสื้อ */
+function crTrim(c){try{const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let a=w,b=h,x=0,y=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>40){if(i<a)a=i;if(i>x)x=i;if(j<b)b=j;if(j>y)y=j}if(x<=a||y<=b)return c;const o=document.createElement('canvas');o.width=x-a+1;o.height=y-b+1;o.getContext('2d').drawImage(c,-a,-b);return o}catch(e){return c}}
 function crImg(k){let r=CRS[k];if(r)return r;const u=k==='*'?'':crSrc(k);if(!u)return{s:0};r=CRS[k]={s:1};const im=new Image();im.decoding='async';
- im.onload=()=>{try{const w=im.naturalWidth||150,h=im.naturalHeight||100,f=Math.min(1,112/Math.max(w,h)),mk=(src,a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,a,b);return c};let c=im;if(f<.6)c=mk(c,Math.round(w*(1+f)/2),Math.round(h*(1+f)/2));r.c=mk(c,Math.round(w*f),Math.round(h*f));r.s=2}catch(e){r.s=3}toys()};
+ im.onload=()=>{try{const w=im.naturalWidth||150,h=im.naturalHeight||100,f=Math.min(1,112/Math.max(w,h)),mk=(src,a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,a,b);return c};let c=im;if(f<.6)c=mk(c,Math.round(w*(1+f)/2),Math.round(h*(1+f)/2));r.c=k[0]==='~'||k[0]==='#'?mk(c,Math.round(w*f),Math.round(h*f)):crTrim(mk(c,Math.round(w*f*1.3),Math.round(h*f*1.3)));r.s=2}catch(e){r.s=3}toys()};
  im.onerror=()=>{r.s=3;toys()};im.src=u;return r}
 /* สถานะตราของตัวละครหนึ่งตัว ใช้เป็นส่วนหนึ่งของกุญแจภาพที่เก็บไว้ */
 const crKey=ty=>{const m=/"cr":"([^"]+)"/.exec(ty),b=/"mk":"([^"]+)"/.exec(ty);return(m?crImg(m[1]).s:'')+(b?'b'+crImg('#'+b[1]).s:'')};
@@ -47,16 +49,16 @@ function tyCrest(g,o,x,y,z){const k=o.cr,r=crImg(k);
  if(r.s===2){const w=r.c.width,h=r.c.height,fl=k[0]==='~',f=fl?Math.min(z*.95/w,z/h):Math.min(z*.96/Math.sqrt(w*h),z*1.24/h,z*1.3/w),a=w*f,b=h*f,im=fl||o.stat?r.c:crOn2(r,o);g.save();g.imageSmoothingQuality='high';
   if(fl){const p=new Path2D();p.roundRect?p.roundRect(x-a/2,y-b/2,a,b,2.2):p.rect(x-a/2,y-b/2,a,b);g.strokeStyle='#fff';g.lineWidth=2.6;g.lineJoin='round';g.stroke(p);g.clip(p)}
   /* ตราลายเส้นบนเสื้อริ้ว: เว้นพื้นสีเสื้อไว้ใต้ตราให้อ่านออก */
-  if(!fl&&r.cv<.52)tyPlate(g,o,x,y,a+3,b+3);
+  if(!fl&&r.cv<.6)tyPlate(g,o,x,y,a+3,b+3);
   g.drawImage(im,x-a/2,y-b/2,a,b);g.restore();return}
  if(r.s===1)return;
- /* ไม่มีไฟล์โลโก้: โล่เล็กสีสโมสร */
- const q=z/45;g.save();g.translate(x-20*q,y-22.5*q);g.scale(q,q);const p=new Path2D('M20 1.500L37.500 7v13.500c0 11.500-7.600 19.400-17.500 23-9.900-3.600-17.500-11.500-17.500-23V7z');const lt=lum(o.c1)>200,fc=lt?o.c2:o.c1;g.fillStyle=k==='*'?'#ffffff':fc;g.fill(p);g.strokeStyle=k==='*'?o.c1:'#ffffff';g.lineWidth=3.6;g.lineJoin='round';g.stroke(p);
- if(k==='*'){g.fillStyle='#FFB82E';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,d=i%2?5.4:12.5;g[i?'lineTo':'moveTo'](20+Math.cos(a)*d,22+Math.sin(a)*d)}g.closePath();g.fill()}
- else{g.fillStyle=lum(fc)>150?'#1A3F2C':'#ffffff';const t=inits(k);g.font=`600 ${t.length>2?13:17}px Mitr,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,20,22)}g.restore()}
+ /* ไม่มีไฟล์โลโก้: ตราสำรองแบบเดียวกับที่ใช้ทั้งเกม */
+ const q=z/41;g.save();g.translate(x-20*q,y-22.5*q);g.scale(q,q);
+ if(k==='*'){const p=new Path2D(BSH[0]);g.fillStyle='#ffffff';g.fill(p);g.strokeStyle=o.c1;g.lineWidth=2.4;g.lineJoin='round';g.stroke(p);g.fillStyle='#FFB82E';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,d=i%2?5.4:12.5;g[i?'lineTo':'moveTo'](20+Math.cos(a)*d,22+Math.sin(a)*d)}g.closePath();g.fill()}
+ else{const B=bdgOf(CLM[k]||oppC(k,'')),p=new Path2D(B.d);g.fillStyle=B.rim;g.fill(p);g.save();g.translate(20,22.5);g.scale(.86,.86);g.translate(-20,-22.5);g.fillStyle=B.c1;g.fill(p);g.restore();g.fillStyle=B.tc;g.font=`600 ${B.f}px Mitr,sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(B.t,20,B.y+B.f*.36)}g.restore()}
 /* โลโก้ผู้ผลิตชุด: ไฟล์ที่ผู้เล่นอัปไว้ใน logos/brands/ ย้อมเป็นสีเดียวให้เข้ากับเสื้อ */
-function tyMk(g,o,x,y,z){const r=crImg('#'+o.mk);if(r.s!==2)return;const c=crTint(r,o.nc);
- const f=Math.min(z/c.width,z*.72/c.height),a=c.width*f,b=c.height*f;g.save();g.imageSmoothingQuality='high';tyPlate(g,o,x,y,a+2.5,b+2.5);g.drawImage(c,x-a/2,y-b/2,a,b);g.restore()}
+function tyMk(g,o,x,y,z){const r=crImg('#'+o.mk);if(r.s!==2)return;const c=crTint(r,o.pt==='C'?o.c1:o.nc);
+ const f=Math.min(z/Math.sqrt(c.width*c.height),z*1.52/c.width),a=c.width*f,b=c.height*f;g.save();g.imageSmoothingQuality='high';if(Math.abs(lum(o.nc)-lum(o.c2))<60)tyPlate(g,o,x,y,a+2.5,b+2.5);g.drawImage(c,x-a/2,y-b/2,a,b);g.restore()}
 const TYH='rgba(214,180,150,.5)';
 const TYHAIR={
  0:'M-44-162q-4-42 44-42t44 42q-5-13-12-17-32 7-64 0-7 4-12 17z',
@@ -126,7 +128,7 @@ function tyBody(g,o){const s=o.skin,c1=o.c1,c2=o.c2,arm=o.arm||'wave',dr=o.dress
     g.font=`600 ${String(o.num).length>1?31:35}px "FLS Digits",Mitr,sans-serif`;g.fillText(o.num,0,-73.5)}}
   else{if(!o.stat){g.fillStyle=s;g.beginPath();g.moveTo(-13,-128);g.lineTo(0,-109.500);g.lineTo(13,-128);g.closePath();g.fill()}
    g.strokeStyle=o.stat?c2:cuf(0);g.lineWidth=4.6;g.beginPath();g.moveTo(-15,-126);g.quadraticCurveTo(-9,-117,0,-109);g.quadraticCurveTo(9,-117,15,-126);g.stroke();
-   if(!o.stat){if(o.cr)tyCrest(g,o,CRX*15,-96.500,16.500);if(o.mk)tyMk(g,o,-CRX*15,-97.500,12)}}}
+   if(!o.stat){if(o.cr)tyCrest(g,o,CRX*15,-96.500,16.500);if(o.mk)tyMk(g,o,-CRX*(o.pt==='C'?9.5:15),o.pt==='x'?-95:-97.500,9.600)}}}
  if(arm==='hold'){H(-1).forEach((d,i)=>tyPart(g,d,i||long?c1:s));H(1).forEach((d,i)=>tyPart(g,d,i||long?c1:s))}
  else armD(1,arm!=='hip');
  if(o.bouq){[[40,-150],[54,-158],[66,-148]].forEach((q,i)=>tyPart(g,tyCir(q[0],q[1],8),['#FF8FA8','#FFC93F','#7FD3A8'][i]))}}

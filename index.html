@@ -2299,7 +2299,7 @@ function saveMiss(){clearTimeout(missT);missT=setTimeout(()=>{try{const o=JSON.p
 function logoImg(n){const sl=slug(n),k=LOGO[sl];if(LWEB.has(sl))return `<img src="logos/webp/${sl}.webp" alt="" decoding="async" data-sl="${sl}" data-e="-1" onload="this.parentNode&&this.parentNode.classList.add('lg')" onerror="logoErr(this)">`;if(k===false)return'';const e=k==null?0:k;return `<img src="logos/${sl}.${LEXT[e]}" alt="" data-sl="${sl}" data-e="${e}" onload="LOGO[this.dataset.sl]=+this.dataset.e;this.parentNode&&this.parentNode.classList.add('lg')" onerror="logoErr(this)">`}
 function logoErr(im){if(im.parentNode)im.parentNode.classList.remove('lg');if(!navigator.onLine){im.remove();return}const sl=im.dataset.sl;LWEB.delete(sl);const e=+im.dataset.e+1;if(LOGO[sl]!=null&&LOGO[sl]!==false&&LOGO[sl]!==e-1){im.dataset.e=LOGO[sl];im.src=`logos/${sl}.${LEXT[LOGO[sl]]}`;return}if(e>=LEXT.length){LOGO[sl]=false;saveMiss();im.remove();return}im.dataset.e=e;im.src=`logos/${sl}.${LEXT[e]}`}
 window.logoErr=logoErr;
-function crest(c,sz=36){if(!c)return'';const i=inits(c.n),txt=lum(c.c1)>150?'#0b0f0c':'#ffffff';const sl=slug(c.n),lk=LWEB.has(sl)?0:LOGO[sl],c2=c.c2||'#ffffff';return `<span class="crest${typeof lk==="number"?" lg":""}" style="width:${sz}px;height:${Math.round(sz*1.12)}px"><svg viewBox="0 0 40 45"><path d="M20 1.5L37.5 7v13.5c0 11.5-7.6 19.4-17.5 23-9.9-3.6-17.5-11.5-17.5-23V7z" fill="${c.c1}" stroke="rgba(0,0,0,.28)" stroke-width="1"/><path d="M20 1.5L37.5 7v13.5c0 11.5-7.6 19.4-17.5 23z" fill="${c2}" opacity=".55"/><path d="M6 13h28" stroke="${c2}" stroke-width="2.2" opacity=".9"/><text x="20" y="${i.length>2?29:30}" text-anchor="middle" font-family="Mitr,sans-serif" font-weight="700" font-size="${i.length>2?10.5:13}" fill="${txt}" stroke="rgba(0,0,0,.25)" stroke-width=".4">${esc(i)}</text></svg>${logoImg(c.n)}</span>`}
+
 
 /* ---------- หมวดเหตุการณ์ ---------- */
 const CATC={career:['อาชีพ','CAREER','acc'],trophy:['ถ้วยรางวัล','TROPHY','gold'],national:['ทีมชาติ','NATIONAL','cy'],family:['ครอบครัว','FAMILY','pink'],injury:['บาดเจ็บ','INJURY','red'],money:['การเงิน','MONEY','gold'],life:['ชีวิต','LIFE','mute']};
@@ -2530,7 +2530,7 @@ function portPL(s,k){const p=portOf(s),c=portCost(s);if(k){const v=p[k]||0,b=c[k
 function invest(frac){if(frac>0){const v=Math.round(S.money*frac);if(v<1)return;S.money-=v;S.inv+=v;toast([tr(`ลงทุน ${baht(v)}`,`Invested ${baht(v)}`)])}else{S.money+=S.inv;toast([tr(`ถอน ${baht(S.inv)}`,`Withdrew ${baht(S.inv)}`)]);S.inv=0}save();renderAll()}
 
 const UIK=["heart","smile","book","users","star","bolt","bed","mic","coin","trophy","house","car","gift","wallet","chart","boot","globe","cloud","pitch","bank","home","log","player","shop","more","sun","moon","bagm","shirt","glove","brief","medal","flag","band","leaf","ring","baby","grad","plane","bagt","camera","paper","hands","whistle","clip","cal","mail","lock","cloudy","trash","userp","warn","ask","chat","sound","robot","dice","crown","shield","fire","game","flower","ball","goal","cardy","cardr","swap","up","down","gym","tv","phone","palm","cake","brain","magnet","rest","key","seed","tactic","hpulse","friends","save"],SPR={"is_pitch":[340,150],"is_grass":[340,150],"is_floor":[340,150],"is_stage":[340,150],"is_sand":[340,150],"goal":[150,104],"tree":[84,100],"tree2":[76,100],"bush":[90,40],"flagc":[60,84],"cones":[86,40],"ball":[56,58],"crib":[150,112],"blocks":[84,64],"teddy":[70,76],"board":[220,136],"desk":[116,64],"arch":[250,232],"wcake":[96,128],"bcake":[100,92],"balloons":[110,150],"gifts":[104,70],"hbed":[220,118],"drip":[64,150],"table":[260,84],"wall":[290,190],"cup":[120,132],"cupg":[120,132],"podium":[230,76],"jet":[248,164],"carb":[208,146],"home1":[184,129],"towns":[184,129],"manse":[208,146],"case":[60,84],"mics":[190,84],"tvcam":[92,132],"tboard":[130,146],"chair":[130,112],"flowers":[70,72],"bench":[160,62],"ped":[252,70],"plinth":[150,84],"cloud":[120,86],"sunL":[110,110],"moonL":[100,100],"coinL":[84,84],"starL":[96,94],"bagL":[140,134],"heartL":[72,70],"notes":[70,60],"bubble":[80,66]};
-const BWEB=new Set([]);
+const BWEB=new Set(["adidas","castore","hummel","jako","joma","kappa","macron","mizuno","new-balance","nike","puma","umbro"]);
 /* ---------- ชุดเหย้าของสโมสร ----------
    ชื่อ|สีเสื้อ|สีรอง|ลาย|กางเกง|ถุงเท้า|ผู้ผลิต   (สีเป็นรหัสฐานสิบหกแบบย่อได้ ลาย - คือเสื้อสีพื้น)
    ลาย: s ริ้วตั้ง  h ริ้วนอน  v ครึ่งซ้ายขวา  l แขนคนละสี  c แถบกลาง  C แถบกลางกว้าง  b แถบคาดอก  x แถบเฉียง  d ตัดเฉียง  k กากบาท  q ตาราง
@@ -2945,8 +2945,10 @@ function tyPat(g,k,c2){const R=(x,y,w,h)=>g.fillRect(x,y,w,h),Q=(...a)=>{g.begin
 const CRS={};
 function crSrc(k){if(k[0]==='~'){const c=C.find(x=>x.e===k.slice(1));return c?'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="150" height="100" viewBox="0 0 30 20" preserveAspectRatio="none">${FLG[c.e]||c.fl.map((x,i)=>`<rect x="${i*30/c.fl.length}" width="${30/c.fl.length+.1}" height="20" fill="${x}"/>`).join('')}</svg>`):''}
  if(k[0]==='#')return `logos/brands/${k.slice(1)}.png`;const s=slug(k);return LWEB.has(s)?`logos/webp/${s}.webp`:typeof LOGO[s]==='number'?`logos/${s}.${LEXT[LOGO[s]]}`:''}
+/* ตัดขอบใสรอบตราออก ตราทรงผอมจะได้ขนาดพอ ๆ กับตราทรงอื่นบนอกเสื้อ */
+function crTrim(c){try{const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let a=w,b=h,x=0,y=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>40){if(i<a)a=i;if(i>x)x=i;if(j<b)b=j;if(j>y)y=j}if(x<=a||y<=b)return c;const o=document.createElement('canvas');o.width=x-a+1;o.height=y-b+1;o.getContext('2d').drawImage(c,-a,-b);return o}catch(e){return c}}
 function crImg(k){let r=CRS[k];if(r)return r;const u=k==='*'?'':crSrc(k);if(!u)return{s:0};r=CRS[k]={s:1};const im=new Image();im.decoding='async';
- im.onload=()=>{try{const w=im.naturalWidth||150,h=im.naturalHeight||100,f=Math.min(1,112/Math.max(w,h)),mk=(src,a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,a,b);return c};let c=im;if(f<.6)c=mk(c,Math.round(w*(1+f)/2),Math.round(h*(1+f)/2));r.c=mk(c,Math.round(w*f),Math.round(h*f));r.s=2}catch(e){r.s=3}toys()};
+ im.onload=()=>{try{const w=im.naturalWidth||150,h=im.naturalHeight||100,f=Math.min(1,112/Math.max(w,h)),mk=(src,a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,a,b);return c};let c=im;if(f<.6)c=mk(c,Math.round(w*(1+f)/2),Math.round(h*(1+f)/2));r.c=k[0]==='~'||k[0]==='#'?mk(c,Math.round(w*f),Math.round(h*f)):crTrim(mk(c,Math.round(w*f*1.3),Math.round(h*f*1.3)));r.s=2}catch(e){r.s=3}toys()};
  im.onerror=()=>{r.s=3;toys()};im.src=u;return r}
 /* สถานะตราของตัวละครหนึ่งตัว ใช้เป็นส่วนหนึ่งของกุญแจภาพที่เก็บไว้ */
 const crKey=ty=>{const m=/"cr":"([^"]+)"/.exec(ty),b=/"mk":"([^"]+)"/.exec(ty);return(m?crImg(m[1]).s:'')+(b?'b'+crImg('#'+b[1]).s:'')};
@@ -2958,16 +2960,16 @@ function tyCrest(g,o,x,y,z){const k=o.cr,r=crImg(k);
  if(r.s===2){const w=r.c.width,h=r.c.height,fl=k[0]==='~',f=fl?Math.min(z*.95/w,z/h):Math.min(z*.96/Math.sqrt(w*h),z*1.24/h,z*1.3/w),a=w*f,b=h*f,im=fl||o.stat?r.c:crOn2(r,o);g.save();g.imageSmoothingQuality='high';
   if(fl){const p=new Path2D();p.roundRect?p.roundRect(x-a/2,y-b/2,a,b,2.2):p.rect(x-a/2,y-b/2,a,b);g.strokeStyle='#fff';g.lineWidth=2.6;g.lineJoin='round';g.stroke(p);g.clip(p)}
   /* ตราลายเส้นบนเสื้อริ้ว: เว้นพื้นสีเสื้อไว้ใต้ตราให้อ่านออก */
-  if(!fl&&r.cv<.52)tyPlate(g,o,x,y,a+3,b+3);
+  if(!fl&&r.cv<.6)tyPlate(g,o,x,y,a+3,b+3);
   g.drawImage(im,x-a/2,y-b/2,a,b);g.restore();return}
  if(r.s===1)return;
- /* ไม่มีไฟล์โลโก้: โล่เล็กสีสโมสร */
- const q=z/45;g.save();g.translate(x-20*q,y-22.5*q);g.scale(q,q);const p=new Path2D('M20 1.500L37.500 7v13.500c0 11.500-7.600 19.400-17.500 23-9.900-3.600-17.500-11.500-17.500-23V7z');const lt=lum(o.c1)>200,fc=lt?o.c2:o.c1;g.fillStyle=k==='*'?'#ffffff':fc;g.fill(p);g.strokeStyle=k==='*'?o.c1:'#ffffff';g.lineWidth=3.6;g.lineJoin='round';g.stroke(p);
- if(k==='*'){g.fillStyle='#FFB82E';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,d=i%2?5.4:12.5;g[i?'lineTo':'moveTo'](20+Math.cos(a)*d,22+Math.sin(a)*d)}g.closePath();g.fill()}
- else{g.fillStyle=lum(fc)>150?'#1A3F2C':'#ffffff';const t=inits(k);g.font=`600 ${t.length>2?13:17}px Mitr,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,20,22)}g.restore()}
+ /* ไม่มีไฟล์โลโก้: ตราสำรองแบบเดียวกับที่ใช้ทั้งเกม */
+ const q=z/41;g.save();g.translate(x-20*q,y-22.5*q);g.scale(q,q);
+ if(k==='*'){const p=new Path2D(BSH[0]);g.fillStyle='#ffffff';g.fill(p);g.strokeStyle=o.c1;g.lineWidth=2.4;g.lineJoin='round';g.stroke(p);g.fillStyle='#FFB82E';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,d=i%2?5.4:12.5;g[i?'lineTo':'moveTo'](20+Math.cos(a)*d,22+Math.sin(a)*d)}g.closePath();g.fill()}
+ else{const B=bdgOf(CLM[k]||oppC(k,'')),p=new Path2D(B.d);g.fillStyle=B.rim;g.fill(p);g.save();g.translate(20,22.5);g.scale(.86,.86);g.translate(-20,-22.5);g.fillStyle=B.c1;g.fill(p);g.restore();g.fillStyle=B.tc;g.font=`600 ${B.f}px Mitr,sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(B.t,20,B.y+B.f*.36)}g.restore()}
 /* โลโก้ผู้ผลิตชุด: ไฟล์ที่ผู้เล่นอัปไว้ใน logos/brands/ ย้อมเป็นสีเดียวให้เข้ากับเสื้อ */
-function tyMk(g,o,x,y,z){const r=crImg('#'+o.mk);if(r.s!==2)return;const c=crTint(r,o.nc);
- const f=Math.min(z/c.width,z*.72/c.height),a=c.width*f,b=c.height*f;g.save();g.imageSmoothingQuality='high';tyPlate(g,o,x,y,a+2.5,b+2.5);g.drawImage(c,x-a/2,y-b/2,a,b);g.restore()}
+function tyMk(g,o,x,y,z){const r=crImg('#'+o.mk);if(r.s!==2)return;const c=crTint(r,o.pt==='C'?o.c1:o.nc);
+ const f=Math.min(z/Math.sqrt(c.width*c.height),z*1.52/c.width),a=c.width*f,b=c.height*f;g.save();g.imageSmoothingQuality='high';if(Math.abs(lum(o.nc)-lum(o.c2))<60)tyPlate(g,o,x,y,a+2.5,b+2.5);g.drawImage(c,x-a/2,y-b/2,a,b);g.restore()}
 const TYH='rgba(214,180,150,.5)';
 const TYHAIR={
  0:'M-44-162q-4-42 44-42t44 42q-5-13-12-17-32 7-64 0-7 4-12 17z',
@@ -3037,7 +3039,7 @@ function tyBody(g,o){const s=o.skin,c1=o.c1,c2=o.c2,arm=o.arm||'wave',dr=o.dress
     g.font=`600 ${String(o.num).length>1?31:35}px "FLS Digits",Mitr,sans-serif`;g.fillText(o.num,0,-73.5)}}
   else{if(!o.stat){g.fillStyle=s;g.beginPath();g.moveTo(-13,-128);g.lineTo(0,-109.500);g.lineTo(13,-128);g.closePath();g.fill()}
    g.strokeStyle=o.stat?c2:cuf(0);g.lineWidth=4.6;g.beginPath();g.moveTo(-15,-126);g.quadraticCurveTo(-9,-117,0,-109);g.quadraticCurveTo(9,-117,15,-126);g.stroke();
-   if(!o.stat){if(o.cr)tyCrest(g,o,CRX*15,-96.500,16.500);if(o.mk)tyMk(g,o,-CRX*15,-97.500,12)}}}
+   if(!o.stat){if(o.cr)tyCrest(g,o,CRX*15,-96.500,16.500);if(o.mk)tyMk(g,o,-CRX*(o.pt==='C'?9.5:15),o.pt==='x'?-95:-97.500,9.600)}}}
  if(arm==='hold'){H(-1).forEach((d,i)=>tyPart(g,d,i||long?c1:s));H(1).forEach((d,i)=>tyPart(g,d,i||long?c1:s))}
  else armD(1,arm!=='hip');
  if(o.bouq){[[40,-150],[54,-158],[66,-148]].forEach((q,i)=>tyPart(g,tyCir(q[0],q[1],8),['#FF8FA8','#FFC93F','#7FD3A8'][i]))}}
@@ -3059,6 +3061,16 @@ const BTC={g_vapor:'#B7F04B',g_merc:'#FF6FA3',g_phantom:'#335241',g_tiempo:'#fff
 /* ดำสนิทเป็นเทาเข้ม ส่วนกรมท่าเข้มแค่สว่างขึ้นเล็กน้อย ไม่ให้เพี้ยนเป็นเทา */
 const kSf=c=>{if(lum(c)>=34)return c;const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return Math.max(...v)-Math.min(...v)<42?'#34363F':'#'+v.map(q=>Math.round(q+(255-q)*.1).toString(16).padStart(2,'0')).join('')};
 const tyKit=(c1,c2)=>{const sf=kSf;c1=sf(c1||'#02905C');c2=sf(c2||'#ffffff');const l1=lum(c1),l2=lum(c2),far=Math.abs(l1-l2)>60,w=l1>200&&l2<120;return{dress:'kit',c1,c2,nc:far?c2:l1>150?'#1A3F2C':'#ffffff',sh:w?c2:l1>200?c1:l2>170?'#ffffff':far?c2:'#ffffff',so:w?c1:far?c2:'#ffffff',boot:'#FF7D5E'}};
+/* ---------- ตราสำรองของทีมที่ยังไม่มีไฟล์โลโก้ ----------
+   ออกแบบเอง 4 ทรง เลือกจากชื่อทีม ใช้สีและลายเดียวกับเสื้อ มีไฟล์จริงเมื่อไหร่ใช้ไฟล์จริงแทน (รูปทรงตัดขอบและแสงอยู่ใน #bdD) */
+const BSH=['M20 1.600C25.500 4.800 31.500 6 37.300 6V21C37.300 32.300 30.300 39.300 20 43.400 9.700 39.300 2.700 32.300 2.700 21V6C8.500 6 14.500 4.800 20 1.600Z','M20 3.300A19.200 19.200 0 0 1 20 41.700 19.200 19.200 0 0 1 20 3.300Z','M6 2.600H34Q37.400 2.600 37.400 6V21.500C37.400 32 30.500 39.300 20 43.400 9.500 39.300 2.600 32 2.600 21.500V6Q2.600 2.600 6 2.600Z','M20 1.700Q21.200 1.700 22.300 2.300L35.200 9.700Q37.500 11 37.500 13.600V31.400Q37.500 34 35.200 35.300L22.300 42.700Q20 44 17.700 42.700L4.800 35.300Q2.500 34 2.500 31.400V13.600Q2.500 11 4.800 9.700L17.700 2.300Q18.800 1.700 20 1.700Z'];
+const BPT=(()=>{const R=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}z`;let q='';for(let i=0;i<6;i++)for(let j=0;j<6;j++)if((i+j)%2)q+=R(i*7,j*7.5,7,7.5);return{s:[2.6,12.1,21.6,31.1].map(x=>R(x,0,4.8,45)).join(''),h:[3,13,23,33].map(y=>R(0,y,40,5)).join(''),v:R(20,0,20,45),c:R(14,0,12,45),C:R(10,0,20,45),b:R(0,17,40,11),x:'M-2 6L8-4 42 34 34 44Z',d:'M0 45L40 0V45Z',k:R(16,0,8,45)+R(0,18,40,8),q,l:R(0,0,7,45)+R(33,0,7,45)}})();
+const BDG={};
+function bdgOf(c){let b=BDG[c.n];if(b&&b.s===c.c1+c.c2)return b;const i=aHash(c.n)%4,t=inits(c.n),K=KIT[c.n]||{},c1=kSf(c.c1),c2=kSf(c.c2||'#ffffff'),L=lum(c1)>165;return BDG[c.n]={s:c.c1+c.c2,i,d:BSH[i],t,c1,c2,p:K.pt||0,rim:Math.abs(lum(c1)-lum(c2))<40?(L?'#1A3F2C':'#ffffff'):c2,tc:L?(lum(c2)<120?c2:'#1A3F2C'):'#ffffff',f:t.length>2?12.2:t.length>1?15.5:19,y:i%2?22.5:20.5}}
+const BDDEF=`<svg id="bdD" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${BSH.map((d,i)=>`<clipPath id="bd${i}"><path d="${d}"/></clipPath>`).join('')}<linearGradient id="bdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#001a0e" stop-opacity=".26"/></linearGradient></defs></svg>`;
+try{document.body.insertAdjacentHTML('afterbegin',BDDEF)}catch(e){}
+function crest(c,sz=36){if(!c)return'';const sl=slug(c.n),lk=LWEB.has(sl)?0:LOGO[sl],b=bdgOf(c),pl=b.p&&b.p!=='l';
+ return `<span class="crest${typeof lk==="number"?" lg":""}" style="width:${sz}px;height:${Math.round(sz*1.12)}px"><svg viewBox="0 0 40 45"><path d="${b.d}" fill="${b.rim}"/><g transform="translate(2.800 3.150) scale(.86)"><g clip-path="url(#bd${b.i})"><path d="${b.d}" fill="${b.c1}"/>${b.p?`<path d="${BPT[b.p]}" fill="${b.c2}"/>`:''}${pl?`<path d="M0 ${b.y-8.5}h40v17H0z" fill="${b.c1}"/><path d="M0 ${b.y-8.5}h40M0 ${b.y+8.5}h40" stroke="${b.rim}" stroke-width="1.300"/>`:''}</g></g><path d="${b.d}" fill="url(#bdg)"/><path d="${b.d}" fill="none" stroke="#00341D" stroke-opacity=".2" stroke-width=".8"/><text x="20" y="${+(b.y+b.f*.36).toFixed(1)}" text-anchor="middle" font-family="Mitr,sans-serif" font-weight="600" font-size="${b.f}" fill="${b.tc}">${esc(b.t)}</text></svg>${logoImg(c.n)}</span>`}
 /* ชุดจริงของสโมสร: สี ลาย กางเกง ถุงเท้า ตราที่อก และโลโก้ผู้ผลิต (ถ้ามีไฟล์) */
 const mkOf=c=>{const k=c&&KIT[c.n];return k?k.mk:''};
 const kitX=(o,k)=>{if(k){o.sh=kSf(k.sh);o.so=kSf(k.so);if(k.pt)o.pt=k.pt}return o};

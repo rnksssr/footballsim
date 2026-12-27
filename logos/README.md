@@ -1,7 +1,7 @@
 # โลโก้สโมสร / Club logos
 
 ใส่ไฟล์โลโก้ (PNG พื้นหลังโปร่งใส ขนาดแนะนำ 256×256) ไว้ในโฟลเดอร์นี้ โดยตั้งชื่อไฟล์ให้ตรงตามตารางด้านล่าง
-เกมจะใช้รูปโลโก้แทนตราที่สร้างอัตโนมัติทันที ถ้าไม่มีไฟล์ เกมจะใช้ตราสีประจำสโมสรตามเดิม
+เกมจะใช้รูปโลโก้แทนตราที่สร้างอัตโนมัติทันที ถ้าไม่มีไฟล์ เกมจะใช้ตราสำรองที่ออกแบบเอง (4 ทรง ใช้สีและลายเดียวกับเสื้อของทีม)
 
 นามสกุลไฟล์ใช้ได้ทั้ง `.png` `.PNG` `.jpg` `.jpeg` `.JPG` `.webp` แต่ชื่อไฟล์ต้องเป็นตัวพิมพ์เล็กตามตาราง (GitHub แยกตัวพิมพ์เล็ก-ใหญ่) หลังอัปโหลดให้รอ GitHub Pages อัปเดต 1–2 นาที แล้วปิดเปิดเกมใหม่ ไม่ต้องเริ่มเกมใหม่
 
@@ -10,6 +10,10 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 
 สถานะ: มีโลโก้แล้ว 163 จาก 904 ทีม (✅ มีแล้ว · ⬜ ยังไม่มี)
 
+
+**ควรหาก่อน (38 ทีม):** ทีมที่ผู้เล่นย้ายไปอยู่ได้และตราจะไปอยู่บนเสื้อ: Newell's Old Boys, AS FAR, Kashima Antlers, Urawa Red Diamonds, Kawasaki Frontale, Yokohama F. Marinos, Vissel Kobe, Ulsan HD, Jeonbuk Hyundai Motors, FC Seoul, Pohang Steelers, Club América, Monterrey, Tigres UANL, Guadalajara, Cruz Azul, LA Galaxy, Seattle Sounders, Columbus Crew, New York City FC, LAFC, Atlético Nacional, Millonarios, América de Cali, Junior, Persib Bandung, Persija Jakarta, Bali United, Arema, Hà Nội FC, Công An Hà Nội, Hoàng Anh Gia Lai, Thép Xanh Nam Định, Mohun Bagan Super Giant, East Bengal, Bengaluru FC, Mumbai City, Kerala Blasters
+
+**โลโก้ผู้ผลิตชุด** อยู่ใน `logos/brands/` เป็นเงาสีดำพื้นใส เกมย้อมสีให้เข้ากับเสื้อเอง มีแล้ว 12 แบรนด์: adidas, nike, puma, hummel, joma, macron, new-balance, umbro, kappa, mizuno, castore, jako
 
 ### พรีเมียร์ลีก (Premier League) · 20/20
 
