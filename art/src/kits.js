@@ -262,7 +262,7 @@ Jeonbuk Hyundai Motors|00743b|fdd000|-|00743b|00743b|
 Ulsan HD|0b4ea2|fdb913|s|0b4ea2|0b4ea2|
 FC Seoul|c8102e|1a1a1a|s|1a1a1a|1a1a1a|
 Pohang Steelers|d2001c|1a1a1a|h|1a1a1a|d2001c|
-Club America|fff3a6|0a2f6c|-|0a2f6c|fff3a6|
+Club América|fff3a6|0a2f6c|-|0a2f6c|fff3a6|
 Guadalajara|d2001c|fff|s|0a2f6c|0a2f6c|N
 Cruz Azul|0b4ea2|fff|-|0b4ea2|0b4ea2|
 Monterrey|0a2f6c|fff|s|0a2f6c|0a2f6c|
