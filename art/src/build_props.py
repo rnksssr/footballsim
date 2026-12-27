@@ -10,12 +10,12 @@ with sync_playwright() as p:
     ims=[]
     for k,(w,h,s) in A.items():
         pg.evaluate("([w,h,s])=>{document.getElementById('s').innerHTML=`<svg viewBox=\"0 0 ${w} ${h}\" width=${w} height=${h} style='overflow:hidden'>${s}</svg>`}",[w,h,s])
-        f=f'/tmp/w/p.png'; pg.screenshot(path=f,omit_background=True,clip={'x':0,'y':0,'width':w,'height':h}); i=Image.open(f).convert('RGBA'); i.save(f'{out}/{k}.webp',quality=q,method=6,alpha_quality=90); tot+=os.path.getsize(f'{out}/{k}.webp'); dims[k]=[w,h]; ims.append((k,i))
+        f=f'/tmp/w/p{os.getpid()}.png'; pg.screenshot(path=f,omit_background=True,clip={'x':0,'y':0,'width':w,'height':h}); i=Image.open(f).convert('RGBA'); i.save(f'{out}/{k}.webp',quality=q,method=6,alpha_quality=90); tot+=os.path.getsize(f'{out}/{k}.webp'); dims[k]=[w,h]; ims.append((k,i))
     b.close()
 json.dump(dims,open(out+'.json','w')); print(len(ims),'files',tot)
 cw=max(i.size[0] for _,i in ims); ch=max(i.size[1] for _,i in ims); T=.5 if cw>300 else 1
 cw=int(cw*T)+8; ch=int(ch*T)+8; n=max(1,1600//cw); H=math.ceil(len(ims)/n)*ch
-c=Image.new('RGBA',(n*cw,H),(232,228,255,255))
+c=Image.new('RGBA',(n*cw,H),(226,244,232,255))
 for j,(k,i) in enumerate(ims):
     i=i.resize((int(i.size[0]*T),int(i.size[1]*T)),Image.LANCZOS); c.alpha_composite(i,((j%n)*cw+4,(j//n)*ch+ch-4-i.size[1]))
 c.convert('RGB').save('/tmp/w/'+os.path.basename(out)+'.png'); print(c.size)
