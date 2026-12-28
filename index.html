@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Football Life">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet" crossorigin media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap" rel="stylesheet" crossorigin media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="art/ui.webp?v=7d816f">
 <style>
 /* FLS Digits: ตัวเลขดัดแปลงจาก Mitr (Cadson Demak, SIL OFL 1.1) เลข 0 ไม่มีขีด */
@@ -229,19 +229,20 @@ body:has(#game:not(.hid) #spb:not(.hid)) #pill{bottom:calc(248px + max(0px,var(-
 /* ---------- เวทีตัวละคร 3 มิติ ---------- */
 :root{--hudh:calc(66px + env(safe-area-inset-top)*1.5)}
 .stg{position:relative;display:block;overflow:hidden}.stg>*{position:absolute;inset:0;display:block}.stg .sgc{width:100%;height:100%;opacity:0;transition:opacity .35s}.stg .sgc.on{opacity:1}
-.bgi{background:var(--d) 50% 74%/cover no-repeat}:root[data-mode=dark] .bgi{background-image:var(--n)}
-.lv{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.lv .bgi{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 76px,#000 calc(100% - 110px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 76px,#000 calc(100% - 110px),transparent)}
+.bgi{pointer-events:none}.bgi>i{position:absolute;aspect-ratio:120/86;background:url(art/p/cloud.webp?v=a40fbe) center/contain no-repeat}.bgi>i:first-child{left:1.6%;top:34%;width:20.5%;animation:drf 11s ease-in-out infinite alternate}.bgi>i:last-child{right:3.4%;top:28.5%;width:18%;animation:drf 14s ease-in-out infinite alternate-reverse}
+@keyframes drf{from{transform:translateX(-5px)}to{transform:translateX(9px)}}@media(prefers-reduced-motion:reduce){.bgi>i{animation:none!important}}
+:root[data-mode=dark] .bgi{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 300' preserveAspectRatio='xMidYMin slice'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='24' cy='118' r='1.4' opacity='.6'/%3E%3Ccircle cx='70' cy='92' r='2' opacity='.8'/%3E%3Ccircle cx='118' cy='60' r='1.3' opacity='.5'/%3E%3Ccircle cx='152' cy='104' r='1.2' opacity='.5'/%3E%3Ccircle cx='206' cy='54' r='1.8' opacity='.7'/%3E%3Ccircle cx='262' cy='84' r='1.3' opacity='.6'/%3E%3Ccircle cx='300' cy='122' r='2' opacity='.75'/%3E%3Ccircle cx='346' cy='72' r='1.4' opacity='.6'/%3E%3Ccircle cx='372' cy='142' r='1.7' opacity='.7'/%3E%3Ccircle cx='46' cy='176' r='1.7' opacity='.6'/%3E%3Ccircle cx='16' cy='222' r='1.2' opacity='.5'/%3E%3Ccircle cx='328' cy='190' r='1.3' opacity='.5'/%3E%3Ccircle cx='378' cy='214' r='1.5' opacity='.6'/%3E%3Ccircle cx='92' cy='150' r='1.1' opacity='.45'/%3E%3C/g%3E%3C/svg%3E") top/100% auto no-repeat}:root[data-mode=dark] .bgi>i{opacity:.14}
+.lv{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
 .lv::after{content:"";position:absolute;left:50%;top:56%;width:34px;height:34px;margin:-17px;border-radius:50%;border:4px solid rgba(255,255,255,.45);border-top-color:#fff;opacity:0;animation:ldR .9s linear infinite,ldI .3s .7s forwards;pointer-events:none}.lv.ok::after{display:none}@keyframes ldR{to{transform:rotate(1turn)}}@keyframes ldI{to{opacity:1}}
 .stgT{position:absolute;left:50%;top:calc(-10px - env(safe-area-inset-top)*1.5);width:100vw;max-width:480px;transform:translateX(-50%)}.stgS{position:relative;pointer-events:none}
 #introIn>:not(.stgT),#birthIn>:not(.stgT),#endIn>:not(.stgT){position:relative;z-index:1}#introIn>:is(.stgS,.brand),#birthIn>:is(.stgS,.gqs),#endIn>:is(.stgS,.gqs){pointer-events:none}
-.stgT:is(.hm,.pl){position:relative;top:0;margin-top:calc(var(--hudh)*-1)}.hm .stg{height:calc(var(--hudh) + 356px)}.pl .stg{height:calc(var(--hudh) + 456px)}.stgT.pl.in{margin-top:18px}.stgT.pl.in .stg{height:430px}
+.stgT:is(.hm,.pl){position:relative;top:0;margin-top:calc(var(--hudh)*-1)}.hm .stg{height:calc(var(--hudh) + 356px)}.pl .stg{height:calc(var(--hudh) + 412px)}.stgT.pl.in{margin-top:18px;--hudh:0px}.stgT.pl.in .stg{height:430px}
 .fd .glh,.fd .sgc{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 96px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 96px),transparent)}
-.hm .glh,.hm .sgc{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 44px),transparent calc(100% - 20px));mask-image:linear-gradient(180deg,#000 calc(100% - 44px),transparent calc(100% - 20px))}
+
 #game.top .hud::before{opacity:0}#game.top .hd{text-shadow:0 0 5px var(--sky),0 0 10px var(--sky),0 0 18px var(--sky)}#game.top .hd small{color:var(--ink)}
-.stg.dd{width:100%;margin:auto 0 -30px;border-radius:40px 40px 0 0;box-shadow:0 -2px 18px rgba(0,40,24,.16)}.sheet .stg.dd{flex:none}
+.stg.dd{width:100%;margin:auto 0 -30px}.sheet .stg.dd{flex:none}
 .sghint{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:8px 14px 8px 11px;border-radius:99px;background:rgba(8,32,24,.55);color:#fff;font-size:13.5px;line-height:1.2;white-space:nowrap;pointer-events:none;transition:opacity .35s}.sghint .ico{width:16px;height:16px}.sghint.off{opacity:0}.stg:not(.ok)~.sghint{opacity:0}#introIn>.stgT:has(>.stg:not(.ok))~.stgS>.sghint{opacity:0}.pl .sghint{bottom:12px}
 .av canvas{opacity:0;transition:opacity .25s}.av canvas.on,.h canvas.on{opacity:1}
-@media(min-width:481px){.lv .bgi{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 76px,#000 calc(100% - 110px),transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 76px,#000 calc(100% - 110px),transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}}
 @media(prefers-reduced-motion:reduce){.lv::after{animation:ldI .3s .7s forwards}}
 .no3d :is(.flp:not(.hrb),.sghint){display:none}
 @media(max-width:374px){.lnd .l{font-size:10.5px}}
@@ -252,10 +253,12 @@ body:has(#game:not(.hid) #spb:not(.hid)) #pill{bottom:calc(248px + max(0px,var(-
 .brl{position:absolute;z-index:3;left:50%;bottom:30px;transform:translateX(-50%);padding:7px 15px;border-radius:99px;background:rgba(8,32,24,.6);color:#fff;font-size:13.5px;white-space:nowrap}
 .brt{position:relative;z-index:2;flex:none;width:100%;margin-top:-14px}.brp{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 0 18px;margin-top:4px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 18px),transparent)}.brp h3{font-size:14.5px;color:var(--mute);font-weight:400;margin:4px 4px 10px}.brp .swg+h3,.brp .hcg+h3,.brp .blv+h3{margin-top:20px}
 .brf{flex:none;padding:6px 0 calc(22px + var(--sb))}.brf .wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:10px}
-.hcg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}.hcg.b{grid-template-columns:repeat(5,1fr);gap:8px 6px}.hct{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;line-height:1.2;text-align:center;color:var(--mute)}.hct i{display:block;width:100%;aspect-ratio:1;border-radius:24px;background:url(art/p/hair.webp?v=09afae) 0 0/600% 300% no-repeat var(--in);box-shadow:var(--inS)}.hcg.b .hct{font-size:12px}.hcg.b .hct i{border-radius:20px}.hct.on{color:var(--ink);font-weight:500}.hct.on i{box-shadow:0 0 0 3.5px var(--grape);background-color:var(--gpS)}
+.hcg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}.hcg.b{grid-template-columns:repeat(5,1fr);gap:8px 6px}.hct{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;line-height:1.2;text-align:center;color:var(--mute)}.hct i{display:block;width:100%;aspect-ratio:1;border-radius:24px;background:url(art/p/hair.webp?v=a40fbe) 0 0/600% 300% no-repeat var(--in);box-shadow:var(--inS)}.hcg.b .hct{font-size:12px}.hcg.b .hct i{border-radius:20px}.hct.on{color:var(--ink);font-weight:500}.hct.on i{box-shadow:0 0 0 3.5px var(--grape);background-color:var(--gpS)}
 .swg{display:grid;grid-template-columns:repeat(5,1fr);gap:13px 6px}.swt{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:1.2;text-align:center;color:var(--mute)}.swt i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background-color:var(--c);color:#fff;box-shadow:inset 0 3px 4px rgba(255,255,255,.35),inset 0 -5px 7px rgba(0,0,0,.18),0 0 0 1px var(--ln)}.swt i .ico{width:22px;height:22px;stroke-width:3;filter:drop-shadow(0 0 2px rgba(0,0,0,.75))}.swt.on{color:var(--ink);font-weight:500}.swt.on i{box-shadow:inset 0 3px 4px rgba(255,255,255,.35),inset 0 -5px 7px rgba(0,0,0,.18),0 0 0 3px var(--bg),0 0 0 6px var(--grape)}
 .blv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.blv button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-height:72px;padding:10px 2px 9px;border-radius:20px;background:var(--in);font-size:12.5px;line-height:1.2;color:var(--mute)}.blv button.on{background:var(--puff);box-shadow:var(--puffs),0 0 0 3px var(--grape);color:var(--ink);font-weight:500}.blv i{display:flex;align-items:flex-end;gap:2.5px;height:24px}.blv u{width:5px;border-radius:3px;background:var(--ln)}.blv u:nth-child(1){height:7px}.blv u:nth-child(2){height:11px}.blv u:nth-child(3){height:15px}.blv u:nth-child(4){height:19px}.blv u:nth-child(5){height:23px}.blv u.f{background:var(--grape)}
 @media(max-height:700px){.brs{height:calc(36svh + env(safe-area-inset-top))}}@media(max-width:374px){.hct{font-size:12px}.hcg.b .hct,.swt{font-size:11px}.swt i{width:44px;height:44px}}
+
+.brs .bgi>i:first-child{top:43%;left:1%}.brs .bgi>i:last-child{top:50%;right:1.5%}
 </style>
 </head>
 <body>
@@ -3100,8 +3103,8 @@ function lkFam0(k,s,p){const sk=TSK[s.skin]||TSK[2],h=aHash(s.id),a=p&&p.a||0,ol
  const n=aHash(p&&p.n),g=p&&p.g,ad=a>=18,o={skin:sk,fc:n,hair:THR[n%5],hs:g===false?4:[1,2,3][n%3],lash:g===false?1:0,arm:'hip'};
  if(a<3)return Object.assign(o,{dress:'baby',c1:g===false?'#FFC9D6':'#9BD3FF',hs:a<1?5:o.hs,pac:a<2?1:0});
  return Object.assign(o,ad?CAS(TKC[n%5]):tyKit(TKC[n%5],'#ffffff'),ad?{}:{age:a<13?'kid':'teen',sh:'#5A78E8',boot:'#FF7FA0'})}
-/* ---------- ตัวละครสมจริง 3 มิติ ----------
-   โมเดล วัสดุ และตัวเรนเดอร์อยู่ใน art/h/ โหลดครั้งแรกครั้งเดียวแล้วเก็บไว้เล่นออฟไลน์
+/* ---------- ตัวการ์ตูนนุ่ม 3 มิติ ----------
+   โมเดล ชุด ฉาก และตัวเรนเดอร์อยู่ใน art/h/ โหลดครั้งแรกครั้งเดียวแล้วเก็บไว้เล่นออฟไลน์
    เครื่องที่เปิด 3 มิติไม่ได้จะใช้ตัวการ์ตูนแบบวาดแทนอัตโนมัติ */
 const TYC=new Map;let tyPx=0;
 const tyK=()=>Math.min(3,devicePixelRatio||1);
@@ -3111,19 +3114,19 @@ const tyA=o=>JSON.stringify(o).replace(/&/g,'&amp;').replace(/"/g,'&quot;').repl
 let F3=null,f3S=0,LVE=null;
 /* ตราและโลโก้บนเสื้อ: ใช้ตัวเดียวกับที่ใช้ทั้งเกม รอโหลดไฟล์ให้เสร็จก่อนวาดลงเสื้อ */
 const crWait=k=>new Promise(r=>{let n=0;const t=()=>{const q=crImg(k);if(q.s!==1||++n>120)r(q);else setTimeout(t,50)};t()});
-const fontOk=(()=>{let p;return()=>p||(p=Promise.race([Promise.all([document.fonts.load('700 90px "Chakra Petch"','0ก'),document.fonts.load('700 90px "Chakra Petch"','A')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}))})();
+const fontOk=(()=>{let p;return()=>p||(p=Promise.race([Promise.all([document.fonts.load('600 90px Mitr','Aก'),document.fonts.load('600 90px "FLS Digits"','0')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}))})();
 async function crCan(o){if(!o.cr)return 0;const q=o.cr==='*'?0:await crWait(o.cr);if(o.cr[0]==='~')return q&&q.s===2?{crc:q.c,crf:1}:{};
- const Z=9.5,c=document.createElement('canvas');c.width=c.height=Math.round(24*Z);const g=c.getContext('2d');g._k=1;g._s=Z;g.scale(Z,Z);tyCrest(g,Object.assign({},o,{pt:0}),12,12,16.5);return{crc:crTrim(c),crp:q&&q.cv<.6?1:0}}
-async function look3(o){const r=Object.assign({},o,{st:Math.max(0,TSK.indexOf(o.skin))});if(o.dress==='kit'&&!o.noc){await fontOk();const [c,m]=await Promise.all([crCan(o),o.mk?crWait('#'+o.mk):0]);Object.assign(r,c||{});if(m&&m.s===2)r.mkc=m.c}return r}
+ const Z=11.5,c=document.createElement('canvas');c.width=c.height=Math.round(24*Z);const g=c.getContext('2d');g._k=1;g._s=Z;g.scale(Z,Z);tyCrest(g,Object.assign({},o,{pt:0}),12,12,16.5);return{crc:crTrim(c),crp:q&&q.cv<.6?1:0}}
+async function look3(o){const r=Object.assign({},o);if(o.dress==='kit'&&!o.noc){await fontOk();const [c,m]=await Promise.all([crCan(o),o.mk?crWait('#'+o.mk):0]);Object.assign(r,c||{});if(m&&m.s===2)r.mkc=m.c}return r}
 function f3Fail(){f3S=3;document.documentElement.classList.add('no3d');TYC.clear();tyPx=0;document.querySelectorAll('.stg.ok').forEach(e=>e.classList.remove('ok'));toys()}
 /* การ์ดจอถูกดึงคืน: สร้างใหม่เงียบ ๆ ตอนกลับมาเปิดแอป ถ้าหลุดถี่เกินไปค่อยใช้ตัวสำรอง */
 let lostN=[];
 function f3Lost(){const n=Date.now();lostN=lostN.filter(t=>n-t<9e4);lostN.push(n);if(lostN.length>3)return f3Fail();f3S=1;const go=()=>{if(document.hidden){document.addEventListener('visibilitychange',go,{once:true});return}F3.reset();LVE=new F3.Live;f3S=2;document.querySelectorAll('.stg').forEach(e=>{e._k='';if(e.querySelector('.glh'))e.classList.remove('ok')});avP.clear();toys()};setTimeout(go,250)}
 function f3Load(){if(f3S)return;f3S=1;
  try{const c=document.createElement('canvas');if(!c.getContext('webgl2'))throw 0}catch(e){f3Fail();return}
- import('./art/h/stage.js?v=88b316').then(async m=>{const f=await import('./art/h/fig.js?v=318004');Object.assign(f.cfg,{look:look3,crest:async n=>{const c=n&&(CLM[n]||oppC(n,''));return c?(await crCan({cr:n,c1:'#ffffff',c2:'#ffffff'})).crc:0},lost:f3Lost,pause:()=>!$('#ov').classList.contains('hid')||!$('#sim').classList.contains('hid')||!LVE||!LVE.el||!LVE.el.offsetWidth});F3=m;f3S=2;LVE=new m.Live;toys();setTimeout(f3Warm,9000)}).catch(e=>{console.error(e);f3Fail()})}
+ import('./art/h/stage.js?v=9ee0f3').then(async m=>{const f=await import('./art/h/fig.js?v=c19d90');Object.assign(f.cfg,{look:look3,crest:async n=>{const c=n&&(CLM[n]||oppC(n,''));return c?(await crCan({cr:n,c1:'#ffffff',c2:'#ffffff'})).crc:0},lost:f3Lost,calm:calmFx,pause:()=>!$('#ov').classList.contains('hid')||!$('#sim').classList.contains('hid')||!LVE||!LVE.el||!LVE.el.offsetWidth});F3=m;f3S=2;LVE=new m.Live;toys();setTimeout(f3Warm,9000)}).catch(e=>{console.error(e);f3Fail()})}
 /* ว่างแล้วค่อยโหลดชุดที่น่าจะเจอต่อไปมาเก็บไว้ หน้าต่างเหตุการณ์จะได้ขึ้นทันที */
-async function f3Warm(){if(f3S!==2||navigator.connection&&navigator.connection.saveData)return;const w=[lkNp(1,SUT('#205E40','#FFC93F')),lkNp(2,CAS('#5FD9A6')),lkNp(3,{...CAS('#FF8FA8'),hs:4,lash:1}),lkNp(2,{dress:'track',c1:'#2FA872'})],f=await import('./art/h/fig.js?v=318004');for(const o of w)for(const n of f.filesOf(o)){if(document.hidden)return;try{await fetch(f.url(n+'.bin'))}catch(e){return}}}
+async function f3Warm(){if(f3S!==2||navigator.connection&&navigator.connection.saveData)return;const f=await import('./art/h/fig.js?v=c19d90');for(const n of Object.keys(f.cfg.v))if(/\.bin$/.test(n)){if(document.hidden)return;try{await fetch(f.BASE+n+'?v='+f.cfg.v[n])}catch(e){return}}}
 /* ---------- รูปโปรไฟล์ ---------- */
 const avK=c=>[c.dataset.ty,c.dataset.av,c.dataset.sc,f3S===3?'t':''].join('|');
 const avP=new Map;
@@ -3133,18 +3136,20 @@ function tyPaint(c){const k=avK(c);if(c._k===k)return;const sc=+c.dataset.sc||48
  if(f3S===3){const ks=o.age==='kid'?.74:o.age==='teen'?.9:1,bb=o.dress==='baby',av=c.dataset.av,hk=bb?.84:o.age==='kid'?1.04:.9,ty_=bb?66:o.age==='kid'?8:-12,z=(av==='2'?129:120)*hk*ks,top=(-160*hk+ty_)*ks-z*(av==='2'?.5:.54);put(tyMake(k,s,s,g=>toyDraw(g,Object.assign({},o,{num:0,cr:0,mk:0,bk:0,shadow:0,arm:'hip'}),s/2,-top*s/z,s/z)));return}
  if(!F3)return;
  let q=avP.get(k);if(q){q.push(c);return}avP.set(k,q=[c]);const m=document.createElement('canvas');m.width=m.height=s;
- F3.still(m,{off:1,av:1,l:'day',r:o.dress==='baby'?-8:-14,p:[{o:Object.assign({},o,{num:0,nm:0,cap:0,grad:0,veil:0}),a:o.dress==='baby'?'easy':'sure',t:1,m:o.mood}]},()=>q.some(e=>e.isConnected&&avK(e)===k)).then(r=>{avP.delete(k);if(!r)return;TYC.set(k,m);tyPx+=s*s;q.forEach(e=>{if(e.isConnected&&avK(e)===k)put(m)})},()=>{avP.delete(k)})}
+ F3.still(m,{off:1,av:c.dataset.av==='2'?2:1,r:-9,p:[{o:Object.assign({},o,{num:0,nm:0,cap:0,grad:0,veil:0}),a:o.dress==='baby'?'sit':'sure',t:1,m:o.mood}]},()=>q.some(e=>e.isConnected&&avK(e)===k)).then(r=>{avP.delete(k);if(!r)return;TYC.set(k,m);tyPx+=s*s;q.forEach(e=>{if(e.isConnected&&avK(e)===k)put(m)})},()=>{avP.delete(k)})}
 const avt=(o,s,bg)=>`<span class="av" style="width:${s}px;height:${s}px${bg?`;background:${bg}`:''}"><canvas data-ty="${tyA(o)}" data-av="1" data-sc="${s}"></canvas></span>`;
 const hdt=(o,s)=>`<canvas data-ty="${tyA(o)}" data-av="2" data-sc="${s}"></canvas>`;
 /* ---------- เวที ----------
-   D: b ฉากหลัง  p คน (x ซ้ายขวา z ใกล้ไกล หน่วยเดซิเมตร, r หันกี่องศา, a ท่า, m อารมณ์)  q ของประกอบ  v ช่วงที่เห็นเทียบกับความสูง [ล่าง,บน]  w กว้างอย่างน้อย
-   live: หมุนได้ ขยับได้ */
-const OUTD=new Set(['stadium','train','park','garden','memorial','beach']);
-function stg(D,cls='',st=''){const d=isLight(),b=D.b;D=Object.assign({},D,{l:b==='press'||b==='party'?'night':OUTD.has(b)?d?'day':'night':'room'});
- return `<div class="stg ${cls}" data-sg="${tyA(D)}" style="--d:url(art/h/bg/${b}.webp?v=9d96bd);--n:url(art/h/bg/${b}n.webp?v=9d96bd)${st?';'+st:''}" aria-hidden="true"><i class="bgi"></i>${D.live?'<div class="glh"></div>':''}<canvas class="sgc"></canvas></div>`}
+   หน่วยเดียวกับตัวละคร ผู้ใหญ่สูงราว 200 เกาะกว้าง 244
+   D: is เกาะหรือแท่น  p คน (x ซ้ายขวา z ใกล้ไกล r หันกี่องศา a ท่า m อารมณ์)  q ของประกอบ [ชื่อ,x,y,z,ขนาด,หัน]
+   v ช่วงที่เห็นเทียบกับความสูงคน [ล่าง,บน]  w กว้างอย่างน้อย  e กล้องมองกดลงกี่องศา  live: หมุนได้ ขยับได้ */
+function stg(D,cls='',st=''){return `<div class="stg ${cls}" data-sg="${tyA(D)}"${st?` style="${st}"`:''} aria-hidden="true"><i class="bgi"><i></i><i></i></i>${D.live?'<div class="glh"></div>':''}<canvas class="sgc"></canvas></div>`}
 const sgK=e=>e.dataset.sg+'|'+e.clientWidth+'x'+e.clientHeight+(f3S===3?'t':'');
 /* ตัวการ์ตูนสำรอง */
-function stgToy(e,D){const c=e.querySelector('.sgc'),d=tyK(),w=e.clientWidth*d,h=e.clientHeight*d;c.width=w;c.height=h;const g=c.getContext('2d');g._k=1;const v=D.v||[0,1.12],q=h/((v[1]-v[0])*214),fy=h+v[0]*214*q;[...D.p].sort((a,b)=>(a.z||0)-(b.z||0)).forEach(p=>toyDraw(g,Object.assign({},p.o,{arm:{wave:'wave',up:'up',hold:'up'}[p.a]||'hip',mood:p.m,stat:p.st?'#F4C95D':0}),w/2+(p.x||0)*11.5*q,fy-(p.y||0)*11.5*q,q));c.classList.add('on');e.classList.add('ok')}
+const ISC={ped:['#B2E2C6','#0FA468'],pitch:['#5FD49A','#2FA872'],grass:['#5FD49A','#2FA872'],floor:['#FBE0C2','#D9A27C'],stage:['#8FD9B2','#00945E'],sand:['#FFE2A6','#5FB6F5']};
+function stgToy(e,D){const c=e.querySelector('.sgc'),d=tyK(),w=e.clientWidth*d,h=e.clientHeight*d;c.width=w;c.height=h;const g=c.getContext('2d');g._k=1;const v=D.v||[0,1.12],t=200*(D.p.every(p=>p.o.age==='kid')?.8:D.p.every(p=>p.o.dress==='baby')?.54:1);let a=v[0]*t,b=v[1]*t;const nd=(D.w||0)*h/w;if(b-a<nd){b+=(nd-b+a)*(D.c==null?.5:D.c);a=b-nd}const q=h/(b-a),fy=h+a*q,s=Math.sin((D.e==null?10:D.e)*Math.PI/180),I=D.is&&[].concat(D.is);
+ if(I){const R=(I[1]||(I[0]==='ped'?76:122))*q,k=ISC[I[0]]||ISC.stage;for(const[o,f]of[[15*q,k[1]],[0,k[0]]]){g.fillStyle=f;g.beginPath();g.ellipse(w/2,fy+o,R,R*s,0,0,7);g.fill();if(o)g.fillRect(w/2-R,fy,R*2,o)}}
+ [...D.p].sort((m,n)=>(m.z||0)-(n.z||0)).forEach(p=>toyDraw(g,Object.assign({},p.o,{arm:{wave:'wave',up:'up',hold:'up'}[p.a]||'hip',mood:p.m,stat:p.st?'#F4C95D':0}),w/2+(p.x||0)*q,fy+((p.z||0)*s-(p.y||0))*q,q*(p.s||1)));c.classList.add('on');e.classList.add('ok')}
 function sgPaint(e){if(!e.clientWidth){/* ยังไม่แสดง รอเฟรมถัดไป */if(!e._w){e._w=1;requestAnimationFrame(()=>{e._w=0;if(e.clientWidth)sgPaint(e)})}return}const k=sgK(e);if(e._k===k)return;let D;try{D=JSON.parse(e.dataset.sg)}catch(x){return}
  if(f3S===3){e._k=k;stgToy(e,D);return}if(!F3)return;if(D.live&&SAL&&!e.closest('#brb'))return;e._k=k;
  if(D.live){const h=e.querySelector('.glh'),r=h.shadowRoot||h.attachShadow({mode:'open'});LVE.box=e;LVE.show(r.host._h||(r.host._h=glBox(r)),D,e.dataset.sg.length+aHash(e.dataset.sg)+'|'+D.live).then(()=>{e.classList.add('ok')}).catch(x=>{console.error(x);e._k=''});return}
@@ -3165,58 +3170,60 @@ const spHint=()=>spun?'':`<span class="sghint">${ico('refresh')}${tr('ปัด�
 /* ปุ่มสลับหน้าหลังเสื้อ */
 function flipLb(){const b=$('#bFlip');if(!b||!LVE)return;setTimeout(()=>{const k=LVE.back(),t=k?tr('ด้านหน้า','Front'):tr('ด้านหลัง','Back'),s=b.querySelector('span');if(s&&s.textContent!==t)s.textContent=t},e=>0)}
 function flipMe(){if(f3S!==2||!LVE.s)return;LVE.tz=0;LVE.face(LVE.back());flipLb()}
-const mdOf=s=>s.happy<28?'sad':s.happy>=88?'cheer':undefined;
+const mdOf=s=>s.happy<28?'sad':undefined;
 /* ท่ายืนประจำตัวตามวัยและอารมณ์ */
-const psOf=(s,o)=>o.dress==='baby'?s.age<2?'sit':'easy':s.happy<28||s.inj?'easy':s.phase==='manager'?'hips':'sure';
-const HOMEV=[.25,1.235];
+const psOf=(s,o)=>o.dress==='baby'?'sit':s.happy<28||s.inj?'easy':s.phase==='manager'?'hips':'sure';
+/* กรอบกล้องของหน้าหลัก: เห็นเกาะเต็มใบ */
+const HOMEV={v:[-.36,1.62],w:300,c:.5,e:13};
 /* ---------- ฉากตามช่วงชีวิต ---------- */
-function baseSc(m,s,x){const P=(o,q)=>Object.assign({o,a:s?psOf(s,o):'sure',m:s?mdOf(s)||'':'easy'},q),me=q=>lkMe(s,q),bad=s&&s.inj?{m:'sad'}:{};let D;
- if(m==='baby')D={b:'nursery',p:[P(me({pac:0}),s.age<2?{m:'cheer'}:{m:'cheer'})],q:[['blocks',-3.6,0,1.2,.72],['teddy',3.6,0,.2,.95,-18]],v:s.age<2?[-.30,1.5]:[-.10,1.34],w:9.6};
- else if(m==='child')D={b:'park',p:[P(me())],q:[['ball',-4.2,0,1]],v:[.16,1.235]};
- else if(m==='youth'||m==='semi')D={b:'train',p:[P(me(),bad)],q:[['cones',-10,0,-6]],v:HOMEV};
- else if(m==='amateur')D={b:'park',p:[P(me(),bad)],v:HOMEV};
- else if(m==='manager')D={b:'stadium',p:[P(me())],q:[['tboard',7.6,0,-5,1,-14]],v:HOMEV};
- else if(m==='retired')D={b:'garden',p:[P(me())],v:HOMEV};
- else if(m==='end')D={b:'memorial',p:[{o:lkMe(s),a:s&&s.age<13?'easy':'sure',st:1,y:4.1}],q:[['plinth'],['flowers',-5.6,0,3.5,1],['flowers',5.6,0,3.5,1]],v:[.02,1.21],w:14};
- else D={b:'stadium',p:[P(me(),bad)],v:HOMEV};
- return Object.assign(D,x)}
+function baseSc(m,s,x){const P=(o,q)=>Object.assign({o,a:s?psOf(s,o):'sure',m:s?mdOf(s)||'':''},q),me=q=>lkMe(s,q),hurt=s&&s.inj?{cast:1}:{},bad=s&&s.inj?{m:'sad'}:{};let D;
+ if(m==='baby')D={is:'floor',p:[P(me(),{z:22,s:1.25})],q:[['crib',0,0,-58,1.1],['blocks',-74,0,44,1],['teddy',74,0,40,.8,-24]],v:[-.62,2.02]};
+ else if(m==='child')D={is:'grass',p:[P(me(),{z:6,s:1.16})],q:[['tree2',-72,0,-40,.95],['tree',70,0,-48,1.05],['ball',50,0,46,.9]],v:[-.40,1.70]};
+ else if(m==='youth')D={is:'pitch',p:[P(me(hurt),bad)],q:[['goal',58,0,-66,.72],['flagc',-86,0,-22,.82],['cones',-60,0,54,.8],['ball',52,0,50]]};
+ else if(m==='semi')D={is:'pitch',p:[P(me(hurt),bad)],q:[['goal',0,0,-72,1],['ball',52,0,50]]};
+ else if(m==='amateur')D={is:'grass',p:[P(me(hurt),bad)],q:[['goal',0,0,-72,1],['ball',52,0,50]]};
+ else if(m==='manager')D={is:'pitch',p:[P(me(),{x:-10})],q:[['tboard',68,0,-34,1.1,-16],['flagc',-88,0,-20,.82],['ball',52,0,54]]};
+ else if(m==='retired')D=s&&s.phase==='manager'?{is:'grass',p:[P(me())],q:[['bench',0,0,-46,1.1],['case',72,0,30,.8,-18]]}:{is:'grass',p:[P(me(),{x:-22,z:14})],q:[['home1',44,0,-52,1.15,-10],['tree',-78,0,-34,.85],['flowers',52,0,56,.8]]};
+ else if(m==='end')D={is:'grass',p:[{o:lkMe(s),a:s&&s.age<13?'sure':'up',st:1,y:51,s:.86}],q:[['plinth',0,0,0,1],['flowers',-82,0,44,.95],['flowers',82,0,44,.95]],v:[-.46,1.30]};
+ else D={is:'pitch',p:[P(me(hurt),bad)],q:[['goal',60,0,-66,.74],['flagc',-86,0,-22,.82],['ball',52,0,50]]};
+ return Object.assign({},HOMEV,D,x)}
 /* ฉากเหตุการณ์สำคัญ */
-function momSc(k,s,x){const c=s.club&&CLM[s.club],me=q=>lkMe(s,q),h=aHash(s.id),kid=s.age<13,W=lkFam('wife',s),V=kid?[.12,1.22]:[.25,1.2],P=(o,x,r,a,m,q)=>Object.assign({o,x,r,a,m},q);
- const suit={dress:'suit',c1:'#1B4630',c2:'#FF7E98',sh:'#143A27',boot:'#0D2E1E',num:0,age:s.age<18&&!kid?'teen':undefined},cas={dress:'casual',c1:'#5AADFF',c2:'#ffffff',sh:'#205E40',boot:'#ffffff',num:0},one=(b,p,q,z)=>Object.assign({b,p,q,v:V},z);
+function momSc(k,s,x){const c=s.club&&CLM[s.club],me=q=>lkMe(s,q),h=aHash(s.id),kid=s.age<13,W=lkFam('wife',s),P=(o,x,z,r,a,m,q)=>Object.assign({o,x,z,r,a,m},q),K=kid?1.12:1;
+ const suit={dress:'suit',c1:'#1B4630',c2:'#FF7E98',sh:'#143A27',boot:'#0D2E1E',lap:'#205E40',num:0,age:s.age<18&&!kid?'teen':undefined},cas={dress:'casual',c1:'#5AADFF',c2:'#ffffff',sh:'#205E40',boot:'#ffffff',num:0},one=(is,p,q,z)=>Object.assign({is},HOMEV,{p:p.map(o=>kid&&!o.s?{...o,s:K}:o),q},z,x);
  switch(k){
- case'wedding':return one('garden',[P(me(suit),-2.7,14,'sure','joy'),P({...W,dress:'gown',c1:'#ffffff',c2:'#ffffff',veil:1},2.8,-14,'easy','joy')],[['arch',0,0,-7,1.08]],{v:[.10,1.24],w:15,...x});
- case'baby':return one('nursery',[P(me(kid?{num:0}:cas),-2.4,16,'easy','joy'),P({skin:TSK[s.skin],fc:h,hair:THR[h%5],hs:5,dress:'baby',c1:'#FFC9D6'},3.9,-16,'sit','cheer',{z:1.4,y:kid?4.3:6.9,s:1.12,nt:1})],[['stand',3.9,0,1.2,kid?.6:.96],['balloons',-8.5,0,-6,.95]],{lo:kid?.16:.27,v:kid?[.12,1.24]:[.22,1.20],w:kid?12:13.5,...x});
- case'hospital':return one('ward',[P(me({num:0}),-2.9,16,'easy','sad'),P(lkNp(h>>1,{dress:'coat',c1:'#ffffff',c2:'#5AADFF',sh:'#8FB4E8',hs:h%2?4:3,lash:h%2,glass:1}),3.0,-16,'easy','')],0,{w:14,...x});
- case'signing':return one('press',[P(me(),-3.1,12,'sure','joy',{z:-1}),P(lkNp(h>>2,{...SUT('#1B4630','#FFC93F'),old:1,hs:[3,1,6][h%3],hair:['#6e6a66','#4a3d34','#8d8985'][(h>>4)%3]}),3.1,-12,'sure','easy',{z:-1,s:1.05})],[['mics',0,0,4.2,1],['crest',0,17.2,-6,1]],{cr:s.club,v:[.28,1.30],w:15.5,...x});
- case'trophy':return one('stadium',[P(me(),0,0,'hold','joy')],[['cup',0,0,0,kid?.72:.95],['confetti']],{v:kid?[.10,1.62]:[.22,1.50],...x});
- case'school':return one('school',[P(me(),0,-8,'wave','cheer')],0,x);
- case'graduation':return one('garden',[P(me(kid?{grad:1,num:0}:{grad:1,...suit}),0,-8,'wave','joy')],[['confetti']],{v:kid?[.12,1.30]:[.25,1.28],...x});
- case'party':{const F=(n,q)=>lkNp(n,kid?{...tyKit(TKC[n%5],'#ffffff'),age:'kid',sh:'#5A78E8',...q}:{...CAS(TKC[n%5]),...q});return one('party',[P(me({num:0}),0,0,'sure','joy',{z:1}),P(F(h>>3,{hs:4,lash:1}),-5.0,20,'up','joy',{z:-3}),P(F(h>>2),5.0,-20,'up','joy',{z:-3})],[['stand',0,0,6.2,kid?.62:.9],['candles',0,kid?4.46:6.48,6.2,.85]],{v:kid?[.20,1.32]:[.34,1.24],w:16,...x})}
- case'travel':return one('beach',[P(me(kid?{num:0}:{...cas,c1:'#FFC93F'}),-1.4,6,'wave','cheer')],[['case',4.2,0,.5,kid?.8:1.05,-20]],{v:kid?[-.04,1.24]:[.12,1.18],...x});
- case'media':return one('press',[P(me(),0,-6,s.phase==='manager'?'sure':'easy','easy',{z:-1})],[['mics',0,0,4.2,1],['crest',5.4,16.2,-6,1]],{cr:s.club,v:[.36,1.22],...x});
- case'purchase':return one('show',[P(me({...cas,age:undefined}),-1.2,10,'sure','joy')],[['gifts',5.6,0,-1,1.15]],{v:[.10,1.18],...x});
- case'charity':return one('park',[P(me(),0,0,'easy','joy',{z:-1.5}),P(lkNp(h>>1,{...tyKit('#FFC93F','#ffffff'),age:'kid',sh:'#5A78E8',boot:'#FF7FA0',hs:4,lash:1}),-5.2,18,'wave','joy',{z:1.5}),P(lkNp(h>>4,{...tyKit('#FF8A78','#ffffff'),age:'kid',sh:'#1A3F2C'}),5.2,-18,'easy','joy',{z:1.5})],[['ball',2.4,0,4]],{v:[.0,1.16],w:16.5,...x});
- case'farewell':return one('stadium',[P(me(),0,-6,'wave','easy')],[['confetti']],x);
- case'national':{const nk=natKit(C[s.ci]);return one('stadium',[P(me(s.phase==='manager'?{}:{...nk,num:artNum(s)||10,nm:kitNm(s)}),0,-8,s.phase==='manager'?'sure':'up','joy')],[['flag',-7.5,0,-5,1.05]],{v:kid?[.12,1.5]:[.25,1.36],...x})}}
+ case'wedding':return one('grass',[P(me(suit),-47,8,8,'sure','joy'),P({...W,dress:'gown',c1:'#ffffff',c2:'#ffffff',veil:1},36,8,-8,'sure','joy')],[['arch',-4,0,-44,1.24],['wcake',96,0,34,.72],['flowers',-94,0,38,.72]]);
+ case'baby':return one('floor',[P(me(kid?{num:0}:cas),-34,0,10,'easy','joy'),P({skin:TSK[s.skin],fc:h,hair:THR[h%5],hs:5,dress:'baby',c1:'#FFC9D6',pac:1},50,38,-14,'sit','',{nt:1,s:1})],[['crib',50,0,-48,.95],['balloons',-88,0,-24,1,0],['blocks',-76,0,56,.72]]);
+ case'hospital':return one('floor',[P(me({num:0,band:1,...(kid?{}:{cast:1})}),-44,8,10,'easy','sad'),P(lkNp(h>>1,{dress:'coat',c1:'#ffffff',c2:'#5AADFF',sh:'#8FB4E8',boot:'#365C47',hs:h%2?4:3,lash:h%2,glass:1}),46,10,-12,'easy','')],[['hbed',4,0,-56,1.05],['drip',92,0,-30,1.1]]);
+ case'signing':return one('stage',[P(me(),-46,-2,8,'easy','joy'),P(lkNp(h>>2,{...SUT('#1B4630','#FFC93F'),glass:h%2}),46,-2,-8,'easy','')],[['wall',0,0,-56,.98],['table',0,0,56,.94],['crest',0,24,78,.56]],{cr:s.club});
+ case'trophy':return one('stage',[P(me(),0,4,0,'hold','joy')],[['balloons',-84,0,-22,1.05],['balloons',84,0,-26,1],['cup',0,0,0,kid?.95:1],['confetti']],{v:kid?[-.26,1.80]:[-.22,1.58]});
+ case'school':return one('floor',[P(me(),10,10,-6,'wave','')],[['board',6,0,-54,1.12],['desk',-76,0,26,.9],['ball',72,0,46,.85]]);
+ case'graduation':return one('grass',[P(me(kid?{grad:1,num:0}:{grad:1,...suit}),-40,26,6,'wave','joy')],[['manse',26,0,-52,1.16,-8],['flowers',62,0,56,.9],['confetti']]);
+ case'party':{const F=(n,q)=>lkNp(n,kid?{...tyKit(TKC[n%5],'#ffffff'),age:'kid',sh:'#5A78E8',...q}:{...CAS(TKC[n%5]),...q}),d=kid?58:66;return one('floor',[P(me({num:0}),0,18,0,'sure','joy'),P(F(h>>3,{hs:4,lash:1}),-d,-24,14,'up','joy',{s:kid?1:.86}),P(F(h>>2),d,-24,-14,'up','joy',{s:kid?1:.86})],[['balloons',-98,0,-14,1.05],['balloons',98,0,-18,1],['bcake',52,0,68,.86],['gifts',-56,0,64,.9]])}
+ case'travel':return one(s.age>16?'sand':'grass',[P(me(kid?{num:0}:{...cas,c1:'#FFC93F'}),-8,8,4,'wave','cheer')],[['jet',46,218,-46,.86,8],['tree2',-80,0,-30,.95],['case',66,0,28,.86,-18]],{v:kid?[-.30,1.9]:[-.26,1.42]});
+ case'media':return one('stage',[P(me(),0,-6,0,s.phase==='manager'?'sure':'easy','')],[['wall',0,0,-56,.98],['tvcam',98,0,6,.85,-14],['mics',0,0,54,.94],['crest',0,24,76,.56]],{cr:s.club});
+ case'purchase':return one('stage',[P(me({...cas,age:undefined}),-62,28,10,'wave','joy')],[['carb',26,0,-26,1.02,-8],['gifts',74,0,56,.86]]);
+ case'charity':return one('grass',[P(me(),0,-8,0,'easy','joy'),P(lkNp(h>>1,{...tyKit('#FFC93F','#ffffff'),age:'kid',sh:'#5A78E8',boot:'#FF7FA0',hs:4,lash:1}),-66,30,14,'up','joy',{s:1}),P(lkNp(h>>4,{...tyKit('#FF8A78','#ffffff'),age:'kid',sh:'#1A3F2C'}),66,30,-14,'wave','cheer',{s:1})],[['tree',-88,0,-46,.9],['heartL',80,172,-20,1.1],['ball',22,0,68,.9]]);
+ case'farewell':return one('pitch',[P(me(),0,6,-4,'wave','')],[['flagc',-86,0,-22,.82],['goal',58,0,-66,.74],['flowers',68,0,52,.85],['confetti']]);
+ case'national':{const nk=natKit(C[s.ci]);return one('pitch',[P(me(s.phase==='manager'?{}:{...nk,num:artNum(s)||10,nm:kitNm(s)}),0,4,0,s.phase==='manager'?'sure':'up','joy')],[['flag',-88,0,-18,.92],['flag',76,0,-34,.92],['ball',56,0,50]])}}
  return baseSc(s.phase,s,x)}
 /* คู่สนทนาในเหตุการณ์ */
 const NPM={ag:'agentpick agentapp agentup agentpush agentdeal agentend fakeagent agentscam',co:'coachcrit coachfav coachchg captain ycaptain preseason overtime position dropped latefinal schoolteam scoutsee scout idol mentor pressure comeback mgyouth',tm:'fight teammate rivalsign rivalmeet gamerating derby chant mgstar mgkeyinj mgref derby',fan:'fanaward haters kidball youngster charity',pa:'parbday parentsfight famcash sibmoney food chores bed',wi:'love crush kiss heartbreak wed anniv rocky baby',ki:'kidstep kidschool kidnight kidcheer kidgrad',gr:'grandstory grandkid widow',bk:'invest scam lottery carservice sponsor',bo:'mgcrisis mgsack mgpoach mgbanner mgwindow'};const NPK={};for(const k in NPM)NPM[k].split(' ').forEach(i=>NPK[i]=k);
-function npSc(id,cat,s,x){const h=aHash(s.id+id),kid=s.age<13,k=NPK[id]||{career:s.phase==='manager'?'bo':'co',family:'pa',injury:'dr',money:'bk',national:'co',trophy:'tm'}[cat]||'fr';let n,b='park',a='sure',m='',q=0;
+function npSc(id,cat,s,x){const h=aHash(s.id+id),kid=s.age<13,k=NPK[id]||{career:s.phase==='manager'?'bo':'co',family:'pa',injury:'dr',money:'bk',national:'co',trophy:'tm'}[cat]||'fr';let n,is='pitch',a='easy',m='',q=[];
  const K=(x,q)=>({...lkNp(h,x),...q});
- if(k==='ag')n=K({...SUT('#205E40','#FFC93F'),glass:h%2}),b='office',m='easy';
- else if(k==='co')n=K({dress:'track',c1:'#2FA872',c2:'#ffffff',sh:'#237A55',boot:'#ffffff',cap:'#2FA872',beard:h%2}),b='train',a='hips',q=[['tboard',-10,0,-7]];
- else if(k==='tm'){const c=s.club&&CLM[s.club];n=K(kitOf(c));b=c?'stadium':'train';a='hips';m='easy'}
- else if(k==='fan')n=K({...tyKit('#FFC93F','#ffffff'),age:'kid',sh:'#5A78E8',boot:'#FF7FA0',hs:h%2?4:2,lash:h%2}),b='stadium',a='wave',m='joy';
- else if(k==='pa')n=lkFam(h%2&&s.mom.alive||!s.dad.alive?'mom':'dad',s,h%2?s.mom:s.dad),b='home',m='easy';
- else if(k==='wi')n=lkFam('wife',s),b='garden',m=/heart|rocky/.test(id)?'sad':'cheer';
- else if(k==='ki'){const z=(s.kids||[])[0]||{n:'k',a:7};n=lkFam('kid',s,{...z,a:Math.max(3,z.a)});b='home';a='wave';m='cheer'}
- else if(k==='gr')n=lkFam(h%2?'gm':'gp',s,{a:70}),b='home',m='easy';
- else if(k==='bk')n=K({...SUT('#2F5F9E','#FFC93F'),glass:1}),b='office',m='easy';
- else if(k==='bo')n=K({...SUT('#335241','#FF7E98'),hs:6,hair:'#CBDED2',old:1}),b='office';
- else if(k==='dr')n=K({dress:'coat',c1:'#ffffff',c2:'#5AADFF',sh:'#8FB4E8',boot:'#365C47',glass:1,hs:h%2?4:3,lash:h%2}),b='ward';
- else n=K(h%2?{...CAS('#FF8FA8'),hs:4,lash:1}:CAS('#5FD9A6'),kid?{...tyKit(TKC[h%5],'#ffffff'),age:'kid',sh:'#5A78E8'}:{}),m='easy';
- const nk=n.age==='kid'||n.dress==='baby',me=lkMe(s),sd=mdOf(s)==='sad';
- return Object.assign({b,p:[{o:n,x:nk&&!kid?-3.4:kid&&nk?-2.7:-3.0,z:nk&&!kid?1.6:0,r:16,a:n.dress==='baby'?'easy':a,m},{o:me,x:kid&&nk?2.7:3.1,z:kid&&!nk?1.6:0,r:-16,a:me.dress==='baby'?'easy':'easy',m:sd?'sad':'easy'}],q,v:nk!==kid?[.24,1.12]:kid?[.22,1.16]:[.42,1.10],w:13.5},x)}
+ if(k==='ag')n=K({...SUT('#205E40','#FFC93F'),glass:h%2}),is='stage',q=[['case',-116,0,10,.9,16],['tree',108,0,-50,.95]];
+ else if(k==='co')n=K({dress:'track',c1:'#2FA872',c2:'#ffffff',sh:'#237A55',boot:'#ffffff',cap:'#2FA872',beard:h%2}),a='hips',q=[['tboard',-104,0,-36,1.12,18],['cones',104,0,20,.72]];
+ else if(k==='tm'){const c=s.club&&CLM[s.club];n=K(kitOf(c));a='hips';q=[['goal',0,0,-78,1.55],['ball',4,0,70,.9]]}
+ else if(k==='fan')n=K({...tyKit('#FFC93F','#ffffff'),age:'kid',sh:'#5A78E8',boot:'#FF7FA0',hs:h%2?4:2,lash:h%2}),a='wave',m='joy',q=[['flagc',-116,0,-20,1.1],['flagc',104,0,-44,1.1]];
+ else if(k==='pa')n=lkFam(h%2&&s.mom.alive||!s.dad.alive?'mom':'dad',s,h%2?s.mom:s.dad),is='grass',q=[['home1',96,0,-56,1.12,-16],['flowers',-114,0,18,.9]];
+ else if(k==='wi')n=lkFam('wife',s),is='grass',m=/heart|rocky/.test(id)?'sad':'',q=[['flowers',-114,0,20,.95],['tree',106,0,-44,1.05]];
+ else if(k==='ki'){const z=(s.kids||[])[0]||{n:'k',a:7};n=lkFam('kid',s,{...z,a:Math.max(3,z.a)});is='floor';a='wave';m='cheer';q=[['blocks',-106,0,-14,1],['teddy',110,0,-14,.95,-22]]}
+ else if(k==='gr')n=lkFam(h%2?'gm':'gp',s,{a:70}),is='grass',q=[['chair',-102,0,-34,1.1,22],['tree',106,0,-48,1.02]];
+ else if(k==='bk')n=K({...SUT('#2F5F9E','#FFC93F'),glass:1}),is='stage',q=[['bagL',-108,0,0,.95,14],['tree2',108,0,-46,.95]];
+ else if(k==='bo')n=K({...SUT('#335241','#FF7E98'),hs:6,hair:'#CBDED2',old:1}),is='stage',q=[['desk',98,0,-34,1.05,-18],['flowers',-114,0,8,.95]];
+ else if(k==='dr')n=K({dress:'coat',c1:'#ffffff',c2:'#5AADFF',sh:'#8FB4E8',boot:'#365C47',glass:1,hs:h%2?4:3,lash:h%2}),is='floor',q=[['hbed',0,0,-66,1.5],['drip',118,0,4,1.05]];
+ else n=K(h%2?{...CAS('#FF8FA8'),hs:4,lash:1}:CAS('#5FD9A6'),kid?{...tyKit(TKC[h%5],'#ffffff'),age:'kid',sh:'#5A78E8'}:{}),is='grass',q=[['bench',0,0,-60,1.66],['bush',-104,0,-26,.8]];
+ const sm=o=>o.age==='kid'||o.dress==='baby',me=lkMe(s),nk=sm(n),mk=sm(me),z=nk&&mk?1.14:1;
+ return Object.assign({},HOMEV,{is:[is,142],pw:292,p:[{o:n,x:-50,z:nk&&!mk?26:4,r:12,a:n.dress==='baby'?'sit':a,m,s:z},{o:me,x:50,z:mk&&!nk?26:4,r:-12,a:me.dress==='baby'?'sit':'easy',m:mdOf(s)==='sad'?'sad':'',s:z}],q},x)}
 function sceneOf(m,s,x){return m.startsWith('m:')&&s?momSc(m.slice(2),s,x):baseSc(m,s,x)}
 /* คำสั่งวาดฉาก: เปลี่ยนเมื่อหน้าตาเปลี่ยนเท่านั้น */
 function sceneMode(){if(!S)return'pro';if(S.dead)return'end';if(S.moment&&S.moment.yr===S.yr&&S.prog-(S.moment.p||0)<.2&&MOMN[S.moment.k])return'm:'+S.moment.k;if(S.phase==='manager')return S.club?'manager':'retired';return S.phase}
@@ -3504,15 +3511,15 @@ const BTN=[[0,'โกนเกลี้ยง','Clean'],[1,'หนวด','Moust
 let SAL=null;
 const SCIS='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6.500" r="3"/><circle cx="6" cy="17.500" r="3"/><path d="M8.600 8 20 17.500M8.600 16 20 6.500"/></svg>';
 const salOk=()=>S&&!S.dead&&S.age>=13,salS=()=>Object.assign({},S,{lk:SAL.d}),natHair=s=>s.age>=58?'#CBDED2':s.hair;
-/* หนวดเคราที่เห็นอยู่ตอนนี้ [แบบ, ความเข้ม] : ถ้ายังไม่เคยเลือก ผู้ใหญ่มีตอบาง ๆ ตามธรรมชาติ */
-function bdNow(s){const L=s.lk||{},o=lkMe(s);return L.bt!=null?[L.bt,L.bl||3]:o.mous?[1,5]:o.age==='teen'||s.age<18?[0,3]:[3,1]}
+/* หนวดเคราที่เห็นอยู่ตอนนี้ [แบบ, ความเข้ม] : ถ้ายังไม่เคยเลือก คือไม่มีหนวด ยกเว้นวัยเกษียณบางคน */
+function bdNow(s){const L=s.lk||{},o=lkMe(s);return L.bt!=null?[L.bt,L.bl||3]:o.mous?[1,4]:[0,3]}
 function salOpen(){if(!salOk())return;spShut();SAL={d:{...(S.lk||{})},tab:'h',was:S.run,t:0};if(S.run){S.run=0;renderHud()}const e=$('#brb');
  e.innerHTML=`<div class="brs">${stg(salD(),'lv fd')}<div class="brh"><b>${tr('แต่งทรงผม','Hair salon')}</b><button class="sbt" data-sl="r:0">${tr('คืนลุคเดิม','Reset')}</button><button class="sbt r" data-sl="x:0" aria-label="${tr('ปิด','Close')}">${ico('x')}</button></div><span class="brl hid">${tr('กำลังโหลดทรงนี้','Loading style')}</span></div>
  <div class="wrap brt"><div class="seg">${[['h',tr('ทรงผม','Style')],['c',tr('สีผม','Colour')],['b',tr('หนวดเครา','Beard')]].map(([k,l])=>`<button data-sl="t:${k}">${l}</button>`).join('')}</div></div>
  <div class="brp"><div class="wrap" id="brP"></div></div>
  <div class="brf"><div class="wrap"><button class="btn" data-sl="x:0">${tr('ยกเลิก','Cancel')}</button><button class="btn pri" data-sl="y:0">${tr('ใช้ลุคนี้','Use this look')}</button></div></div>`;
  e.classList.remove('hid');salUI(1);requestAnimationFrame(()=>toys(e));SAL.t=setInterval(salWait,140)}
-const salD=()=>({b:'show',p:[{o:Object.assign(lkMe(salS()),{num:0,nm:0}),a:'sure'}],v:f3S===3?[.42,1.1]:[.695,1.115],live:'salon'});
+const salD=()=>({b:'show',p:[{o:Object.assign(lkMe(salS()),{num:0,nm:0}),a:'sure'}],v:[.46,1.30],e:5,live:'salon'});
 function salWait(){if(!SAL)return;const s=$('#brb .stg'),w=f3S<2||f3S===2&&(!LVE.s||LVE.key!==LVE.want||!s.classList.contains('ok'));SAL.w=w?(SAL.w||0)+1:0;$('#brb .brl').classList.toggle('hid',SAL.w<3);
  if(!w&&f3S===2&&LVE.s&&LVE.s.figs[0].miss&&SAL.ms!==LVE.key){SAL.ms=LVE.key;toast([tr('โหลดทรงนี้ไม่ได้ ต่ออินเทอร์เน็ตแล้วเลือกอีกครั้ง','Could not load this style. Go online and pick it again.')])}}
 function salShow(){const s=$('#brb .stg'),d=document.createElement('div');d.innerHTML=stg(salD(),'lv fd');s.dataset.sg=d.firstChild.dataset.sg;if(LVE&&LVE.s&&!LVE.full){s._k='';SAL.ms=0}toys($('#brb'))}
@@ -3525,7 +3532,7 @@ function salUI(all){const o=lkMe(salS()),d=SAL.d,p=$('#brP'),sw=(k,cur)=>([c,a,b
  patch(p,h,!all);if(all)$('#brb .brp').scrollTop=0}
 function salTap(v){const i=v.indexOf(':'),k=v.slice(0,i),x=v.slice(i+1),d=SAL.d;if(k==='x')return salEnd(0);if(k==='y')return salEnd(1);if(k==='t'){SAL.tab=x;return salUI(1)}
  if(k==='r')SAL.d={};else if(k==='h')d.hs=+x;else if(k==='c'){if(x)d.hc=x;else delete d.hc}else if(k==='b'){const l=bdNow(salS())[1];d.bt=+x;if(!d.bl)d.bl=l>1?l:3}else if(k==='l'){if(d.bt==null)d.bt=bdNow(salS())[0];d.bl=+x}else if(k==='k'){if(x)d.bc=x;else delete d.bc}salUI();salShow()}
-function salEnd(ok){const q=SAL;SAL=null;clearInterval(q.t);if(ok){if(Object.keys(q.d).length)S.lk=q.d;else delete S.lk}const e=$('#brb');e.classList.add('hid');e.innerHTML='';if(q.was&&!S.dead)S.run=1;renderAll();if(ok)save();setTimeout(()=>{if(F3&&F3.trim&&!SAL)F3.trim()},2500)}
+function salEnd(ok){const q=SAL;SAL=null;clearInterval(q.t);if(ok){if(Object.keys(q.d).length)S.lk=q.d;else delete S.lk}const e=$('#brb');e.classList.add('hid');e.innerHTML='';if(q.was&&!S.dead)S.run=1;renderAll();if(ok)save()}
 document.addEventListener('click',e=>{const t=SAL&&e.target.closest('#brb [data-sl]');if(t)salTap(t.dataset.sl)});
 
 /* ---------- ชิ้นส่วนหน้าจอ ---------- */
@@ -3534,8 +3541,8 @@ const tube=(v,g,h=16)=>`<span class="tube" style="--h:${h}px"><i style="width:${
 const kvs=l=>`<div class="kv">${l.filter(Boolean).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const cirC=(c,s,z)=>`<span class="cir" style="--cc:${lum(c.c1)>225?(c.c2||'#369A6A'):c.c1};width:${s}px;height:${s}px">${crest(c,z||Math.round(s*.58))}</span>`;
 const mSplit=n=>{const t=baht(n),i=t.indexOf(' ');return i<0?[t,'']:[t.slice(0,i),t.slice(i+1)]};
-const imgP=(n,st)=>`<img src="art/p/${n}.webp?v=09afae" alt="" style="${st}">`,imgS=n=>`<img src="art/shop/${n}.webp?v=09afae" alt="" loading="lazy" decoding="async" width="160" height="112">`;
-const imgM=n=>`<img src="art/shop/${n}.webp?v=09afae" alt="" loading="lazy" decoding="async" width="160" height="140">`;
+const imgP=(n,st)=>`<img src="art/p/${n}.webp?v=a40fbe" alt="" style="${st}">`,imgS=n=>`<img src="art/shop/${n}.webp?v=a40fbe" alt="" loading="lazy" decoding="async" width="160" height="112">`;
+const imgM=n=>`<img src="art/shop/${n}.webp?v=a40fbe" alt="" loading="lazy" decoding="async" width="160" height="140">`;
 /* ---------- เอเยนต์ ---------- */
 function agentCard(){if(!agCan())return'';const a=agA(),p=agPull();
  if(!a)return H2(tr('เอเยนต์ส่วนตัว','Agent'))+`<div class="pf s"><div class="row" style="gap:12px">${ic('hands',46)}<div class="sp"><b>${tr('ยังไม่มีเอเยนต์','No agent')}</b><div class="note">${tr(`ช่วยเจรจาย้ายทีม ค่าเหนื่อย และสปอนเซอร์ ระดับของคุณตอนนี้ ${Math.round(p)}`,`Negotiates transfers, wages and sponsors. Your level: ${Math.round(p)}`)}</div></div></div><button class="btn pri m14" data-agent="1">${tr('หาเอเยนต์','Find an agent')}</button></div>`;
@@ -3622,7 +3629,7 @@ function squadCard(noMe){const c=club();if(!c)return'';const y=S.yr,my=noMe?0:ar
 
 /* ---------- หน้าแรก ---------- */
 function renderIntro(){const nc=Math.floor(new Set(CLUBS.map(c=>c.n).concat(...Object.values(LGR).map(r=>r[2].split(';')))).size/10)*10,ne=Math.floor(Object.keys(EV).length/10)*10;
- $('#introIn').innerHTML=`<div class="stgT">${stg({b:'stadium',p:[{o:lkMe(null,{fc:11}),a:'sure',m:'easy'}],v:[.36,1.24],live:'intro'},'lv fd','height:calc(var(--hudh) + 336px)')}</div><div class="brand gqs"><img src="icons/icon-192.png?v=19d513" alt="" width="44" height="44"><b>FLS</b></div>
+ $('#introIn').innerHTML=`<div class="stgT">${stg({is:'pitch',p:[{o:lkMe(null,{fc:11}),a:'sure'}],q:[['goal',60,0,-66,.74],['flagc',-86,0,-22,.82],['ball',52,0,50]],v:[-.56,1.46],w:300,e:13,live:'intro'},'lv','height:calc(var(--hudh) + 336px)')}</div><div class="brand gqs"><img src="icons/icon-192.png?v=19d513" alt="" width="44" height="44"><b>FLS</b></div>
  <div class="stgS" style="height:300px">${spHint()}</div>
  <div class="ttl"><h1>Football Life</h1><p>${tr('จากลูกบอลพลาสติกในซอยแคบ สู่สนามใหญ่ใต้แสงไฟ ใช้ชีวิตนักเตะหนึ่งคนตั้งแต่เกิดจนวันสุดท้าย','From a plastic ball in a narrow alley to a floodlit stadium. Live one footballer’s whole life.')}</p>
  <div class="tags" style="justify-content:center;margin-top:14px">${tag(tr(`${C.length} ประเทศ`,`${C.length} countries`),'sk','globe')}${tag(tr(`${nc}+ สโมสร`,`${nc}+ clubs`),'mt','pitch')}${tag(tr(`${ne}+ เหตุการณ์`,`${ne}+ events`),'pk','cal')}</div></div>
@@ -3729,7 +3736,7 @@ function stCh(st,gk,t){const an=gk||S.pos==='GK'?ANG:AN;return Object.keys(st).m
 function tabPlayer(){const c=club(),ct=cty(),an=S.pos==='GK'?ANG:AN,keys=Object.keys(AN),n=cl(Math.round((S.pot-40)/11),1,5),mg=ph('manager');
  const tot=S.seasons.reduce((a,s)=>({apps:a.apps+s.apps,g:a.g+s.g,a:a.a+s.a}),{apps:0,g:0,a:0}),rec=S.spt>0?recAttr():null,gb=gBon(),gv=k=>Math.min(99,attr(k)+(gb[k]||0))-attr(k),go=gOv(),lb=k=>tx(an[k]).replace(/^การ/,'');
  const me=lkMe(S,mg?{dress:'casual',c1:'#5AADFF',c2:'#ffffff',sh:'#245D41',boot:'#ffffff',arm:'hip'}:{arm:'hip',mood:undefined}),nb=me.dress==='kit'&&me.num;
- return `<div class="stgT pl${mg?' in':''}">${stg({b:me.dress==='baby'?'nursery':S.phase==='child'||S.phase==='amateur'?'park':S.phase==='youth'||S.phase==='semi'?'train':S.phase==='retired'?'garden':'stadium',g:me.dress==='baby'?0:'grass',p:[{o:me,a:psOf(S,me),m:'easy'}],q:me.dress==='baby'?[['blocks',-3.6,0,1.2,.72],['teddy',3.6,0,.2,.95,-18]]:[['ball',-3.5*(me.age==='kid'?.9:1),0,.9]],v:me.dress==='baby'?S.age<2?[-.50,1.5]:[-.24,1.32]:[-.16,1.37],w:me.dress==='baby'?9.6:11,live:'player'},'lv fd')}<span class="bal" style="left:14px;bottom:118px;width:84px;height:84px"><b>${Math.round(eOvr())}</b><small>${tr('พลังรวม','Overall')}</small></span>${c?`<span class="bal" style="right:14px;bottom:122px;width:70px;height:70px;background:var(--puff);box-shadow:var(--puffS)">${crest(c,41)}</span>`:`<span class="bal" style="right:14px;bottom:122px;width:70px;height:70px;background:var(--puff);box-shadow:var(--puffS)">${flag(ct)}</span>`}${nb?`<button id="bFlip" class="flp" aria-label="${tr('สลับดูด้านหน้าและด้านหลัง','Switch between front and back')}">${ico('refresh')}<span>${tr('ด้านหลัง','Back')}</span></button>`:''}${salOk()?`<button id="bHair" class="flp hrb">${SCIS}<span>${tr('ทรงผม','Hair')}</span></button>`:''}${spHint()}</div>
+ return `<div class="stgT pl${mg?' in':''}">${stg({is:['ped',88],p:[{o:me,a:psOf(S,me),s:me.dress==='baby'?1.35:me.age==='kid'?1.18:1}],q:[me.dress==='baby'?['ball',-66,0,-22,.86]:['ball',-54,0,36,me.age==='kid'?.86:1]],v:me.dress==='baby'?[-.44,2.02]:mg?[-.30,1.16]:[-.32,1.50],w:200,e:11,live:'player'},'lv')}<span class="bal" style="left:5.4%;top:calc(var(--hudh) + 110px);width:92px;height:92px"><b>${Math.round(eOvr())}</b><small>${tr('พลังรวม','Overall')}</small></span>${c?`<span class="bal" style="right:5.6%;top:calc(var(--hudh) + 126px);width:76px;height:76px;background:var(--puff);box-shadow:var(--puffS)">${crest(c,45)}</span>`:`<span class="bal" style="right:5.6%;top:calc(var(--hudh) + 126px);width:76px;height:76px;background:var(--puff);box-shadow:var(--puffS)">${flag(ct)}</span>`}${nb?`<button id="bFlip" class="flp" aria-label="${tr('สลับดูด้านหน้าและด้านหลัง','Switch between front and back')}">${ico('refresh')}<span>${tr('ด้านหลัง','Back')}</span></button>`:''}${salOk()?`<button id="bHair" class="flp hrb">${SCIS}<span>${tr('ทรงผม','Hair')}</span></button>`:''}${spHint()}</div>
  <h1 style="text-align:center;font-size:31px;line-height:1.2;overflow-wrap:anywhere;margin-top:6px">${esc(fullName())}</h1><div class="sub" style="text-align:center">${S.pos?tr(`${POS[S.pos][0]}${c&&!mg?` เบอร์ ${artNum(S)}`:''}`,`${POS[S.pos][1]}${c&&!mg?`, no. ${artNum(S)}`:''}`):tx(PN[S.phase]||PN.child)}${c&&!mg?` ${esc(c.n)}`:''}</div>
  <div class="tags" style="justify-content:center;margin-top:10px"><span class="tag no">${flag(ct)}${cn(ct.n)}</span>${tag(fameTier(S.fame),'gp','star')}${S.age>=9?tag(tr(`ศักยภาพ ${n}/5`,`Potential ${n}/5`),'bt'):''}${go>=.05?tag(tr(`อุปกรณ์ +${go.toFixed(1)}`,`Gear +${go.toFixed(1)}`),'mt','boot'):''}</div>
  ${mg?'':xpCard()}
@@ -3750,7 +3757,7 @@ function tabShop(){const nw=netWorth(S),f=S.fin,m=mSplit(nw),head=`<div class="c
  const cats=`<div class="hs shopcats cats">${SCATS.map(([k,l])=>`<button data-sc="${k}" class="${shopCat===k?'on':''}" aria-pressed="${shopCat===k}"><span class="tk">${ic(CATI[k],37)}</span>${tx(l)}</button>`).join('')}</div>`;
  if(shopCat==='all')return head+cats+assetsPage();
  if(shopCat==='fin'){const L2=(k,l,v,neg)=>[`<span class="row" style="gap:9px">${ic(k,28)}${l}</span>`,`<span class="${neg?'dn2':'up2'}">${neg?'−':'+'}${baht(Math.abs(v))}</span>`];
-  return head+cats+portCard()+H2(tr('รายรับรายจ่ายปีที่แล้ว','Last year’s money'),'<img class="pwl" src="art/shop/m_wallet.webp?v=09afae" alt="" width="160" height="140">')+`<div class="pf" style="padding:6px 18px">${f?kvs([f.wage&&L2('coin',tr('ค่าเหนื่อยสุทธิ','Net wages'),f.wage),f.job&&L2('brief',tr('รายได้จากงาน','Job income'),f.job),f.inv&&L2('chart',tr('ลงทุนและดอกเบี้ย','Investments'),f.inv,f.inv<0),L2('house',tr('ค่าครองชีพ','Living costs'),f.living,1),f.up&&L2('key',tr('ค่าบำรุงทรัพย์สิน','Asset upkeep'),f.up,1),f.life&&L2('gift',tr('ไลฟ์สไตล์','Lifestyle'),f.life,1),f.ag&&L2('hands',tr('ค่าคอมเอเยนต์','Agent commission'),f.ag,1),[`<b style="color:var(--ink)">${tr('สุทธิ','Net')}</b>`,`<span class="${f.net<0?'dn2':'up2'}" style="font-size:17px">${f.net<0?'−':'+'}${baht(Math.abs(f.net))}</span>`]]):`<p class="sub" style="padding:12px 0">${tr('จะแสดงหลังจบปีแรกที่มีรายได้','Shows after your first earning year')}</p>`}</div>`}
+  return head+cats+portCard()+H2(tr('รายรับรายจ่ายปีที่แล้ว','Last year’s money'),'<img class="pwl" src="art/shop/m_wallet.webp?v=a40fbe" alt="" width="160" height="140">')+`<div class="pf" style="padding:6px 18px">${f?kvs([f.wage&&L2('coin',tr('ค่าเหนื่อยสุทธิ','Net wages'),f.wage),f.job&&L2('brief',tr('รายได้จากงาน','Job income'),f.job),f.inv&&L2('chart',tr('ลงทุนและดอกเบี้ย','Investments'),f.inv,f.inv<0),L2('house',tr('ค่าครองชีพ','Living costs'),f.living,1),f.up&&L2('key',tr('ค่าบำรุงทรัพย์สิน','Asset upkeep'),f.up,1),f.life&&L2('gift',tr('ไลฟ์สไตล์','Lifestyle'),f.life,1),f.ag&&L2('hands',tr('ค่าคอมเอเยนต์','Agent commission'),f.ag,1),[`<b style="color:var(--ink)">${tr('สุทธิ','Net')}</b>`,`<span class="${f.net<0?'dn2':'up2'}" style="font-size:17px">${f.net<0?'−':'+'}${baht(Math.abs(f.net))}</span>`]]):`<p class="sub" style="padding:12px 0">${tr('จะแสดงหลังจบปีแรกที่มีรายได้','Shows after your first earning year')}</p>`}</div>`}
  const items=SHOP.filter(x=>x.cat===shopCat),mine=items.filter(x=>owned(x.id)).length,T=['sk','pk','bt','mt'];
  const card=(x,i)=>{const p=priceOf(x),own=owned(x.id),done=x.x&&S.xy[x.id]===S.yr,okR=!x.req||x.req(),eqd=x.sl&&S.eq&&S.eq[x.sl]===x.id,fx=[x.hp?tr(`ความสุข +${x.hp}`,`Happiness +${x.hp}`):'',x.fa?tr(`ชื่อเสียง +${x.fa}`,`Fame +${x.fa}`):'',x.so?tr(`สัมพันธ์ +${x.so}`,`Relations +${x.so}`):'',x.h?tr(`สุขภาพ ${x.h>0?'+':'−'}${Math.abs(x.h)}`,`Health ${x.h>0?'+':'−'}${Math.abs(x.h)}`):''].filter(Boolean).join(', ');let b;
   if(own&&x.sl&&x.st)b=eqd?`<button class="btn mt" data-uneq="${x.sl}">${ico('check')}${tr('สวมอยู่','Equipped')}</button>`:`<button class="btn pri" data-eq="${x.id}">${tr('สวมใส่','Equip')}</button>`;
@@ -3762,11 +3769,11 @@ function tabShop(){const nw=netWorth(S),f=S.fin,m=mSplit(nw),head=`<div class="c
  return head+cats+`<div class="H" style="margin-top:14px"><h2>${tx(SCATS.find(x=>x[0]===shopCat)[1])}</h2>${mine?sm2(tr(`มีแล้ว ${mine} จาก ${items.length}`,`Own ${mine} of ${items.length}`)):''}</div>${h}`}
 function invPctSet(v){S.invPct=+v;const p=(v-5)/70*100;document.querySelectorAll('.ipp').forEach(e=>e.textContent=v);const q=(s,f)=>{const e=$(s);if(e)f(e)};q('#ipv',e=>e.textContent=v+'%');q('#ipa',e=>e.textContent=baht(Math.round(S.money*v/100)));q('#ipc',e=>e.style.left=`calc(24px + (100% - 48px)*${p/100})`);q('#ipt',e=>e.style.width=`calc(24px + (100% - 48px)*${p/100})`)}
 function portCard(){const p=portOf(S),tot=portTot(S),pct=S.invPct||25,R_=S.portR,k=(pct-5)/70,pos=`calc(24px + (100% - 48px)*${k})`;const lastG=R_?PA.reduce((a,x)=>a+((p[x.k]||0)-(p[x.k]||0)/(1+R_[x.k])),0):0,lastP=R_&&tot?lastG/(tot-lastG)*100:null,q=portPL(S),pc=(v,d=1)=>`${v>=0?'+':'−'}${Math.abs(v).toFixed(d)}%`;
- return H2(tr('โหลออมเงิน','Investment jars'))+`<div class="pf"><img class="pch" src="art/shop/m_chest.webp?v=09afae" alt="" width="180" height="140"><div style="padding-right:128px;line-height:1.25"><span class="sub">${tr('พอร์ตทั้งหมด','Portfolio')}</span><br><b style="font-size:27px;font-weight:600">${baht(tot)}</b></div><div class="tags" style="margin-top:8px;min-height:27px;padding-right:120px">${lastP!=null?tag(tr(`ปีที่แล้ว ${pc(lastP)}`,`Last year ${pc(lastP)}`),lastP>=0?'mt':'pk'):tot>0?'':tag(tr('หยอดครั้งแรกเลย','Make your first deposit'),'bt')}</div>
+ return H2(tr('โหลออมเงิน','Investment jars'))+`<div class="pf"><img class="pch" src="art/shop/m_chest.webp?v=a40fbe" alt="" width="180" height="140"><div style="padding-right:128px;line-height:1.25"><span class="sub">${tr('พอร์ตทั้งหมด','Portfolio')}</span><br><b style="font-size:27px;font-weight:600">${baht(tot)}</b></div><div class="tags" style="margin-top:8px;min-height:27px;padding-right:120px">${lastP!=null?tag(tr(`ปีที่แล้ว ${pc(lastP)}`,`Last year ${pc(lastP)}`),lastP>=0?'mt':'pk'):tot>0?'':tag(tr('หยอดครั้งแรกเลย','Make your first deposit'),'bt')}</div>
  ${tot>0?`<div class="row" style="justify-content:space-between;gap:10px;margin-top:12px;font-size:14px"><span class="sub">${tr('เงินต้น','Invested')} ${bahtS(q.b)}</span><b>${plTxt(q)}</b></div><div class="mix" style="margin-top:10px">${PA.filter(a=>(p[a.k]||0)>0).map(a=>`<i style="width:${(p[a.k]/tot*100).toFixed(1)}%;background:var(--${PAJ[a.k]})"></i>`).join('')}</div>`:''}
  <div class="row" style="justify-content:space-between;align-items:baseline;margin-top:16px"><span class="sub">${tr('หยอดครั้งละ','Each time')}</span><span><b id="ipv" style="font-size:26px;font-weight:600;line-height:1">${pct}%</b> <span class="sub" id="ipa" style="font-size:14px">${baht(Math.round(S.money*pct/100))}</span></span></div>
  <div class="rng"><span class="tube" style="--h:20px"><i id="ipt" style="width:${pos};background:var(--bt)"></i></span>${`<span class="cn" id="ipc" style="left:${pos}">${ic('coin',48)}</span>`}<input type="range" id="ipr" min="5" max="75" step="5" value="${pct}" aria-label="${tr('สัดส่วนเงินสดที่ลงทุนต่อครั้ง','Share of cash per tap')}"></div></div>
- ${PA.map((a,i)=>{const h=p[a.k]||0,lock=S.age<a.age,r=R_&&h>0?R_[a.k]:null,pl=portPL(S,a.k),sh=tot>0?h/tot*100:0;return `<div class="pf m14"><div class="pa"><span class="jr"><span class="g"><i style="height:${h>0?Math.max(12,sh*.9).toFixed(1):0}%;background:var(--${PAJ[a.k]})"></i></span><img src="art/shop/m_${a.k}.webp?v=09afae" alt="" loading="lazy" decoding="async" width="160" height="140" class="${lock?'off':'bob'}" style="animation-delay:-${(i*.7).toFixed(1)}s"></span>
+ ${PA.map((a,i)=>{const h=p[a.k]||0,lock=S.age<a.age,r=R_&&h>0?R_[a.k]:null,pl=portPL(S,a.k),sh=tot>0?h/tot*100:0;return `<div class="pf m14"><div class="pa"><span class="jr"><span class="g"><i style="height:${h>0?Math.max(12,sh*.9).toFixed(1):0}%;background:var(--${PAJ[a.k]})"></i></span><img src="art/shop/m_${a.k}.webp?v=a40fbe" alt="" loading="lazy" decoding="async" width="160" height="140" class="${lock?'off':'bob'}" style="animation-delay:-${(i*.7).toFixed(1)}s"></span>
  <div class="bd"><b style="font-size:19px;line-height:1.25;display:block">${tx(a.n)}</b><div class="f13 sub" style="margin-top:3px">${tr('ความเสี่ยง','Risk')} <span class="rk">${[1,2,3,4,5].map(i=>`<i class="${i<=a.r?'on':''}"></i>`).join('')}</span></div>
  ${h>0?`<div style="margin-top:8px;line-height:1.3"><b style="font-size:21px;font-weight:600">${bahtS(h)}</b> <span class="sub f12">${tr(`${Math.round(sh)}% ของพอร์ต`,`${Math.round(sh)}% of portfolio`)}</span><div class="f13">${plTxt(pl)}</div></div>`:`<div class="sub" style="margin-top:9px;font-size:14px">${lock?tr(`เปิดให้ตอนอายุ ${a.age} ปี`,`Opens at age ${a.age}`):tr('ยังไม่ได้หยอด','Empty for now')}</div>`}</div></div>
  <p class="note" style="margin-top:12px">${tx(a.d)}${tr('','.')} ${tr(`คาดหวังเฉลี่ย ${(a.mu*100).toFixed(1)}% ต่อปี`,`Expected ${(a.mu*100).toFixed(1)}% a year.`)}${a.fee?tr(` ค่าธรรมเนียม ${(a.fee*100).toFixed(1)}%`,` Fee ${(a.fee*100).toFixed(1)}%.`):''}${r!=null?tr(` ปีที่แล้ว ${pc(r*100)}`,` Last year ${pc(r*100)}.`):''}</p>
@@ -3775,7 +3782,7 @@ function portCard(){const p=portOf(S),tot=portTot(S),pct=S.invPct||25,R_=S.portR
 function assetsPage(){const own=(S.own||[]).map(id=>SHM[id]).filter(x=>x&&(x.cat==='home'||x.cat==='veh')),homes=own.filter(x=>x.cat==='home'),vehs=own.filter(x=>x.cat==='veh'),p=portOf(S),inv=portTot(S),sum=l=>l.reduce((a,x)=>a+x.p*.6,0),cash=Math.max(0,S.money),pl=portPL(S);
  const parts=[[tr('เงินสด','Cash'),cash,'bt','coin'],[tr('การลงทุน','Investments'),inv,'sk','chart'],[tr('อสังหาริมทรัพย์','Property'),sum(homes),'mt','house'],[tr('ยานพาหนะ','Vehicles'),sum(vehs),'pk','car']],T=parts.reduce((a,x)=>a+x[1],0)||1,up=own.reduce((a,x)=>a+x.p*(x.up||(x.cat==='veh'?.05:.01)),0);
  let h=`<div class="pf" style="margin-top:8px"><div class="mix">${parts.filter(x=>x[1]>0).map(x=>`<i style="width:${(x[1]/T*100).toFixed(1)}%;background:var(--${x[2]})"></i>`).join('')}</div><div style="margin-top:6px">${kvs(parts.map(([l,v,c,k])=>[`<span class="row" style="gap:10px"><span class="rd" style="width:36px;height:36px;background:var(--${c}S);box-shadow:0 0 0 3px var(--${c}2)">${ic(k,25)}</span>${l}</span>`,`${bahtS(v)} <span class="sub" style="font-weight:400">${Math.round(v/T*100)}%</span>`]))}</div>${up?`<p class="note" style="margin-top:6px">${tr('ค่าบำรุงทรัพย์สินรวมต่อปี','Total yearly upkeep')} ${baht(up)}</p>`:''}</div>`;
- h+=H2(tr('การลงทุน','Investments'),pl.b>0?`<b style="font-size:14px">${plTxt(pl)}</b>`:'');const held=PA.filter(a=>(p[a.k]||0)>0),emp=(i,t,c)=>`<button class="pf s row" data-sc="${c}" style="gap:13px;width:100%;text-align:left">${i==='chart'?'<img src="art/shop/m_chest.webp?v=09afae" alt="" width="82" height="64" style="flex:none">':ic(i,44)}<span class="sp sub">${t}</span>${ico('next')}</button>`;
+ h+=H2(tr('การลงทุน','Investments'),pl.b>0?`<b style="font-size:14px">${plTxt(pl)}</b>`:'');const held=PA.filter(a=>(p[a.k]||0)>0),emp=(i,t,c)=>`<button class="pf s row" data-sc="${c}" style="gap:13px;width:100%;text-align:left">${i==='chart'?'<img src="art/shop/m_chest.webp?v=a40fbe" alt="" width="82" height="64" style="flex:none">':ic(i,44)}<span class="sp sub">${t}</span>${ico('next')}</button>`;
  h+=held.length?`<div class="ast">${held.map(a=>`<button class="pf" data-sc="fin">${imgM('m_'+a.k)}<b>${tx(a.n)}</b><div style="font-size:18px;font-weight:600;line-height:1.35">${bahtS(p[a.k])}</div><div class="f12">${plTxt(portPL(S,a.k))}</div></button>`).join('')}</div>`:emp('chart',tr('ยังไม่มีการลงทุน แตะเพื่อเริ่ม','No investments yet. Tap to start'),'fin');
  const sect=(t,l,e,c,i)=>H2(t,l.length?sm2(tr(`${l.length} รายการ`,`${l.length}`)):'')+(l.length?`<div class="ast">${l.map(x=>`<div class="pf">${imgS(x.id)}<b style="display:block;line-height:1.3">${tx(x.n)}</b><div class="note" style="margin:3px 0 10px">${tr('ค่าบำรุง','Upkeep')} ${bahtS(x.p*(x.up||(x.cat==='veh'?.05:.01)))}${tr('/ปี','/yr')}</div><button data-sell="${x.id}" class="btn in sm">${tr('ขาย','Sell')} ${bahtS(x.p*.6)}</button></div>`).join('')}</div>`:emp(i,e,c));
  return h+sect(tr('อสังหาริมทรัพย์','Property'),homes,tr('ยังไม่มีบ้าน แตะเพื่อไปดูที่อยู่อาศัย','No property yet. Tap to browse homes'),'home','house')+sect(tr('ยานพาหนะ','Vehicles'),vehs,tr('ยังไม่มีพาหนะ แตะเพื่อไปดูพาหนะ','No vehicles yet. Tap to browse vehicles'),'veh','car')}
@@ -3812,16 +3819,17 @@ const OI=[[/ไม่|ปฏิเสธ|เมิน|เลิก|ยกเล�
 const optIc=(o,i)=>{const t=o.t||'',s=o.sub||'';for(const [r,k,f] of OI)if(f&&r.test(t))return k;for(const [r,k] of OE)if(r.test(s.split(/[↓]/)[0]))return k;for(const [r,k] of OI)if(r.test(t))return k;return OF[i%OF.length]};
 const optClub=o=>CLM[o.t]||(o._c!==undefined?o._c:(o._c=(()=>{let b=null;const t=o.t||'';for(const c of CLUBS)if(c.n.length>3&&t.includes(c.n)&&(!b||c.n.length>b.n.length))b=c;return b})()));
 /* ในหน้าต่างเหตุการณ์ภาพเป็นแนวนอน จัดกล้องให้เห็นครึ่งตัว */
-const ddV=D=>{const k=S.age<13,v=D.v||HOMEV;if(v[1]<1.3)D.v=[D.lo||Math.max(k?.24:.44,v[0]),k?1.18:1.15];else D.v=[Math.max(k?.24:.40,v[0]),Math.min(v[1],k?1.55:1.42)];return D};
+/* กรอบภาพในหน้าต่างเหตุการณ์: ชิดกว่าหน้าหลัก เห็นเกาะเกือบเต็มใบ */
+const ddV=D=>Object.assign(D,{w:D.pw||262,c:.5,v:[-.49,Math.max(1.12,Math.min(1.56,(D.v||[0,1.2])[1]-(D.v===HOMEV.v?.50:.08)))]});
 function openDec(d,keep){spShut();cur=d;if(!keep)cur.cat=catOf(S.pend);$('#pill').classList.add('hid');const k=CATC[cur.cat]||CATC.life,nd=NDC[cur.cat]||NDC.life,id=S.pend||'',tall=d.opts.length>3,mk=EVART[id];const first=d.opts.findIndex(x=>x.ok),ag=x=>{if(!/^agent/.test(id))return'';const a=AGT.find(q=>(x.t||'').startsWith(q.n));return a?avt(lkAg(a),46,'var(--gp)'):''};
- patch($('#md'),`${stg(mk&&MOMN[mk]?ddV(momSc(mk,S)):npSc(id,cur.cat,S),'dd',`aspect-ratio:390/${tall?252:300}`)}<div class="pf dc1"><div class="top">${tag(EN()?k[1].charAt(0)+k[1].slice(1).toLowerCase():k[0],nd[1],nd[0])}<span class="f13 sub">${tr(`อายุ ${S.age} ปี`,`Age ${S.age}`)}</span></div><h1>${esc(d.title)}</h1><p>${esc(d.text)}</p>${d.fact?`<div class="fct">${ic('book',30)}<span>${esc(d.fact)}</span></div>`:''}
+ patch($('#md'),`${stg(ddV(mk&&MOMN[mk]?momSc(mk,S):npSc(id,cur.cat,S)),'dd',`aspect-ratio:390/${tall?290:350}`)}<div class="pf dc1"><div class="top">${tag(EN()?k[1].charAt(0)+k[1].slice(1).toLowerCase():k[0],nd[1],nd[0])}<span class="f13 sub">${tr(`อายุ ${S.age} ปี`,`Age ${S.age}`)}</span></div><h1>${esc(d.title)}</h1><p>${esc(d.text)}</p>${d.fact?`<div class="fct">${ic('book',30)}<span>${esc(d.fact)}</span></div>`:''}
  <div class="opts">${d.opts.map((x,i)=>{const c=optClub(x);return `<button class="opt${i===first?' f':''}" data-o="${i}" ${x.ok?'':'disabled'}>${c?cirC(c,46,29):ag(x)||ic(optIc(x,i),42)}<span class="sp"><b>${esc(x.t)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button>`}).join('')}</div>
  <div class="minr"><button id="bMin">${tr('พับเก็บไว้ก่อน','Not now')}</button><button id="bAuto">${tr('ให้ระบบตัดสินใจ','Decide for me')}</button></div></div>`);toys($('#md'));
  const ov=$('#ov'),was=ov.classList.contains('hid');ov.classList.remove('hid');if(!keep)ov.scrollTop=0;if(was)popIn(ov);if(S.auto&&!keep)setTimeout(autoPick,350)}
 /* ---------- จบชีวิต ---------- */
 function showEnd(){const s=S,ct=C[s.ci],tot=s.seasons.reduce((a,x)=>({apps:a.apps+x.apps,g:a.g+x.g,a:a.a+x.a}),{apps:0,g:0,a:0}),clubs=[...new Set(s.seasons.map(x=>x.c))],best=[...s.rivals].sort((a,b)=>b.best-a.best)[0];
  const sum=tr(`${fullName()} (${cn(ct.n)}, ${s.by||2026}–${s.yr}) อายุ ${s.age} ปี · ${tot.apps} นัด ${tot.g} ประตู · ${s.tro.length} ถ้วย · ทีมชาติ ${s.caps} นัด · ฝีเท้าสูงสุด ${Math.round(s.peak)} · Football Life Simulator`,`${fullName()} (${cn(ct.n)}, ${s.by||2026}–${s.yr}), aged ${s.age} · ${tot.apps} apps, ${tot.g} goals · ${s.tro.length} trophies · ${s.caps} caps · peak ability ${Math.round(s.peak)} · Football Life Simulator`),chip=(c,n)=>`<span class="tag no" style="padding:5px 13px 5px 8px">${c}${esc(n)}</span>`;
- $('#endIn').innerHTML=`<div class="stgT">${stg(baseSc('end',s,{live:'end'}),'lv','height:calc(var(--hudh) + 380px)')}</div><div class="gqs row" style="min-height:48px"><b style="font-size:20px">${tr('สรุปชีวิต','A life well lived')}</b></div><div class="stgS" style="height:320px"></div>
+ $('#endIn').innerHTML=`<div class="stgT">${stg(baseSc('end',s,{live:'end'}),'lv fd','height:calc(var(--hudh) + 380px)')}</div><div class="gqs row" style="min-height:48px"><b style="font-size:20px">${tr('สรุปชีวิต','A life well lived')}</b></div><div class="stgS" style="height:320px"></div>
  <div class="pf idn"><h1>${esc(fullName())}</h1><div class="cb">${flag(ct)}${esc(cn(ct.n))}, ${s.by||2026}–${s.yr}</div><p class="sub" style="margin-top:8px">${tr(`จากไปด้วย${esc(tx(s.cause))} ในวัย ${s.age} ปี`,`Died of ${esc(tx(s.cause))} aged ${s.age}`)}</p></div>
  <div class="st4 t3 m14">${[[tot.apps,tr('ลงสนาม','Apps'),'sk','#17346b'],[tot.g,tr('ประตู','Goals'),'pk','#5e0f28'],[s.tro.length,tr('ถ้วยรางวัล','Trophies'),'bt','#4b3200'],[s.caps,tr('ทีมชาติ','Caps'),'mt','#064c34'],[Math.round(s.peak),tr('ฝีเท้าสูงสุด','Peak'),'or','#5a2a06'],[Math.round(Math.max(s.peakF,s.fame)),tr('ชื่อเสียงสูงสุด','Peak fame'),'pk','#5e0f28']].map(x=>`<div style="background:var(--${x[2]});color:${x[3]}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
  <div class="pf m14" style="padding:6px 18px">${kvs([[tr('มรดก (มูลค่าสุทธิ)','Estate (net worth)'),baht(netWorth(s))],[tr('ลูก','Children'),s.kids.length],[tr('ชีวิตหลังเลิกเล่น','After football'),esc(tx(s.postN)||(s.job?tx(s.job.n):tr('ไม่มี','None')))],s.mg&&s.mg.hist.length&&[tr('คุมทีม','As manager'),tr(`${s.mg.gm} นัด ชนะ ${s.mg.gw} ได้ ${s.mg.tro} ถ้วย`,`${s.mg.gm} games, ${s.mg.gw} wins, ${s.mg.tro} trophies`)]])}</div>

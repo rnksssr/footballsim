@@ -7,15 +7,15 @@ const BTN=[[0,'โกนเกลี้ยง','Clean'],[1,'หนวด','Moust
 let SAL=null;
 const SCIS='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6.500" r="3"/><circle cx="6" cy="17.500" r="3"/><path d="M8.600 8 20 17.500M8.600 16 20 6.500"/></svg>';
 const salOk=()=>S&&!S.dead&&S.age>=13,salS=()=>Object.assign({},S,{lk:SAL.d}),natHair=s=>s.age>=58?'#CBDED2':s.hair;
-/* หนวดเคราที่เห็นอยู่ตอนนี้ [แบบ, ความเข้ม] : ถ้ายังไม่เคยเลือก ผู้ใหญ่มีตอบาง ๆ ตามธรรมชาติ */
-function bdNow(s){const L=s.lk||{},o=lkMe(s);return L.bt!=null?[L.bt,L.bl||3]:o.mous?[1,5]:o.age==='teen'||s.age<18?[0,3]:[3,1]}
+/* หนวดเคราที่เห็นอยู่ตอนนี้ [แบบ, ความเข้ม] : ถ้ายังไม่เคยเลือก คือไม่มีหนวด ยกเว้นวัยเกษียณบางคน */
+function bdNow(s){const L=s.lk||{},o=lkMe(s);return L.bt!=null?[L.bt,L.bl||3]:o.mous?[1,4]:[0,3]}
 function salOpen(){if(!salOk())return;spShut();SAL={d:{...(S.lk||{})},tab:'h',was:S.run,t:0};if(S.run){S.run=0;renderHud()}const e=$('#brb');
  e.innerHTML=`<div class="brs">${stg(salD(),'lv fd')}<div class="brh"><b>${tr('แต่งทรงผม','Hair salon')}</b><button class="sbt" data-sl="r:0">${tr('คืนลุคเดิม','Reset')}</button><button class="sbt r" data-sl="x:0" aria-label="${tr('ปิด','Close')}">${ico('x')}</button></div><span class="brl hid">${tr('กำลังโหลดทรงนี้','Loading style')}</span></div>
  <div class="wrap brt"><div class="seg">${[['h',tr('ทรงผม','Style')],['c',tr('สีผม','Colour')],['b',tr('หนวดเครา','Beard')]].map(([k,l])=>`<button data-sl="t:${k}">${l}</button>`).join('')}</div></div>
  <div class="brp"><div class="wrap" id="brP"></div></div>
  <div class="brf"><div class="wrap"><button class="btn" data-sl="x:0">${tr('ยกเลิก','Cancel')}</button><button class="btn pri" data-sl="y:0">${tr('ใช้ลุคนี้','Use this look')}</button></div></div>`;
  e.classList.remove('hid');salUI(1);requestAnimationFrame(()=>toys(e));SAL.t=setInterval(salWait,140)}
-const salD=()=>({b:'show',p:[{o:Object.assign(lkMe(salS()),{num:0,nm:0}),a:'sure'}],v:f3S===3?[.42,1.1]:[.695,1.115],live:'salon'});
+const salD=()=>({b:'show',p:[{o:Object.assign(lkMe(salS()),{num:0,nm:0}),a:'sure'}],v:[.46,1.30],e:5,live:'salon'});
 function salWait(){if(!SAL)return;const s=$('#brb .stg'),w=f3S<2||f3S===2&&(!LVE.s||LVE.key!==LVE.want||!s.classList.contains('ok'));SAL.w=w?(SAL.w||0)+1:0;$('#brb .brl').classList.toggle('hid',SAL.w<3);
  if(!w&&f3S===2&&LVE.s&&LVE.s.figs[0].miss&&SAL.ms!==LVE.key){SAL.ms=LVE.key;toast([tr('โหลดทรงนี้ไม่ได้ ต่ออินเทอร์เน็ตแล้วเลือกอีกครั้ง','Could not load this style. Go online and pick it again.')])}}
 function salShow(){const s=$('#brb .stg'),d=document.createElement('div');d.innerHTML=stg(salD(),'lv fd');s.dataset.sg=d.firstChild.dataset.sg;if(LVE&&LVE.s&&!LVE.full){s._k='';SAL.ms=0}toys($('#brb'))}
@@ -28,5 +28,5 @@ function salUI(all){const o=lkMe(salS()),d=SAL.d,p=$('#brP'),sw=(k,cur)=>([c,a,b
  patch(p,h,!all);if(all)$('#brb .brp').scrollTop=0}
 function salTap(v){const i=v.indexOf(':'),k=v.slice(0,i),x=v.slice(i+1),d=SAL.d;if(k==='x')return salEnd(0);if(k==='y')return salEnd(1);if(k==='t'){SAL.tab=x;return salUI(1)}
  if(k==='r')SAL.d={};else if(k==='h')d.hs=+x;else if(k==='c'){if(x)d.hc=x;else delete d.hc}else if(k==='b'){const l=bdNow(salS())[1];d.bt=+x;if(!d.bl)d.bl=l>1?l:3}else if(k==='l'){if(d.bt==null)d.bt=bdNow(salS())[0];d.bl=+x}else if(k==='k'){if(x)d.bc=x;else delete d.bc}salUI();salShow()}
-function salEnd(ok){const q=SAL;SAL=null;clearInterval(q.t);if(ok){if(Object.keys(q.d).length)S.lk=q.d;else delete S.lk}const e=$('#brb');e.classList.add('hid');e.innerHTML='';if(q.was&&!S.dead)S.run=1;renderAll();if(ok)save();setTimeout(()=>{if(F3&&F3.trim&&!SAL)F3.trim()},2500)}
+function salEnd(ok){const q=SAL;SAL=null;clearInterval(q.t);if(ok){if(Object.keys(q.d).length)S.lk=q.d;else delete S.lk}const e=$('#brb');e.classList.add('hid');e.innerHTML='';if(q.was&&!S.dead)S.run=1;renderAll();if(ok)save()}
 document.addEventListener('click',e=>{const t=SAL&&e.target.closest('#brb [data-sl]');if(t)salTap(t.dataset.sl)});
