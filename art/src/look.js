@@ -42,7 +42,7 @@ function lkMe(s,x){if(!s)return Object.assign({skin:TSK[2],hair:THR[0],hs:1,arm:
  else Object.assign(o,{dress:'casual',c1:old?'#6FA8DC':'#5AADFF',c2:'#ffffff',sh:'#205E40',boot:'#ffffff'});
  const b=s.eq&&BTC[s.eq.boot];if(b&&o.dress==='kit'&&s.phase==='pro')o.boot=b;
  return Object.assign(o,x)}
-const lkNp=(n,x)=>Object.assign({skin:TSK[n%5],fc:n,hair:THR[(n>>2)%5],hs:[1,2,3][(n>>4)%3],arm:'hip'},x);
+const lkNp=(n,x)=>Object.assign({skin:TSK[n%5],fc:n,hair:THR[(n>>2)%5],hs:[1,2,3,9,10,16,22,23,24,25,34,36,38,41,7,21][(n>>4)%16],arm:'hip'},x);
 const AGF={'Leo Navarro':[1,'#2a1c14',2],'Ethan Cole':[0,'#7a4524',3],'Marco Bellini':[1,'#17100b',3],'Sofia Lindqvist':[0,'#D9A94F',4],'Rafael Duarte':[2,'#17100b',1],'Tomás Rivera':[2,'#2a1c14',2],'Amir Haddad':[2,'#17100b',3,0,1],'Niran Chaiyo':[2,'#17100b',1],'Jonas Weber':[0,'#B8702A',1,1],'Kenji Mori':[1,'#17100b',3,1],'Chloe Martin':[0,'#8a5230',4],'Daniel Okafor':[4,'#17100b',2],'Lucía Romero':[1,'#3a2018',4],'Nadia Petrova':[0,'#5a3523',4,1],'Henrik Dahl':[0,'#D9A94F',3],'Antoine Mercier':[1,'#4a2b1a',2,1],'Priya Kapoor':[3,'#17100b',4],'Victor Hale':[0,'#CBDED2',3,1],'Matteo Conti':[1,'#2a1c14',3,0,1],'Isabella Reyes':[2,'#17100b',4]};
 const lkAg=a=>{const f=AGF[a.n]||[aHash(a.n)%5,THR[aHash(a.n)%5],1];return{skin:TSK[f[0]],fc:aHash(a.n),hair:f[1],hs:f[2],lash:f[2]===4?1:0,glass:f[3]||0,beard:f[4]||0,arm:'hip',...SUT('#205E40','#FFC93F')}};
 const CAS=(c1,sh)=>({dress:'casual',c1,c2:'#ffffff',sh:sh||'#205E40',boot:'#ffffff'}),SUT=(c1,c2)=>({dress:'suit',c1,c2,sh:c1,boot:'#0D2E1E',lap:c1});
@@ -127,7 +127,7 @@ const mdOf=s=>s.happy<28?'sad':undefined;
 /* ท่ายืนประจำตัวตามวัยและอารมณ์ */
 const psOf=(s,o)=>o.dress==='baby'?'sit':s.happy<28||s.inj?'easy':s.phase==='manager'?'hips':'sure';
 /* กรอบกล้องของหน้าหลัก: เห็นเกาะเต็มใบ */
-const HOMEV={v:[-.36,1.62],w:300,c:.5,e:13};
+const HOMEV={v:[-.29,1.62],w:300,c:.5,e:13,px:1.3};
 /* ---------- ฉากตามช่วงชีวิต ---------- */
 function baseSc(m,s,x){const P=(o,q)=>Object.assign({o,a:s?psOf(s,o):'sure',m:s?mdOf(s)||'':''},q),me=q=>lkMe(s,q),hurt=s&&s.inj?{cast:1}:{},bad=s&&s.inj?{m:'sad'}:{};let D;
  if(m==='baby')D={is:'floor',p:[P(me(),{z:22,s:1.25})],q:[['crib',0,0,-58,1.1],['blocks',-74,0,44,1],['teddy',74,0,40,.8,-24]],v:[-.62,2.02]};

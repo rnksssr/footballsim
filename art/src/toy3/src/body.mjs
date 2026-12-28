@@ -26,14 +26,22 @@ export const CUF=lathe([[11.2,-13.2],[12.2,-13.4],[12.7,-14.6],[12.8,-17.4],[12.
 export const cuff=()=>{const m=CUF.m();delete m.U;return m};
 export const LSL=lathe([[.01,11],[5.5,9.9],[9.6,5.6],[11,0],[11.2,-8],[10.9,-16],[10.6,-22],[10.7,-24.4],[9.9,-26],[8,-25],[7.4,-21]],44,40);
 export const lsleeve=()=>{const m=LSL.m();delete m.U;return m};
-export const armS=()=>net(p=>smin(cap(p,[0,-6,0],[0,-26,0],8.3,8.7),sph(p,[0,-29.6,0],9.7),6),[-14,-44,-14],[14,6,14],2.2);
-export const handS=()=>net(p=>smin(cap(p,[0,-20,0],[0,-27,0],7.6,8.2),sph(p,[0,-31,0],9.4),5),[-14,-44,-14],[14,-10,14],2.1);
+/* แขนท่อนล่างเรียวลงหาข้อมือ */
+export const armS=()=>{const m=lathe([[7.4,-4],[8.1,-9],[8.5,-14],[8.3,-18.5],[7.5,-23],[6.75,-26.4],[6.1,-28.2],[4.6,-29.8]],30,36).m();delete m.U;return m};
+/* ---------- มือ ----------
+   จุดหมุนคือข้อมือ (0,0,0) นิ้วชี้ลง หลังมือหันไป +z นิ้วโป้งอยู่ฝั่งลำตัว (-x) */
+const FN={rest:[[[-6.5,-11.5,.6],[-7.1,-16.4,.1],[-7,-20.4,-1.7]],[[-2.2,-12.6,.9],[-2.4,-18,.4],[-2.3,-22.2,-1.7]],[[2.2,-12.4,.8],[2.5,-17.6,.2],[2.5,-21.7,-1.9]],[[6.3,-10.9,.3],[7.1,-15.3,-.3],[7.2,-18.8,-2]]],open:[[[-6.4,-11.4,.4],[-9,-16.8,.5],[-10.9,-21.3,.1]],[[-2.2,-12.6,.5],[-3.2,-18.9,.6],[-3.9,-24,.2]],[[2.2,-12.4,.5],[3.4,-18.5,.6],[4.3,-23.4,.2]],[[6.2,-10.9,.3],[9,-15.6,.4],[11,-19.4,.1]]]};
+const TH={rest:[[-5.6,-4.6,1],[-9.6,-9.2,2.2],[-11,-14.6,2.4]],open:[[-5.6,-4.4,.6],[-11,-8,1.4],[-15.2,-12.6,1.5]]};
+const handF=k=>{const F=FN[k].map((q,i)=>crv(q,5).map((p,n)=>[...p,[2.62,2.72,2.68,2.42][i]*(1-.10*n/5)])),T=crv(TH[k],5).map((p,n)=>[...p,3.15-.35*n/5]),tb=(p,c)=>{let d=1e3;for(let i=0;i<c.length-1;i++)d=Math.min(d,cap(p,c[i],c[i+1],c[i][3],c[i+1][3]));return d};return p=>{let d=smin(sup(p,[0,-7.6,.2],[9.2,8,4.9],2.5),cap(p,[0,4.5,0],[0,-1.5,0],5,6.62),4);let f=1e3;for(const q of F)f=smin(f,tb(p,q),.55);d=smin(d,f,2.1);return smin(d,tb(p,T),2.6)}};
+export const hand=()=>net(handF('rest'),[-18,-28,-10],[14,5,10],.95,{cull:p=>p[1]>3.2});
+export const handO=()=>net(handF('open'),[-22,-30,-10],[18,5,10],.95,{cull:p=>p[1]>3.2});
 /* ---------- ท่อนล่าง ---------- */
 const tap=(p,L)=>{/* L: [y, cx, rx, rz] จากล่างขึ้นบน */let k=0;while(k<L.length-2&&p[1]>L[k+1][0])k++;const a=L[k],b=L[k+1],t=clamp((p[1]-a[0])/(b[0]-a[0])),cx=mix(a[1],b[1],t),w=mix(a[2],b[2],t),d=mix(a[3],b[3],t);return smax(sup([p[0]-cx,0,p[2]],[0,0,0],[w,1e5,d],2.35),Math.max(L[0][0]-p[1],p[1]-L[L.length-1][0]),4.5)};
 const mx=p=>[Math.abs(p[0]),p[1],p[2]];
 export const shorts=()=>net(p=>{const q=mx(p),l=tap(q,[[50.5,17.6,18,22],[61,16.8,16.3,20.6],[82,15.6,14.6,18.6]]),w=tap(p,[[63,0,32.4,20],[82,0,29.6,18.6]]);return smin(l,w,3)},[-40,46,-28],[40,86,28],2.2,{cull:p=>p[1]>80});
 export const trouser=()=>net(p=>{const q=mx(p),l=tap(q,[[8.5,17.6,14.4,16],[30,17,14.6,17],[60,16.4,15.8,20],[84,15.4,14.4,18.6]]),w=tap(p,[[60,0,32.2,20],[84,0,29.6,18.6]]);return smin(l,w,4)},[-38,4,-28],[38,88,28],2.4,{cull:p=>p[1]>82});
-export const legs=()=>{const m=net(p=>cap(p,[16.6,60,0],[16.6,24,0],10.2,10),[4,8,-14],[30,60,14],2.4);m.T=m.T.filter(t=>t.every(i=>m.P[i][1]<59&&m.P[i][1]>16));return join(m,mirror(m))};
+const LG=lathe([[11.1,58],[10.9,53],[10.6,48],[10.6,43],[10.5,39],[9.8,34]],24,44);
+export const legs=()=>{const m=LG.m();delete m.U;const a={...m,P:m.P.map(p=>[p[0]+16.7,p[1],p[2]])};return join(a,mirror(a))};
 export const SOK=lathe([[9.4,40.5],[10.4,42.2],[12.2,42],[13,40],[12.9,37.6],[12,36],[11.7,33],[11.9,26],[11.4,18],[10.6,9]],36,40);
 export const socks=()=>{const m=SOK.m(),a={...m,P:m.P.map(p=>[p[0]+16.8,p[1],p[2]])};delete a.U;delete m.U;return join(a,{...mirror(m),P:mirror(m).P.map(p=>[p[0]-16.8,p[1],p[2]])})};
 const foot=(p,g=0)=>{const q=ry([p[0]-17.4,p[1],p[2]],-10*D),b=smin(ell(q,[0,8,9.5],[12.7+g,10.4+g,14.8+g]),ell(q,[0,9,-5],[12+g,11.4+g,11.6+g]),7);return b};
@@ -54,7 +62,8 @@ export const neckSkin=()=>sh([[-2,108.5],[0,108.5],[9,113],[17.5,121],[19,129.5]
 /* คอเสื้อ: ท่อโค้งบนอก (d=ลึกถึงความสูงนี้) */
 const loop=(dp,w,r,off,n=7)=>{const F=[];for(const[x,y]of[[0,dp],[w*.42,dp+(126-dp)*.44],[w*.86,dp+(126-dp)*.9]])F.push([x,y,zt(x,y)+off]);const P=[F[0],F[1],F[2],[w*1.1,127.3+off,3],[w*.84,128.6+off,-8.5],[0,129+off,-13.5]];const R=P.concat(P.slice(1,-1).reverse().map(p=>[-p[0],p[1],p[2]]));const c=crv([...R,R[0]],64);c.pop();return p=>{let d=1e3;for(let i=0;i<c.length;i++)d=Math.min(d,cap(p,c[i],c[(i+1)%c.length],r));return d}};
 export const collar=()=>net(loop(109.5,15.5,2.5,.9),[-22,102,-20],[22,136,30],1.05,{cull:p=>torF(p)<-2});
-export const vneck=()=>sh([[-2,109],[0,109],[8,116.2],[15,125.2],[16,129.6],[-2,129.6]],.35,.5,1,1.2);
+/* ผิวใต้คอ: แผ่นเดียวเรียบ ๆ ตามผิวอก */
+export const vneck=()=>{const f=(u,v)=>{const y=mix(108.4,127.6,v),x=(u*2-1)*mix(.6,17,Math.pow(v,.94));return[x,y,zt(x,y)+.35]},m=grid(f,36,30);delete m.U;m.N=m.P.map(p=>{const e=.3,g=(a,b)=>zt(a,b),n=[-(g(p[0]+e,p[1])-g(p[0]-e,p[1]))/(2*e),-(g(p[0],p[1]+e)-g(p[0],p[1]-e))/(2*e)*.5,1];return nrm(n)});for(const t of m.T){const a=m.P[t[0]],b=m.P[t[1]],c=m.P[t[2]];if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<0)[t[1],t[2]]=[t[2],t[1]]}return m};
 export const hood=()=>{const f=loop(112,17.5,4.6,2.2);return net(p=>{let d=f(p);const q=ell(p,[0,124,-19],[21,10.5,11]);return smin(d,q,6)},[-32,100,-36],[32,142,36],2,{cull:p=>torF(p)<-2})};
 export const strings=()=>net(p=>{const x=Math.abs(p[0]);const q=[x,p[1],p[2]];return Math.min(cap(q,[6,115,zt(6,115)+3],[7.4,102.5,zt(7,102.5)+1.6],1.25),ell(q,[7.5,101,zt(7,101)+1.6],[1.8,2.8,1.8]))},[-12,95,16],[12,121,34],.95);
 export const pouch=()=>sh([[-2,70],[25,70],[23.5,76],[17,86],[-2,86]],1.7,1.4);

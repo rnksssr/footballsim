@@ -78,7 +78,7 @@ export function kitCanvas(o,VT,q=1){const row=y=>{let i=0;while(i<VT.length-2&&V
  if(o.mkc){const im=o.mkc,z=9.6*U,f=Math.min(z/Math.sqrt(im.width*im.height),z*1.5/im.width),w=im.width*f,h=im.height*f,cx=X(p==='C'?-21.6:p==='x'?-16.5:-19.2,99),cy=Y(p==='x'?95:98.6),near=busy&&Math.abs(lum(nc)-lum(c2))<60;if(near)halo(im,cx,cy,w,h,9);x.drawImage(tint(im,nc),cx-w/2,cy-h/2,w,h)}
  if(o.num){const bx=1536;x.textAlign='center';x.textBaseline='alphabetic';if(busy||p==='x'||p==='d'||p==='k'){R(bx-25*U,0,50*U,H,c1)}x.fillStyle=nb;if(o.nm){let z=11*U;x.font=`600 ${z}px ${FN}`;const w=x.measureText(o.nm).width;if(w>43*U){z*=43*U/w;x.font=`600 ${z}px ${FN}`}x.fillText(o.nm,bx,Y(105))}x.font=`600 ${(String(o.num).length>1?33:37)*U}px ${FN}`;x.fillText(o.num,bx,Y(74.5))}})}
 /* ---------- แต่ละคนใช้ชิ้นไหนบ้าง ---------- */
-const HM=k=>k===8||!k?0:k>16?1:k;
+const HM=k=>k===8||!k?0:k>42?1:k;
 export function plan(o){const kid=o.age==='kid',baby=o.dress==='baby',h=HM((o.cap||o.grad)&&o.hs!==4?7:o.hs);let b=o.bt!=null?[o.bt,o.bl||3]:o.beard?[3,3]:o.mous?[1,4]:0;if(b&&!b[0]||kid||baby)b=0;return{h,b,f:['c',...(h?['h'+h]:[]),...(b?['bd']:[])]}}
 export const filesOf=o=>plan(o).f;
 export const warm=o=>Promise.all(filesOf(o).map(n=>n==='c'?file(n):file(n).catch(()=>0)));
@@ -98,11 +98,11 @@ export class Fig{
   /* จุดสูงสุดจริงของหัวรวมทรงผม */let ht=42;if(HR){const b=HR.hair;if(!b.boundingBox)b.computeBoundingBox();ht=Math.max(42,b.boundingBox.max.y)}if(o.cap)ht=55;if(o.grad)ht=56;this.top=(ht*hk+hy)*ks;
   const sk=o.skin||'#EFC198',SK=M('skin',sk),d=o.dress||'kit',pt=o.pt||'',c1=o.c1||'#02905C',c2=hex(o.c2)||'#ffffff';
   /* หัว */
-  const hc=hairC(o.hair),h=this.p.h;add(head,headGeo(C,HR,this.p.h),SK);if(HR)add(head,HR.hair,M('hair',hc,{roughness:.72}));
+  const hc=hairC(o.hair),h=this.p.h;add(head,headGeo(C,HR,this.p.h),SK);if(HR){add(head,HR.hair,M('hair',hc,{roughness:.72}));/* ยางรัดหรือผ้าคาดผมสีเดียวกับทีม */if(HR.x)add(head,HR.x,M('hx',d==='kit'&&c1!==hc?c1:'#E5484D',{roughness:.7}))}
   if(this.p.b&&BD){const[t,l]=this.p.b,bc=hairC(o.bc||o.br||o.hair);if(l<3)add(head,BD['s'+t],M('stub',bc,{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,opacity:l===1?.30:.56,ex:1,roughness:.9}),{cs:0,ro:1});else add(head,BD['d'+t+l],M('beard',bc,{roughness:.76}))}
   this.face(head,o,hc,M,add,st);
   /* ลำตัว */
-  if(baby){add(T0,C.romper,M('c1',c1));add(T0,C.toes,M('w','#ffffff'));add(T0,C.bib,M('w','#ffffff'));this.arms(T0,J,add,C,27,50,4,.82,()=>[['lsleeve',M('c1',c1)],['handS',SK]])}
+  if(baby){add(T0,C.romper,M('c1',c1));add(T0,C.toes,M('w','#ffffff'));add(T0,C.bib,M('w','#ffffff'));this.arms(T0,J,add,C,27,50,4,.82,()=>[['lsleeve',M('c1',c1)]])}
   else{const kit=d==='kit',long=d==='suit'||d==='casual'||d==='coat'||d==='track';let tm;
    if(kit&&!st){const t=canTex(kitCanvas(o,C.H.VT,S));dis.push(t);t.wrapS=T.RepeatWrapping;tm=mt.shirt=clay({map:t})}else tm=M('c1',d==='gown'?'#ffffff':c1);
    const sl=s=>!kit?d==='gown'?'#ffffff':c1:pt==='l'?c2:(pt==='v'||pt==='d')&&s>0||pt==='w'&&s<0?c2:c1,cf=s=>{const q=sl(s);return pt==='l'||q===c2?c1:c2};
@@ -112,14 +112,15 @@ export class Fig{
    if(d==='track'){add(T0,C.stand,M('c2',c2));add(T0,C.zip,M('c2',c2));add(T0,C.hem,M('c1',c1))}
    if(d==='suit'||d==='coat'){const w=d==='coat';add(T0,C.shirtV,M('shv',w?'#8FC4FF':'#ffffff'));add(T0,C.tie,M('c2',c2));add(T0,C.lapel,M('lap',w?'#ffffff':o.lap||c1));if(w){add(T0,C.coat,M('c1',c1));add(T0,C.steth,M('ste','#5AADFF'));add(T0,C.disc,M('dsc','#A9B8E8'))}else{add(T0,C.button,M('btn','#ffffff'));add(T0,C.hanky,M('shv','#ffffff'))}}
    /* แขน */
-   this.arms(T0,J,add,C,33,110.5,0,1,s=>long?[['lsleeve',M('c1',c1)],['handS',SK]]:[['sleeve',kit?M('sl'+s,sl(s)):M('c1','#ffffff')],['cuff',kit?M('cf'+s,st?c2:cf(s)):M('c1','#ffffff')],['armS',SK]]);
+   this.arms(T0,J,add,C,33,110.5,0,1,s=>long?[['lsleeve',M('c1',c1)]]:[['sleeve',kit?M('sl'+s,sl(s)):M('c1','#ffffff')],['cuff',kit?M('cf'+s,st?c2:cf(s)):M('c1','#ffffff')],['armS',SK]]);
    /* ขา */
    if(d!=='gown'){if(long){add(hip,C.trouser,M('sh',o.sh||'#3b4a78'));add(hip,C.shoes,M('boot',o.boot||'#ffffff'))}else{add(hip,C.shorts,M('sh',o.sh||'#ffffff'));add(hip,C.legs,SK);add(hip,C.socks,M('so',o.so||'#ffffff'));add(hip,C.boots,M('boot',o.boot||'#FF7D5E'))}if(o.cast)add(hip,C.cast,M('w','#ffffff'))}}
   /* ของสวมหัว */
   const wr=(n,c,x)=>add(head,C[n],M('w'+n,c,x),x&&x.transparent?{cs:0,ro:3}:{});if(o.glass||o.old){wr('glasses',o.old?'#6b7f9e':'#2E8F68',{roughness:.35});wr('lens','#ffffff',{transparent:true,opacity:.2,depthWrite:false,roughness:.1})}
   if(o.cap){wr('hat',o.cap);wr('brim',o.cap)}if(o.grad){wr('gcap','#1F6B4C');wr('tassel','#FFC93F')}if(o.veil){wr('veil','#ffffff',{transparent:true,opacity:.5,side:2,depthWrite:false});wr('crownF','#FFB3C4')}if(o.pac){wr('pacif','#FF8FA8',{roughness:.4});wr('pacif2','#ffffff',{roughness:.4})}if(o.band){wr('band','#ffffff');wr('cross','#FF6F8E')}
   if(o.stat)for(const k in mt)mt[k].roughness=.42}
-  arms(par,J,add,C,x,y,z,k,P){this.arm=[-1,1].map(s=>{const w=J(par,s*x,y,z),a=new T.Bone,b=new T.Bone,q=new T.Skeleton([a,b],[new T.Matrix4,new T.Matrix4().makeTranslation(0,EL,0)]);w.scale.setScalar(k);b.position.y=-EL;a.add(b);w.add(a);(this.skel=this.skel||[]).push(q);for(const[n,m]of P(s))add(w,skinG(s<0?mir(C[n]):C[n]),m,{sk:1}).bind(q,new T.Matrix4);return{w,a,b,s}})}
+  /* แขนงอที่ศอก มือหมุนได้ที่ข้อมือ มีมือปล่อยสบายกับมือกางนิ้ว */
+  arms(par,J,add,C,x,y,z,k,P){this.arm=[-1,1].map(s=>{const w=J(par,s*x,y,z),a=new T.Bone,b=new T.Bone,q=new T.Skeleton([a,b],[new T.Matrix4,new T.Matrix4().makeTranslation(0,EL,0)]);w.scale.setScalar(k);b.position.y=-EL;a.add(b);w.add(a);(this.skel=this.skel||[]).push(q);for(const[n,m]of P(s))add(w,skinG(s<0?mir(C[n]):C[n]),m,{sk:1}).bind(q,new T.Matrix4);const h=J(b,0,-(27.5-EL),0),m=['hand','handO'].map(n=>add(h,s<0?mir(C[n]):C[n],this.mt.skin));m[1].visible=false;return{w,a,b,s,h,m}})}
  /* ตา คิ้ว แก้ม ปาก ทุกแบบสร้างไว้ในตัวเดียว สลับโชว์ตามอารมณ์ */
  face(head,o,hc,M,add,st){const E=st?'#8a6420':'#2b1c3d',em=M('eye',E,{roughness:.32,keep:1}),wm=M('dot','#ffffff',{roughness:.3,keep:1,emissive:new T.Color('#8a8a8a')}),bw=hairC(o.br||o.hair),bm=M('brow',st?'#a97e2a':o.old||HC[o.br||o.hair]?'#8f929b':bw,{keep:1,roughness:.7}),mo=M('mouth',st?'#8a6420':'#7a2f2f',{keep:1,roughness:.5}),F=this.fc={eyes:[]};
   for(const s of[-1,1]){const g=new T.Group,n=nf(s*EYE[0],EYE[1]);g.position.copy(on(s*EYE[0],EYE[1],0));g.quaternion.setFromUnitVectors(new V3(0,0,1),n);head.add(g);const e=add(g,FACE.eye(),em,{cs:0});e.scale.set(4.7,6.5,1.7);const w=add(g,FACE.dot(),wm,{cs:0,rs:0});w.scale.set(1.75,1.75,.8);w.position.set(1.7,2.5,1.55);F.eyes.push(g)}
@@ -127,8 +128,9 @@ export class Fig{
  mood(m){const F=this.fc,hp=m==='happy',joy=m==='joy',ch=m==='cheer',sad=m==='sad',sl=m==='sleep';this.md=m;for(const e of F.eyes)e.visible=!joy&&!sl&&!hp;F.arcU.visible=joy||hp;F.arcD.visible=sl;F.brow.visible=!sad;F.browS.visible=sad;F.smile.visible=!joy&&!ch&&!sad&&!this.o.pac;F.frown.visible=sad&&!this.o.pac;F.open.visible=F.tongue.visible=(joy||ch)&&!this.o.pac;if(F.lash)F.lash.visible=!joy&&!sl}
  dispose(){for(const t of this.dis)t.dispose();for(const k in this.mt)this.mt[k].dispose();for(const s of this.skel||[])s.dispose()}}
 /* ---------- ท่าทาง ----------
-   แขน [กางออก, ยกไปหน้า, บิด, งอศอก] องศา  0 = ปล่อยลงข้างตัว */
-const REST=[27,5,0,8];const POSE={sure:[REST,REST],easy:[[24,2,0,10],[30,9,0,12]],hips:[[52,-6,0,-92],[52,-6,0,-92]],wave:[REST,[146,8,0,14]],up:[[148,6,0,10],[148,6,0,10]],hold:[[156,10,0,16],[156,10,0,16]],mic:[REST,[34,44,0,60]],sit:[[38,24,0,16],[38,24,0,16]]};
+   */
+/* แขน [กางออก, ยกไปหน้า, หมุนข้อมือ, งอศอก] องศา  หมุนข้อมือ 0 = หลังมือหันหน้า 180 = หันฝ่ามือให้ */
+const REST=[25,6,34,9];const POSE={sure:[REST,REST],easy:[[22,2,30,11],[28,10,46,14]],hips:[[50,9,116,-90],[50,9,116,-90]],wave:[REST,[143,8,176,16]],up:[[148,6,168,12],[148,6,168,12]],hold:[[158,8,150,14],[158,8,150,14]],mic:[REST,[34,44,20,60]],sit:[[36,26,30,18],[36,26,30,18]]};
 export const MOODS={'':'',easy:'',sad:'sad',joy:'joy',cheer:'cheer',sleep:'sleep'};
 const ease=(d,l)=>1-Math.exp(-d*l);
 export class Life{
@@ -141,6 +143,6 @@ export class Life{
   /* กระโดดตอนแตะ: ย่อ พุ่ง ลงพื้น */let hy=0,sq=0,up=0;if(this.hop<1.5){this.hop+=dt;const h=this.hop;if(h<.14)sq=Math.sin(h/.14*Math.PI/2)*.13;else if(h<.62){const u=(h-.14)/.48;hy=21*4*u*(1-u);sq=-.07*Math.sin(u*Math.PI);up=Math.sin(u*Math.PI)}else if(h<1.1){const u=(h-.62)/.48;sq=.12*Math.exp(-u*4.5)*Math.cos(u*13)}if(h>=1.5&&this.hj){this.hj=0;f.mood(this.md)}}
   const liv=o.still?0:1,br=W(1,2.1)*liv,hopP=this.pose==='up'||this.pose==='hold'?Math.max(0,Math.sin(t*5.2))*liv:0;hy+=hopP*(this.pose==='up'?5:0);
   f.hip.position.y=hy;f.hip.scale.set(1+sq*.55,1-sq,1+sq*.55);f.tor.scale.set(1+.006*br,1+.011*br,1+.010*br);f.tor.rotation.z=W(.011,.9)*liv;f.tor.rotation.x=clamp(Math.abs(sp)*.006,0,.05);
-  /* แขน */if(f.arm)f.arm.forEach((a,i)=>{const q=P[i],c=this.c[i],s=a.s;for(let j=0;j<4;j++)c[j]+=(q[j]-c[j])*k;let z=c[0]+W(1.3,2.1,.4)*liv+fl,x=c[1]+W(1.6,1.05,i*2.2)*liv,e=c[3];const wv=ps==='wave'&&s>0;if(wv){z+=W(11,6.6)*liv;e+=W(12,6.6,-.7)*liv}z+=(146-z)*up*.85;if(hopP)z+=hopP*7;a.a.rotation.set(-x*D,c[2]*s*D,s*z*D,'ZYX');a.b.rotation.set(-Math.max(0,e)*D*.35,0,(e<0?-s*-e:s*Math.max(0,e)*.5)*D)});
+  /* แขน */if(f.arm)f.arm.forEach((a,i)=>{const q=P[i],c=this.c[i],s=a.s;for(let j=0;j<4;j++)c[j]+=(q[j]-c[j])*k;let z=c[0]+W(1.3,2.1,.4)*liv+fl,x=c[1]+W(1.6,1.05,i*2.2)*liv,e=c[3];const wv=ps==='wave'&&s>0;if(wv){z+=W(11,6.6)*liv;e+=W(12,6.6,-.7)*liv}z+=(146-z)*up*.85;if(hopP)z+=hopP*7;a.a.rotation.set(-x*D,0,s*z*D,'ZYX');const op=c[2]>130;a.m[0].visible=!op;a.m[1].visible=op;a.h.rotation.set((op?0:.10)+W(.03,1.4,i)*liv,s*c[2]*D,wv?W(.12,6.6,-1.4)*liv:0);a.b.rotation.set(-Math.max(0,e)*D*.35,0,(e<0?-s*-e:s*Math.max(0,e)*.5)*D)});
   /* หัว: มองกล้องเบา ๆ แล้วเหลือบไปมาเป็นระยะ */this.ln-=dt;if(this.ln<0){this.ln=2.4+Math.random()*3.6;this.tl=Math.random()<.45?[0,0]:[(Math.random()-.5)*.5,(Math.random()-.42)*.16]}const yw=o.yaw==null?0:Math.abs(o.yaw)<1.05?-o.yaw*.38:0;for(let j=0;j<2;j++)this.lk[j]+=((j?0:yw)+this.tl[j]*liv-this.lk[j])*(snap?1:ease(dt,4));f.neck.rotation.set(-this.lk[1]+(this.md==='sad'?.13:0)-.05*up,this.lk[0]-clamp(sp*.05,-.34,.34),W(.022,1.15,1)*liv+(this.md==='joy'?W(.05,3.1)*liv:0)-clamp(sp*.012,-.08,.08),'YXZ');f.neck.position.y=(f.nk0??(f.nk0=f.neck.position.y))+br*.5-sq*5;
   /* กะพริบตา */this.bk-=dt;if(this.bk<0){this.b=.17;this.bk=Math.random()<.14?.28:2.2+Math.random()*3.6}if(this.b>0)this.b-=dt;const c=this.b>0&&!snap?1-Math.sin(clamp(this.b/.17,0,1)*Math.PI)*.93:1;for(const e of f.fc.eyes)e.scale.y=c}}
