@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><script type="module">
+import {T,Fig} from './fig.js';
+const HA=43,BU=42,BD=39,CF=36.5,CB=39.5,EX=2.35,H=p=>{const x=Math.abs(p.x)/HA,y=Math.abs(p.y)/(p.y>0?BU:BD),z=Math.abs(p.z)/(p.z>0?CF:CB),s=x**EX+y**EX+z**EX,q=s**(1/EX),g=s**(1/EX-1),G=Math.hypot(g*x**(EX-1)/HA,g*y**(EX-1)/(p.y>0?BU:BD),g*z**(EX-1)/(p.z>0?CF:CB));return(q-1)/(G||1)};
+const ear=p=>{const x=(Math.abs(p.x)-43)/7.2,y=(p.y-1.5)/9,z=(p.z+1)/6.6;return(Math.hypot(x,y,z)-1)*6.6};
+/* ระยะใกล้สุดระหว่างมือกับหัว หู และผม ตลอดการขยับ */
+window.run=async(o,pose,sec=14,tap=0)=>{const f=await Fig.make(o);f.life.play(pose,0);const v=new T.Vector3,m=new T.Matrix4;let d=1e3,at=0,hr=1e3;let HP=null;f.life.update(0);const hair=f.ms.filter(q=>q.parent===f.head&&q.material===f.mt.hair)[0];for(let t=0;t<sec;t+=1/30){if(tap&&t>1&&t<1.04)f.life.tap();f.life.update(1/30,{live:o.live,yaw:o.yaw});f.g.updateMatrixWorld(true);m.copy(f.head.matrixWorld).invert();for(const a of f.arm)for(const q of a.m)if(q.visible){const p=q.geometry.attributes.position,M=new T.Matrix4().multiplyMatrices(m,q.matrixWorld);const k=[];for(let i=0;i<p.count;i+=5){v.fromBufferAttribute(p,i).applyMatrix4(M);const e=Math.min(H(v),ear(v));if(e<d){d=e;at=t}if(i%25===0)k.push(v.x,v.y,v.z)}if(hair&&Math.round(t*30)%6===0){const h=hair.geometry.attributes.position.array;for(let j=0;j<h.length;j+=21)for(let i=0;i<k.length;i+=3){const e=Math.hypot(h[j]-k[i],h[j+1]-k[i+1],h[j+2]-k[i+2]);if(e<hr)hr=e}}}}return[+(d*f.hk).toFixed(1),+at.toFixed(1),+(hr*f.hk).toFixed(1)]};window.ok=1;
+</script>

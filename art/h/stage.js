@@ -1,6 +1,6 @@
 /* เวที 3 มิติ : แสง เกาะ แท่น ของประกอบฉาก ภาพนิ่ง และตัวละครที่หมุนได้
    หน่วยเดียวกับตัวละคร: ผู้ใหญ่สูงราว 200 พื้นอยู่ที่ y=0 */
-import {T,Fig,MOODS,cfg,canTex,clay,wao,merge,warm,drop} from './fig.js?v=902809';
+import {T,Fig,MOODS,cfg,canTex,clay,wao,merge,warm,drop} from './fig.js?v=e7dde0';
 const V3=T.Vector3,DEG=Math.PI/180,TAU=Math.PI*2;
 /* ---------- แสง ---------- */
 export function rig(r,s,{sz=1024,w=130,top=230}={}){s.add(new T.HemisphereLight('#ffffff','#b9b0cf',2.12));const k=new T.DirectionalLight('#fff5e8',2.15);k.position.set(-150,300,260);k.target.position.set(0,70,0);k.castShadow=true;k.shadow.mapSize.set(sz,sz);Object.assign(k.shadow.camera,{left:-w,right:w,top:top*.62,bottom:-top*.62,near:60,far:760});k.shadow.bias=-.0009;k.shadow.normalBias=1.1;k.shadow.radius=3;const b=new T.DirectionalLight('#ffffff',.5);b.position.set(160,90,-200);s.add(k,k.target,b)}
@@ -96,7 +96,7 @@ class Set3{
   s.figs=await Promise.all(n.map(async p=>{const o=cfg.look?await cfg.look(p.o):p.o,f=await Fig.make(p.st?{...o,stat:'#F4C95D'}:o,{S:D.av?.25:hi?1:.5});f.life.mood(MOODS[p.m||'']);f.life.play(p.a||'sure',p.t);return f}));s.top=0;
   n.forEach((p,i)=>{const f=s.figs[i],w=new T.Group;w.position.set(p.x||0,p.y||0,p.z||0);w.rotation.y=(p.r||0)*DEG;w.add(f.g);if(p.s)w.scale.setScalar(p.s);s.turn.add(w);f.w=w;f.st=p.st;if(!p.nt)s.top=Math.max(s.top,f.top*(p.s||1)+(p.y||0))});
   for(const[k,x=0,y=0,z=0,sc=1,ry=0]of D.q||[]){let g;if(k==='crest'){const c=cfg.crest&&await cfg.crest(D.cr);if(!c)continue;g=board(c);s.bd=g}else if(PR[k])g=keep('p_'+k,PR[k]).clone();else continue;g=G(g);g.position.set(x,y,z);g.scale.setScalar(sc);g.rotation.y=ry*DEG;if(k==='cup'&&s.figs[0]){const f=s.figs[0];g.position.set(0,(f.top/f.ks-f.neck.position.y)-1,-3);f.neck.add(g)}else s.turn.add(g);if(FLT.has(k))s.fl.push([g,g.position.y,s.fl.length*1.7])}
-  if(D.is){const[k,R]=[].concat(D.is);s.turn.add(island(k,R||(k==='ped'?76:122)))}else if(!D.av){const f=new T.Mesh(keep('fl',()=>new T.PlaneGeometry(700,500)),keep('flm',()=>new T.ShadowMaterial({opacity:.16,color:'#0a3c28'})));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.turn.add(f)}return s}
+  if(D.is){const[k,R]=[].concat(D.is);/* แต่ละฉากต้องมีเกาะของตัวเอง ใช้ชิ้นเดียวกันแล้วเกาะจะย้ายหายไปจากฉากก่อนหน้า */s.turn.add(island(k,R||(k==='ped'?76:122)).clone())}else if(!D.av){const f=new T.Mesh(keep('fl',()=>new T.PlaneGeometry(700,500)),keep('flm',()=>new T.ShadowMaterial({opacity:.16,color:'#0a3c28'})));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.turn.add(f)}return s}
  /* กล้อง: v=[ล่าง,บน] เทียบกับความสูงคนที่สูงที่สุด  w=กว้างอย่างน้อย  e=มองกดลงกี่องศา */
  frame(cam,w,h,zoom=0,yaw=0){const t=this.D.t||this.top||200,v=this.D.v||[-.12,1.1],wd=this.D.w||0;cam.aspect=w/h;let a=v[0]*t,b=v[1]*t;/* px = จุดบนจอต่อหนึ่งหน่วยตัว: ขนาดตัวคงที่แม้แถบบนสุดของแต่ละเครื่องสูงไม่เท่ากัน */if(this.D.px&&this.ch)b=a+this.ch/(this.D.px*Math.min(1.15,this.cw/430));const need=wd/cam.aspect;if(b-a<need){const c=this.D.c??.5;b+=(need-(b-a))*c;a=b-need}let cy=(a+b)/2,sp=b-a,cx=0,e=(this.D.e??10)*DEG;const f=this.figs[0];
   if(zoom>0&&f){const k=f.ks*(this.D.p[0].s||1),av=this.D.av,z2=(av?116:128)*f.hk*k*Math.max(1,(av?1:.86)/cam.aspect),ey=(f.hy+(av?5:7)*f.hk)*k+(this.D.p[0].y||0);cy+=(ey-cy)*zoom;sp+=(z2-sp)*zoom;cx=(this.D.p[0].x||0)*zoom;e*=1-zoom*(av?.6:.45)}

@@ -84,12 +84,12 @@ async function f3Warm(){if(f3S!==2||navigator.connection&&navigator.connection.s
 const avK=c=>[c.dataset.ty,c.dataset.av,c.dataset.sc,f3S===3?'t':''].join('|');
 const avP=new Map;
 function tyPaint(c){const k=avK(c);if(c._k===k)return;const sc=+c.dataset.sc||48,s=Math.round(sc*tyK());let o;try{o=JSON.parse(c.dataset.ty)}catch(e){return}
- const put=m=>{c._k=k;c.width=c.height=s;c.getContext('2d').drawImage(m,0,0);c.classList.add('on')},hit=TYC.get(k);
+ const put=(m,e=c)=>{e._k=k;e.width=e.height=s;e.getContext('2d').drawImage(m,0,0);e.classList.add('on')},hit=TYC.get(k);
  if(hit&&hit.width){put(tyMake(k));return}
  if(f3S===3){const ks=o.age==='kid'?.74:o.age==='teen'?.9:1,bb=o.dress==='baby',av=c.dataset.av,hk=bb?.84:o.age==='kid'?1.04:.9,ty_=bb?66:o.age==='kid'?8:-12,z=(av==='2'?129:120)*hk*ks,top=(-160*hk+ty_)*ks-z*(av==='2'?.5:.54);put(tyMake(k,s,s,g=>toyDraw(g,Object.assign({},o,{num:0,cr:0,mk:0,bk:0,shadow:0,arm:'hip'}),s/2,-top*s/z,s/z)));return}
  if(!F3)return;
  let q=avP.get(k);if(q){q.push(c);return}avP.set(k,q=[c]);const m=document.createElement('canvas');m.width=m.height=s;
- F3.still(m,{off:1,av:c.dataset.av==='2'?2:1,r:-9,p:[{o:Object.assign({},o,{num:0,nm:0,cap:0,grad:0,veil:0}),a:o.dress==='baby'?'sit':'sure',t:1,m:o.mood}]},()=>q.some(e=>e.isConnected&&avK(e)===k)).then(r=>{avP.delete(k);if(!r)return;TYC.set(k,m);tyPx+=s*s;q.forEach(e=>{if(e.isConnected&&avK(e)===k)put(m)})},()=>{avP.delete(k)})}
+ F3.still(m,{off:1,av:c.dataset.av==='2'?2:1,r:-9,p:[{o:Object.assign({},o,{num:0,nm:0,cap:0,grad:0,veil:0}),a:o.dress==='baby'?'sit':'sure',t:1,m:o.mood}]},()=>q.some(e=>e.isConnected&&avK(e)===k)).then(r=>{avP.delete(k);if(!r)return;TYC.set(k,m);tyPx+=s*s;q.forEach(e=>{if(e.isConnected&&avK(e)===k)put(m,e)})},()=>{avP.delete(k)})}
 const avt=(o,s,bg)=>`<span class="av" style="width:${s}px;height:${s}px${bg?`;background:${bg}`:''}"><canvas data-ty="${tyA(o)}" data-av="1" data-sc="${s}"></canvas></span>`;
 const hdt=(o,s)=>`<canvas data-ty="${tyA(o)}" data-av="2" data-sc="${s}"></canvas>`;
 /* ---------- เวที ----------
@@ -102,7 +102,7 @@ const sgK=e=>e.dataset.sg+'|'+e.clientWidth+'x'+e.clientHeight+(f3S===3?'t':'');
 const ISC={ped:['#B2E2C6','#0FA468'],pitch:['#5FD49A','#2FA872'],grass:['#5FD49A','#2FA872'],floor:['#FBE0C2','#D9A27C'],stage:['#8FD9B2','#00945E'],sand:['#FFE2A6','#5FB6F5']};
 function stgToy(e,D){const c=e.querySelector('.sgc'),d=tyK(),w=e.clientWidth*d,h=e.clientHeight*d;c.width=w;c.height=h;const g=c.getContext('2d');g._k=1;const v=D.v||[0,1.12],t=200*(D.p.every(p=>p.o.age==='kid')?.8:D.p.every(p=>p.o.dress==='baby')?.54:1);let a=v[0]*t,b=v[1]*t;const nd=(D.w||0)*h/w;if(b-a<nd){b+=(nd-b+a)*(D.c==null?.5:D.c);a=b-nd}const q=h/(b-a),fy=h+a*q,s=Math.sin((D.e==null?10:D.e)*Math.PI/180),I=D.is&&[].concat(D.is);
  if(I){const R=(I[1]||(I[0]==='ped'?76:122))*q,k=ISC[I[0]]||ISC.stage;for(const[o,f]of[[15*q,k[1]],[0,k[0]]]){g.fillStyle=f;g.beginPath();g.ellipse(w/2,fy+o,R,R*s,0,0,7);g.fill();if(o)g.fillRect(w/2-R,fy,R*2,o)}}
- [...D.p].sort((m,n)=>(m.z||0)-(n.z||0)).forEach(p=>toyDraw(g,Object.assign({},p.o,{arm:{wave:'wave',up:'up',hold:'up'}[p.a]||'hip',mood:p.m,stat:p.st?'#F4C95D':0}),w/2+(p.x||0)*q,fy+((p.z||0)*s-(p.y||0))*q,q*(p.s||1)));c.classList.add('on');e.classList.add('ok')}
+ [...D.p].sort((m,n)=>(m.z||0)-(n.z||0)).forEach(p=>toyDraw(g,Object.assign({},p.o,{arm:{wave:'wave',waveL:'wave',up:'up',hold:'up'}[p.a]||'hip',mood:p.m,stat:p.st?'#F4C95D':0}),w/2+(p.x||0)*q,fy+((p.z||0)*s-(p.y||0))*q,q*(p.s||1)));c.classList.add('on');e.classList.add('ok')}
 function sgPaint(e){if(!e.clientWidth){/* ยังไม่แสดง รอเฟรมถัดไป */if(!e._w){e._w=1;requestAnimationFrame(()=>{e._w=0;if(e.clientWidth)sgPaint(e)})}return}const k=sgK(e);if(e._k===k)return;let D;try{D=JSON.parse(e.dataset.sg)}catch(x){return}
  if(f3S===3){e._k=k;stgToy(e,D);return}if(!F3)return;if(D.live&&SAL&&!e.closest('#brb'))return;e._k=k;
  if(D.live){const h=e.querySelector('.glh'),r=h.shadowRoot||h.attachShadow({mode:'open'});LVE.box=e;LVE.show(r.host._h||(r.host._h=glBox(r)),D,e.dataset.sg.length+aHash(e.dataset.sg)+'|'+D.live).then(()=>{e.classList.add('ok')}).catch(x=>{console.error(x);e._k=''});return}
@@ -155,7 +155,7 @@ function momSc(k,s,x){const c=s.club&&CLM[s.club],me=q=>lkMe(s,q),h=aHash(s.id),
  case'travel':return one(s.age>16?'sand':'grass',[P(me(kid?{num:0}:{...cas,c1:'#FFC93F'}),-8,8,4,'wave','cheer')],[['jet',46,218,-46,.86,8],['tree2',-80,0,-30,.95],['case',66,0,28,.86,-18]],{v:kid?[-.30,1.9]:[-.26,1.42]});
  case'media':return one('stage',[P(me(),0,-6,0,s.phase==='manager'?'sure':'easy','')],[['wall',0,0,-56,.98],['tvcam',98,0,6,.85,-14],['mics',0,0,54,.94],['crest',0,24,76,.56]],{cr:s.club});
  case'purchase':return one('stage',[P(me({...cas,age:undefined}),-62,28,10,'wave','joy')],[['carb',26,0,-26,1.02,-8],['gifts',74,0,56,.86]]);
- case'charity':return one('grass',[P(me(),0,-8,0,'easy','joy'),P(lkNp(h>>1,{...tyKit('#FFC93F','#ffffff'),age:'kid',sh:'#5A78E8',boot:'#FF7FA0',hs:4,lash:1}),-66,30,14,'up','joy',{s:1}),P(lkNp(h>>4,{...tyKit('#FF8A78','#ffffff'),age:'kid',sh:'#1A3F2C'}),66,30,-14,'wave','cheer',{s:1})],[['tree',-88,0,-46,.9],['heartL',80,172,-20,1.1],['ball',22,0,68,.9]]);
+ case'charity':return one('grass',[P(me(),0,-8,0,'easy','joy'),P(lkNp(h>>1,{...tyKit('#FFC93F','#ffffff'),age:'kid',sh:'#5A78E8',boot:'#FF7FA0',hs:4,lash:1}),-66,30,14,'waveL','joy',{s:1}),P(lkNp(h>>4,{...tyKit('#FF8A78','#ffffff'),age:'kid',sh:'#1A3F2C'}),66,30,-14,'wave','cheer',{s:1})],[['tree',-88,0,-46,.9],['heartL',80,172,-20,1.1],['ball',22,0,68,.9]]);
  case'farewell':return one('pitch',[P(me(),0,6,-4,'wave','')],[['flagc',-86,0,-22,.82],['goal',58,0,-66,.74],['flowers',68,0,52,.85],['confetti']]);
  case'national':{const nk=natKit(C[s.ci]);return one('pitch',[P(me(s.phase==='manager'?{}:{...nk,num:artNum(s)||10,nm:kitNm(s)}),0,4,0,s.phase==='manager'?'sure':'up','joy')],[['flag',-88,0,-18,.92],['flag',76,0,-34,.92],['ball',56,0,50]])}}
  return baseSc(s.phase,s,x)}
@@ -166,10 +166,10 @@ function npSc(id,cat,s,x){const h=aHash(s.id+id),kid=s.age<13,k=NPK[id]||{career
  if(k==='ag')n=K({...SUT('#205E40','#FFC93F'),glass:h%2}),is='stage',q=[['case',-116,0,10,.9,16],['tree',108,0,-50,.95]];
  else if(k==='co')n=K({dress:'track',c1:'#2FA872',c2:'#ffffff',sh:'#237A55',boot:'#ffffff',cap:'#2FA872',beard:h%2}),a='hips',q=[['tboard',-104,0,-36,1.12,18],['cones',104,0,20,.72]];
  else if(k==='tm'){const c=s.club&&CLM[s.club];n=K(kitOf(c));a='hips';q=[['goal',0,0,-78,1.55],['ball',4,0,70,.9]]}
- else if(k==='fan')n=K({...tyKit('#FFC93F','#ffffff'),age:'kid',sh:'#5A78E8',boot:'#FF7FA0',hs:h%2?4:2,lash:h%2}),a='wave',m='joy',q=[['flagc',-116,0,-20,1.1],['flagc',104,0,-44,1.1]];
+ else if(k==='fan')n=K({...tyKit('#FFC93F','#ffffff'),age:'kid',sh:'#5A78E8',boot:'#FF7FA0',hs:h%2?4:2,lash:h%2}),a='waveL',m='joy',q=[['flagc',-116,0,-20,1.1],['flagc',104,0,-44,1.1]];
  else if(k==='pa')n=lkFam(h%2&&s.mom.alive||!s.dad.alive?'mom':'dad',s,h%2?s.mom:s.dad),is='grass',q=[['home1',96,0,-56,1.12,-16],['flowers',-114,0,18,.9]];
  else if(k==='wi')n=lkFam('wife',s),is='grass',m=/heart|rocky/.test(id)?'sad':'',q=[['flowers',-114,0,20,.95],['tree',106,0,-44,1.05]];
- else if(k==='ki'){const z=(s.kids||[])[0]||{n:'k',a:7};n=lkFam('kid',s,{...z,a:Math.max(3,z.a)});is='floor';a='wave';m='cheer';q=[['blocks',-106,0,-14,1],['teddy',110,0,-14,.95,-22]]}
+ else if(k==='ki'){const z=(s.kids||[])[0]||{n:'k',a:7};n=lkFam('kid',s,{...z,a:Math.max(3,z.a)});is='floor';a='waveL';m='cheer';q=[['blocks',-106,0,-14,1],['teddy',110,0,-14,.95,-22]]}
  else if(k==='gr')n=lkFam(h%2?'gm':'gp',s,{a:70}),is='grass',q=[['chair',-102,0,-34,1.1,22],['tree',106,0,-48,1.02]];
  else if(k==='bk')n=K({...SUT('#2F5F9E','#FFC93F'),glass:1}),is='stage',q=[['bagL',-108,0,0,.95,14],['tree2',108,0,-46,.95]];
  else if(k==='bo')n=K({...SUT('#335241','#FF7E98'),hs:6,hair:'#CBDED2',old:1}),is='stage',q=[['desk',98,0,-34,1.05,-18],['flowers',-114,0,8,.95]];
