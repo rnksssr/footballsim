@@ -502,5 +502,7 @@ Hearts of Oak|Accra Sports Stadium|Accra|40000
 Enyimba|Enyimba International Stadium|Aba|16000`.split('\n').forEach(l=>{const [n,s,c,k]=l.split('|'),q=x=>{const[a,b]=x.split('~');return[b||a,a]};n.split('/').forEach(t=>STAD[t]={s:q(s),c:q(c),k:+k})});
 /* เมืองที่อยู่คนละประเทศกับลีก */
 const STX={Swansea:'เวลส์',Wrexham:'เวลส์',Montreal:'แคนาดา',Toronto:'แคนาดา',Vancouver:'แคนาดา',Monaco:'','Andorra la Vella':'อันดอร์รา'};
-function stadOf(c,lg){const h=c.home||LGC[lg]||LGH2[lg]||'',q=STAD[c.n];if(q)return{s:q.s,k:q.k,c:q.c,h:q.c[1] in STX?STX[q.c[1]]:h};
+/* ประเทศของลีก: ลีกที่ไม่มีในตารางหลักดูจากสโมสรในลีกนั้น */
+const LGHX={};function lgHome(l){return LGC[l]||LGH2[l]||LGHX[l]||(LGHX[l]=(CLUBS.find(c=>(c.lg0||c.lg)===l&&c.home)||{}).home||'')}
+function stadOf(c,lg){const h=c.home||lgHome(lg),q=STAD[c.n];if(q)return{s:q.s,k:q.k,c:q.c,h:q.c[1] in STX?STX[q.c[1]]:h};
  const t=c.t||2,x=aHash(c.n+'st')%1000/1000;return{s:[`สนามเหย้า ${c.n}`,`${c.n} home ground`],c:null,h,k:Math.round((4200+t*t*1500+x*t*4600)/50)*50+aHash(c.n)%47}}
