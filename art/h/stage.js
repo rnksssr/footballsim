@@ -1,6 +1,6 @@
 /* เวที 3 มิติ : แสง เกาะ แท่น ของประกอบฉาก ภาพนิ่ง และตัวละครที่หมุนได้
    หน่วยเดียวกับตัวละคร: ผู้ใหญ่สูงราว 200 พื้นอยู่ที่ y=0 */
-import {T,Fig,MOODS,cfg,canTex,clay,wao,merge,warm,drop} from './fig.js?v=e7dde0';
+import {T,Fig,MOODS,cfg,canTex,clay,wao,merge,warm,drop} from './fig.js?v=87a6d1';
 const V3=T.Vector3,DEG=Math.PI/180,TAU=Math.PI*2;
 /* ---------- แสง ---------- */
 export function rig(r,s,{sz=1024,w=130,top=230}={}){s.add(new T.HemisphereLight('#ffffff','#b9b0cf',2.12));const k=new T.DirectionalLight('#fff5e8',2.15);k.position.set(-150,300,260);k.target.position.set(0,70,0);k.castShadow=true;k.shadow.mapSize.set(sz,sz);Object.assign(k.shadow.camera,{left:-w,right:w,top:top*.62,bottom:-top*.62,near:60,far:760});k.shadow.bias=-.0009;k.shadow.normalBias=1.1;k.shadow.radius=3;const b=new T.DirectionalLight('#ffffff',.5);b.position.set(160,90,-200);s.add(k,k.target,b)}

@@ -169,6 +169,87 @@ GR[26]=()=>{const K=kit(26),l=LN.lady,E=[0,24,-41];pull(K,l,E,30,{V:3,w:6});for(
 GR[39]=()=>{const K=kit(39),l=LN.over,E=[0,-2,-41];pull(K,l,E,32,{V:3.4,w:6.2,ey:-37});K.L.push(...bun([0,-1,-50],12.6,[0,.05,-1],{n:7,seed:8}));for(const s of[-1,1])K.p(via([s*46,22,2.4],[s*56,12,5],[s*62,-2,5.2],[s*63,-15,3.6]),3.6,2,{nv:12,W:LG});return{L:K.L,l,ne:1,cap:solid(l),x:tie([0,-1.4,-41.6],[0,.05,-1],8.4,2),xb:[[-16,-16,-50],[16,14,-34]]}};
 /* 42 จุกคู่ */
 GR[42]=()=>{const K=kit(42),l=LN.lady;const f=q=>sub([q[0]>=0?27:-27,33,-8],q);K.s({l,V:()=>2.4,f,S:p=>{const s=p[0]>=0?1:-1,q=sub(p,[s*27,33,-8]);return Math.atan2(q[2],q[1]*.7+s*q[0]*.7)*20},rg:[.5,5]});for(const s of[-1,1]){const E=[s*27,33,-8];for(let i=0;i<20;i++){const t=i/20;let b;if(t<.5){const u=t/.5;b=u<.62?[s*.9,mix(34,41.5,ss(0,.3,u)),mix(33,-32,u/.62)]:at(s*178.5,mix(22,-20,(u-.62)/.38))}else{const a=mix(8,168,(t-.5)/.5);b=at(s*a,l(a)+1.2)}const Ln=len(sub(b,E));if(Ln<11)continue;const P=trace(nrm(b),{L:Ln*1.14,f:q=>sub(E,q),V:p=>2.7+(i%2)*.4,n:13,k:t=>ss(-.06,.1,t),mom:.2});K.L.push(lock(P,{w:6,h:2.4,seed:K.R()*99,nv:13,nu:6,W:t=>ss(-.25,.14,t)*(1-.55*ss(.55,1,t)),Z:t=>ss(-.2,.14,t)*(1-.4*ss(.6,1,t))}))}K.L.push(...bun([s*33,46,-9],13,[s*.62,.78,-.06],{n:7,seed:11+s}))}for(const s of[-1,1])K.p(via([s*44,22,2.2],[s*54,12,4.8],[s*60,-1,5],[s*61,-13,3.4]),3.6,2,{nv:12,W:LG});return{L:K.L,l,cap:solid(l),x:p=>{const s=p[0]>=0?1:-1;return tie([s*27.6,36.6,-8.4],[s*.62,.78,-.06],8.4,2)(p)}}};
+/* ---------- สั้น ชุดที่สอง ---------- */
+/* แปรงผมสั้นตั้งบนหัว: ทิศ up ยาว Ln(p) ทุกจุดในเขต r */
+const brush=(K,l,n,r,up,Ln,w=3,o={})=>{for(const d of sd(l,n,.5,r)){const p=onH(d,0),g=gH(p),u=up(p);K.L.push(tuft(p,nrm(add(g,add(u,[K.j(-.2,.2),K.j(-.1,.1),K.j(-.2,.2)]))),Ln(p)*K.j(.85,1.15),w*K.j(.88,1.14),w*.78,mul(u,Ln(p)*.35),{nv:6,nu:5,nb:2,...o}))}};
+const top=(l,y,a0=42,a1=60,y0=0)=>a=>Math.max(l(a),mix(y0,y,ss(a0,a1,Math.abs(a))));
+/* ช่อหลังกระหม่อม ปิดรอยต่อของผมบนที่ปัดไปทางเดียว  yE ขอบล่าง v ความหนา */
+const crown=(K,yE,v,a0=96,a1=264,n=12)=>{for(let r=0;r<2;r++)for(let i=0;i<n-r;i++){const a=mix(a0,a1,(i+r*.5)/(n-1)),q=1-r*.12;K.p(via([a*.98,40.8,v*q],[a,36,v*q],[a,(yE+36)/2,v*.9*q],[a,yE+(r?5:0)+K.j(-1,1),1.1+r]),7.4,2.6,{nv:12,W:t=>ss(-.35,.2,t)*(1-Math.pow(ss(.62,1.04,t),1.9))})}};
+/* 43 ขาวสามด้าน: ข้างและหลังขาวเกลี้ยง บนเกรียน */
+GR[43]=()=>{const K=kit(43),l=LN.man;K.s({l:top(l,29,36,54),V:p=>.7+2.6*ss(28,38,p[1]),f:F.fwd,S:p=>p[0],rg:[.3,4],edge:12});brush(K,l,1500,p=>p[1]>28.6-ss(42,20,Math.abs(az(p)))*2,p=>[0,.3,.5*ss(-10,30,p[2])],p=>(2.6+2.4*FR(p,32,8))*mix(.55,1,ss(28,35,p[1])),2.5,{nv:4,nu:4,nb:1});return{L:K.L,l,cap:fade(l,14,30,0)}};
+/* 44 ครูว์คัต: สั้นตั้งไล่ระดับ หน้ายาวกว่าหลัง ข้างซอยสั้น */
+GR[44]=()=>{const K=kit(45),l=LN.man;K.s({l:top(l,20,44,62),V:p=>1+4*ss(20,38,p[1]),f:F.fwd,S:p=>p[0],rg:[.6,5],edge:14});brush(K,l,900,p=>p[1]>19.5,p=>[.2,.45*ss(20,34,p[1]),.7*ss(-20,26,p[2])],p=>(4.4+5.4*FR(p,32,2)*ss(24,32,p[1])+1.4*ss(24,36,p[1]))*mix(.5,1,ss(19,29,p[1])),3.5,{nv:6,nu:5,nb:1,W:t=>ss(-.7,.1,t)*(1-Math.pow(ss(.4,1.03,t),1.5))});return{L:K.L,l,cap:fade(l,-12,16,.42)}};
+/* 45 ซีซาร์: หวีไปข้างหน้าทั้งหัว หน้าม้าสั้นตัดตรง */
+GR[45]=()=>{const K=kit(47),l=LN.man,V0=p=>1.2+3.2*ss(-4,34,p[1]),V=tp(l,V0,8),f=p=>nrm(add(mul(nrm([0,-p[2]-6,p[1]]),1),[0,-.35*ss(24,0,p[1]),0]));K.s({l:top(l,10,46,66),V:p=>V0(p)*.9,f,S:p=>p[0]*.8+p[1]*.25*Math.sign(p[0]),rg:[.6,6],edge:14});
+ for(const d of sd(l,560,1.5,p=>p[1]>17&&p[2]<24)){const x=K.R();K.c(d,K.j(13,18),f,em(p=>(V(p)+.5+x*.9)*mix(.7,1,ss(16,28,p[1])),2.8),K.j(3.2,4.4),1.8,{j:.2,...EK,nv:7,nu:4,x:{nb:1}})}
+ for(let r=0;r<2;r++)for(let i=0;i<19-r;i++){const u=(i+r*.5)/18*2-1,a=u*49,q=u*u;K.p(via([a*.92,37-q*3,3.2+r*.8],[a*.97,30-q*3,4.6+r*.9],[a,24-q*2,4.8+r*.9],[a*1.01,18.2+r*1.6+K.j(-.5,.5)-q*1.2,3.8+r*.7]),4.7,2.2,{nv:9,nu:5,nb:1,W:t=>ss(-.3,.2,t)*(1-Math.pow(ss(.8,1.05,t),2.2)),Z:t=>1-.3*t})}
+ return{L:K.L,l,cap:fade(l,-22,4,.55)}};
+/* 46 ไอวี่ลีก: สั้นแสกข้าง ปัดเรียบ ข้างไล่สั้น */
+GR[46]=()=>{const K=kit(46),l=LN.man,px=-20,V0=p=>1.2+5*ss(16,38,p[1])*ss(px-5,px+9,p[0])+1.2*ss(20,38,p[1]),f=p=>p[0]>px?nrm([p[1]+4,-p[0]-4,-5+12*ss(6,30,p[2])*ss(10,-20,p[0])]):nrm([-p[1]*.6,-24,-8]);K.s({l:top(l,17,46,64),V:V0,f,S:p=>p[2]+p[0]*.12,rg:[.6,6],edge:14});crown(K,18.5,4.2,120,243,9);
+ for(let r=0;r<2;r++)for(let i=0;i<13;i++){const z=27-i*4.7,x=px+1+r*17+K.j(-1,1);K.c(nrm([x,39,z]),(r?30:40)+K.j(-3,3)-Math.max(0,i-9)*3,f,p=>V0(p)+.8+r*.8+(i<3?1.6:0),6.6,2.8,{j:.07,nv:13,k:r?t=>ss(-.02,.4,t):KR,W:LG})}
+ for(let i=0;i<8;i++){const u=i/7,a=mix(-30,42,u);K.p([...via([a,l(a)+.2,.2],[a+3,31.5,3.6]),[43*Math.sin((a+16)*D)*.86+2,42.4-u*4,22-u*3],[43*Math.sin((a+32)*D)*.8+6,45-u*7,9-u*3],[43*Math.sin((a+46)*D)*.8+9,42.4-u*9,0-u*3]],6.4,2.4,{nv:13,W:t=>ss(-.5,.1,t)*(1-Math.pow(ss(.6,1.02,t),1.7)),Z:t=>ss(-.25,.3,t)*(1-.6*ss(.5,1,t))})}
+ return{L:K.L,l,cap:fade(l,-12,15,.4)}};
+/* 47 เวฟ 360: คลื่นรอบกระหม่อม */
+GR[47]=()=>{const K=kit(48),l=LN.man,C0=nrm([0,.84,-.54]),S=p=>Math.acos(clamp(dot(nrm(p),C0),-1,1))*43;K.s({l:top(l,13,40,72),V:p=>.9+1.5*ss(12,28,p[1]),f:F.fwd,S,rg:[2.5,6.4],wv:1,m:130,n:120,edge:13});return{L:K.L,l,cap:fade(l,-6,15,.12)}};
+/* 48 ลายสายฟ้า: เกรียนตั้งด้านบน ข้างกันเป็นสายฟ้า */
+GR[48]=()=>{const K=kit(49),l=LN.man,k=[];K.s({l:top(l,27,40,58),V:p=>.9+3.2*ss(26,38,p[1]),f:F.fwd,S:p=>p[0],rg:[.4,4.5],edge:13});brush(K,l,1050,p=>p[1]>26.4,p=>[-.1,.4,.6*ss(-10,28,p[2])],p=>(3.8+3.8*FR(p,32,6))*mix(.55,1,ss(26,33,p[1])),3,{nv:5,nu:4,nb:1});
+ for(const s of[-1,1]){const Z=[[54,25.5],[84,15.5],[70,14],[112,1]];for(let q=0;q<3;q++){const P=[];for(let i=0;i<=10;i++){const t=i/10;P.push(at(s*mix(Z[q][0],Z[q+1][0],t),mix(Z[q][1],Z[q+1][1],t),.6))}k.push(lock(P,{w:q===1?1.5:2.1,h:.45,nu:4,nv:12,nb:1,sag:0,gv:0,W:t=>q===0?ss(-.05,.5,t)*1.05:q===2?1.05*(1-ss(.35,1.04,t)):1,Z:()=>1}))}}
+ return{L:K.L,l,cap:p=>fade(l,-12,8,.3)(p)*.97,sk:k}};
+/* 49 หน้าม้าเฉียงสั้น: ผมบนซอยไปข้างหน้า หน้าม้าไล่จากสั้นไปยาว */
+GR[49]=()=>{const K=kit(50),l=LN.man,V=p=>1.2+5.4*ss(18,37,p[1]),f=q=>nrm([q[1]*.45+4,-q[0]*.4-q[2]*.8,q[1]*.8]);K.s({l:top(l,21,42,60),V,f,S:p=>p[0]-p[2]*.4,rg:[.8,6]});
+ for(const d of sd(l,230,1,p=>p[1]>22&&p[2]<22)){const x=K.R();const bk=ss(4,-20,onH(d,0)[2]);K.c(d,mix(K.j(22,30),K.j(13,17),bk),f,em(p=>(V(p)+1+x*2.2*(1-bk*.6))*mix(1,.62,bk),3.8),K.j(5,6.8)*mix(1,.72,bk),mix(3.4,2.2,bk),{j:.24,...EK,nv:10,nu:6,x:{nb:1}})}
+ for(let r=0;r<2;r++)for(let i=0;i<11;i++){const u=i/10,a=mix(-44,47,u),y=mix(23.5,7.5,Math.pow(u,1.15))+r*3+K.j(-1,1);K.p([[Math.sin((a-26)*D)*30-3,42.5+r,14-u*4],[Math.sin((a-15)*D)*38,40+r,27.5-Math.abs(a-6)*.13],...via([a-4,31,5.6+r],[a,Math.max(y+7,22),5.4+r],[a+3,y,3.8+r*.6])],K.j(5.8,7),3,{nv:13})}
+ return{L:K.L,l,cap:fade(l,-4,22)}};
+/* 50 เบิร์สเฟด: ผมกลางหัวยาวถึงท้ายทอย รอบหูเฟดเป็นวง */
+GR[50]=()=>{const K=kit(51),l=LN.man,wd=p=>mix(27,24,ss(10,-30,p[2])),in_=p=>Math.abs(p[0])-wd(p);K.s({l:a=>{const q=Math.abs(a);return q<130?Math.max(l(a),mix(0,26,ss(34,50,q))):Math.max(l(a),mix(26,-22,ss(122,146,q)))},V:p=>1+5*ss(4,-6,in_(p)),f:F.back,S:p=>p[0],rg:[.8,6]});
+ for(const d of sd(l,700,1,p=>in_(p)<1)){const p=onH(d,0),g=gH(p),b=ss(20,-28,p[1]);if(p[2]>0&&p[1]<27)continue;const u=nrm([-p[0]*.02+K.j(-.22,.22),mix(.35,-1,b),mix(.75,-.45,ss(30,-22,p[2]))]),Ln=mix(9+3.4*FR(p,30,6),8,b)*K.j(.86,1.14);K.L.push(tuft(p,nrm(add(g,mul(u,mix(.9,1.5,b)))),Ln,5*K.j(.88,1.12),3.8,mul(u,Ln*mix(.75,1,b)),{nv:7,nu:6,nb:1,W:t=>ss(-.7,.1,t)*(1-Math.pow(ss(.5,1.04,t),2.1)),Z:t=>1-.7*ss(.3,1,t)}))}
+ const ear=[Math.sin(86*D)*42,3,Math.cos(86*D)*37];return{L:K.L,l,cap:p=>solid(l,1.5)(p)*Math.pow(ss(14,34,len(sub([Math.abs(p[0]),p[1],p[2]],ear))),1.25)}};
+/* ---------- เซ็ตทรง ชุดที่สอง ---------- */
+/* 51 เสยหลังเฟด */
+GR[51]=()=>{const K=kit(52),l=LN.man,V=p=>1.4+6.2*ss(22,37,p[1]),f=p=>[p[0]*-.12,p[2]+3,-p[1]-4];K.s({l:top(l,25,40,58),V,f,S:p=>p[0]*1.1,rg:[1,8]});for(let r=0;r<2;r++)for(let i=0;i<10-r;i++){const u=(i+r*.5)/9*2-1,a=u*46;K.c(nrm(at(a,l(a)+.4+r*8)),(r?66:86)-u*u*16+K.j(-3,3),f,(p,t)=>V(p)+1+r*.9+3.2*ss(0,.12,t)*ss(.42,.14,t)*(1-u*u*.6),8.4-r,3.2,{j:.035,W:LG,nv:21,k:KR})}return{L:K.L,l,cap:fade(l,-2,24,.02)}};
+/* 52 แสกเส้นคม: กันเส้นแสกเห็นหนังหัว ปัดข้างมีวอลลุ่ม */
+GR[52]=()=>{const K=kit(53),l=LN.man,px=-23,V0=p=>1.6+7*ss(16,38,p[1])*ss(px-1,px+13,p[0]),f=p=>nrm([p[1]+7,-p[0]-6,-9+6*ss(10,30,p[2])]);K.s({l:a=>a<0?Math.max(l(a),mix(0,34,ss(32,44,-a))):top(l,18,46,64)(a),V:V0,f,S:p=>p[2]*1.05-p[0]*.1,rg:[.8,8],edge:13});crown(K,20,5.2,118,243,9);
+ for(let i=0;i<12;i++){const z=27.5-i*4.8;K.c(nrm([px+2.4,36.5,z]),56-Math.max(0,i-7)*5+K.j(-2,3),f,(p,t)=>V0(p)+1.2+(i<4?(4-i)*1.1:0)*ss(0,.25,t)*ss(1,.4,t),8.2,3.6,{j:.04,nv:17,k:KR,W:LG,x:{fl:.7}})}
+ for(let i=0;i<8;i++){const u=i/7,a=mix(-31,33,u);K.p([...via([a,l(a)+.3,.3],[a+2,31.5,5.4]),[Math.sin((a+18)*D)*36+3,46.4-u*3,28-u*5],[Math.sin((a+36)*D)*36+7,46-u*7,17-u*5],...via([mix(40,74,u),mix(38,27,u),7],[mix(56,84,u),mix(31,19,u),4.6])],7,3,{nv:15,W:LG})}
+ const P=[];for(let i=0;i<=14;i++){const z=mix(23,-22,i/14),q=onH(nrm([px-.6,34.6,z]),0);P.push(add(q,mul(gH(q),.6)))}
+ return{L:K.L,l,cap:p=>fade(l,-4,24,.05)(p),sk:[lock(P,{w:1.7,h:.5,nu:4,nv:20,nb:1,sag:0,gv:0,W:t=>ss(-.03,.08,t)*ss(1.03,.85,t),Z:()=>1})]}};
+/* 53 โบลว์เอาท์: เป่าขึ้นไปข้างหลัง ปลายฟุ้ง */
+GR[53]=()=>{const K=kit(54),l=LN.man,V0=p=>1.6+7*ss(16,37,p[1]);K.s({l:top(l,15,46,66),V:V0,f:F.back,S:p=>p[0],rg:[1,8],edge:13});
+ /* ชั้นข้าง: หวีขึ้นแนบหัวแล้วสะบัดไปหลัง */
+ for(const s of[-1,1])for(let r=0;r<2;r++)for(let i=0;i<7;i++){const a=s*(46+i*15+r*7),y=17+r*7-ss(90,140,Math.abs(a))*2;K.p([...via([a,y,.4],[a+s*3,y+6,3.6],[a+s*7,y+12,7.2])  ,add(at(a+s*13,Math.min(38,y+16)),mul(nrm([s*.8,.5,-.5]),10+r*2+K.j(-1,1.5)))],7.2,3.4,{nv:11,W:t=>ss(-.45,.12,t)*(1-Math.pow(ss(.42,1.03,t),1.5))})}
+ /* แผงหน้าและกลาง ปลายแยกเป็นพุ่ม */
+ for(let r=0;r<5;r++)for(let i=0;i<[8,8,8,7,6][r];i++){const n=[8,8,8,7,6][r],u=i/(n-1)*2-1,q=u*u,x=u*[25,28,29,27,22][r],b=r<1?at(u*41,l(u*41)+.5):onH(nrm([x,38,[14,2,-12,-25][r-1]]),-1),h=[24,22,19,15,11][r]*(1-q*.3),k=[14,17,18,17,15][r];
+  K.p([b,add(b,[u*2.5,h*.45,r<1?6*(1-q*.4):0]),add(b,[u*5+K.j(-1,1),h*.86,r<1?1:-k*.42]),add(b,[u*8+K.j(-2.5,2.5),h*1.04+K.j(-1.5,2.5),-k*(r<1?.75:1)])],K.j(7,8.4),4.4,{nv:12,W:t=>ss(-.4,.12,t)*(1-Math.pow(ss(.38,1.03,t),1.35)),Z:t=>1-.75*ss(.4,1,t),sag:.5,up:p=>nrm([p[0]*.7,p[1]-22,p[2]+(r<1?6:-4)])})}
+ return{L:K.L,l,cap:fade(l,-10,17,.3)}};
+/* 54 เวฟเกาหลี: ลอนใหญ่นุ่ม คลุมหน้าผาก */
+GR[54]=()=>{const K=kit(55),l=LN.man,V0=p=>2.4+5.6*ss(-4,34,p[1]),V=tp(l,V0,8);K.s({l,V:V0,f:dn(),S:p=>Math.abs(az(p))*.72,rg:[1.1,9]});const wave=(P,sd0,w=7.6,r=2.5)=>{let Ln=0;for(let i=1;i<P.length;i++)Ln+=len(sub(P[i],P[i-1]));K.L.push(coil(P,{r,turns:Ln/33,w,h:3.4,seed:K.R()*99,ph:sd0,dir:K.R()<.5?1:-1,per:13,nu:6,rk:t=>.35+.75*ss(.05,.5,t),W:t=>ss(-.2,.15,t)*(1-Math.pow(ss(.7,1.04,t),1.8))}))};
+ const go=(d,Ln,dv,f=dn())=>wave(trace(d,{L:Ln,f:jit(K.R,f,.14),V:p=>V(p)+dv,n:11,k:t=>ss(-.05,.3,t)}),K.R()*6.3);
+ for(const[th,n,Ln,a0,dv]of[[52,17,30,64,1.2],[34,15,40,54,2.4],[14,12,50,40,3.6]])for(let i=0;i<n;i++){const a=a0+(i+.5)/n*(360-2*a0),d=Math.sin(th*D),y=Math.cos(th*D);go(nrm([Math.sin(a*D)*d,y,Math.cos(a*D)*d-.45*y]),Ln+K.j(-4,4),dv)}
+ for(let r=0;r<2;r++)for(let i=0;i<9-r;i++){const u=(i+r*.5)/8*2-1,a=u*50;wave([[u*7,44.5+r*1.6,0],[u*17,46.5+r*1.4-Math.abs(u)*2,18],...via([a*.9,33,7+r],[a,24,6.8+r],[a*1.05+K.j(-3,3),13.5+r*2.5+K.j(-1.5,1.5)-Math.abs(u)*3,5])],K.R()*6.3,7,2.4)}
+ return{L:K.L,l,cap:solid(l)}};
+/* 55 หน้าม้าซีทรู: ผมนุ่มลงมาปิดหน้าผาก เว้นช่องเห็นผิว */
+GR[55]=()=>{const K=kit(56),l=LN.man,V0=p=>2+5.4*ss(-4,34,p[1]),V=tp(l,V0,9);K.s({l,V:V0,f:dn(),S:p=>Math.abs(az(p))*.72,rg:[.8,8]});mop(K,V,{L1:66,L2:36,a0:58});
+ for(let i=0;i<13;i++){const u=i/12*2-1,a=u*46;K.p([[u*6,45.4,2],[u*17,47-Math.abs(u)*2.4,18],...via([a*.92,35,7],[a,28.5,6.4],[a,25+K.j(-1,1),4.4])],6.6,2.8,{nv:12,W:LG})}
+ for(let i=0;i<7;i++){const u=i/6*2-1,a=u*33+K.j(-2,2),y=6.5+Math.abs(u)*3+K.j(-1.8,1.8);K.p(via([a*.94,33,6],[a*.98,25,7],[a+u*1.4,16,6.6],[a+u*4+K.j(-2,2),y,4.6]),K.j(1.7,2.4),1.4,{nv:13,nu:5,nb:1})}
+ for(const s of[-1,1])for(let i=0;i<4;i++){const a=s*(42+i*6);K.p([[s*9,46,10-i*3],...via([a*.86,35,7.4],[a,21,7],[a+s*4,[4,1,3,6][i],4.6])],6.4,2.8,{nv:14,W:LG})}
+ return{L:K.L,l,cap:solid(l)}};
+/* 56 หน้าม้าเฉียงยาว: แสกซ้าย หน้าม้ายาวกวาดผ่านคิ้ว */
+GR[56]=()=>{const K=kit(57),l=LN.man,V0=p=>2+5.6*ss(-4,34,p[1]),V=tp(l,V0,9);K.s({l,V:V0,f:dn(),S:p=>Math.abs(az(p))*.72,rg:[.8,8]});mop(K,V,{L1:68,L2:38,a0:64});
+ for(let r=0;r<2;r++)for(let i=0;i<8;i++){const u=i/7,ae=mix(16,66,u),ye=mix(7,-9,Math.pow(u,.8))+r*2.5+K.j(-1,1);K.p([[-17,41.5+r,22-u*22],[mix(-7,-4,u),47.4+r-u*.6,mix(27,8,u)],...via([mix(-6,30,u),35.5,8+r],[mix(2,47,u),24,8+r],[ae*.86,mix(14,5,u),7.4+r*.6],[ae,ye,4.8])],7.6,3.1,{nv:19,W:LG})}
+ for(let i=0;i<7;i++){const u=i/6,a=-mix(26,74,u);K.p([[-18,42,18-u*18],...via([a*.86,36,6.2],[a,24,6.6],[a*1.03,mix(16,1,u),4.4])],6.8,2.8,{nv:13,W:LG})}
+ return{L:K.L,l,cap:solid(l)}};
+/* 57 โบรโฟลว์: ยาวปานกลางเสยหลัง ทัดหู ปลายสะบัดที่ท้ายทอย */
+GR[57]=()=>{const K=kit(58),l=LN.man,V0=p=>1.8+6.4*ss(-10,36,p[1]);K.s({l,V:V0,f:F.back,S:p=>p[2]>-8?p[0]*1.05+p[1]*.15*Math.sign(p[0]):Math.abs(az(p))*.72*Math.sign(p[0]),rg:[1,8],edge:12});
+ for(let r=0;r<3;r++)for(let i=0;i<13-r;i++){const n=12-r,u=i/n*2-1,s=Math.sign(u)||1,q=Math.abs(u),a=u*58,ab=s*(180-q*52),lf=r*.9,x=u*mix(29,33,q),E=[at(ab,15,7.4+lf),at(ab,-4,7+lf*.8),at(ab,-19,5.6+lf*.7)],y0=l(a)+.4+r*(q>.75?4:11),e=E[2],d=nrm([e[0],0,e[2]]);
+  K.p([at(a,Math.min(38,y0),r?5.6-q*1.4:.5),add(at(a,Math.min(40.5,y0+8)),mul(nrm([u*.4,.55,r?.3:1]),6.4+lf-q*1.6)),add(onH(nrm([x,41-q*9,8]),0),[u*2.4,8.6+lf-q*3,0]),add(onH(nrm([x*1.02,38-q*10,-16]),0),[u*3.4,6.4+lf-q*2.6,-3.6]),...E,add(e,add(mul(d,1.6),[0,-8-r*-1.5,0])),add(e,add(mul(d,8+K.j(-1,1.6)),[0,-13+r*2.2+K.j(-1,1),0]))],8-r*.5,3.2,{nv:28,W:t=>ss(r?-.01:-.06,r?.26:.12,t)*(1-Math.pow(ss(.8,1.02,t),1.7)),Z:ZL})}
+ /* ผมข้างทัดหลังหู */
+ for(const s of[-1,1])for(let i=0;i<4;i++){const P=via([s*(62+i*2.8),[14,8.5,3.5,-1.5][i],1],[s*84,[22,19,16.6,15.2][i],4.8],[s*106,[14,11,8,5.5][i],5],[s*(120+i*3),[-4,-7,-9,-11][i],5.6],[s*(127+i*4),-19-i,5.2]),e=P[4],d=nrm([e[0],0,e[2]]);P.push(add(e,add(mul(d,2),[0,-7,0])),add(e,add(mul(d,8),[0,-11.5,0])));K.p(P,6.8,2.8,{nv:20,W:t=>ss(-.06,.14,t)*(1-Math.pow(ss(.78,1.02,t),1.7))})}
+ return{L:K.L,l,ne:1,cap:solid(l)}};
+/* 58 ปอมป์ปัดข้าง: ยกหน้าสูงแล้วม้วนไปด้านข้าง */
+GR[58]=()=>{const K=kit(59),l=LN.man,px=-24;K.s({l:a=>a<0?Math.max(l(a),mix(0,30,ss(34,50,-a))):top(l,19,46,62)(a),V:p=>1.6+6*ss(18,37,p[1])*ss(px,px+14,p[0]),f:p=>nrm([p[1],-p[0]-4,-14]),S:p=>p[2]+p[0]*.3,rg:[1,8],edge:13});crown(K,20,6,116,246,9);
+ for(let i=0;i<10;i++){const u=i/9,z0=mix(29.5,-14,u),x0=px+mix(0,1.5,u),h=mix(19,10,u),q=K.j(-1,1);const b=u<.12?at(-36,l(-36)+.6):onH(nrm([x0,35,z0]),0);K.p([b,add(b,[2,h*.55,mix(9,1,u)]),[mix(-7,-5,u)+q,46+h*.68,mix(38,-12,u)],[14+q,mix(60,52,u),mix(33,-14,u)],[mix(32,30,u),mix(50,44,u),mix(23,-17,u)],[mix(42,40,u),mix(33,30,u),mix(10,-20,u)],[mix(42.5,41,u),mix(21,20,u),mix(-1,-22,u)]],8.6,4,{nv:22,W:LG,Z:ZL,sag:.4,up:p=>nrm([p[0]*.8+4,p[1]-22,p[2]*.6])})}
+ for(let i=0;i<6;i++){const u=i/5,a=mix(-30,34,u);K.p([...via([a,l(a)+.3,.4]),add(at(a,31),[2,2,8.5-u*2]),[Math.sin((a+14)*D)*37+4,54-u*6,39-u*7],[Math.sin((a+30)*D)*38+9,56-u*11,29-u*9],[Math.sin((a+48)*D)*39+11,47-u*13,17-u*9]],8,3.8,{nv:15,W:LG,Z:ZL,up:p=>nrm([p[0]*.5,p[1]-24,p[2]])})}
+ return{L:K.L,l,cap:fade(l,-4,22,.06)}};
 /* ---------- หนวดเคราแบบช่อ (ระดับ 4 หนา 5 ยาว) ---------- */
 export const beardL=(t,l,REG,BT)=>{const K=kit(60+t*3+l),V0=l>4?3.9:3.1;const has=k=>BT[t].includes(k),inR=(k,p)=>-REG[k](p);
  if(has('g')||has('f')){const ds=[];for(const d of fib(1500,-.98)){const p=onH(d,0);if(p[2]<-6&&!has('f'))continue;let m=-9;for(const k of['g','f'])if(has(k))m=Math.max(m,inR(k,p));if(m<.8||p[1]>6)continue;ds.push([d,p,m])}

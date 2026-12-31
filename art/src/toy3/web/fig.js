@@ -104,7 +104,7 @@ export function kitCanvas(o,VT,q=1){const row=y=>{let i=0;while(i<VT.length-2&&V
  if(o.mkc){const im=o.mkc,z=9.6*U,f=Math.min(z/Math.sqrt(im.width*im.height),z*1.5/im.width),w=im.width*f,h=im.height*f,cx=X(p==='C'?-21.6:p==='x'?-16.5:-19.2,99),cy=Y(p==='x'?95:98.6),near=busy&&Math.abs(lum(nc)-lum(c2))<60;if(near)halo(im,cx,cy,w,h,9);x.drawImage(tint(im,nc),cx-w/2,cy-h/2,w,h)}
  if(o.num){const bx=1536;x.textAlign='center';x.textBaseline='alphabetic';if(busy||p==='x'||p==='d'||p==='k'){R(bx-25*U,0,50*U,H,c1)}x.fillStyle=nb;if(o.nm){let z=11*U;x.font=`600 ${z}px ${FN}`;const w=x.measureText(o.nm).width;if(w>43*U){z*=43*U/w;x.font=`600 ${z}px ${FN}`}x.fillText(o.nm,bx,Y(105))}x.font=`600 ${(String(o.num).length>1?33:37)*U}px ${FN}`;x.fillText(o.num,bx,Y(74.5))}})}
 /* ---------- แต่ละคนใช้ชิ้นไหนบ้าง ---------- */
-const HM=k=>k===8||!k?0:k>42?1:k;
+const HM=k=>k===8||!k?0:k>58?1:k;
 export function plan(o){const kid=o.age==='kid',baby=o.dress==='baby',h=HM((o.cap||o.grad)&&o.hs!==4?7:o.hs);let b=o.bt!=null?[o.bt,o.bl||3]:o.beard?[3,3]:o.mous?[1,4]:0;if(b&&!b[0]||kid||baby)b=0;return{h,b,f:['c',...(h?['h'+h]:[]),...(b?['bd']:[])]}}
 export const filesOf=o=>plan(o).f;
 export const warm=o=>Promise.all(filesOf(o).map(n=>n==='c'?file(n):file(n).catch(()=>0)));

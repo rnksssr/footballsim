@@ -38,8 +38,8 @@ export const fib=(n,y0=-.75)=>{const o=[],g=Math.PI*(3-Math.sqrt(5));for(let i=0
 export {rnd,ss,mix,smin,smax,nrm,add,mul,sub,len,dot,cross,crv,clamp,mixv};
 
 /* ผืนผมเรียบชั้นใน: หนา V ไล่จากศูนย์ที่ไรผม เส้นผมวิ่งตาม f  S(p) = พิกัดข้ามเส้นผม  rg = [ความสูงร่อง, ความยาวคลื่น] */
-export function shell({l,V,f,S,rg=[.8,7.5],n=132,m=34,seed=1,inset=0,edge=9,cut}){const P=[],U=[],G=[],T=[],R=rnd(seed+3),ph=[R()*9,R()*9,R()*9];const el=a=>{const p=at(a,l(a)+inset);return Math.atan2(p[1],Math.hypot(p[0],p[2]))};
- const rip=s=>(Math.sin(s*2*Math.PI/rg[1]+ph[0])*.55+Math.sin(s*2*Math.PI/rg[1]*1.73+ph[1])*.3+Math.sin(s*2*Math.PI/rg[1]*.47+ph[2])*.4);
+export function shell({l,V,f,S,rg=[.8,7.5],n=132,m=34,seed=1,inset=0,edge=9,cut,wv}){const P=[],U=[],G=[],T=[],R=rnd(seed+3),ph=[R()*9,R()*9,R()*9];const el=a=>{const p=at(a,l(a)+inset);return Math.atan2(p[1],Math.hypot(p[0],p[2]))};
+ const rip=s=>wv?Math.sin(s*2*Math.PI/rg[1]):(Math.sin(s*2*Math.PI/rg[1]+ph[0])*.55+Math.sin(s*2*Math.PI/rg[1]*1.73+ph[1])*.3+Math.sin(s*2*Math.PI/rg[1]*.47+ph[2])*.4);
  for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const a=(i/n*2-1)*180,b0=el(a),v=Math.pow(j/m,1.35),b=mix(b0,Math.PI/2,v),d=[Math.sin(a*D)*Math.cos(b),Math.sin(b),Math.cos(a*D)*Math.cos(b)],p0=onH(d,0),e=(b-b0)*42,g=ss(0,edge,e),t=V(p0)*Math.sqrt(g),s=S(p0),p=onH(d,mix(-.5,t,g)+rip(s)*rg[0]*g*Math.min(1,t/3));P.push(p);U.push([s/80,(p[1]+p[2])/200]);G.push(dirS(S,p0,gH(p0)))}
  for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,b=a+1,c=a+n+1,d=c+1;if(cut&&cut(P[a]))continue;T.push([a,b,c],[b,d,c])}
  const id=(j,i)=>j*(n+1)+((i%n)+n)%n,N=P.map((p,k)=>{const j=Math.floor(k/(n+1)),i=k%(n+1),jj=Math.min(j,m-1);const du=sub(P[id(jj,i+1)],P[id(jj,i-1)]),dv=sub(P[id(jj+1,i)],P[id(Math.max(0,jj-1),i)]);return nrm(cross(du,dv))});for(let i=0;i<=n;i++)N[m*(n+1)+i]=[0,1,0];
