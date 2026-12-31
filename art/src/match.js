@@ -87,7 +87,7 @@ const FORMS=(()=>{const B4='Gc 5 34 0 .5;Dl 24 10 .3 .12;Dc 19 26 .27 .37;Dc 19 
  E:['3-4-2-1',B3+'Dl 42 8 .55 .11;Dr 42 60 .55 .89;Md 38 27 .52 .37;Mc 38 41 .52 .63;Fs 71 34 1 .5;Fl 60 20 .79 .26;Fr 60 48 .79 .74']};
  for(const k in o)o[k]={n:o[k][0],s:o[k][1].split(';').map(x=>{const[q,a,b,u,v]=x.split(' ');return{p:q[0],r:q[1],x:+a,y:+b,u:+u,v:+v}})};return o})();
 const formOf=cn=>FORMS[TFORM[cn]||'ABBAC'[aHash(cn+'f')%5]],pKey=p=>Array.isArray(p.n)?p.n[1]:p.n;
-const roleOf=p=>{if(p.me)return{D:'c',M:'c',F:'s'}[p.p]||'c';if(p.p==='G')return'c';const k=pKey(p);return PROLE[k+p.p]||{D:'cclrcclr',M:'dcacdcca',F:'lrsslrss'}[p.p][aHash(k)%8]};
+const roleOf=p=>{if(p.me)return{D:'c',M:'c',F:'s'}[p.p]||'c';if(p.p==='G')return'c';const k=p.k||pKey(p);return PROLE[k+p.p]||{D:'cclrcclr',M:'dcacdcca',F:'lrsslrss'}[p.p][aHash(k)%8]};
 const RPEN={D:{l:{c:6,r:4},r:{c:6,l:4},c:{l:6,r:6}},M:{d:{c:3,a:9},c:{d:2,a:3},a:{c:4,d:9}},F:{s:{l:5,r:5},l:{r:2,s:6},r:{l:2,s:6}}},rPen=(s,p)=>p.p!==s.p?14:s.p==='G'||roleOf(p)===s.r?0:RPEN[s.p][s.r][roleOf(p)]||0;
 /* เลือก 11 ตัวจริงตามแผน: เทียบฝีเท้ากับความถนัดของแต่ละช่อง */
 function xiPick(sq,f,me){const sl=f.s.map(s=>({...s,ref:null}));if(me){const s=sl.find(x=>x.p===me.p&&x.r===roleOf(me))||sl.find(x=>x.p===me.p);s.ref=me}
@@ -97,7 +97,7 @@ function xiPick(sq,f,me){const sl=f.s.map(s=>({...s,ref:null}));if(me){const s=s
 const NLIST={Gc:[1,13,12,31,40],Dc:[4,5,6,15,3,2,25,24,34,35],Dl:[3,12,33,23,21,26],Dr:[2,22,20,12,24,27],Md:[6,16,5,28,14,30],Mc:[8,14,16,18,23,20,26,42],Ma:[10,8,20,21,18,30],Fl:[11,17,7,19,27,29],Fr:[7,11,17,19,22,27],Fs:[9,19,18,29,10,39]};
 function noMap(sq,mine,pre){const o=new Map,used=new Set(mine?[mine]:[]),has=p=>o.has(p),put=(p,v)=>{if(!v||has(p)||used.has(v))return false;o.set(p,v);used.add(v);return true};
  if(pre)sq.forEach(p=>put(p,pre[pKey(p)]));[...sq].sort((a,b)=>b.o-a.o).forEach(p=>{if(!has(p))put(p,SQNO[pKey(p)])});
- sq.filter(p=>!has(p)).map(p=>[aHash(pKey(p)),p]).sort((a,b)=>a[0]-b[0]).forEach(([h,p])=>{const l=NLIST[p.p+roleOf(p)],s=Math.floor(Math.pow(h%97/97,2)*l.length);for(let i=0;i<l.length;i++)if(put(p,l[(s+i)%l.length]))return;for(let v=32;!put(p,v);)v++});return o}
+ sq.filter(p=>!has(p)).map(p=>[aHash(p.k||pKey(p)),p]).sort((a,b)=>a[0]-b[0]).forEach(([h,p])=>{const l=NLIST[p.p+roleOf(p)],s=Math.floor(Math.pow(h%97/97,2)*l.length);for(let i=0;i<l.length;i++)if(put(p,l[(s+i)%l.length]))return;for(let v=32;!put(p,v);)v++});return o}
 
 /* ---------- ไอคอนเหตุการณ์ในแมตช์ ----------
    วงกลมขาว ลายสีเข้ม ใช้ชุดเดียวกันทุกหน้า: evIc = มีวงกลม evFl = ลายล้วนตามสีตัวอักษร */
@@ -194,7 +194,7 @@ const MEV=new WeakMap();
 function matchEvents(e){let d=MEV.get(e);if(!d)MEV.set(e,d=mkEvents(e));return d}
 function mkEvents(e){const m=e.m,sd=m.sd||e.i*7919,r=srng(sd),r2=srng(((sd^0x2f6e2b1)>>>0)||1),ys=m.ys||S.yr,c=CLM[m.c]||oppC(m.c,m.lg),o=oppC(m.o,m.lg);
  const ME={n:fullName(),me:1,p:PL[S.pos||'MF']||'M'},mePlayed=m.mn>0,started=m.mn>=58,win=mePlayed?(started?[1,m.mn]:[91-m.mn,90]):null,my=m.mg?0:artNum(S);
- const sqU=squadOf(m.c,m.lg,ys).filter(x=>tx(x.n)!==tx(ME.n)),sqT=squadOf(m.o,m.olg||m.lg,ys),U=xiPick(sqU,formOf(m.c),started?ME:null),T=xiPick(sqT,formOf(m.o));
+ const sqU=squadOf(m.c,m.lg,ys).filter(x=>tx(x.n)!==tx(ME.n)),sqT=squadOf(m.o,m.olg||m.lg,ys);if(!m.mg)sqMark(sqU,ME);const U=xiPick(sqU,formOf(m.c),started?ME:null),T=xiPick(sqT,formOf(m.o));
  const onU=U.xi.slice(),evs=[],usSide=m.h?'h':'a',thSide=m.h?'a':'h';
  if(mePlayed&&!started)evs.push({t:win[0],k:'sub',s:usSide,a:ME,b:pickW(U.xi.filter(x=>x.p!=='G'),x=>x.p===ME.p?4:1,r)});
  else if(started&&m.mn<90){const q=U.bench.find(x=>x.p===ME.p)||U.bench[0];if(q)evs.push({t:m.mn+1,k:'subout',s:usSide,a:ME,b:q})}
@@ -237,7 +237,7 @@ function mSubs(evs,X,side,r,scW){const mine=evs.find(v=>v.s===side&&/^sub/.test(
  evs.forEach(v=>{if(v.k!=='goal'||v.s!==side)return;const l=on.filter(x=>x[0]<v.t-1&&x[1]!==v.a&&x[1]!==v.b).map(x=>x[1]);if(!l.length)return;if(!v.a.me&&r()<.3)v.a=pickW(l,scW,r);else if(v.b&&!v.b.me&&r()<.25)v.b=pickW(l,()=>1,r)})}
 
 /* ---------- แสดงผล: คนยิงบนการ์ด เส้นเวลา ผังตัวจริง ---------- */
-const evMin=v=>v.st?`${v.t}+${v.st}'`:`${v.t}'`,pSh=p=>{const v=nmV(p);return vLen(v[1])>15?v[2]:v[1]},pNm=(p,s)=>`<b${p.me?' class="meN"':''}>${esc(s?pSh(p):tx(p.n))}</b>`;
+const evMin=v=>v.st?`${v.t}+${v.st}'`:`${v.t}'`,pSh=p=>{const v=nmV(p);return p.dn?v[0]:vLen(v[1])>15?v[2]:v[1]},pNm=(p,s)=>`<b${p.me?' class="meN"':''}>${esc(s?pSh(p):tx(p.n))}</b>`;
 function scorers(d){const f=s=>{const o=[];d.evs.forEach(v=>{if(v.s!==s||v.k!=='goal'&&v.k!=='og')return;const q=o.find(x=>x.p===v.a&&x.k===v.k);if(q)q.m.push(evMin(v));else o.push({p:v.a,k:v.k,m:[evMin(v)]})});return o.map(x=>`<span>${pNm(x.p,1)} ${x.m.join(', ')}${x.k==='og'?' (OG)':''}</span>`).join('')},h=f('h'),a=f('a');
  return h||a?`<div class="gsc"><div>${h}</div>${evFl('ball',17)}<div>${a}</div></div>`:''}
 const EWHY={var:[['ล้ำหน้า','Offside'],['แฮนด์บอล','Handball'],['ฟาวล์ก่อนยิง','Foul in the build-up']],y:[['ฟาวล์','Foul'],['ดึงคู่แข่ง','Holding'],['ถ่วงเวลา','Time wasting'],['ประท้วงผู้ตัดสิน','Dissent']],r:[['เข้าบอลอันตราย','Serious foul play'],['ตัดโอกาสทำประตู','Denied a clear chance']]};

@@ -1885,7 +1885,7 @@ function closeSim(){if(!SIM)return;sxStop();const w=SIM.was;SIM=null;const el=$(
 const simXY=(x,y)=>{const k=SIM.k;return SIM.ver?[SIM.w/2+(y-34)*k,SIM.h/2-(x-52.5)*k]:[SIM.w/2+(x-52.5)*k,SIM.h/2+(y-34)*k]};
 
 
-const simShort=p=>{const n=tx(p.n).trim(),a=n.split(/\s+/);return a.length>1?a[a.length-1]:n};
+const simShort=p=>{if(p.dn)return pSh(p);const n=tx(p.n).trim(),a=n.split(/\s+/);return a.length>1?a[a.length-1]:n};
 const simMin=(ck,h)=>{const e=h===1?45:90;return ck>=e?`${e}+${Math.floor(ck-e)+1}'`:`${Math.floor(ck)+1}'`};
 
 
@@ -2212,17 +2212,11 @@ function srng(seed){let s=(seed>>>0)||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=
 const wsd=()=>(S&&S.ws)||7;
 const needOf=t=>57+t*4.6;
 const CTRYALT={'สกอตแลนด์':'อังกฤษ','ตุรกี':'อียิปต์','ซาอุดีอาระเบีย':'อียิปต์','เบลเยียม':'เนเธอร์แลนด์'};
-function genName(home,r){let c=C.find(x=>x.n===(CTRYALT[home]||home));if(!c||r()<.2)c=C[Math.floor(r()*C.length)];
- const f=c.m[Math.floor(r()*c.m.length)],l=c.l[Math.floor(r()*c.l.length)];if(!Array.isArray(f)&&!Array.isArray(l))return f+' '+l;
- const a=x=>Array.isArray(x)?x:[x,x];return [a(f)[0]+' '+a(l)[0],a(f)[1]+' '+a(l)[1]]}
-function newPlayer(home,p,y,need,r,young){return{n:genName(home,r),p,b:y-(young?18+Math.floor(r()*4):19+Math.floor(r()*13)),o:Math.round(need-(young?9:5)+r()*7)}}
+
+
 function ageStep(pl,y,r){const a=y-pl.b;let d=a<=20?1+r()*4:a<=23?r()*3.2:a<=28?r()*2-1:a<=31?-r()*2-.4:a<=33?-1-r()*2:-2-r()*3;pl.o=Math.round(cl(pl.o+d,35,94))}
 function retires(pl,y,r){const a=y-pl.b;return a>=40||(a>=35&&r()<(a-34)*.3)}
-function fillSquad(sq,home,need,y,r,pool){for(const p in PCNT){let have=sq.filter(x=>x.p===p);
-  while(have.length<PCNT[p]){let pick=-1;if(pool){let best=-1;pool.forEach((x,i)=>{if(x.p===p&&x.o<=need+4&&x.o>=need-9&&(best<0||x.o>pool[best].o))best=i});pick=best}
-   const pl=pick>=0?pool.splice(pick,1)[0]:newPlayer(home,p,y,need,r,r()<.65);sq.push(pl);have.push(pl)}
-  if(have.length>PCNT[p]+1){have.sort((a,b)=>a.o-b.o);const drop=have.slice(0,have.length-PCNT[p]-1);drop.forEach(d=>{sq.splice(sq.indexOf(d),1);if(pool&&d.o>=62)pool.push(d)})}}
- return sq}
+
 const WCACHE={};
 const t0=n=>{const c=CLM[n];return c?c.t0||c.t:LG0[n]?lgMinT(LG0[n]):3};
 function world(y){y=Math.max(W0,y);const key=wsd()+':'+y;if(WCACHE[key])return WCACHE[key];
@@ -2239,7 +2233,7 @@ function genSquad(cn,lg,y){y=Math.max(W0,y);lg=LG0[cn]||lg;const c=oppC(cn,lg),n
  if(!g||g.y>y){const r=srng(aHash(cn)^wsd());g={y:W0,sq:fillSquad([],home,need,W0,r,null)};}
  while(g.y<y){const r=srng((aHash(cn)*31+g.y)^wsd());const ny=g.y+1;const sq=[];g.sq.forEach(p0=>{const pl=Object.assign({},p0);ageStep(pl,ny,r);if(retires(pl,ny,r))return;if(pl.o<need-9&&r()<.5)return;if(pl.o>need+9&&r()<.3)return;sq.push(pl)});g={y:ny,sq:fillSquad(sq,home,need,ny,r,null)}}
  GSQ[cn+':'+wsd()]=g;return g.sq}
-function squadOf(cn,lg,y){return RSQ[cn]?world(y)[cn]:genSquad(cn,lg,y)}
+
 const isReal=cn=>!!RSQ[cn];
 /* ---------- รายละเอียดเหตุการณ์ในแมตช์ ---------- */
 
@@ -3370,6 +3364,63 @@ function honRows(k){const sg=[S.first,S.last,S.bm,S.yr,(S.chH||[]).length,(S.cup
  const r=Object.keys(o).map(Number).filter(y=>y>=W0||!has).sort((a,b)=>b-a).map(y=>({y,ch:o[y]}));
  return HRC[k]=r.concat(real.slice().reverse())}
 
+/* ---------- ชื่อนักเตะไม่ซ้ำกันในทีมเดียวกัน ----------
+   คลังชื่อเดิมมีประเทศละ 8 ชื่อ 8 นามสกุล ทีม 19 คนจึงชนกันเสมอ
+   ชื่อที่สุ่มได้ยังมาจากคลังเดิมด้วยลำดับสุ่มเดิม (เซฟเก่าไม่ขยับ) เฉพาะคนที่ชนกับเพื่อนร่วมทีมเท่านั้นที่ได้ชื่อใหม่จากคลังนี้
+   รูปแบบ: ประเทศ|ชื่อ|นามสกุล (ไทยใช้ ไทย/อังกฤษ) */
+const NXL=Object.fromEntries(`ไทย|ณัฐวุฒิ/Nattawut,วรชิต/Worachit,ศิวกร/Siwakorn,จักรกฤษณ์/Jakkrit,ภานุพงศ์/Phanuphong,ธนวัฒน์/Thanawat,พงศกร/Phongsakorn,อดิศักดิ์/Adisak,สิทธิโชค/Sittichok,ปกรณ์/Pakorn,ชัยวัฒน์/Chaiwat,วีระเทพ/Weerathep,นิติพงษ์/Nitipong,เอกนิษฐ์/Ekanit,ทวีศักดิ์/Thaweesak,รัตนากร/Rattanakorn,สหรัฐ/Saharat,กรวิชญ์/Korawich,ปฏิวัติ/Patiwat,ชาญณรงค์/Channarong,ธีราทร/Theerathon,บดินทร์/Bordin,พรรษา/Pansa,ศราวุฒิ/Sarawut,ฤทธิเดช/Rittidet,กันตภณ/Kantaphon,ยศพล/Yotsapon,เจริญศักดิ์/Charoensak|จันทร์แก้ว/Chankaew,แสงทอง/Saengthong,พรหมมา/Phromma,คงเจริญ/Khongcharoen,มีสุข/Meesuk,สายบุญ/Saiboon,อินทร์แก้ว/Inkaew,พลอยงาม/Ployngam,สิงห์ทอง/Singthong,ชัยมงคล/Chaimongkol,นาคสุข/Naksuk,ภักดี/Phakdee,เพชรรัตน์/Phetcharat,ดวงดี/Duangdee,มั่นคง/Mankhong,ทองสุข/Thongsuk,ชูศรี/Chusri,บุญเรือง/Boonruang,คำแหง/Khamhaeng,สุวรรณรัตน์/Suwannarat,พิมพ์ทอง/Phimthong,แสนสุข/Saensuk,โพธิ์ศรี/Phosri,เรืองศรี/Ruangsri,ปานทอง/Panthong,ไชยวงศ์/Chaiwong,เกตุแก้ว/Ketkaew,สมพงษ์/Somphong,ขุนทอง/Khunthong,นิลกาฬ/Nilkan,ราชวงศ์/Ratchawong,ศรีจันทร์/Srichan
+ญี่ปุ่น|Hiroki,Kento,Shun,Keito,Yuki,Koki,Tatsuya,Naoki,Junya,Ryota,Kosuke,Shogo,Riku,Taiki,Hayato,Yuma|Kobayashi,Kato,Yoshida,Yamada,Sasaki,Matsumoto,Inoue,Kimura,Hayashi,Shimizu,Saito,Mori,Abe,Ikeda,Hashimoto,Ishikawa,Ogawa,Goto,Okada,Hasegawa,Fujita,Murakami,Kondo,Ishii,Sakamoto,Endo,Aoki,Fujii,Nishimura,Fukuda,Ota,Miura,Okamoto,Matsuda,Nakajima,Ueda
+เกาหลีใต้|Sung-min,Dong-hyun,Jin-woo,Seung-ho,Young-jae,Kyung-won,Tae-hyun,Min-seok,Sang-woo,Chan-young,In-ho,Gun-hee,Jong-hoon,Won-sik|Jang,Lim,Han,Oh,Seo,Shin,Kwon,Hwang,Ahn,Song,Ryu,Hong,Jeon,Ko,Moon,Yang,Son,Bae,Baek,Heo,Yoo,Nam,Sim,Noh,Ha,Kwak,Cha,Joo,Woo,Koo,Min,Na,Jin,Ji,Eom,Chae
+บราซิล|Felipe,Joaquim,Caio,Igor,Vitor,Leandro,Danilo,Everton,Renan,Wesley,Marlon,Luan,Diego,Hugo,Ruan,Murilo|Lima,Rodrigues,Gomes,Carvalho,Araújo,Ribeiro,Martins,Barbosa,Rocha,Dias,Nascimento,Moreira,Cardoso,Teixeira,Correia,Moura,Cavalcanti,Monteiro,Freitas,Barros,Campos,Batista,Machado,Nunes,Ramos,Moraes,Pinto,Castro,Borges,Fonseca,Cunha,Vieira,Rezende,Farias,Duarte,Sales
+อาร์เจนตินา|Franco,Joaquín,Agustín,Gonzalo,Ezequiel,Leandro,Tomás,Bruno,Ramiro,Valentín,Ignacio,Emiliano,Maximiliano,Lucas,Federico,Marcos|López,Martínez,Pérez,Sánchez,Torres,Ruiz,Ramírez,Flores,Acosta,Medina,Herrera,Suárez,Aguirre,Giménez,Molina,Castro,Ortiz,Silva,Núñez,Luna,Cabrera,Ríos,Ferreyra,Godoy,Morales,Domínguez,Moreno,Peralta,Vega,Carrizo,Ledesma,Ojeda,Ponce,Villalba,Correa,Bravo
+อียิปต์|Hossam,Tarek,Amr,Khaled,Hamdy,Emad,Ramy,Ibrahim,Yasser,Ziad,Marwan,Hany,Sherif,Islam,Nabil,Wael|Ashour,El-Sayed,Gaber,Hamdy,Hegazy,Kahraba,Lotfy,Mansour,Morsy,Nagy,Rabia,Ramadan,Reda,Sabry,Salem,Samir,Shaaban,Shehata,Soliman,Tawfik,Wahba,Youssef,Zaki,Zidan,Gamal,Fouad,Halim,Adel,Badr,Eid,Galal,Helmy,Ismail,Khalil,Metwally,Osman
+ซาอุดีอาระเบีย|Abdullah,Fahad,Khalid,Saud,Turki,Faisal,Nasser,Yazid,Hattan,Saleh,Majed,Sultan,Ziyad,Firas,Ayman,Rayan|Al-Harbi,Al-Otaibi,Al-Ghamdi,Al-Zahrani,Al-Qahtani,Al-Shehri,Al-Malki,Al-Mutairi,Al-Asmari,Al-Juhani,Al-Shammari,Al-Rashidi,Al-Yami,Al-Buraikan,Al-Faraj,Al-Najei,Al-Subaie,Al-Hassan,Al-Sahafi,Al-Bishi,Al-Omari,Al-Mowallad,Al-Nemer,Al-Saleh,Al-Aboud,Al-Johani,Al-Rubaie,Al-Sulaiman,Al-Enazi,Al-Khaibari,Al-Tamimi,Al-Dossary
+ตุรกี|Emre,Burak,Kerem,Ozan,Cenk,Mert,Yusuf,Arda,Can,Umut,Hakan,Berkay,Orkun,Taylan,Halil,Doğukan|Yılmaz,Kaya,Demir,Çelik,Şahin,Yıldız,Öztürk,Aydın,Özdemir,Arslan,Doğan,Kılıç,Aslan,Çetin,Kara,Koç,Kurt,Özkan,Şimşek,Polat,Korkmaz,Çakır,Erdoğan,Güneş,Aksoy,Bulut,Tekin,Yavuz,Avcı,Taş,Aktaş,Acar,Keskin,Uçar,Güler,Karaca
+เนเธอร์แลนด์|Lars,Thijs,Bram,Jurriën,Stijn,Niels,Luuk,Ruben,Mats,Tijn,Joost,Koen,Sven,Wout,Guus,Teun|van Dijk,Bos,Vos,Peters,Hendriks,van Leeuwen,Dekker,Brouwer,de Wit,Dijkstra,Smits,de Graaf,van der Meer,Kok,Jacobs,de Haan,Vermeulen,van den Berg,van der Veen,van den Broek,Schouten,van Beek,Willems,van Vliet,Hoekstra,Maas,Verhoeven,Koster,Prins,Blom,Huisman,Peeters,de Jonge,Kuipers,Veenstra,Kramer
+เบลเยียม|Jonas,Senne,Arne,Thibault,Bryan,Maxim,Louis,Jarne,Siebe,Romeo,Alexis,Brecht,Mathias,Arno,Dries,Noah|Janssens,Maes,Mertens,Willems,Claes,Goossens,Wouters,De Smet,Dubois,Lambert,Dupont,Simon,Vermeulen,Hendrickx,Aerts,De Clercq,Michiels,Leclercq,Desmet,Martens,Van Damme,Stevens,Segers,Hermans,Smets,Lemmens,Pauwels,Verhaegen,Cools,Coppens,Van den Bossche,Declercq,Wauters,Bogaert,Thys,Lenaerts
+อังกฤษ|Callum,Lewis,Reece,Tom,James,Ben,Sam,Joe,Luke,Ryan,Nathan,Dominic,Harvey,Connor,Aaron,Marcus|Turner,Clarke,Baker,Cooper,Ward,Parker,Harrison,Carter,Mitchell,Phillips,Shaw,Barnes,Palmer,Mills,Webb,Stevens,Knight,Lloyd,Butler,Russell,Barker,Fisher,Holmes,Foster,Gibson,Matthews,Hunt,Dixon,Harper,Fletcher,Lawson,Reid,Bailey,Chapman,Ellis,Watts
+สกอตแลนด์|Ross,Callum,Ewan,Lewis,Craig,Fraser,Scott,Blair,Cameron,Finlay,Rory,Grant,Kyle,Liam,Greg,Aidan|Campbell,Stewart,Robertson,Murray,MacDonald,Ross,Grant,Fraser,Hamilton,Graham,Duncan,Ferguson,Kerr,McKenzie,Paterson,Cameron,Sutherland,Sinclair,Boyd,Craig,Muir,Gordon,Burns,Douglas,McLean,Crawford,Wallace,Bruce,McLeod,Cunningham,Ritchie,Lennox,Munro,Ramsay,Baird,Findlay
+อินโดนีเซีย|Yoga,Andika,Bagas,Ilham,Egy,Hansamu,Febri,Rian,Septian,Ricky,Taufik,Irfan,Yudha,Eko,Wahyu,Reza|Pratama,Ramadhan,Firmansyah,Susanto,Wibowo,Gunawan,Hartono,Suryadi,Maulana,Permana,Siregar,Lestaluhu,Harahap,Nasution,Simanjuntak,Utomo,Prasetyo,Hakim,Syahputra,Rahman,Irawan,Handoko,Mulyadi,Suharto,Budiman,Fauzi,Saragih,Sitompul,Lubis,Haryanto,Kusuma,Iskandar,Supriyadi,Nurdin,Yulianto,Tanjung
+เวียดนาม|Toàn,Linh,Dũng,Hậu,Chung,Trọng,Anh,Tài,Bình,Mạnh,Bảo,Khang,Phong,Sơn,Thắng,Huy|Hoàng,Huỳnh,Phan,Võ,Hồ,Ngô,Dương,Lý,Đinh,Đoàn,Trịnh,Mai,Lương,Hà,Tô,Cao,Lâm,Châu,Quách,Tạ,Thái,Triệu,Kiều,La,Văn,Đào,Tăng,Phùng,Vương,Lưu,Nghiêm,Trương,Khổng,Đàm,Tống,Doãn
+โมร็อกโก|Achraf,Nayef,Zakaria,Walid,Yahya,Reda,Soufiane,Hamza,Anas,Oussama,Ayoub,Mehdi,Ismael,Jawad,Badr,Nabil|Bouhaddouz,Lahlou,Fassi,Idrissi,Ouahbi,Zerouali,Haddad,Kabbaj,Sefrioui,Bouzidi,El Amrani,El Fassi,Mansouri,Naciri,Rahimi,Saidi,Slimani,Tahiri,Ziani,Benjelloun,Cherkaoui,Daoudi,El Khattabi,Filali,Guessous,Hajji,Jabri,Karimi,Lamrani,Mernissi,Ouazzani,Qadiri,Regragui,Skalli,Touimi,Bakkali
+โคลอมเบีย|Sebastián,Mateo,Jefferson,Kevin,Wilmar,Cristian,Óscar,Johan,Rafael,Steven,Duván,Stiven,Carlos,Fabián,Yaser,Miguel|Martínez,García,López,Hernández,Sánchez,Ramírez,Pérez,Moreno,Rojas,Castro,Ortiz,Gutiérrez,Herrera,Suárez,Jiménez,Vargas,Romero,Ruiz,Torres,Álvarez,Mendoza,Córdoba,Palacios,Murillo,Cuesta,Asprilla,Zapata,Lerma,Borja,Quintero,Perea,Rentería,Cuadrado,Ospina,Mina,Balanta
+สเปน|Mario,Adrián,Javi,Raúl,Diego,Víctor,Marc,Aitor,Gonzalo,Unai,Óscar,Joan,Rubén,Borja,Jorge,Alberto|Fernández,González,Pérez,Gómez,Jiménez,Moreno,Díaz,Álvarez,Muñoz,Alonso,Gutiérrez,Domínguez,Vázquez,Ramos,Gil,Ramírez,Serrano,Blanco,Molina,Morales,Ortega,Delgado,Castro,Ortiz,Rubio,Marín,Sanz,Iglesias,Medina,Garrido,Cortés,Castillo,Santos,Lozano,Guerrero,Cano
+อิตาลี|Marco,Simone,Andrea,Francesco,Riccardo,Luca,Stefano,Giacomo,Filippo,Tommaso,Samuele,Pietro,Cristian,Mattia,Daniele,Edoardo|Ferrari,Esposito,Bruno,Gallo,Conti,De Luca,Costa,Giordano,Mancini,Rizzo,Lombardi,Moretti,Barbieri,Fontana,Santoro,Mariani,Rinaldi,Caruso,Ferrara,Galli,Martini,Leone,Longo,Gentile,Martinelli,Vitale,Serra,Coppola,De Santis,D'Angelo,Marchetti,Parisi,Villa,Conte,Ferretti,Sala
+เยอรมนี|Tim,Maximilian,Florian,Julian,Moritz,Paul,Jan,Marcel,Tobias,Luca,Philipp,Nico,David,Kevin,Marius,Fabian|Meyer,Schäfer,Koch,Bauer,Richter,Klein,Wolf,Schröder,Neumann,Schwarz,Zimmermann,Braun,Krüger,Hofmann,Hartmann,Lange,Schmitt,Werner,Krause,Meier,Lehmann,Köhler,Maier,Herrmann,König,Walter,Mayer,Huber,Kaiser,Fuchs,Peters,Lang,Scholz,Möller,Weiß,Jung
+ฝรั่งเศส|Antoine,Maxime,Clément,Léo,Julien,Valentin,Romain,Yanis,Kylian,Quentin,Baptiste,Jordan,Axel,Tanguy,Benoît,Florian|Thomas,Petit,Robert,Richard,Durand,Simon,Michel,Lefebvre,Leroy,Roux,David,Bertrand,Morel,Fournier,Bonnet,Dupont,Lambert,Fontaine,Rousseau,Vincent,Muller,Lefèvre,Faure,André,Mercier,Blanc,Guérin,Boyer,Garnier,Chevalier,François,Legrand,Gauthier,Garcia,Perrin,Robin
+โปรตุเกส|Miguel,Pedro,André,Ricardo,Francisco,Tomás,Vasco,Hugo,Fábio,Martim,Rodrigo,Luís,Renato,Afonso,Duarte,Gil|Oliveira,Rodrigues,Martins,Jesus,Sousa,Gonçalves,Gomes,Lopes,Marques,Alves,Almeida,Ribeiro,Pinto,Carvalho,Teixeira,Moreira,Correia,Nunes,Soares,Vieira,Monteiro,Cardoso,Rocha,Raposo,Coelho,Cruz,Cunha,Pires,Ramos,Reis,Simões,Antunes,Matos,Fonseca,Machado,Araújo
+สหรัฐอเมริกา|Cole,Ethan,Aidan,Caden,Walker,Matt,Paxton,Ricardo,Haji,Luca,Benjamin,Joe,Tim,Shaq,Jackson,Aaron|Smith,Jones,Wilson,Moore,Taylor,Thomas,White,Harris,Martin,Thompson,Garcia,Robinson,Clark,Lewis,Lee,Walker,Hall,Allen,Young,King,Wright,Scott,Green,Adams,Baker,Nelson,Hill,Campbell,Mitchell,Roberts,Carter,Phillips,Evans,Parker,Collins,Edwards
+ไนจีเรีย|Taiwo,Wilfred,Alex,Moses,Calvin,Frank,Joe,Bright,Chidozie,Umar,Raphael,Terem,Kenneth,Gift,Paul,Cyriel|Okeke,Obi,Nwosu,Onyekuru,Iheanacho,Balogun,Aina,Ajayi,Akinfenwa,Adebayo,Abdullahi,Chukwu,Ekong,Etebo,Ibe,Igwe,Lawal,Mikel,Nnamdi,Nwabali,Obiora,Ojo,Okoro,Olawale,Onuachu,Oyelade,Sadiq,Salisu,Simon,Udoh,Ugo,Umar,Yusuf,Aribo,Echiejile,Omeruo
+เซเนกัล|Boulaye,Krépin,Iliman,Pathé,Habib,Nampalys,Ibrahima,Formose,Abdallah,Bamba,Alioune,Ousmane,Souleymane,Malick,Assane,Elhadj|Ba,Cissé,Dia,Diagne,Diatta,Diédhiou,Dieng,Diouf,Faye,Gomis,Kane,Kouyaté,Mané,Mendy,Ndaw,Niang,Niasse,Sabaly,Sakho,Seck,Sané,Sène,Sy,Thiam,Thiaw,Touré,Wade,Badji,Camara,Ciss,Diack,Konaté,Lo,Mbodj,Ngom,Samb
+กานา|Emmanuel,Daniel,Ernest,Abdul,Joseph,Ransford,Gideon,Felix,Inaki,Denis,Elisha,Alidu,Lawrence,Kamaldeen,Antoine,Osman|Acheampong,Adjei,Afriyie,Agyemang,Amartey,Ampofo,Ansah,Appiah,Asamoah,Atsu,Ayew,Baba,Badu,Bonsu,Danso,Djiku,Frimpong,Fuseini,Gyan,Gyasi,Kudjoe,Kumah,Kyei,Nuamah,Ofori,Opoku,Paintsil,Partey,Quaye,Sarpong,Seidu,Sowah,Sulemana,Waris,Wollacott,Yeboah
+มาลี|Hamari,Boubacar,Lassana,Mohamed,Falaye,Nène,Kalifa,Aliou,Djigui,Souleymane,Dorgeles,Bilal,Sékou,Youssouf,Modibo,Issa|Doumbia,Sissoko,Dembélé,Camara,Haïdara,Samassékou,Sacko,Konaté,Kouyaté,Niakaté,Fofana,Maïga,Sidibé,Traoré,Diakité,Kanté,Sinayoko,Dieng,Dante,Bagayoko,Bissouma,Cissé,Coulou,Dabo,Diabaté,Djiré,Guindo,Konaré,Magassa,Mariko,Ndiaye,Sanogo,Simpara,Soumaré,Tamboura,Tounkara
+เม็กซิโก|Carlos,Uriel,Héctor,Orbelín,Roberto,Alexis,César,Julián,Érick,Israel,Luis,Jorge,Marcelo,Fernando,Omar,Gerardo|González,Rodríguez,Pérez,Sánchez,Torres,Gómez,Díaz,Cruz,Reyes,Morales,Ortiz,Gutiérrez,Chávez,Ramos,Ruiz,Álvarez,Mendoza,Castillo,Vázquez,Romero,Moreno,Herrera,Medina,Aguilar,Guzmán,Salazar,Rojas,Méndez,Soto,Delgado,Ríos,Lozano,Antuna,Navarro,Corona,Montes
+อินเดีย|Manvir,Lallianzuala,Udanta,Anwar,Pritam,Subhasish,Akash,Naorem,Brandon,Ashique,Glan,Suresh,Liston,Jeakson,Vishal,Sahal|Chhetri,Jhingan,Bose,Roy,Ghosh,Patel,Mehta,Verma,Yadav,Mishra,Joshi,Pillai,Menon,Rao,Iyer,Bhat,Chauhan,Fernandes,Dsouza,Colaco,Mondal,Sarkar,Halder,Biswas,Barla,Rai,Tamang,Lama,Gurung,Rana,Malik,Khan,Ansari,Kotal,Kuruniyan,Samad`.split('\n').map(l=>{const[c,m,s]=l.split('|'),a=t=>t.split(',').map(x=>x.includes('/')?x.split('/'):x);return[c,{m:a(m),l:a(s)}]}));
+let nmCt='';
+/* ลำดับสุ่มเหมือนเดิมทุกครั้ง เพิ่มแค่จำว่าได้ประเทศไหน */
+function genName(home,r){let c=C.find(x=>x.n===(CTRYALT[home]||home));nmCt=home;if(!c||r()<.2){c=C[Math.floor(r()*C.length)];nmCt=c.n}
+ return nmJoin(c.m[Math.floor(r()*c.m.length)],c.l[Math.floor(r()*c.l.length)])}
+function nmJoin(f,l){if(!Array.isArray(f)&&!Array.isArray(l))return f+' '+l;const a=x=>Array.isArray(x)?x:[x,x];return[a(f)[0]+' '+a(l)[0],a(f)[1]+' '+a(l)[1]]}
+/* ชื่อสั้นที่แสดงบนสนาม: ฝรั่งใช้นามสกุล ไทยใช้ชื่อต้น จึงเก็บทั้งสองภาษา */
+const nmKs=p=>(Array.isArray(p.n)?p.n:[p.n]).map(n=>{const w=n.trim().split(/\s+/);return w.length<2?n:/^[฀-๿]/.test(n)?w[0]:w.slice(1).join(' ')}),nmHit=(s,p)=>nmKs(p).some(k=>s.has(k));
+/* เปลี่ยนชื่อเฉพาะนักเตะที่เกมสร้าง k = ชื่อเดิม ใช้คิดบทบาทและเบอร์ ตำแหน่งในสนามจึงไม่เปลี่ยน */
+/* ประเทศที่ไม่มีคลังเสริม ใช้ของประเทศที่นามสกุลคล้ายกันที่สุด เช่น ชิลีใช้ร่วมกับอาร์เจนตินา */
+const NXC={};
+function nmNear(ct,c){if(NXC[ct]!==undefined)return NXC[ct];const f=x=>Array.isArray(x)?x[1]:x,l=new Set((c?c.l:[]).map(f));let b=null,m=0;for(const k in NXL){if(k===ct)continue;const q=C.find(x=>x.n===k),n=[...NXL[k].l,...(q?q.l:[])].filter(x=>l.has(f(x))).length;if(n>m){m=n;b=NXL[k]}}return NXC[ct]=b}
+function nmNew(p,sq){const s=new Set();sq.forEach(q=>{if(q!==p)nmKs(q).forEach(k=>s.add(k))});const c=C.find(x=>x.n===(CTRYALT[p.ct]||p.ct)),x=NXL[p.ct]||{m:[],l:[]},o=pKey(p),z=nmNear(p.ct,c),r=srng(((aHash(o+'|'+p.b+'|'+p.p)^wsd())>>>0)||1);r();
+ const F=[...x.m,...(c?c.m:[])];for(const L of[[...x.l,...(c?c.l:[])],z?z.l:[],NXL['อังกฤษ'].l]){const i=Math.floor(r()*L.length),j=Math.floor(r()*F.length);for(let a=0;a<L.length;a++)for(let b=0;b<(Array.isArray(L[0])?F.length:1);b++){const q={n:nmJoin(F[(j+a+b)%F.length],L[(i+a)%L.length])};if(!nmHit(s,q)){p.k=p.k||o;p.n=q.n;return}}}}
+function newPlayer(home,p,y,need,r,young){const n=genName(home,r),ct=nmCt;return{n,p,b:y-(young?18+Math.floor(r()*4):19+Math.floor(r()*13)),o:Math.round(need-(young?9:5)+r()*7),ct}}
+function fillSquad(sq,home,need,y,r,pool){for(const p in PCNT){let have=sq.filter(x=>x.p===p);
+  while(have.length<PCNT[p]){let pick=-1;if(pool){let best=-1;pool.forEach((x,i)=>{if(x.p===p&&x.o<=need+4&&x.o>=need-9&&(best<0||x.o>pool[best].o))best=i});pick=best}
+   const pl=pick>=0?pool.splice(pick,1)[0]:newPlayer(home,p,y,need,r,r()<.65);sq.push(pl);have.push(pl)}
+  if(have.length>PCNT[p]+1){have.sort((a,b)=>a.o-b.o);const drop=have.slice(0,have.length-PCNT[p]-1);drop.forEach(d=>{sq.splice(sq.indexOf(d),1);if(pool&&d.o>=62)pool.push(d)})}}
+ /* คนที่อยู่ก่อนและนักเตะจริงได้ชื่อเดิม คนที่มาทีหลังเปลี่ยน */
+ const s=new Set();sq.forEach(p=>{if(!p.ct)nmKs(p).forEach(k=>s.add(k))});sq.forEach(p=>{if(!p.ct)return;if(nmHit(s,p))nmNew(p,sq);nmKs(p).forEach(k=>s.add(k))});return sq}
+/* นักเตะจริงที่นามสกุลซ้ำกันในทีม (เช่น L. Martínez กับ J. Martínez) แสดงอักษรย่อนำหน้า */
+const SQM=new WeakSet();
+function sqMark(q,me){const n=new Map();q.forEach(p=>{if(!me)delete p.dn;nmKs(p).forEach(k=>n.set(k,(n.get(k)||0)+1))});const m=me?new Set(nmKs(me)):null;q.forEach(p=>{if(me?nmHit(m,p):nmKs(p).some(k=>n.get(k)>1))p.dn=1});if(me&&q.some(p=>nmHit(m,p)))me.dn=1;return q}
+function squadOf(cn,lg,y){const q=RSQ[cn]?world(y)[cn]:genSquad(cn,lg,y);if(q&&!SQM.has(q)){SQM.add(q);sqMark(q)}return q}
+
 /* ---------- ทีมในสนาม: ตำแหน่งย่อย แผนการเล่น ผังตัวจริง เบอร์เสื้อ ----------
    แถวละทีม: ชื่อ|แผน|กองหลัง|กองกลาง|กองหน้า ตามลำดับชื่อใน RSQ
    กองหลัง c กลาง l ซ้าย r ขวา  กองกลาง d ตัวรับ c กลาง a ตัวรุก  กองหน้า l ปีกซ้าย r ปีกขวา s หน้าเป้า */
@@ -3459,7 +3510,7 @@ const FORMS=(()=>{const B4='Gc 5 34 0 .5;Dl 24 10 .3 .12;Dc 19 26 .27 .37;Dc 19 
  E:['3-4-2-1',B3+'Dl 42 8 .55 .11;Dr 42 60 .55 .89;Md 38 27 .52 .37;Mc 38 41 .52 .63;Fs 71 34 1 .5;Fl 60 20 .79 .26;Fr 60 48 .79 .74']};
  for(const k in o)o[k]={n:o[k][0],s:o[k][1].split(';').map(x=>{const[q,a,b,u,v]=x.split(' ');return{p:q[0],r:q[1],x:+a,y:+b,u:+u,v:+v}})};return o})();
 const formOf=cn=>FORMS[TFORM[cn]||'ABBAC'[aHash(cn+'f')%5]],pKey=p=>Array.isArray(p.n)?p.n[1]:p.n;
-const roleOf=p=>{if(p.me)return{D:'c',M:'c',F:'s'}[p.p]||'c';if(p.p==='G')return'c';const k=pKey(p);return PROLE[k+p.p]||{D:'cclrcclr',M:'dcacdcca',F:'lrsslrss'}[p.p][aHash(k)%8]};
+const roleOf=p=>{if(p.me)return{D:'c',M:'c',F:'s'}[p.p]||'c';if(p.p==='G')return'c';const k=p.k||pKey(p);return PROLE[k+p.p]||{D:'cclrcclr',M:'dcacdcca',F:'lrsslrss'}[p.p][aHash(k)%8]};
 const RPEN={D:{l:{c:6,r:4},r:{c:6,l:4},c:{l:6,r:6}},M:{d:{c:3,a:9},c:{d:2,a:3},a:{c:4,d:9}},F:{s:{l:5,r:5},l:{r:2,s:6},r:{l:2,s:6}}},rPen=(s,p)=>p.p!==s.p?14:s.p==='G'||roleOf(p)===s.r?0:RPEN[s.p][s.r][roleOf(p)]||0;
 /* เลือก 11 ตัวจริงตามแผน: เทียบฝีเท้ากับความถนัดของแต่ละช่อง */
 function xiPick(sq,f,me){const sl=f.s.map(s=>({...s,ref:null}));if(me){const s=sl.find(x=>x.p===me.p&&x.r===roleOf(me))||sl.find(x=>x.p===me.p);s.ref=me}
@@ -3469,7 +3520,7 @@ function xiPick(sq,f,me){const sl=f.s.map(s=>({...s,ref:null}));if(me){const s=s
 const NLIST={Gc:[1,13,12,31,40],Dc:[4,5,6,15,3,2,25,24,34,35],Dl:[3,12,33,23,21,26],Dr:[2,22,20,12,24,27],Md:[6,16,5,28,14,30],Mc:[8,14,16,18,23,20,26,42],Ma:[10,8,20,21,18,30],Fl:[11,17,7,19,27,29],Fr:[7,11,17,19,22,27],Fs:[9,19,18,29,10,39]};
 function noMap(sq,mine,pre){const o=new Map,used=new Set(mine?[mine]:[]),has=p=>o.has(p),put=(p,v)=>{if(!v||has(p)||used.has(v))return false;o.set(p,v);used.add(v);return true};
  if(pre)sq.forEach(p=>put(p,pre[pKey(p)]));[...sq].sort((a,b)=>b.o-a.o).forEach(p=>{if(!has(p))put(p,SQNO[pKey(p)])});
- sq.filter(p=>!has(p)).map(p=>[aHash(pKey(p)),p]).sort((a,b)=>a[0]-b[0]).forEach(([h,p])=>{const l=NLIST[p.p+roleOf(p)],s=Math.floor(Math.pow(h%97/97,2)*l.length);for(let i=0;i<l.length;i++)if(put(p,l[(s+i)%l.length]))return;for(let v=32;!put(p,v);)v++});return o}
+ sq.filter(p=>!has(p)).map(p=>[aHash(p.k||pKey(p)),p]).sort((a,b)=>a[0]-b[0]).forEach(([h,p])=>{const l=NLIST[p.p+roleOf(p)],s=Math.floor(Math.pow(h%97/97,2)*l.length);for(let i=0;i<l.length;i++)if(put(p,l[(s+i)%l.length]))return;for(let v=32;!put(p,v);)v++});return o}
 
 /* ---------- ไอคอนเหตุการณ์ในแมตช์ ----------
    วงกลมขาว ลายสีเข้ม ใช้ชุดเดียวกันทุกหน้า: evIc = มีวงกลม evFl = ลายล้วนตามสีตัวอักษร */
@@ -3566,7 +3617,7 @@ const MEV=new WeakMap();
 function matchEvents(e){let d=MEV.get(e);if(!d)MEV.set(e,d=mkEvents(e));return d}
 function mkEvents(e){const m=e.m,sd=m.sd||e.i*7919,r=srng(sd),r2=srng(((sd^0x2f6e2b1)>>>0)||1),ys=m.ys||S.yr,c=CLM[m.c]||oppC(m.c,m.lg),o=oppC(m.o,m.lg);
  const ME={n:fullName(),me:1,p:PL[S.pos||'MF']||'M'},mePlayed=m.mn>0,started=m.mn>=58,win=mePlayed?(started?[1,m.mn]:[91-m.mn,90]):null,my=m.mg?0:artNum(S);
- const sqU=squadOf(m.c,m.lg,ys).filter(x=>tx(x.n)!==tx(ME.n)),sqT=squadOf(m.o,m.olg||m.lg,ys),U=xiPick(sqU,formOf(m.c),started?ME:null),T=xiPick(sqT,formOf(m.o));
+ const sqU=squadOf(m.c,m.lg,ys).filter(x=>tx(x.n)!==tx(ME.n)),sqT=squadOf(m.o,m.olg||m.lg,ys);if(!m.mg)sqMark(sqU,ME);const U=xiPick(sqU,formOf(m.c),started?ME:null),T=xiPick(sqT,formOf(m.o));
  const onU=U.xi.slice(),evs=[],usSide=m.h?'h':'a',thSide=m.h?'a':'h';
  if(mePlayed&&!started)evs.push({t:win[0],k:'sub',s:usSide,a:ME,b:pickW(U.xi.filter(x=>x.p!=='G'),x=>x.p===ME.p?4:1,r)});
  else if(started&&m.mn<90){const q=U.bench.find(x=>x.p===ME.p)||U.bench[0];if(q)evs.push({t:m.mn+1,k:'subout',s:usSide,a:ME,b:q})}
@@ -3609,7 +3660,7 @@ function mSubs(evs,X,side,r,scW){const mine=evs.find(v=>v.s===side&&/^sub/.test(
  evs.forEach(v=>{if(v.k!=='goal'||v.s!==side)return;const l=on.filter(x=>x[0]<v.t-1&&x[1]!==v.a&&x[1]!==v.b).map(x=>x[1]);if(!l.length)return;if(!v.a.me&&r()<.3)v.a=pickW(l,scW,r);else if(v.b&&!v.b.me&&r()<.25)v.b=pickW(l,()=>1,r)})}
 
 /* ---------- แสดงผล: คนยิงบนการ์ด เส้นเวลา ผังตัวจริง ---------- */
-const evMin=v=>v.st?`${v.t}+${v.st}'`:`${v.t}'`,pSh=p=>{const v=nmV(p);return vLen(v[1])>15?v[2]:v[1]},pNm=(p,s)=>`<b${p.me?' class="meN"':''}>${esc(s?pSh(p):tx(p.n))}</b>`;
+const evMin=v=>v.st?`${v.t}+${v.st}'`:`${v.t}'`,pSh=p=>{const v=nmV(p);return p.dn?v[0]:vLen(v[1])>15?v[2]:v[1]},pNm=(p,s)=>`<b${p.me?' class="meN"':''}>${esc(s?pSh(p):tx(p.n))}</b>`;
 function scorers(d){const f=s=>{const o=[];d.evs.forEach(v=>{if(v.s!==s||v.k!=='goal'&&v.k!=='og')return;const q=o.find(x=>x.p===v.a&&x.k===v.k);if(q)q.m.push(evMin(v));else o.push({p:v.a,k:v.k,m:[evMin(v)]})});return o.map(x=>`<span>${pNm(x.p,1)} ${x.m.join(', ')}${x.k==='og'?' (OG)':''}</span>`).join('')},h=f('h'),a=f('a');
  return h||a?`<div class="gsc"><div>${h}</div>${evFl('ball',17)}<div>${a}</div></div>`:''}
 const EWHY={var:[['ล้ำหน้า','Offside'],['แฮนด์บอล','Handball'],['ฟาวล์ก่อนยิง','Foul in the build-up']],y:[['ฟาวล์','Foul'],['ดึงคู่แข่ง','Holding'],['ถ่วงเวลา','Time wasting'],['ประท้วงผู้ตัดสิน','Dissent']],r:[['เข้าบอลอันตราย','Serious foul play'],['ตัดโอกาสทำประตู','Denied a clear chance']]};
