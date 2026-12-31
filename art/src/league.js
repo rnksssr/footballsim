@@ -134,7 +134,7 @@ function lsRank(A,k,id,pos){const ck=[k,id,pos||'all',A.n,A.Q.length].join();if(
 /* ทีมที่ผู้เล่นอยู่ในฤดูกาลนั้น และแถวของผู้เล่นเอง */
 const lsIsMe=(A,k,q)=>k==='t'?q.t===A.c:A.P.has('me')?q.me:q.t===A.c;
 /* ---------- ชิ้นส่วนหน้าตา ---------- */
-const lsCol=c=>{const l=document.documentElement.dataset.mode==='light',a=l&&lum(c.c1)>205?(lum(c.c2||'#1C3F2D')>205?'#3E6B57':c.c2):c.c1;return mpKit([a])[0]},lsChv='<svg class="lqv" viewBox="0 0 10 16" aria-hidden="true"><path d="m2.500 2.500 5 5.500-5 5.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const lsCol=c=>{const l=document.documentElement.dataset.mode==='light',b=c.c2||'#3E6B57',a=l&&lum(c.c1)>205?(lum(b)>205?'#3E6B57':b):c.c1;return mpKit([a])[0]},lsChv='<svg class="lqv" viewBox="0 0 10 16" aria-hidden="true"><path d="m2.500 2.500 5 5.500-5 5.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function lsAv(A,k,q,z){const c=oppC(q.t,A.lg);if(k==='t')return`<span class="lqa" style="width:${z}px;height:${z}px">${crest(c,z-4)}</span>`;
  return`<span class="mpf lqa" style="width:${z}px;height:${z}px">${q.me?avt(Object.assign(lkMe(S,{mood:undefined}),kitOf(c),{num:0,nm:0}),z):`<span class="dsc">${mpSh(c,lsTeam(A,q.t).no.get(pKey(q.p))||'',q.pos==='g'?mpGk(0):0,Math.round(z*.74))}</span>`}${crest(c,Math.round(z*.42))}</span>`}
 const lsNm=(k,q)=>k==='t'?esc(q.t):esc(tx(q.p.n));
@@ -148,7 +148,7 @@ let lsTab='p',lsWarm=0;
 const LSh={p:['g','a','ga'],t:['gf','ga','cs']};
 const lsSrc=()=>{const c=club(),f=S.fx;if(!c)return null;if(f&&f.y===S.yr&&f.c===c.n&&f.tb)return f;const h=(S.rlH||[])[0];return h&&h.y>=S.yr-1&&h.c===c.n&&h.tb?h:null};
 const lsSeg=(on,at)=>`<div class="seg" role="tablist">${[['p',tr('นักเตะ','Players')],['t',tr('ทีม','Teams')]].map(([k,l])=>`<button role="tab" ${at}="${k}" class="${on===k?'on':''}" aria-selected="${on===k}">${l}</button>`).join('')}</div>`;
-function lgStCard(){const f=lsSrc();if(!f)return'';let A=LSW.get(f.rl||f.tb);const cold=!A||A.id!==S.id;if(cold&&!lsWarm){lsWarm=setTimeout(()=>{try{lsGet(f)}catch(x){console.error(x)}lsWarm=0;if(S&&tab==='home'&&!$('#game').classList.contains('hid'))renderMain()},80)}if(!cold)try{A=lsGet(f)}catch(x){console.error(x);return''}else A={T:f.tb,cold:1};const on=Object.values(A.T).some(q=>A.cold?q[6]:q.n);
+function lgStCard(){const f=lsSrc();if(!f)return'';let A=LSW.get(f.rl||f.tb);const cold=!A||A.id!==S.id;if(cold&&!lsWarm){lsWarm=setTimeout(()=>{try{if(S)lsGet(f)}catch(x){console.error(x)}lsWarm=0;if(S&&tab==='home'&&!$('#game').classList.contains('hid'))renderMain()},80)}if(!cold)try{A=lsGet(f)}catch(x){console.error(x);return''}else A={T:f.tb,cold:1};const on=Object.values(A.T).some(q=>A.cold?q[6]:q.n);
  return`<div class="lqs">${H2(tr('สถิติลีก','League stats'),sm2(ysn(f.y)))}${on?`${lsSeg(lsTab,'data-lst')}<div class="lqg">${LSh[lsTab].map(id=>lsCard(A,lsTab,id)).join('')}</div><button class="btn in sm m14" data-lso="${lsTab}">${tr(`ดูสถิติครบ ${(lsTab==='p'?LSp:LSt).length} รายการ`,`See all ${(lsTab==='p'?LSp:LSt).length} stats`)}</button>`:`<div class="pf s row" style="gap:12px">${ic('chart',44)}<p class="note sp">${tr('สถิติจะเริ่มขึ้นหลังจบนัดแรกของฤดูกาล','Stats appear after the first round of the season')}</p></div>`}</div>`}
 /* ---------- หน้าเต็ม ---------- */
 let LSG=null;
