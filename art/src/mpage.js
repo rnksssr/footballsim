@@ -56,6 +56,13 @@ function mpTbl(f,n){if(!f)return null;const r0=f.rl?f.r0||0:1e3,tb={};for(const 
  if(n<f.M0||f===S.fx)for(let k=n-r0+1;k<=f.rl.length;k++)mpRd(f,r0+k).forEach(g=>{sb(tb[g.H],g.x,g.y);sb(tb[g.A],g.y,g.x)});return{tb,now:0}}
 
 const MPD=new WeakMap();
+/* เล่นแมตช์ 2D แบบไม่วาดภาพจนจบ เก็บสถิติ จังหวะยิง และความกดดันรายนาที  ใส่ ms เพื่อทำทีละช่วงสั้น ๆ คืนค่าจริงเมื่อจบ */
+const MPJ=new WeakMap();
+function mpJob(e,ms){let J=MPJ.get(e);if(!J)MPJ.set(e,J={M:simBuild(e),mo:[[],[]],cm:[],n:0,c:[0,0],h:[0,0],x:[0,0]});const{M,mo,cm,c,h,x}=J,tt=(k,s)=>M.st[0][k][s]+M.st[1][k][s],t0=ms?performance.now():0;let z=0;
+ while(!M.done&&J.n<9e4){if(ms&&++z%64===0&&performance.now()-t0>ms)return false;const q=M.sq;simStep(M,SIM_DT);J.n++;const l=mo[M.half-1],i=Math.min(60,Math.max(0,Math.floor(M.half===1?M.ck:M.ck-45))),o=M.ball.own||M.ball.fl&&M.ball.fl.to;while(l.length<=i)l.push(0);
+  if(o){const t=(simAx(M,o.s,M.ball.x)-46)/56;if(t>0)l[i]+=(o.s?-1:1)*Math.pow(t,1.5)*SIM_DT}
+  for(const s of[0,1]){const k=tt('co',s),y=tt('sh',s);if(k>c[s]){if(M.sq===q)cm.push({T:M.ck,h:M.half,k:'co',s});c[s]=k}if(y>h[s]){const g=tt('xg',s);l[i]+=(s?-1:1)*(.55+(g-x[s])*1.7);x[s]=g;h[s]=y}}}
+ return true}
 function mpData(e){let D=MPD.get(e);if(D)return D;const m=e.m,d=matchEvents(e),hm=!!m.h,H=hm?d.c:d.o,A=hm?d.o:d.c,sd=(m.sd||e.i*7919)>>>0,r=srng(((sd^0x6b43a9b5)>>>0)||1),X=hm?[d.XU,d.XT]:[d.XT,d.XU],sc=hm?[m.us,m.th]:[m.th,m.us],us=hm?0:1;r();
  /* เล่นแมตช์ 2D แบบไม่วาดภาพจนจบ เก็บสถิติ จังหวะยิง และความกดดันรายนาที */
  const M=simBuild(e),mo=[[],[]],cm=[],tt=(k,s)=>M.st[0][k][s]+M.st[1][k][s];let n=0,c=[0,0],h=[0,0],x=[0,0];
@@ -96,6 +103,7 @@ function mpSh(t,no,gk,z){const k=KIT[t.n]||{},c1=gk?gk:kSf(k.c1||t.c1),c2=gk?gk:
 /* ผู้ตัดสินที่เป็นคนจริงแสดงเป็นเสื้อกรรมการกับนกหวีด ไม่วาดหน้า */
 const mpRfS=z=>`<svg class="shj" viewBox="0 0 40 40" style="width:${z}px;height:${z}px" aria-hidden="true"><path d="${SHP}" fill="#2B3340"/><path d="M13.500 4.500Q20 9.500 26.500 4.500L20 13Z" fill="#FFD23D"/><path d="M4 9 1.500 18l7 2.500.9-3.200-6-2.100zM36 9l2.500 9-7 2.500-.9-3.200 6-2.100z" fill="#FFD23D"/><path d="M24.500 17h5v5.500h-5z" fill="#FFD23D"/><path d="${SHP}" fill="url(#bdg)"/></svg>${ic('whistle',22)}`;
 const mpGk=s=>s?'#FF9F4C':'#FFD23D';
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="mpS"><path d="${SHP}"/></clipPath></defs></svg>`);
 function mpFace(D,q,z,rt){const t=q.s?D.A:D.H,me=q.p.me&&!D.m.mg;return`<span class="mpf" style="width:${z}px;height:${z}px">${me?avt(Object.assign(lkMe(S),kitOf(t),{num:0,nm:0}),z):`<span class="dsc">${mpSh(t,q.no,q.p.p==='G'?mpGk(q.s):0,Math.round(z*.72))}</span>`}${rt?rtB(q,D):''}${crest(t,Math.round(z*.36))}</span>`}
 /* ชื่อยาวย่อตัวอักษรลงให้คำที่ยาวที่สุดพอดีช่อง ไม่หั่นกลางคำ */
 const mpW=()=>Math.min(innerWidth,480);let mpCv=null;
@@ -269,7 +277,7 @@ const mpShI='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 function mpOpen(id){const e=S&&S.log.find(x=>x.i===id);if(!e||!e.m)return;spShut();let d;try{d=matchEvents(e)}catch(x){console.error(x);toast([tr('ไม่มีข้อมูลรายละเอียดของนัดนี้','No details for this match')]);return}
  const m=e.m,H=m.h?d.c:d.o,A=m.h?d.o:d.c,sc=m.h?[m.us,m.th]:[m.th,m.us];MPG={e,tab:'facts',st:{},was:S.run,sv:0,ca:0,k:-1};if(S.run){S.run=0;renderHud()}
  const g=s=>{const o=[];d.evs.forEach(v=>{if(v.s!==s||v.k!=='goal'&&v.k!=='og')return;const t=`<i class="nw">${evMin(v)}${v.pen?tr(' (จุดโทษ)',' (Pen)'):''}</i>`,q=o.find(x=>x.p===v.a&&x.k===v.k);if(q)q.m.push(t);else o.push({p:v.a,k:v.k,m:[t]})});return o.map(x=>`<span>${pNm(x.p,1)} ${x.m.join(', ')}${x.k==='og'?' (OG)':''}</span>`).join('')},gh=g('h'),ga=g('a'),ag=m.ag?tr(`รวมสองนัด ${m.h?m.ag[0]:m.ag[1]}-${m.h?m.ag[1]:m.ag[0]}`,`Agg. ${m.h?m.ag[0]:m.ag[1]}-${m.h?m.ag[1]:m.ag[0]}`)+(m.ag[2]?tr(` ${m.ag[2]==='pw'?m.c:m.o} ชนะจุดโทษ`,`, ${m.ag[2]==='pw'?m.c:m.o} win on pens`):''):'',sd=t=>`<div class="sd">${crest(t,62)}<b>${esc(t.n)}</b></div>`;
- const el=$('#mpg');el.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="mpS"><path d="${SHP}"/></clipPath></defs></svg><div class="mpb"><div class="wrap"><button class="sbt r" data-mpx aria-label="${tr('กลับ','Back')}">${mpBkI}</button><div class="ms" aria-hidden="true">${crest(H,30)}<b>${sc[0]} - ${sc[1]}</b>${crest(A,30)}</div><button class="sbt r" data-mpq aria-label="${tr('แชร์ผลการแข่งขัน','Share result')}">${mpShI}</button></div></div>
+ const el=$('#mpg');el.innerHTML=`<div class="mpb"><div class="wrap"><button class="sbt r" data-mpx aria-label="${tr('กลับ','Back')}">${mpBkI}</button><div class="ms" aria-hidden="true">${crest(H,30)}<b>${sc[0]} - ${sc[1]}</b>${crest(A,30)}</div><button class="sbt r" data-mpq aria-label="${tr('แชร์ผลการแข่งขัน','Share result')}">${mpShI}</button></div></div>
  <div class="wrap mpH"><div class="s">${sd(H)}<div class="sc"><b>${sc[0]} - ${sc[1]}</b><small>${tr('จบเกม','Full time')}</small></div>${sd(A)}</div>${ag?`<p class="ag">${esc(ag)}</p>`:''}${gh||ga?`<div class="gsc"><div>${gh}</div>${evFl('ball',17)}<div>${ga}</div></div>`:''}</div>
  <div class="mpt"><div class="in" role="tablist">${MPT.map(([k,l])=>`<button role="tab" data-mpt="${k}">${tx(l)}</button>`).join('')}</div></div><div class="wrap mpc" id="mpC"></div>`;
  el.classList.remove('hid');el.scrollTop=0;MPG.k=-1;mpTabs();mpScr();if(el.animate&&!calmFx())el.animate([{transform:'translateX(28px)',opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)'});
