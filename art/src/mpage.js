@@ -63,6 +63,8 @@ function mpJob(e,ms){let J=MPJ.get(e);if(!J)MPJ.set(e,J={M:simBuild(e),mo:[[],[]
   if(o){const t=(simAx(M,o.s,M.ball.x)-46)/56;if(t>0)l[i]+=(o.s?-1:1)*Math.pow(t,1.5)*SIM_DT}
   for(const s of[0,1]){const k=tt('co',s),y=tt('sh',s);if(k>c[s]){if(M.sq===q)cm.push({T:M.ck,h:M.half,k:'co',s});c[s]=k}if(y>h[s]){const g=tt('xg',s);l[i]+=(s?-1:1)*(.55+(g-x[s])*1.7);x[s]=g;h[s]=y}}}
  return true}
+/* สนามที่แข่ง ใช้ร่วมกันทั้งการ์ดแมตช์และหน้ารายละเอียด นัดชิงแข่งสนามกลาง */
+function mpVen(m,H){const n=m.fin&&STAD[['Real Madrid','Arsenal','Bayern München','Paris Saint-Germain','AC Milan','Benfica','Barcelona','Borussia Dortmund'][aHash('final'+m.ys+m.cup)%8]];return n?{s:n.s,k:n.k,c:n.c,h:''}:stadOf(H,m.h?m.lg:m.olg||m.lg)}
 function mpData(e){let D=MPD.get(e);if(D)return D;const m=e.m,d=matchEvents(e),hm=!!m.h,H=hm?d.c:d.o,A=hm?d.o:d.c,sd=(m.sd||e.i*7919)>>>0,r=srng(((sd^0x6b43a9b5)>>>0)||1),X=hm?[d.XU,d.XT]:[d.XT,d.XU],sc=hm?[m.us,m.th]:[m.th,m.us],us=hm?0:1;r();
  /* เล่นแมตช์ 2D แบบไม่วาดภาพจนจบ เก็บสถิติ จังหวะยิง และความกดดันรายนาที */
  mpJob(e);const{M,mo,cm,n}=MPJ.get(e);MPJ.delete(e);
@@ -72,7 +74,7 @@ function mpData(e){let D=MPD.get(e);if(D)return D;const m=e.m,d=matchEvents(e),h
  D.goals=[];{const q=[0,0];d.evs.forEach(v=>{if(v.k!=='goal'&&v.k!=='og')return;const s=sdv(v),b=q.slice();q[s]++;D.goals.push({v,s,b,a:q.slice()})})}
  D.src=mpSrc(m);D.near=m.cup?mpNear(e):{n:m.n,M:m.M};D.lgO=m.olg||m.lg;D.tb=mpTbl(D.src,D.near.n);mpRate(D,r);
  /* สนาม คนดู อากาศ กรรมการ */
- const nt=m.fin?STAD[['Real Madrid','Arsenal','Bayern München','Paris Saint-Germain','AC Milan','Benfica','Barcelona','Borussia Dortmund'][aHash('final'+m.ys+m.cup)%8]]:0,S_=nt?{s:nt.s,k:nt.k,c:nt.c,h:''}:stadOf(H,hm?m.lg:D.lgO),big=(tStr(A)-60)/60,pc=Math.min(1,Math.max(.42,(m.cup?.84:.7)+(H.t||2)*.035+big*.18+(r()-.5)*.16)),W=wxOf(S_.h),mth=new Date(D.when.t).getUTCMonth(),T=Math.round(W[0][mth]+(r()-.5)*7-(+D.when.k.slice(0,2)>17?2:0)),q=r(),w=q<W[1]?T<=1?'snow':'rain':q<W[1]+W[2]?+D.when.k.slice(0,2)>17?'clear':r()<.6?'sun':'part':'cloud';
+ const S_=mpVen(m,H),big=(tStr(A)-60)/60,pc=Math.min(1,Math.max(.42,(m.cup?.84:.7)+(H.t||2)*.035+big*.18+(r()-.5)*.16)),W=wxOf(S_.h),mth=new Date(D.when.t).getUTCMonth(),T=Math.round(W[0][mth]+(r()-.5)*7-(+D.when.k.slice(0,2)>17?2:0)),q=r(),w=q<W[1]?T<=1?'snow':'rain':q<W[1]+W[2]?+D.when.k.slice(0,2)>17?'clear':r()<.6?'sun':'part':'cloud';
  D.stad=S_;D.att=Math.min(S_.k,Math.round(S_.k*pc));D.wx={T,w};D.ref=refReal(m,sd,H.home||lgHome(hm?m.lg:D.lgO),A.home||lgHome(hm?D.lgO:m.lg))||mpRef(lgHome(m.lg)||'อังกฤษ',sd);
  MPD.set(e,D);return D}
 /* เรตติ้งทุกคน ของผู้เล่นใช้ค่าที่เกมให้ไว้ และคนที่ได้แมนออฟเดอะแมตช์ต้องตรงกับการ์ด */
