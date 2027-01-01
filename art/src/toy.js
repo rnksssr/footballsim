@@ -33,7 +33,7 @@ function tyPat(g,k,c2){const R=(x,y,w,h)=>g.fillRect(x,y,w,h),Q=(...a)=>{g.begin
    โหลดครั้งเดียว ย่อเก็บไว้ เสร็จเมื่อไหร่ภาพที่ใช้ตรานั้นวาดใหม่เอง */
 const CRS={};
 function crSrc(k){if(k[0]==='~'){const c=C.find(x=>x.e===k.slice(1));return c?'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="150" height="100" viewBox="0 0 30 20" preserveAspectRatio="none">${FLG[c.e]||c.fl.map((x,i)=>`<rect x="${i*30/c.fl.length}" width="${30/c.fl.length+.1}" height="20" fill="${x}"/>`).join('')}</svg>`):''}
- if(k[0]==='#')return `logos/brands/${k.slice(1)}.png`;const s=slug(k);return LWEB.has(s)?`logos/webp/${s}.webp`:typeof LOGO[s]==='number'?`logos/${s}.${LEXT[LOGO[s]]}`:''}
+ if(k[0]==='#')return `logos/brands/${k.slice(1)}.png`;const s=slug(k);return LWEB.has(s)?`logos/webp/${s}.webp${LGV[s]||''}`:typeof LOGO[s]==='number'?`logos/${s}.${LEXT[LOGO[s]]}`:''}
 /* ตัดขอบใสรอบตราออก ตราทรงผอมจะได้ขนาดพอ ๆ กับตราทรงอื่นบนอกเสื้อ */
 function crTrim(c){try{const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let a=w,b=h,x=0,y=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>40){if(i<a)a=i;if(i>x)x=i;if(j<b)b=j;if(j>y)y=j}if(x<=a||y<=b)return c;const o=document.createElement('canvas');o.width=x-a+1;o.height=y-b+1;o.getContext('2d').drawImage(c,-a,-b);return o}catch(e){return c}}
 function crImg(k){let r=CRS[k];if(r)return r;const u=k==='*'?'':crSrc(k);if(!u)return{s:0};r=CRS[k]={s:1};const im=new Image();im.decoding='async';
