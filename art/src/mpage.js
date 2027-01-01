@@ -4,9 +4,11 @@
    S.fx.rl  ผลทุกคู่ของแต่ละนัดในลีก (นัดละ 1 สตริง คู่ละ 4 ตัวอักษร: ทีมเหย้า ทีมเยือน ประตู ประตู)  r0 = จำนวนนัดก่อนเริ่มจด
    S.fx.np  คู่ที่จะแข่งในนัดถัดไป   S.rlH  ฤดูกาลที่ผ่านมา   S.mh  ผลที่เคยพบกันของแต่ละคู่ */
 const b36=n=>n.toString(36),u36=c=>parseInt(c,36);
-function tbInit(f,c){const ts=lgTeams(c.lg);f.tb={};ts.forEach(n=>f.tb[n]=[0,0,0,0,0,0,0]);if(!f.tb[c.n])f.tb[c.n]=[0,0,0,0,0,0,0];f.rl=[];f.r0=0;for(let i=0;i<(f.off||0);i++){f.np=tbPlan(f,c,1);tbRound(f,c,null)}f.np=tbPlan(f,c)}
+function tbInit(f,c){const ts=lgTeams(c.lg);f.tb={};ts.forEach(n=>f.tb[n]=[0,0,0,0,0,0,0]);if(!f.tb[c.n])f.tb[c.n]=[0,0,0,0,0,0,0];f.rl=[];f.r0=0;const k=bgKey(f.lg),q=k&&f.y===S.yr&&bgRec(f.y),rec=q&&q.L[k];
+ /* ลีกใหญ่: นัดที่ผ่านไปแล้วใช้ผลจริงของลีกนั้น (big.js) */if(rec&&rec.t.join()===Object.keys(f.tb).sort().join())for(let i=0;i<(f.off||0);i++){f.rl.push(bgRaw(rec,i));mpRd(f,i+1).forEach(g=>{tbAdd(f.tb[g.H],g.x,g.y);tbAdd(f.tb[g.A],g.y,g.x)})}
+ else for(let i=0;i<(f.off||0);i++){f.np=tbPlan(f,c,1);tbRound(f,c,null)}f.np=tbPlan(f,c)}
 /* จับคู่นัดหน้าไว้ก่อน หน้ารายละเอียดจะได้บอกนัดถัดไปของคู่แข่งได้ตรง เลือกคู่ที่เจอกันมาน้อยที่สุด และสลับเหย้าเยือน */
-function tbPlan(f,c,all){const nx=all?0:f.list&&f.list.slice(f.i||0).find(x=>!x.cup);if(!all&&!nx)return'';const N=Object.keys(f.tb).sort(),n=N.length,met=new Uint8Array(n*n),hm=new Uint8Array(n),lt=new Uint8Array(n*n);
+function tbPlan(f,c,all){if(f.sc&&!all)return bgNext(f,c);const nx=all?0:f.list&&f.list.slice(f.i||0).find(x=>!x.cup);if(!all&&!nx)return'';const N=Object.keys(f.tb).sort(),n=N.length,met=new Uint8Array(n*n),hm=new Uint8Array(n),lt=new Uint8Array(n*n);
  (f.rl||[]).forEach((s,k)=>{for(let i=0;i<s.length;i+=4){const a=u36(s[i]),b=u36(s[i+1]);met[a*n+b]++;hm[a]++;if(k>f.rl.length-7)lt[a*n+b]=lt[b*n+a]=1}});
  const l=N.map((_,i)=>i).filter(i=>all||N[i]!==c.n&&N[i]!==nx.o);if(l.length%2){let k=0;l.sort(()=>R()-.5).forEach((n_,i)=>{if(f.tb[N[n_]][6]>f.tb[N[l[k]]][6])k=i});l.splice(k,1)}
  let bs='',bv=1e9;for(let t=0;t<14&&bv>0;t++){const q=l.slice().sort(()=>R()-.5);let v=0,s='';while(q.length){const a=q.pop();let k=0,kv=1e9;q.forEach((b,i)=>{const m=met[a*n+b]+met[b*n+a],w=m*m*4+lt[a*n+b]*9;if(w<kv){kv=w;k=i}});const b=q.splice(k,1)[0],d=met[a*n+b]-met[b*n+a]||hm[a]-hm[b];v+=kv;s+=d>0?b36(b)+b36(a):b36(a)+b36(b)}if(v<bv){bv=v;bs=s}}return bs}
@@ -18,7 +20,7 @@ function tbRound(f,c,res,M){if(!f.tb)return;const lg=c.lg,ns=Object.keys(f.tb),N
  rest.sort(()=>R()-.5);if(rest.length%2&&rest.length>1){let k=0;rest.forEach((n,i)=>{if(f.tb[n][6]>f.tb[rest[k]][6])k=i});rest.splice(k,1)}for(let i=0;i+1<rest.length;i+=2)play(rest[i],rest[i+1]);
  f.rl.push(rd);if(res&&!M)f.np=tbPlan(f,c)}
 /* เก็บตารางของฤดูกาลที่จบหรือทีมที่ย้ายออก เท่าอายุของบันทึกแมตช์ */
-function mpArc(f){if(!f||!f.tb||!f.i)return;S.rlH=[{y:f.y,c:f.c,lg:f.lg,M0:f.M0,r0:f.rl?f.r0||0:f.M0,rl:f.rl||[],tb:f.tb},...(S.rlH||[]).filter(x=>x.y>=f.y-2&&!(x.y===f.y&&x.c===f.c))].slice(0,5)}
+function mpArc(f){if(!f||!f.tb||!f.i)return;try{bgTake(f)}catch(e){console.error(e)}S.rlH=[{y:f.y,c:f.c,lg:f.lg,M0:f.M0,r0:f.rl?f.r0||0:f.M0,rl:f.rl||[],tb:f.tb},...(S.rlH||[]).filter(x=>x.y>=f.y-2&&!(x.y===f.y&&x.c===f.c))].slice(0,5)}
 function fxEnd(){mpArc(S.fx);S.fx = null}
 const mhK=m=>[m.ys,m.n||m.nn||0,m.h,m.us,m.th,m.cup||0,m.fin||0];
 function mhAdd(e){const m=e&&e.m;if(!m||!m.c)return;if(m.cup&&S.fx)m.nn=(S.fx.off||0)+(S.fx.md||0);const k=m.c+'|'+m.o,h=S.mh=S.mh||{};h[k]=[mhK(m),...(h[k]||[])].slice(0,10);const l=Object.keys(h);if(l.length>170)l.sort((a,b)=>h[a][0][0]-h[b][0][0]).slice(0,l.length-140).forEach(q=>delete h[q])}
@@ -220,7 +222,7 @@ function mpTab(D){const m=D.m,md=D.near.n;
   +mpCard(tr('ผลทุกนัดในรายการนี้','All matches in this cup'),l.map(x=>{const q=x.m,w=mpDay(x),r=q.us>q.th?'W':q.us<q.th?'L':'D';return mpMt({H:q.h?q.c:q.o,A:q.h?q.o:q.c,x:q.h?q.us:q.th,y:q.h?q.th:q.us,t:w.t,r,l:tx(STG[q.stg])+(q.leg?tr(` นัดที่ ${q.leg}`,`, leg ${q.leg}`):''),on:x===D.e},D)}).join(''))}
  if(!D.tb)return mpCard('',`<div class="emp">${ic('chart',46)}<p>${tr(`ฤดูกาล ${ysn(m.ys)} ไม่ได้เก็บตารางไว้ นัดที่แข่งจากนี้ไปจะดูตารางย้อนหลังได้`,`No table was kept for ${ysn(m.ys)}. Matches played from now on will keep theirs.`)}</p></div>`);
  const q=EUQ[m.lg],PY=pyrOf(m.lg),lg_=q?[['UCL',tr('แชมเปียนส์ลีก','Champions League')],['UEL',tr('ยูโรปาลีก','Europa League')],['UECL',tr('คอนเฟอเรนซ์ลีก','Conference League')]]:[];if(PY){if(PY.a===m.lg){if(PY.rp)lg_.push(['RPO',tr('เพลย์ออฟหนีตกชั้น','Relegation play-off')]);lg_.push(['REL',tr('ตกชั้น','Relegation')])}else lg_.push(['UP',tr('เลื่อนชั้น','Promotion')],['PO',tr('เพลย์ออฟเลื่อนชั้น','Promotion play-off')])}
- return`<section class="pf tb full mpk"><div class="hd2">${lgBadge(m.lg,34)}<div class="sp" style="line-height:1.3"><b>${esc(lgn(m.lg))}</b><div class="f13 sub">${D.tb.now?tr(`ฤดูกาล ${ysn(m.ys)} ตารางล่าสุด`,`${ysn(m.ys)}, latest table`):tr(`ฤดูกาล ${ysn(m.ys)} หลังจบนัดที่ ${md}`,`${ysn(m.ys)}, after round ${md}`)}</div></div></div>${mpRows(D)}<div class="lgd">${lg_.map(([z,l])=>`<span><i class="z${z}"></i>${l}</span>`).join('')}</div></section>`}
+ return`<section class="pf tb full mpk"><div class="hd2">${lgBadge(m.lg,34)}<div class="sp" style="line-height:1.3"><b>${esc(lgn(m.lg))}</b><div class="f13 sub">${D.tb.now?tr(`ฤดูกาล ${ysn(m.ys)} ตารางล่าสุด`,`${ysn(m.ys)}, latest table`):tr(`ฤดูกาล ${ysn(m.ys)} หลังจบนัดที่ ${md}`,`${ysn(m.ys)}, after round ${md}`)}</div></div></div>${mpRows(D)}<div class="lgd">${lg_.map(([z,l])=>`<span><i class="z${z}"></i>${l}</span>`).join('')}</div></section>${bgKey(m.lg)&&(S.bg||[]).some(x=>x.y===m.ys)?`<button class="btn in" data-euopen="${bgKey(m.lg)}:${m.ys}">${tr('โปรแกรม ข่าว และสถิติของทั้งลีก','Fixtures, news and stats for the league')}</button>`:''}`}
 
 /* ---------- หน้าย่อย: สถิติ ---------- */
 function mpHalf(D,h){/* สถิติเชิงลึกของครึ่ง h แยกจากยอดหลักด้วยรหัสประจำนัด ยอดรวมทั้งเกมคือผลบวกของสองครึ่ง */const o=D.st[h],r=srng(((D.sd^(0x3c6ef35f+h*0x9e3779))>>>0)||1),z={};r();

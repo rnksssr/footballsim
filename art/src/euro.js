@@ -7,8 +7,8 @@ const EUP={8:['01g2a5c7d8k3n6u49oflqehrsbixjytmwpvz|2c5fe01k8i3s4t6v7wbql9pdraxg
 const EUKS=['UCL','UEL','UECL'],EURD=k=>{const o=[];for(let i=1;i<=EUC[k].lp;i++)o.push(['lp',i]);for(const s of['po','r16','qf','sf'])o.push([s,1],[s,2]);o.push(['f',0]);return o},EURL=Object.fromEntries(EUKS.map(k=>[k,EURD(k)]));
 /* วันแข่งตามปฏิทินจริงของยูฟ่า (พุธของสัปดาห์นั้น) UCL อังคารกับพุธ UEL และ UECL พฤหัสบดี */
 const EUDT={UCL:[[9,16],[9,30],[10,21],[11,4],[11,25],[12,9],[1,20],[1,28]],UEL:[[9,23],[9,30],[10,21],[11,4],[11,25],[12,9],[1,21],[1,28]],UECL:[[9,30],[10,21],[11,4],[11,25],[12,9],[12,16]]},EUDK=[[2,17],[2,24],[3,10],[3,17],[4,8],[4,15],[4,29],[5,6]],EUDF={UCL:[5,30,6],UEL:[5,20,3],UECL:[5,27,3]};
-function euDay(y,k,ri,ix){const N=EUC[k].lp,[st]=EURL[k][ri],fin=st==='f',d=fin?EUDF[k]:ri<N?EUDT[k][ri]:EUDK[ri-N],t=Date.UTC(d[0]<7?y+1:y,d[0]-1,d[1]),w=fin?d[2]:3,q=new Date(t).getUTCDay(),b=t+(((w-q+10)%7)-3)*DAY;if(fin)return b;if(k!=='UCL')return b+DAY;const tot=st==='lp'?18:st==='qf'?4:st==='sf'?2:8;return b-(st==='lp'&&ri===N-1?0:ix<tot/2?DAY:0)}
-const euKick=(k,ri,ix)=>EURL[k][ri][0]==='f'?'18:00':EURL[k][ri][0]==='lp'&&ri<EUC[k].lp-1&&ix%9<3?'18:45':'21:00',euWhen=(y,k,ri,ix)=>({t:euDay(y,k,ri,ix),k:euKick(k,ri,ix)}),euRi=(k,st,leg,md)=>EURL[k].findIndex(x=>x[0]===st&&(st==='lp'?x[1]===md:x[1]===(leg||0)));
+function euDay(y,k,ri,ix){if(isB(k))return bgWh(k,y,ri,ix).t;const N=EUC[k].lp,[st]=EURL[k][ri],fin=st==='f',d=fin?EUDF[k]:ri<N?EUDT[k][ri]:EUDK[ri-N],t=Date.UTC(d[0]<7?y+1:y,d[0]-1,d[1]),w=fin?d[2]:3,q=new Date(t).getUTCDay(),b=t+(((w-q+10)%7)-3)*DAY;if(fin)return b;if(k!=='UCL')return b+DAY;const tot=st==='lp'?18:st==='qf'?4:st==='sf'?2:8;return b-(st==='lp'&&ri===N-1?0:ix<tot/2?DAY:0)}
+const euKick=(k,ri,ix)=>EURL[k][ri][0]==='f'?'18:00':EURL[k][ri][0]==='lp'&&ri<EUC[k].lp-1&&ix%9<3?'18:45':'21:00',euWhen=(y,k,ri,ix)=>isB(k)?bgWh(k,y,ri,ix):({t:euDay(y,k,ri,ix),k:euKick(k,ri,ix)}),euRi=(k,st,leg,md)=>EURL[k].findIndex(x=>x[0]===st&&(st==='lp'?x[1]===md:x[1]===(leg||0)));
 /* ตำแหน่งของรอบบนเส้นเวลาฤดูกาล แทรกระหว่างนัดลีกที่วันแข่งคร่อมอยู่ ลำดับในบันทึกจึงตรงกับวันที่เสมอ */
 const EUAC=new WeakMap();
 function euAt(y,k,ri){const f=S.fx&&S.fx.y===y&&S.fx.list?S.fx:null,M=f?f.M0:38,key=k+ri;let c;if(f){c=EUAC.get(f);if(!c)EUAC.set(f,c={lg:f.list.filter(x=>!x.cup).map(x=>x.at)});if(c[key])return c[key]}
@@ -45,11 +45,12 @@ function euTidy(k,C,lock){const E=euPar(k,C.v).flat(),H=C.t.map(n=>euHm(n,C.l)),
 /* ---------- ผลการแข่งขัน ---------- */
 const euO=(C,n)=>oppC(n,C.l&&C.l[n]||LG0[n]||''),EUSC=new WeakMap(),euS=(C,n)=>{let c=EUSC.get(C);if(!c)EUSC.set(C,c={});return c[n]!=null?c[n]:c[n]=tStr(euO(C,n))},euRds=(k,C)=>{const q=euPar(k,C.v);return C.q?C.q.map(i=>q[i]):q},euKey=(k,ri)=>EURL[k][ri].join('');
 /* คู่แข่งขันของรอบ ri: [{H,A,ix,x,y,sf}] ผลมีเมื่อจบแล้ว */
-function euMs(k,C,ri){const[st,leg]=EURL[k][ri];if(st==='lp')return euRds(k,C)[ri].map(([a,b],ix)=>{const o={H:C.t[a],A:C.t[b],ix,ri,st};if(ri<C.n){const p=(ri*18+ix)*2;o.x=u36(C.r[p]);o.y=u36(C.r[p+1])}return o});
+function euMs(k,C,ri){if(isB(k))return bgMs(C,ri);const[st,leg]=EURL[k][ri];if(st==='lp')return euRds(k,C)[ri].map(([a,b],ix)=>{const o={H:C.t[a],A:C.t[b],ix,ri,st};if(ri<C.n){const p=(ri*18+ix)*2;o.x=u36(C.r[p]);o.y=u36(C.r[p+1])}return o});
  const T=euTies(k,C,st);if(!T)return[];return T.map((t,ix)=>{const sw=C.w&&C.w[st+ix],h=leg===1?!!sw:leg===2?!sw:true,o={H:h?t.a:t.b,A:h?t.b:t.a,ix,ri,st,leg,fin:st==='f'?1:0,tie:t},q=(C.K[euKey(k,ri)]||[])[ix];if(q){o.x=u36(q[0]);o.y=u36(q[1]);if(q[2]==='e')o.et=1;if(q[2]==='p')o.pk=[u36(q[3]),u36(q[4])]}return o})}
 /* ตารางรอบลีก  w: '' รวม h เหย้า a เยือน  n: หลังจบนัดที่ n */
 function euTab(k,C,w='',n=99){n=Math.min(n,C.n,EUC[k].lp);const ck='t'+w+n,c=euCh(C);if(c[ck])return c[ck];const T={};C.t.forEach(t=>T[t]={t,n:0,w:0,d:0,l:0,f:0,a:0,p:0,aw:0,ag:0,fm:[]});
  for(let i=0;i<n;i++)euMs(k,C,i).forEach(g=>[[g.H,g.x,g.y,1],[g.A,g.y,g.x,0]].forEach(([t,a,b,h])=>{const q=T[t],z=a>b?'W':a===b?'D':'L';q.fm.push({z,o:h?g.A:g.H,h,a,b});if(w&&(w==='h')!==!!h)return;q.n++;q.f+=a;q.a+=b;if(z==='W'){q.w++;q.p+=3;if(!h)q.aw++}else if(z==='D'){q.d++;q.p++}else q.l++;if(!h)q.ag+=a}));
+ if(isB(k)){/* ลีก: เรียงแบบเดียวกับตารางคะแนนของเกม */const F=C.F;if(F.r0&&!w&&n>=C.n)for(const t in T){const q=F.tb[t];Object.assign(T[t],{n:q[6],w:q[1],d:q[2],l:q[3],f:q[4],a:q[5],p:q[0]})}return c[ck]=Object.values(T).sort((a,b)=>b.p-a.p||(b.f-b.a)-(a.f-a.a)||b.f-a.f||a.t.localeCompare(b.t))}
  const st={};C.t.forEach(t=>st[t]=euS(C,t));return c[ck]=Object.values(T).sort((a,b)=>b.p-a.p||(b.f-b.a)-(a.f-a.a)||b.f-a.f||b.ag-a.ag||b.w-a.w||b.aw-a.aw||(n?0:st[b.t]-st[a.t])||a.t.localeCompare(b.t))}
 const euRank=(k,C)=>{const l=euTab(k,C).map(x=>x.t);(C.z||[]).forEach(([a,b])=>{const i=l.indexOf(a),j=l.indexOf(b);if(i>=0&&j>=0)[l[i],l[j]]=[b,a]});return l};
 /* สายน็อกเอาต์แบบจริง: 9/10 พบ 23/24, 11/12 พบ 21/22, 13/14 พบ 19/20, 15/16 พบ 17/18  ผู้ชนะพบ 7/8, 5/6, 3/4, 1/2 ตามลำดับ */

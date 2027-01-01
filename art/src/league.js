@@ -8,9 +8,9 @@ const LSW=new WeakMap(),lsH=s=>mix(s+'|'+(S.ws||0)),lsN=r=>r()+r()+r()-1.5,
 const LSP=[['all','ทั้งหมด','All'],['st','กองหน้า','Striker'],['w','ปีก','Winger'],['m','กองกลาง','Midfielder'],['fb','แบ็ก','Full-back'],['cb','เซ็นเตอร์แบ็ก','Centre-back'],['g','ผู้รักษาประตู','Goalkeeper']];
 const lsT0=t=>({t,n:0,gf:0,ga:0,cs:0,w:0,d:0,l:0,hp:0,hn:0,ap:0,an:0,sk:0,wr:0,wk:0,ub:0,uk:0,yc:0,rc:0,pg:0,fs:0,v:0,po:0,sh:0,ot:0,xg:0,xa:0,bc:0,pa:0,pt:0,co:0,fo:0,tk:0,it:0,cl:0,sv:0,da:0,rs:0,rn:0,sg:0,so:0}),/* สโมสรของทีม t  A.L บอกลีกของแต่ละทีมในถ้วยยุโรป */lsC=(A,t)=>oppC(t,A.L?A.L(t):A.lg);
 /* ข้อมูลของฤดูกาล f (S.fx หรือรายการใน S.rlH) นัดใหม่บวกเพิ่มจากของเดิม ไม่คิดใหม่ทั้งหมด */
-function lsGet(f){if(!f||!f.tb)return null;const key=f.rl||f.tb;let A=LSW.get(key);
- if(!A||A.id!==S.id){A={id:S.id,y:f.y,c:f.c,lg:f.lg,M0:f.M0,N:Object.keys(f.tb).sort(),n:0,P:new Map(),T:{},C:{},Q:[],q0:0};A.N.forEach(t=>A.T[t]=lsT0(t));LSW.set(key,A);lsLog(A).forEach(e=>{if(e.m.c!==A.c&&e.m.lg===A.lg)lsMine(A,e,2)});if(f.rl?f.r0:1)lsPre(A,f)}
- for(;f.rl&&A.n<f.rl.length;A.n++)mpRd(f,(f.r0||0)+A.n+1).forEach(g=>lsPair(A,g,(f.r0||0)+A.n+1));return A}
+function lsGet(f,ms){if(!f||!f.tb)return null;const key=f.rl||f.tb;let A=LSW.get(key);
+ if(!A||A.id!==S.id){A={rt:[],rv:(ri,t,x,v)=>{if(x&&ri!=null&&v>=6.7)(A.rt[ri]=A.rt[ri]||[]).push({t,p:x.p,v,g:x.z.g,a:x.z.a,mn:x.mn})},px:0,id:S.id,y:f.y,c:f.c,lg:f.lg,M0:f.M0,N:Object.keys(f.tb).sort(),n:0,P:new Map(),T:{},C:{},Q:[],q0:0};A.N.forEach(t=>A.T[t]=lsT0(t));LSW.set(key,A);lsLog(A).forEach(e=>{if(e.m.c!==A.c&&e.m.lg===A.lg)lsMine(A,e,2)});if(f.rl?f.r0:1)lsPre(A,f)}
+ /* ใส่ ms: คิดทีละช่วงสั้น ๆ  A.cold = ยังไม่ครบ */const t0=ms?performance.now():0;for(;f.rl&&A.n<f.rl.length;A.n++,A.px=0){const n=(f.r0||0)+A.n+1,g=mpRd(f,n);for(;A.px<g.length;A.px++){if(ms&&performance.now()-t0>ms){A.cold=1;return A}lsPair(A,g[A.px],n)}}A.cold=0;return A}
 const lsLog=A=>S.log.filter(e=>e.m&&!e.m.cup&&e.m.ys===A.y&&e.m.sd!=null),lsMe=(A,n)=>S.log.find(e=>e.m&&!e.m.cup&&e.m.ys===A.y&&e.m.c===A.c&&e.m.n===n);
 /* รายชื่อ แผน และช่วงที่แต่ละคนพักหรือเจ็บของทีม */
 function lsTeam(A,t){let c=A.C[t];if(c)return c;const o=lsC(A,t),q=squadOf(t,A.L?A.L(t):A.lg,A.y),X=xiPick(q,formOf(t)),h=p=>aHash((p.k||pKey(p))+'|'+A.y+'|'+(S.ws||0)),no=new Map([...noMap(q,S.nos&&S.nos.c===t?artNum(S):0,S.nos&&S.nos.c===t?S.nos.m:null)].map(([p,v])=>[pKey(p),v]));
@@ -46,18 +46,18 @@ function lsRate(L,U,V,gf,ga,r){const df=gf-ga,av=L.reduce((a,x)=>a+(x.p.o||72),0
  if(p.p==='G')v+=U.sv*.12-ga*.27+(ga?0:.4);else if(p.p==='D')v+=ga?-Math.min(.75,ga*.17):.5;else if(p.p==='M'&&!ga)v+=.12;
  v=6.55+v*w+(z.g-z.pg)*.86+z.pg*.62+z.a*.58-z.og*1.05-z.pm*.7-(z.y?.2:0)-(z.r?1.25:0);x.v=x.mn<8&&!z.g&&!z.a?null:+Math.max(4.1,Math.min(9.8,v)).toFixed(1);if(x.v){z.rs=x.v;z.rn=1}})}
 function lsPair(A,g,n){const TH=A.T[g.H],TA=A.T[g.A];if(!TH||!TA)return;lsRes(TH,1,g.x,g.y);lsRes(TA,0,g.y,g.x);
- if(g.H===A.c||g.A===A.c){const e=lsMe(A,n);if(e&&(e.m.h?e.m.us===g.x&&e.m.th===g.y:e.m.us===g.y&&e.m.th===g.x)){lsMine(A,e);return}}
+ if(g.H===A.c||g.A===A.c){const e=lsMe(A,n);if(e&&(e.m.h?e.m.us===g.x&&e.m.th===g.y:e.m.us===g.y&&e.m.th===g.x)){lsMine(A,e);A.Q[A.Q.length-1].ri=n-1;return}}
  const r=srng(lsH(g.H+'|'+g.A+'|'+A.y+'|'+n)>>>0||1);r();const c=[lsTeam(A,g.H),lsTeam(A,g.A)],G=[g.x,g.y],L=[lsXI(A,g.H,n,r),lsXI(A,g.A,n,r)],d=c[0].s-c[1].s;
  lsPlay(A,[g.H,g.A],L,G,r);const po=Math.max(.3,Math.min(.72,.5+d*.0029+.006+c[0].po-c[1].po+lsN(r)*.07)),U=[lsNum(c[0],d,1,G[0],G[1],po,r),lsNum(c[1],-d,0,G[1],G[0],1-po,r)];
- lsFull(A,[g.H,g.A],L,U,G,r)}
+ lsFull(A,[g.H,g.A],L,U,G,r,n)}
 /* คนยิง คนจ่าย ใบเตือน ของทั้งสองทีม */
 function lsPlay(A,t,L,G,r){for(const s of[0,1]){const l=L[s],o=L[1-s];if(!l)continue;l.forEach(x=>x.z=x.z||lsZ())}
  for(const s of[0,1]){const l=L[s],o=L[1-s];if(!l)continue;const at=l.filter(x=>x.p.p!=='G'),sc=x=>({st:5.7,w:3.9,m:2.1,fb:.7,cb:.9}[lsPos(x.p)]*Math.pow((x.p.o||70)/80,3)*lsFin(x.p)*x.mn/90),tk=at.filter(x=>!x.in).sort((a,b)=>sc(b)-sc(a))[0];
-  for(let i=0;i<G[s];i++){if(o&&r()<.035){const q=o.filter(x=>x.p.p==='D');if(q.length){const x=q[Math.floor(r()*q.length)];x.z.og++;if(l.E)l.E.push({k:'og',x});continue}}if(r()<.095&&tk){tk.z.g++;tk.z.pg++;A.T[t[s]].pg++;if(l.E)l.E.push({k:'pen',x:tk});continue}const w=pickW(at,sc,r),E={k:'goal',x:w};w.z.g++;if(l.E)l.E.push(E);if(r()<.74){/* ในถ้วย คนจ่ายต้องอยู่ในสนามพร้อมคนยิง */const q=at.filter(x=>x!==w&&(!l.E||Math.min(x.e,w.e)-Math.max(x.f,w.f)>0)),a=E.a=pickW(q,x=>({st:1.7,w:3.1,m:2.6,fb:1.6,cb:.4}[lsPos(x.p)]*lsCre(x.p)*Math.pow((x.p.o||70)/80,2)*x.mn/90),r);a.z.a++}}
+  for(let i=0;i<G[s];i++){if(o&&r()<.035){const q=o.filter(x=>x.p.p==='D');if(q.length){const x=q[Math.floor(r()*q.length)];x.z.og++;if(l.E)l.E.push({k:'og',x});continue}}if(r()<.095&&tk){tk.z.g++;tk.z.pg++;A.T[t[s]].pg++;if(l.E)l.E.push({k:'pen',x:tk});continue}const w=pickW(at,sc,r),E={k:'goal',x:w};w.z.g++;if(l.E)l.E.push(E);if(r()<.74){/* ในถ้วย คนจ่ายต้องอยู่ในสนามพร้อมคนยิง */const q=at.filter(x=>x!==w&&(!l.W||Math.min(x.e,w.e)-Math.max(x.f,w.f)>0)),a=E.a=pickW(q,x=>({st:1.7,w:3.1,m:2.6,fb:1.6,cb:.4}[lsPos(x.p)]*lsCre(x.p)*Math.pow((x.p.o||70)/80,2)*x.mn/90),r);a.z.a++}}
   if(r()<.03&&tk)tk.z.pm++;
   let y=0;{let q=r();const E=Math.exp(-1.72);let p=E,c=E;while(q>c&&y<7){y++;p*=1.72/y;c+=p}}const cw=x=>({g:.15,st:.7,w:.8,m:1.45,fb:1.4,cb:1.5}[lsPos(x.p)]*lsTmp(x.p)*Math.max(.3,x.mn/90));for(let i=0;i<y;i++){const x=pickW(l,cw,r);if(x.z.r)continue;if(x.z.y){if(r()<.25){x.z.r++;x.z.y++}continue}x.z.y++}if(r()<.042){const x=pickW(l.filter(x=>!x.in&&!x.z.r),cw,r);if(x){x.z.r++;x.mn=Math.min(x.mn,25+Math.floor(r()*62))}}}}
 function lsBase(A,t,l,ga){l.forEach(x=>{const z=x.z;z.ap=1;z.mn=x.mn;if(A){A.T[t].yc+=z.y;A.T[t].rc+=z.r}if(x.p.p==='G'){z.gc=ga;if(!ga&&x.mn>=60)z.cs=1}else if(x.p.p==='D'&&!ga&&x.mn>=60)z.cs=1})}
-function lsFull(A,t,L,U,G,r){lsCore(L,U,G,r);lsPut(A,t,L,U,G)}
+function lsFull(A,t,L,U,G,r,n){lsCore(L,U,G,r);lsPut(A,t,L,U,G);if(A.rv&&n)for(const s of[0,1])L[s].forEach(x=>x.v&&A.rv(n-1,t[s],x,x.v))}
 function lsCore(L,U,G,r){U[0].sv=Math.max(0,U[1].ot-G[1]);U[1].sv=Math.max(0,U[0].ot-G[0]);for(const s of[0,1]){lsBase(null,'',L[s],G[1-s]);lsDeep(L[s],U[s],G[1-s],r);lsRate(L[s],U[s],U[1-s],G[s],G[1-s],r)}
  const w=G[0]===G[1]?-1:G[0]>G[1]?0:1,al=[...L[0].map(x=>[x,0]),...L[1].map(x=>[x,1])].filter(q=>q[0].v&&(w<0||q[1]===w)).sort((a,b)=>b[0].v-a[0].v+(a[0].p.p==='G'?.45:0)-(b[0].p.p==='G'?.45:0))[0];if(al)al[0].z.mm=1}
 function lsPut(A,t,L,U,G){for(const s of[0,1]){const T=A.T[t[s]];L[s].forEach(x=>{T.yc+=x.z.y;T.rc+=x.z.r;lsAdd(A,t[s],x)});lsTm(T,U[s],U[1-s],G[s],G[1-s]);const v=L[s].filter(x=>x.v);T.rs+=v.reduce((a,x)=>a+x.v,0)/v.length;T.rn++}}
@@ -134,7 +134,7 @@ function lsRank(A,k,id,pos){const ck=[k,id,pos||'all',A.n,A.Q.length].join();if(
  if(k==='t')l=Object.values(A.T).filter(q=>q.n);else{let mx=0;for(const q of Object.values(A.T))mx=Math.max(mx,q.n);const mn=o.mn?mx*90*.38:1;l=[...A.P.values()].filter(q=>q.ap&&q.mn>=mn&&(!o.gk||q.pos==='g')&&(!pos||pos==='all'||q.pos===pos))}
  l=l.map(q=>({q,v:d[4](q)}));if(k==='p')l=l.filter(x=>x.v>0);return A.rk[ck]=l.sort((a,b)=>(o.lo?a.v-b.v:b.v-a.v)||t(b.q)-t(a.q)||(a.q.me?-1:b.q.me?1:0)||String(a.q.t+(a.q.p?pKey(a.q.p):'')).localeCompare(b.q.t+(b.q.p?pKey(b.q.p):'')))}
 /* ทีมที่ผู้เล่นอยู่ในฤดูกาลนั้น และแถวของผู้เล่นเอง */
-const lsIsMe=(A,k,q)=>k==='t'?q.t===A.c:A.P.has('me')?q.me:q.t===A.c;
+const lsIsMe=(A,k,q)=>{const c=A.mc!==undefined?A.mc:A.c;return k==='t'?q.t===c:A.P.has('me')?q.me:q.t===c};
 /* ---------- ชิ้นส่วนหน้าตา ---------- */
 const lsCol=c=>{const l=document.documentElement.dataset.mode==='light',b=c.c2||'#3E6B57',a=l&&lum(c.c1)>205?(lum(b)>205?'#3E6B57':b):c.c1;return mpKit([a])[0]},lsChv='<svg class="lqv" viewBox="0 0 10 16" aria-hidden="true"><path d="m2.500 2.500 5 5.500-5 5.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function lsAv(A,k,q,z){const c=lsC(A,q.t);if(k==='t')return`<span class="lqa" style="width:${z}px;height:${z}px">${crest(c,z-4)}</span>`;
