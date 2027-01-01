@@ -3,12 +3,14 @@
    g[1] หน้าถัดไป  g[-1] หน้าก่อนหน้า  สร้างตอนเริ่มปัดเท่านั้น จึงไม่มีอะไรทำงานเพิ่มตอนเลื่อนขึ้นลงปกติ */
 let SWP=null;
 const LFK=['all','match','career','family','money','big'];
-const swGm={root:()=>$('#game'),pane:()=>$('#gMain .swp'),cls:'swp',keys:()=>tab==='log'?LFK:SCATS.map(x=>x[0]),cur:()=>tab==='log'?logFilter:shopCat,
- html(k){const t=document.createElement('template'),a=[logFilter,logN,logMore,shopCat];try{if(tab==='log'){logFilter=k;logN=9;t.innerHTML=tabLog()}else{shopCat=k;t.innerHTML=tabShop()}}finally{[logFilter,logN,logMore,shopCat]=a}return t.content.querySelector('.swp').childNodes},
+/* หมวดเครื่องแต่งกายมีประเภทย่อย ปัดไล่ทีละประเภทก่อนไปหมวดถัดไป */
+const shKs=()=>SCATS.flatMap(x=>x[0]==='gear'?gsOrd().map(y=>'gear:'+y[0]):[x[0]]),shSet=k=>{const [a,b]=k.split(':');shopCat=a;if(b)gearSub=b};
+const swGm={root:()=>$('#game'),pane:()=>$('#gMain .swp'),cls:'swp',keys:()=>tab==='log'?LFK:shKs(),cur:()=>tab==='log'?logFilter:shopCat==='gear'?'gear:'+gearSub:shopCat,
+ html(k){const t=document.createElement('template'),a=[logFilter,logN,logMore,shopCat,gearSub];try{if(tab==='log'){logFilter=k;logN=9;t.innerHTML=tabLog()}else{shSet(k);t.innerHTML=tabShop()}}finally{[logFilter,logN,logMore,shopCat,gearSub]=a}return t.content.querySelector('.swp').childNodes},
  /* เลื่อนลงมาลึกแล้วปัด: หน้าใหม่เริ่มที่แถบเมนูย่อย จะได้เห็นว่าอยู่หมวดไหน */
  st(k,st){const r=this.root(),h=$('#gMain .hs'),y=Math.max(0,Math.round(h.getBoundingClientRect().top-r.getBoundingClientRect().top+st-($('.hud')?$('.hud').offsetHeight:66)));return Math.min(st,y)},
- mark(k){const h=$('#gMain .hs');h.querySelectorAll('button').forEach(b=>{const on=(b.dataset.lf||b.dataset.sc)===k;b.classList.toggle('on',on);if(b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',on);if(on)h.scrollTo({left:b.offsetLeft-h.offsetLeft-(h.clientWidth-b.offsetWidth)/2,behavior:calmFx()?'auto':'smooth'})})},
- go(k){if(tab==='log'){logFilter=k;logN=40}else shopCat=k;renderMain();this.mark(k)}};
+ mark(k){const h=$('#gMain .hs');h.querySelectorAll('button').forEach(b=>{const on=(b.dataset.lf||b.dataset.sc)===k.split(':')[0];b.classList.toggle('on',on);if(b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',on);if(on)h.scrollTo({left:b.offsetLeft-h.offsetLeft-(h.clientWidth-b.offsetWidth)/2,behavior:calmFx()?'auto':'smooth'})})},
+ go(k){if(tab==='log'){logFilter=k;logN=40}else shSet(k);renderMain();this.mark(k)}};
 const swMp={root:()=>$('#mpg'),pane:()=>$('#mpC'),cls:'mpc',keys:()=>MPT.map(x=>x[0]),cur:()=>MPG.tab,
  html(k){const t=document.createElement('template');t.innerHTML=MPT.find(x=>x[0]===k)[2](mpData(MPG.e));return t.content.childNodes},
  st(k,st){const y=mpTopY();return st>=y-2?Math.max(y,MPG.st[k]||0):st},
@@ -19,7 +21,7 @@ const swOn=()=>SIM||SAL?null:MPG?swMp:LSG?LSG.d?null:swLs:S&&!S.dead&&!$('#game'
 function swOwn(t,r){for(;t&&t!==r;t=t.parentElement){if(t.matches('input,select,.rng'))return true;if(t.scrollWidth>t.clientWidth+1&&/auto|scroll/.test(getComputedStyle(t).overflowX))return true}return false}
 function swStart(e){if(SWP){if(SWP.an)SWP.fin();else if(SWP.lk){swBack();return}SWP=null}if(e.touches.length!==1)return;const c=swOn(),p=e.touches[0];if(!c||p.clientX<14||swOwn(e.target,c.root()))return;SWP={c,x:p.clientX,y:p.clientY,d:0,g:{},l:[]}}
 function swGhost(w,s){if(s in w.g)return w.g[s];const c=w.c,k=w.keys[w.i+s];if(!k)return w.g[s]=null;let n;try{n=[...c.html(k)]}catch(x){console.error(x);return w.g[s]=null}
- const b=document.createElement('div'),q=document.createElement('div');b.className='swn';b.setAttribute('aria-hidden','true');b.inert=true;q.className='wrap';const v=c.cls==='mpc'?q:q.appendChild(document.createElement('div'));v.classList.add(c.cls);v.append(...n.map(imp));b.append(q);b.style.transform=`translate3d(${s*w.W}px,0,0)`;b.style.top=w.top+'px';w.r.append(b);
+ const b=document.createElement('div'),q=document.createElement('div');b.className='swn';b.setAttribute('aria-hidden','true');b.inert=true;q.className='wrap';const v=c.cls==='mpc'?q:q.appendChild(document.createElement('div'));v.classList.add(c.cls);v.append(...n.map(imp));b.append(q);b.style.transform=`translate3d(${s*w.W}px,0,0)`;b.style.top=w.top+'px';w.r.append(b);gsMid(b.querySelector('.gsb'));
  let st=c.st(k,w.st);if(c===swGm)st=Math.max(0,Math.min(st,w.top+v.offsetHeight+parseFloat(getComputedStyle(w.r).paddingBottom)-w.r.clientHeight));b.style.top=w.top+w.st-st+'px';toys(b);return w.g[s]={b,k,st}}
 function swLock(w,s){const c=w.c,r=w.r=c.root(),p=w.p=c.pane();glideStop();w.lk=1;w.st=r.scrollTop;w.W=r.clientWidth;w.keys=c.keys();w.i=w.keys.indexOf(c.cur());w.top=p.getBoundingClientRect().top-r.getBoundingClientRect().top+w.st;swGhost(w,s)}
 function swDraw(w){w.f=0;const s=w.d<0?1:-1,g=w.d?swGhost(w,s):null,d=w.d&&!g?w.d*.24:w.d;w.s=d;w.p.style.transform=`translate3d(${d}px,0,0)`;for(const k of[1,-1]){const o=w.g[k];if(o)o.b.style.transform=`translate3d(${k===s&&w.d?d+k*w.W:k*w.W*1.2}px,0,0)`}}

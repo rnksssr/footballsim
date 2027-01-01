@@ -1,0 +1,101 @@
+/* ---------- อุปกรณ์สวมใส่ ----------
+   เพิ่มต่อท้าย SHOP ของเดิม  sl = ช่องที่สวม  st = ค่าพลังที่เพิ่ม  gk = ใช้ได้เฉพาะผู้รักษาประตู
+   ระดับ: เริ่มต้น +1, กลาง +2 ถึง +3, ท็อป +4 ถึง +5, สั่งทำเฉพาะตัว +6 (ถุงเท้า สนับแข้ง ฯลฯ ต่ำกว่ารองเท้าเสมอ) */
+const EQSL=[['boot',['รองเท้าสตั๊ด','Boots']],['glove',['ถุงมือประตู','GK gloves']],['sock',['ถุงเท้า','Socks']],['shin',['สนับแข้ง','Shin guards']],['base',['ชุดรัดกล้ามเนื้อ','Base layer']],['tech',['อุปกรณ์เสริม','Accessories']],['fit',['ชุดซ้อมและลำลอง','Training & casual']]];
+/* ของเดิมย้ายเข้าช่องของตัวเอง และชุดที่เคยไม่มีค่าพลังก็มีแล้ว */
+const GOLD_={g_gloves:{sl:'glove'},g_shin:{sl:'shin'},g_grip:{sl:'sock'},g_comp:{sl:'base'},g_track:{sl:'fit',st:{phy:1,pas:1}},g_tech:{sl:'fit',st:{pac:1,dri:1}},g_jersey:{sl:'fit',st:{sho:1,dri:1}},g_stone:{sl:'fit',st:{def:1,phy:1,pas:1}},g_suit:{sl:'fit',st:{pas:2,dri:1}}};
+SHOP.forEach(x=>GOLD_[x.id]&&Object.assign(x,GOLD_[x.id]));
+/* [รหัส, ชื่อไทย, ชื่ออังกฤษ (ว่าง = เหมือนไทย), ราคา, ค่าพลัง, อื่น ๆ] */
+const GNEW={boot:[
+ ['g_gs','Grand Sport ไก่ชน','Grand Sport Kai Chon',990,{phy:1}],
+ ['g_pan','Pan Mach X','',1190,{pac:1}],
+ ['g_cleag','adidas Copa Pure 2 League','',2700,{pas:1}],
+ ['g_pleag','adidas Predator League','',2900,{sho:1}],
+ ['g_fmatch','PUMA Future 8 Match','',2900,{dri:1}],
+ ['g_tacad','Nike Tiempo Legend 10 Academy','',3100,{def:1}],
+ ['g_mona','Mizuno Monarcida Neo III Select','',3900,{pas:1,dri:1}],
+ ['g_velo','Umbro Velocita 6 League','',4200,{pac:1,phy:1}],
+ ['g_mund','adidas Copa Mundial','',5900,{def:1,phy:1}],
+ ['g_asics','ASICS DS Light X-Fly Pro 2','',6200,{pas:1,phy:1}],
+ ['g_king','PUMA King Ultimate','',7900,{def:2,phy:1}],
+ ['g_skx','Skechers SKX 2','',7900,{pas:2,phy:1}],
+ ['g_magn','Under Armour Magnetico Elite 5','',8200,{dri:1,def:1,pas:1}],
+ ['g_razor','Skechers Razor 2 Elite','',8500,{pac:2,def:1}],
+ ['g_lotto','Lotto Solista 100','',10200,{def:2,phy:2}],
+ ['g_furon9','New Balance Furon v9 Elite','',10500,{pac:2,sho:2}],
+ ['g_tekela','New Balance Tekela v5 Elite','',10500,{pas:3,dri:1}],
+ ['g_alpha','Mizuno Alpha III Elite','',10900,{pac:2,phy:2}],
+ ['g_maestro','Nike Tiempo Maestro Elite','',10900,{def:2,pas:2}],
+ ['g_future9','PUMA Future 9 Ultimate','',10900,{dri:3,pas:1}],
+ ['g_ultra7','PUMA Ultra Nitro 7 Ultimate','',10900,{pac:2,def:2}],
+ ['g_phan6','Nike Phantom 6 Elite','',11500,{sho:3,dri:1}],
+ ['g_vap17','Nike Mercurial Vapor 17 Elite','',11500,{pac:3,sho:1}],
+ ['g_pred26','adidas Predator 26 Elite','',13500,{sho:3,pas:2}],
+ ['g_f50h','adidas F50 Hyperfast Elite','',13500,{pac:3,dri:2}],
+ ['g_sup11','Nike Mercurial Superfly 11 Elite','',13900,{pac:4,sho:1}],
+ ['g_mspd','สตั๊ดสั่งทำเฉพาะเท้า สายความเร็ว','Made-to-measure speed boots',28e4,{pac:4,dri:2},{hp:3}],
+ ['g_msho','สตั๊ดสั่งทำเฉพาะเท้า สายยิงประตู','Made-to-measure striker boots',28e4,{sho:4,pac:2},{hp:3}],
+ ['g_mpas','สตั๊ดสั่งทำเฉพาะเท้า สายทำเกม','Made-to-measure playmaker boots',28e4,{pas:4,dri:2},{hp:3}],
+ ['g_mdri','สตั๊ดสั่งทำเฉพาะเท้า สายเลี้ยงบอล','Made-to-measure dribbler boots',28e4,{dri:4,pac:2},{hp:3}],
+ ['g_mdef','สตั๊ดสั่งทำเฉพาะเท้า สายเกมรับ','Made-to-measure defender boots',28e4,{def:4,phy:2},{hp:3}],
+ ['g_mgk','สตั๊ดสั่งทำเฉพาะเท้า ผู้รักษาประตู','Made-to-measure goalkeeper boots',28e4,{def:2,dri:2,pas:2},{hp:3,gk:1}]],
+glove:[
+ ['g_gkeep','ถุงมือ KEEPERsport Champ','KEEPERsport Champ gloves',1500,{sho:1}],
+ ['g_gcopa','ถุงมือ adidas Copa Pro','adidas Copa Pro gloves',2400,{sho:1,dri:1}],
+ ['g_gstor','ถุงมือ Storelli Gladiator Pro 3','Storelli Gladiator Pro 3 gloves',4900,{sho:2,pac:1,phy:1}],
+ ['g_gpuma','ถุงมือ PUMA Future Ultimate NC','PUMA Future Ultimate NC gloves',5200,{def:3,pac:1}],
+ ['g_gnike','ถุงมือ Nike Phantom Elite','Nike Phantom Elite gloves',5500,{def:2,pac:2}],
+ ['g_guhl','ถุงมือ uhlsport Powerline Supergrip+ HN','uhlsport Powerline Supergrip+ HN gloves',5500,{sho:2,dri:2}],
+ ['g_greu','ถุงมือ Reusch Attrakt Gold X Evolution','Reusch Attrakt Gold X Evolution gloves',6900,{sho:3,def:2}],
+ ['g_gmade','ถุงมือสั่งทำเฉพาะมือ','Made-to-measure gloves',12e4,{sho:3,def:2,pac:1},{hp:3}]],
+sock:[
+ ['g_kgte','ถุงเท้ากันลื่น Gain The Edge','Gain The Edge grip socks',450,{pac:1}],
+ ['g_ktape','ถุงเท้ากันลื่น Tapedesign','Tapedesign grip socks',890,{dri:1}],
+ ['g_ktab','ถุงเท้าฟุตบอล Tabio','Tabio football socks',990,{pas:1}],
+ ['g_knike','ถุงเท้ากันลื่น Nike Grip Vapor Strike','Nike Grip Vapor Strike socks',1300,{pac:1,sho:1}],
+ ['g_kliit','ถุงเท้า Liiteguard PRO-TECH','Liiteguard PRO-TECH socks',1500,{phy:1,def:1}],
+ ['g_ksox','ถุงเท้ากันลื่น SoxPro Ultra','SoxPro Ultra grip socks',1500,{dri:1,pas:1}],
+ ['g_kstor','ถุงเท้ากันลื่น Storelli SpeedGrip','Storelli SpeedGrip socks',1900,{pac:2}],
+ ['g_kmade','ถุงเท้ารัดน่องทอตามสัดส่วนขา','Custom-knit compression socks',12e3,{pac:1,dri:1,phy:1}]],
+shin:[
+ ['g_stiro','สนับแข้ง adidas Tiro','adidas Tiro shin guards',790,{phy:1}],
+ ['g_sgf','สนับแข้ง G-Form Pro-S Blade','G-Form Pro-S Blade shin guards',1900,{def:1,phy:1}],
+ ['g_ssup','สนับแข้ง Nike Mercurial Flylite Superlock','Nike Mercurial Flylite Superlock shin guards',2300,{def:1,pac:1}],
+ ['g_sgfe','สนับแข้ง G-Form Pro-S Elite','G-Form Pro-S Elite shin guards',2600,{def:2}],
+ ['g_scar','สนับแข้งคาร์บอนสั่งทำ','Custom carbon shin guards',12e3,{def:2,phy:1}],
+ ['g_sfam','สนับแข้งสั่งทำลายรูปครอบครัว','Custom shin guards with family photo',15e3,{def:1,phy:1,dri:1},{hp:4}],
+ ['g_s3d','สนับแข้งพิมพ์ 3 มิติจากสแกนขา','3D-printed shin guards from a leg scan',45e3,{def:2,phy:1,pac:1}]],
+base:[
+ ['g_bpuma','เสื้อชั้นในกีฬา PUMA Liga','PUMA Liga base layer',1100,{def:1}],
+ ['g_bua','เสื้อรัดกล้ามเนื้อ Under Armour HeatGear','Under Armour HeatGear compression top',1500,{phy:1}],
+ ['g_badi','เสื้อรัดกล้ามเนื้อ adidas Techfit','adidas Techfit compression top',2300,{phy:1,pac:1}],
+ ['g_bstor','กางเกงกันกระแทก Storelli BodyShield','Storelli BodyShield sliders',3200,{def:2}],
+ ['g_bxu','กางเกงรัดกล้ามเนื้อ 2XU MCS','2XU MCS compression tights',4200,{pac:2}],
+ ['g_bskin','ชุดรัดกล้ามเนื้อ SKINS Series-5','SKINS Series-5 compression set',6500,{phy:2,pac:1}],
+ ['g_bmade','ชุดรัดกล้ามเนื้อวัดตัวตัด','Made-to-measure compression set',38e3,{phy:2,pac:1,sho:1}]],
+tech:[
+ ['g_tnose','แผ่นแปะจมูกช่วยหายใจ','Nasal strips',350,{phy:1}],
+ ['g_thead','แถบคาดผมกีฬา','Sports headband',450,{dri:1}],
+ ['g_ttape','เทปพยุงกล้ามเนื้อ KT Tape Pro','KT Tape Pro kinesiology tape',690,{pac:1}],
+ ['g_tglov','ถุงมือกันหนาวสำหรับผู้เล่น','Outfield winter gloves',900,{pas:1}],
+ ['g_tank','ปลอกพยุงข้อเท้า McDavid','McDavid ankle brace',1200,{def:1}],
+ ['g_tguard','เฮดการ์ดกันกระแทกศีรษะ','Protective headguard',2200,{def:1,phy:1}],
+ ['g_tcat','เสื้อกั๊ก GPS Catapult One','Catapult One GPS vest',8500,{pac:1,phy:1}],
+ ['g_tplay','เซนเซอร์ติดรองเท้า Playermaker','Playermaker boot sensors',8900,{pas:1,dri:1}],
+ ['g_twhoop','สายรัดข้อมือ WHOOP','WHOOP fitness band',9900,{phy:2}],
+ ['g_tstat','เสื้อกั๊ก GPS STATSports Apex','STATSports Apex GPS vest',11500,{pac:1,phy:1,def:1}],
+ ['g_tsole','แผ่นรองเท้าหล่อตามฝ่าเท้า','Custom-moulded insoles',22e3,{pac:1,sho:1,pas:1}],
+ ['g_tmask','หน้ากากคาร์บอนสั่งทำ','Custom carbon face mask',28e3,{def:2,phy:1}],
+ ['g_tnorm','รองเท้าบูตนวดฟื้นฟู Normatec Elite','Normatec Elite recovery boots',42e3,{phy:3}]],
+fit:[
+ ['g_fwarx','เสื้อซ้อม Warrix','Warrix training shirt',890,{def:1}],
+ ['g_fliga','เสื้อซ้อม PUMA teamLIGA','PUMA teamLIGA training shirt',1100,{pac:1}],
+ ['g_fdril','เสื้อซ้อมแขนยาว Nike Strike','Nike Strike drill top',2400,{dri:1}],
+ ['g_fzne','เสื้อฮู้ด adidas Z.N.E.','adidas Z.N.E. hoodie',5900,{phy:1,def:1}],
+ ['g_fcoat','เสื้อโค้ตยาวข้างสนาม','Long touchline coat',8500,{phy:2}],
+ ['g_fpuff','แจ็กเก็ตขนเป็ด The North Face Nuptse','The North Face Nuptse down jacket',13900,{phy:2,def:1}],
+ ['g_fsens','ชุดซ้อมทอติดเซนเซอร์','Sensor-knit training kit',95e3,{pac:1,phy:1,sho:1,dri:1}],
+ ['g_fsav','สูทสั่งตัดจาก Savile Row','Bespoke Savile Row suit',32e4,{sho:1,pas:2,dri:1},{hp:4,fa:1}]]};
+for(const sl in GNEW)GNEW[sl].forEach(([id,th,en,p,st,o])=>SHOP.push({id,cat:'gear',sl,st,n:[th,en||th],p,hp:1,own:1,...(sl==='glove'?{gk:1}:{}),...o}));
+/* เซฟเก่ามีช่องอุปกรณ์เสริมช่องเดียว ย้ายของเข้าช่องใหม่ แล้วสวมของที่มีอยู่ในช่องที่ยังว่างให้ครั้งเดียว */
+function eqMove(s){if(s.eqv===2)return;s.eqv=2;const e=s.eq,b=e.boot,a=SHM[e.acc];if(a&&a.sl)e[a.sl]=a.id;delete e.acc;eqAuto(s);if(!b)delete e.boot}
