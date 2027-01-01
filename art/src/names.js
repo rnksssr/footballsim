@@ -32,7 +32,7 @@ const NXL=Object.fromEntries(`ไทย|ณัฐวุฒิ/Nattawut,วรช
 อินเดีย|Manvir,Lallianzuala,Udanta,Anwar,Pritam,Subhasish,Akash,Naorem,Brandon,Ashique,Glan,Suresh,Liston,Jeakson,Vishal,Sahal|Chhetri,Jhingan,Bose,Roy,Ghosh,Patel,Mehta,Verma,Yadav,Mishra,Joshi,Pillai,Menon,Rao,Iyer,Bhat,Chauhan,Fernandes,Dsouza,Colaco,Mondal,Sarkar,Halder,Biswas,Barla,Rai,Tamang,Lama,Gurung,Rana,Malik,Khan,Ansari,Kotal,Kuruniyan,Samad`.split('\n').map(l=>{const[c,m,s]=l.split('|'),a=t=>t.split(',').map(x=>x.includes('/')?x.split('/'):x);return[c,{m:a(m),l:a(s)}]}));
 let nmCt='';
 /* ลำดับสุ่มเหมือนเดิมทุกครั้ง เพิ่มแค่จำว่าได้ประเทศไหน */
-function genName(home,r){let c=C.find(x=>x.n===(CTRYALT[home]||home));nmCt=home;if(!c||r()<.2){c=C[Math.floor(r()*C.length)];nmCt=c.n}
+function genName(home,r){let c=C.find(x=>x.n===(CTRYALT[home]||home));if(!c&&EUXL['ลีกสูงสุด'+home])c=NXL[home];nmCt=home;if(!c||r()<.2){c=C[Math.floor(r()*C.length)];nmCt=c.n}
  return nmJoin(c.m[Math.floor(r()*c.m.length)],c.l[Math.floor(r()*c.l.length)])}
 function nmJoin(f,l){if(!Array.isArray(f)&&!Array.isArray(l))return f+' '+l;const a=x=>Array.isArray(x)?x:[x,x];return[a(f)[0]+' '+a(l)[0],a(f)[1]+' '+a(l)[1]]}
 /* ชื่อสั้นที่แสดงบนสนาม: ฝรั่งใช้นามสกุล ไทยใช้ชื่อต้น จึงเก็บทั้งสองภาษา */
