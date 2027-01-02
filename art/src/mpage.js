@@ -270,7 +270,7 @@ function mpOpen(id){const e=S&&S.log.find(x=>x.i===id);if(!e||!e.m)return;spShut
  <div class="mpt"><div class="in" role="tablist">${MPT.map(([k,l])=>`<button role="tab" data-mpt="${k}">${tx(l)}</button>`).join('')}</div></div><div class="wrap mpc" id="mpC"></div>`;
  el.classList.remove('hid');el.scrollTop=0;MPG.k=-1;mpTabs();mpScr();if(el.animate&&!calmFx())el.animate([{transform:'translateX(28px)',opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)'});
  /* เปิดหน้าก่อน แล้วค่อยคำนวณสถิติทั้งเกม (ราว 0.1 วินาที) */
- const go=MPG;requestAnimationFrame(()=>setTimeout(()=>{if(MPG===go)mpDraw()},MPD.has(e)?0:30))}
+ const go=MPG;requestAnimationFrame(()=>setTimeout(()=>{if(MPG===go&&S)mpDraw()},MPD.has(e)?0:30))}
 function mpTabs(){const t=$('#mpg .mpt .in');t.querySelectorAll('button').forEach(b=>{const on=b.dataset.mpt===MPG.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);if(on){const x=b.offsetLeft-(t.clientWidth-b.offsetWidth)/2;t.scrollTo({left:x,behavior:calmFx()||MPG.k<0?'auto':'smooth'})}})}
 function mpDraw(){const c=$('#mpC');let D;try{D=mpData(MPG.e);c.innerHTML=MPT.find(x=>x[0]===MPG.tab)[2](D)}catch(x){console.error(x);c.innerHTML=mpCard('',`<div class="emp"><p>${tr('โหลดรายละเอียดของนัดนี้ไม่ได้','Could not load the details of this match')}</p></div>`)}toys(c)}
 const mpTopY=()=>{const el=$('#mpg'),h=el.querySelector('.mpH');return h.offsetTop+h.offsetHeight+8-el.querySelector('.mpb').offsetHeight};
