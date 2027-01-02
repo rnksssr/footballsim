@@ -21,7 +21,7 @@ function tbRound(f,c,res,M){if(!f.tb)return;const lg=c.lg,ns=Object.keys(f.tb),N
  f.rl.push(rd);if(res&&!M)f.np=tbPlan(f,c)}
 /* เก็บตารางของฤดูกาลที่จบหรือทีมที่ย้ายออก เท่าอายุของบันทึกแมตช์ */
 function mpArc(f){if(!f||!f.tb||!f.i)return;try{bgTake(f)}catch(e){console.error(e)}S.rlH=[{y:f.y,c:f.c,lg:f.lg,M0:f.M0,r0:f.rl?f.r0||0:f.M0,rl:f.rl||[],tb:f.tb},...(S.rlH||[]).filter(x=>x.y>=f.y-2&&!(x.y===f.y&&x.c===f.c))].slice(0,5)}
-function fxEnd(){mpArc(S.fx);S.fx = null}
+function fxEnd(){sxCut();mpArc(S.fx);S.fx = null}
 const mhK=m=>[m.ys,m.n||m.nn||0,m.h,m.us,m.th,m.cup||0,m.fin||0];
 function mhAdd(e){const m=e&&e.m;if(!m||!m.c)return;if(m.cup&&S.fx)m.nn=(S.fx.off||0)+(S.fx.md||0);const k=m.c+'|'+m.o,h=S.mh=S.mh||{};h[k]=[mhK(m),...(h[k]||[])].slice(0,10);const l=Object.keys(h);if(l.length>170)l.sort((a,b)=>h[a][0][0]-h[b][0][0]).slice(0,l.length-140).forEach(q=>delete h[q])}
 

@@ -46,11 +46,11 @@ function bgList(c,off){const k=bgKey(c.lg);if(!k)return null;let rec;try{const R
 function bgNext(f,c){const rec=bgRec(f.y).L[bgKey(f.lg)],g=bgSch(rec.t.length,rec.s)[f.rl.length];return g?g.filter(([a,b])=>rec.t[a]!==c.n&&rec.t[b]!==c.n).map(([a,b])=>b36(a)+b36(b)).join(''):''}
 function mkFix(){const c=club();if(!c||!ph('pro','manager')){fxEnd();return}
  const r=LGR[c.lg],M0=r?r[1]:34,opp=lgTeams(c.lg).filter(n=>n!==c.n);if(!opp.length){fxEnd();return}
- if(S.fx&&S.fx.c!==c.n)mpArc(S.fx);const old=S.fx&&S.fx.y===S.yr?S.fx:null;
+ if(S.fx&&S.fx.c!==c.n){sxCut();mpArc(S.fx)}const old=S.fx&&S.fx.y===S.yr?S.fx:null,ca=old&&old.c===c.n?old:sxSum(sxNow());
  const from=Math.min(S.prog,.9),M=Math.max(1,Math.round(M0*(1-from))),sc=bgList(c,M0-M);let list=sc||[],p=0;
  if(!sc){const sh=opp.slice().sort(()=>R()-.5);while(list.length<M){sh.forEach((n,i)=>list.push({o:n,h:(i+p)%2}));p++}}
  list=list.slice(0,M).map((m,i)=>Object.assign(m,{at:+(from+.03+(i+.5)*((.95-from)/M)).toFixed(4)}));
- S.fx={y:S.yr,c:c.n,lg:c.lg,M0,off:M0-M,md:0,list,i:0,apps:old?old.apps:0,st:old?old.st:0,g:old?old.g:0,a:old?old.a:0,rs:old?old.rs:0,mom:old?old.mom:0,w:0,d:0,l:0,gf:0,ga:0,pts:0,inj:S.inj||0,out:old?old.out:0,...(sc?{sc:1}:{})};tbInit(S.fx,c);euSetup(S.fx,c)}
+ S.fx={y:S.yr,c:c.n,lg:c.lg,M0,off:M0-M,md:0,list,i:0,ln:S.loan?1:0,apps:ca.apps||0,st:ca.st||0,g:ca.g||0,a:ca.a||0,rs:ca.rs||0,mom:ca.mom||0,w:0,d:0,l:0,gf:0,ga:0,pts:0,inj:S.inj||0,out:old?old.out:0,...(sc?{sc:1}:{})};tbInit(S.fx,c);euSetup(S.fx,c)}
 /* อันดับจบฤดูกาลของลีกใหญ่ พร้อมจดรองแชมป์และแต้ม */
 /* ตราของรายการ */
 function euBadge(k,sz=26){if(isB(k))return lgBadge(bgL(k),sz);const E=EUC[k];return lgBadgeSVG(E.s,E.c1,E.c2,E.n[1],sz)}
