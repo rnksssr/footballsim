@@ -13,7 +13,7 @@ const swGm={root:()=>$('#game'),/* ปัดระหว่างประเภ
  mark(k){const h=$('#gMain .hs');h.querySelectorAll('button').forEach(b=>{const on=(b.dataset.lf||b.dataset.sc)===k.split(':')[0];b.classList.toggle('on',on);if(b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',on);if(on)h.scrollTo({left:b.offsetLeft-h.offsetLeft-(h.clientWidth-b.offsetWidth)/2,behavior:calmFx()?'auto':'smooth'})});const q=k.startsWith('gear:')&&$('#gMain .gsb');if(q){q.querySelectorAll('button').forEach(b=>{const on='gear:'+b.dataset.gs===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});gsMid(q,true)}},
  go(k){gsSm=this.inr(this.cur(),k);if(tab==='log'){logFilter=k;logN=40}else shSet(k);renderMain();this.mark(k)}};
 const swMp={root:()=>$('#mpg'),pane:()=>$('#mpC'),cls:'mpc',keys:()=>MPT.map(x=>x[0]),cur:()=>MPG.tab,
- html(k){const t=document.createElement('template');t.innerHTML=mpBody(k,mpData(MPG.e));return t.content.childNodes},
+ html(k){const t=document.createElement('template');t.innerHTML=MPT.find(x=>x[0]===k)[2](mpData(MPG.e));return t.content.childNodes},
  st(k,st){const y=mpTopY();return st>=y-2?Math.max(y,MPG.st[k]||0):st},
  mark(k){const a=MPG.tab;MPG.tab=k;mpTabs();MPG.tab=a},
  go(k){MPG.st[MPG.tab]=$('#mpg').scrollTop;MPG.tab=k;mpDraw()}};
