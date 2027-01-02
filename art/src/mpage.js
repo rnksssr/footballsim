@@ -107,7 +107,7 @@ const mpGk=s=>s?'#FF9F4C':'#FFD23D';
 document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="mpS"><path d="${SHP}"/></clipPath></defs></svg>`);
 function mpFace(D,q,z,rt){const t=q.s?D.A:D.H,me=q.p.me&&!D.m.mg;return`<span class="mpf" style="width:${z}px;height:${z}px">${me?avt(Object.assign(lkMe(S),kitOf(t),{num:0,nm:0}),z):`<span class="dsc">${mpSh(t,q.no,q.p.p==='G'?mpGk(q.s):0,Math.round(z*.72))}</span>`}${rt?rtB(q,D):''}${crest(t,Math.round(z*.36))}</span>`}
 /* ชื่อยาวย่อตัวอักษรลงให้คำที่ยาวที่สุดพอดีช่อง ไม่หั่นกลางคำ */
-const mpW=()=>Math.min(innerWidth,480);let mpCv=null;
+let mpCv=null;
 function mpFit(t,z,max,lo=9){const g=mpCv||(mpCv=document.createElement('canvas').getContext('2d'));g.font=`500 ${z}px "FLS Digits",Mitr,"Noto Sans Thai",sans-serif`;const w=Math.max(...String(t).split(/[\s-]+/).map(x=>g.measureText(x).width))*1.02;return w>max?` style="font-size:${Math.max(lo,z*max/w).toFixed(1)}px"`:''}
 const mpN=n=>mpFit(n,14.5,(mpW()-(mpW()>374?232:192))/2);
 const mpCard=(h,b,c='')=>`<section class="pf mpk ${c}">${h?`<h2>${h}</h2>`:''}${b}</section>`,mpComp=m=>m.cup?tx(EUC[m.cup].n):lgn(m.lg),mpBdg=(m,z)=>m.cup?euBadge(m.cup,z):lgBadge(m.lg,z);
@@ -196,7 +196,7 @@ function mpCom(D){D.gw=new Map();const {d,m,H,A,M,sc}=D,T=[H,A],r=srng(((D.sd^0x
  const ht=d.ht;add(99,1,'mk',-1,tr(`จบครึ่งแรก ${tn(0)} ${ht[0]}-${ht[1]} ${tn(1)}`,`Half-time: ${tn(0)} ${ht[0]}-${ht[1]} ${tn(1)}`),{ic:evIc('whis',28),big:1,m:tr('พัก','HT')});add(45,2,'mk',-1,tr('เริ่มครึ่งหลัง','The second half is under way'),{ic:evIc('whis',28),m:"46'",big:1});
  add(199,2,'mk',-1,tr(`จบเกม ${tn(0)} ${sc[0]}-${sc[1]} ${tn(1)}`,`Full-time: ${tn(0)} ${sc[0]}-${sc[1]} ${tn(1)}`),{ic:evIc('whis',28),big:1,m:tr('จบ','FT')});
  return D.com=L_.sort((a,b)=>b.T-a.T||b.ord-a.ord)}
-function mpComH(D){const L_=(D.comL===lang?D.com:(D.comL=lang,mpCom(D))),K=mpKit(D.kit),all=MPG.ca,l=all?L_:L_.filter(x=>x.big);return`<div class="seg mpsg">${[[0,tr('จังหวะสำคัญ','Key events')],[1,tr('ทั้งหมด','All')]].map(([k,t])=>`<button data-mpc="${k}" class="${!!k===!!all?'on':''}" aria-pressed="${!!k===!!all}">${t}</button>`).join('')}</div><section class="pf mpk cmt">${l.map(x=>`<div class="cm ${x.k}"${x.s>=0?` style="--c:${K[x.s]}"`:''}><time>${x.m}</time><i>${x.ic||'<b class="dm"></b>'}</i><p>${x.t}</p></div>`).join('')}</section>`}
+function mpComH(D){const L_=(D.comL===lang?D.com:(D.comL=lang,mpCom(D))),K=mpKit(D.kit),all=MPG.ca,l=all?L_:L_.filter(x=>x.big);return`<div class="seg mpsg">${[[0,tr('จังหวะสำคัญ','Key events')],[1,tr('ทั้งหมด','All')]].map(([k,t])=>`<button data-mpc="${k}" class="${!!k===!!all?'on':''}" aria-pressed="${!!k===!!all}">${t}</button>`).join('')}</div>${(WDN?[l.filter(x=>x.h>1),l.filter(x=>x.h<2)]:[l]).map(l=>`<section class="pf mpk cmt">${l.map(x=>`<div class="cm ${x.k}"${x.s>=0?` style="--c:${K[x.s]}"`:''}><time>${x.m}</time><i>${x.ic||'<b class="dm"></b>'}</i><p>${x.t}</p></div>`).join('')}</section>`).join('')}`}
 
 /* ---------- หน้าย่อย: ไลน์อัพ ---------- */
 /* ผลงานของตัวสำรอง ต่อท้ายนาทีที่ลงสนาม */
@@ -272,7 +272,10 @@ function mpOpen(id){const e=S&&S.log.find(x=>x.i===id);if(!e||!e.m)return;spShut
  /* เปิดหน้าก่อน แล้วค่อยคำนวณสถิติทั้งเกม (ราว 0.1 วินาที) */
  const go=MPG;requestAnimationFrame(()=>setTimeout(()=>{if(MPG===go)mpDraw()},MPD.has(e)?0:30))}
 function mpTabs(){const t=$('#mpg .mpt .in');t.querySelectorAll('button').forEach(b=>{const on=b.dataset.mpt===MPG.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);if(on){const x=b.offsetLeft-(t.clientWidth-b.offsetWidth)/2;t.scrollTo({left:x,behavior:calmFx()||MPG.k<0?'auto':'smooth'})}})}
-function mpDraw(){const c=$('#mpC');let D;try{D=mpData(MPG.e);c.innerHTML=MPT.find(x=>x[0]===MPG.tab)[2](D)}catch(x){console.error(x);c.innerHTML=mpCard('',`<div class="emp"><p>${tr('โหลดรายละเอียดของนัดนี้ไม่ได้','Could not load the details of this match')}</p></div>`)}toys(c)}
+/* เนื้อหาของหน้าย่อย จอกว้างเรียงการ์ดเป็นคอลัมน์ */
+const MPN={facts:3,com:2,line:2,table:1,stats:3,h2h:2};
+function mpBody(k,D){const f=MPT.find(x=>x[0]===k)[2];if(!WDN)return f(D);const n=k==='table'&&D.m.cup?2:MPN[k];return wWith(n,()=>{const h=f(D);return k==='table'&&!D.m.cup?`<div class="wnr">${h}</div>`:wPage(h,{n:Math.min(n,WDN),key:`mp${k}|${D.e.i}|${MPG.ca}|${MPG.sv}`,root:$('#mpg'),cls:'mpc',span:'.seg',solo:'*'})})}
+function mpDraw(){const c=$('#mpC');let D;try{D=mpData(MPG.e);c.innerHTML=mpBody(MPG.tab,D)}catch(x){console.error(x);c.innerHTML=mpCard('',`<div class="emp"><p>${tr('โหลดรายละเอียดของนัดนี้ไม่ได้','Could not load the details of this match')}</p></div>`)}toys(c)}
 const mpTopY=()=>{const el=$('#mpg'),h=el.querySelector('.mpH');return h.offsetTop+h.offsetHeight+8-el.querySelector('.mpb').offsetHeight};
 function mpGo(k){if(k===MPG.tab){$('#mpg').scrollTo({top:Math.min($('#mpg').scrollTop,mpTopY()),behavior:'smooth'});return}const el=$('#mpg'),y=mpTopY(),st=el.scrollTop,up=st>=y-2;MPG.st[MPG.tab]=st;MPG.tab=k;mpTabs();mpDraw();el.scrollTop=up?Math.max(y,MPG.st[k]||0):st;mpScr()}
 function mpScr(){if(!MPG)return;const el=$('#mpg'),k=Math.max(0,Math.min(1,(el.scrollTop-34)/46));if(k!==MPG.k){MPG.k=k;el.style.setProperty('--k',k.toFixed(3))}const u=el.scrollTop>=mpTopY()-1;el.classList.toggle('stk',u)}

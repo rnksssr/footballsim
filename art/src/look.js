@@ -110,7 +110,7 @@ function sgPaint(e){if(!e.clientWidth){/* ยังไม่แสดง รอ�
  const m=document.createElement('canvas');m.width=w;m.height=h;F3.still(m,Object.assign({off:1},D),()=>e.isConnected&&sgK(e)===k).then(r=>{if(!r)return;TYC.set(k,m);tyPx+=w*h;if(e.isConnected&&sgK(e)===k)put(m)}).catch(x=>{console.error(x);if(e._k===k)e._k=''})}
 const glBox=r=>{const s=document.createElement('style');s.textContent=':host{position:absolute;inset:0}div{position:absolute;inset:0}canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}canvas.on{opacity:1}';const d=document.createElement('div');r.append(s,d);return d};
 let tyQ=[],tyT=0;
-function toys(root){const q=root||document;f3Load();q.querySelectorAll('.stg').forEach(sgPaint);const l=[...q.querySelectorAll('canvas[data-ty]')];l.forEach(c=>{if(TYC.has(avK(c))||f3S===2)tyPaint(c);else if(f3S===3)tyQ.push(c)});if(tyQ.length&&!tyT)tyT=setTimeout(tyRun,16)}
+function toys(root){const q=root||document;if(WDN)wSpan(q);f3Load();q.querySelectorAll('.stg').forEach(sgPaint);const l=[...q.querySelectorAll('canvas[data-ty]')];l.forEach(c=>{if(TYC.has(avK(c))||f3S===2)tyPaint(c);else if(f3S===3)tyQ.push(c)});if(tyQ.length&&!tyT)tyT=setTimeout(tyRun,16)}
 function tyRun(){tyT=0;const e=performance.now()+7;while(tyQ.length&&performance.now()<e){const c=tyQ.shift();if(c.isConnected)tyPaint(c)}if(tyQ.length)tyT=setTimeout(tyRun,16)}
 addEventListener('resize',()=>{clearTimeout(sgPaint.t);sgPaint.t=setTimeout(()=>{if(LVE)LVE.size();toys()},200)});
 /* ปัดซ้ายขวาเพื่อหมุน แตะเพื่อทักทาย แตะสองครั้งซูมใบหน้า ปัดขึ้นลงยังเลื่อนหน้าได้ตามปกติ */

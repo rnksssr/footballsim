@@ -22,7 +22,7 @@ function salOpen(){if(!salOk())return;spShut();SAL={d:{...(S.lk||{})},tab:'h',ca
  <div class="brp"><div class="wrap" id="brP"></div></div>
  <div class="brf"><div class="wrap"><button class="btn" data-sl="x:0">${tr('ยกเลิก','Cancel')}</button><button class="btn pri" data-sl="y:0">${tr('ใช้ลุคนี้','Use this look')}</button></div></div>`;
  e.classList.remove('hid');salUI(1);requestAnimationFrame(()=>toys(e));SAL.t=setInterval(salWait,140)}
-const salD=()=>({b:'show',p:[{o:Object.assign(lkMe(salS()),{num:0,nm:0}),a:'sure'}],t:197,v:[.50,1.21],e:5,live:'salon'});
+const salD=()=>({b:'show',p:[{o:Object.assign(lkMe(salS()),{num:0,nm:0}),a:'sure'}],t:197,v:[.50,1.21],e:5,...(WDN===3?{w:126,c:.45}:{}),live:'salon'});
 function salWait(){if(!SAL)return;const s=$('#brb .stg'),w=f3S<2||f3S===2&&(!LVE.s||LVE.key!==LVE.want||!s.classList.contains('ok'));SAL.w=w?(SAL.w||0)+1:0;$('#brb .brl').classList.toggle('hid',SAL.w<3);
  if(!w&&f3S===2&&LVE.s&&LVE.s.figs[0].miss&&SAL.ms!==LVE.key){SAL.ms=LVE.key;toast([tr('โหลดทรงนี้ไม่ได้ ต่ออินเทอร์เน็ตแล้วเลือกอีกครั้ง','Could not load this style. Go online and pick it again.')])}}
 function salShow(){const s=$('#brb .stg'),d=document.createElement('div');d.innerHTML=stg(salD(),'lv fd');s.dataset.sg=d.firstChild.dataset.sg;if(LVE&&LVE.s&&!LVE.full){s._k='';SAL.ms=0}toys($('#brb'))}
