@@ -8,7 +8,7 @@
 Put transparent PNG logos (256×256 recommended) in this folder using the exact file names below. Extensions .png, .PNG, .jpg, .jpeg, .JPG and .webp all work; the name itself must be lowercase.
 
 
-สถานะ: มีโลโก้แล้ว 171 จาก 904 ทีม (✅ มีแล้ว · ⬜ ยังไม่มี)
+สถานะ: มีโลโก้แล้ว 176 จาก 904 ทีม (✅ มีแล้ว · ⬜ ยังไม่มี)
 
 
 **ควรหาก่อน (38 ทีม):** ทีมที่ผู้เล่นย้ายไปอยู่ได้และตราจะไปอยู่บนเสื้อ: Newell's Old Boys, AS FAR, Kashima Antlers, Urawa Red Diamonds, Kawasaki Frontale, Yokohama F. Marinos, Vissel Kobe, Ulsan HD, Jeonbuk Hyundai Motors, FC Seoul, Pohang Steelers, Club América, Monterrey, Tigres UANL, Guadalajara, Cruz Azul, LA Galaxy, Seattle Sounders, Columbus Crew, New York City FC, LAFC, Atlético Nacional, Millonarios, América de Cali, Junior, Persib Bandung, Persija Jakarta, Bali United, Arema, Hà Nội FC, Công An Hà Nội, Hoàng Anh Gia Lai, Thép Xanh Nam Định, Mohun Bagan Super Giant, East Bengal, Bengaluru FC, Mumbai City, Kerala Blasters
@@ -535,7 +535,7 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Vancouver Whitecaps | `vancouver-whitecaps.png` | ⬜ |
 | Inter Miami | `inter-miami.png` | ✅ |
 
-### อีเอฟแอล แชมเปียนชิป (EFL Championship) · 5/24
+### อีเอฟแอล แชมเปียนชิป (EFL Championship) · 8/24
 
 | สโมสร / Club | ชื่อไฟล์ / File name | |
 |---|---|---|
@@ -551,7 +551,7 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Preston North End | `preston-north-end.png` | ✅ |
 | Swansea City | `swansea-city.png` | ⬜ |
 | Queens Park Rangers | `queens-park-rangers.png` | ⬜ |
-| Portsmouth | `portsmouth.png` | ⬜ |
+| Portsmouth | `portsmouth.png` | ✅ |
 | Derby County | `derby-county.png` | ⬜ |
 | Oxford United | `oxford-united.png` | ⬜ |
 | Sheffield Wednesday | `sheffield-wednesday.png` | ⬜ |
@@ -564,15 +564,15 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Norwich City | `norwich-city.png` | ✅ |
 | Stoke City | `stoke-city.png` | ✅ |
 
-### เซกุนดา ดิบิซิออน (Segunda División) · 1/22
+### เซกุนดา ดิบิซิออน (Segunda División) · 7/22
 
 | สโมสร / Club | ชื่อไฟล์ / File name | |
 |---|---|---|
 | Sporting Gijón | `sporting-gijon.png` | ⬜ |
 | Racing Santander | `racing-santander.png` | ⬜ |
 | Deportivo La Coruña | `deportivo-la-coruna.png` | ⬜ |
-| Málaga | `malaga.png` | ⬜ |
-| Almería | `almeria.png` | ⬜ |
+| Málaga | `malaga.png` | ✅ |
+| Almería | `almeria.png` | ✅ |
 | Cádiz | `cadiz.png` | ⬜ |
 | Granada | `granada.png` | ⬜ |
 | Huesca | `huesca.png` | ⬜ |
@@ -586,7 +586,7 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Leganés | `leganes.png` | ⬜ |
 | Real Valladolid | `real-valladolid.png` | ⬜ |
 | Andorra | `andorra.png` | ⬜ |
-| Cultural Leonesa | `cultural-leonesa.png` | ⬜ |
+| Cultural Leonesa | `cultural-leonesa.png` | ✅ |
 | Ceuta | `ceuta.png` | ✅ |
 | Real Sociedad B | `real-sociedad-b.png` | ⬜ |
 | Real Zaragoza | `real-zaragoza.png` | ✅ |
@@ -1020,7 +1020,7 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | Al-Zulfi | `al-zulfi.png` | ⬜ |
 | Jeddah | `jeddah.png` | ⬜ |
 
-### ชาเลนเจอร์โปรลีก (Challenger Pro League) · 0/17
+### ชาเลนเจอร์โปรลีก (Challenger Pro League) · 1/17
 
 | สโมสร / Club | ชื่อไฟล์ / File name | |
 |---|---|---|
@@ -1030,7 +1030,7 @@ Put transparent PNG logos (256×256 recommended) in this folder using the exact 
 | RFC Liège | `rfc-liege.png` | ⬜ |
 | Lommel | `lommel.png` | ⬜ |
 | Patro Eisden Maasmechelen | `patro-eisden-maasmechelen.png` | ⬜ |
-| Eupen | `eupen.png` | ⬜ |
+| Eupen | `eupen.png` | ✅ |
 | Lokeren | `lokeren.png` | ⬜ |
 | Jong KAA Gent | `jong-kaa-gent.png` | ⬜ |
 | Lierse | `lierse.png` | ⬜ |
